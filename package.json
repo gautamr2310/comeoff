@@ -7,7 +7,8 @@
     "sync": "npx cap sync",
     "android": "npx cap open android",
     "ios": "npx cap open ios",
-    "assets": "npx capacitor-assets generate --iconBackgroundColor '#16130f' --splashBackgroundColor '#f5f1e8'"
+    "assets": "npx capacitor-assets generate --iconBackgroundColor '#16130f' --splashBackgroundColor '#f5f1e8'",
+    "postinstall": "node tools/patch-plugins.js"
   },
   "dependencies": {
     "@capacitor-community/background-geolocation": "^2.0.0",
