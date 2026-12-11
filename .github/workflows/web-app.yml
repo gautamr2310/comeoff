@@ -43,10 +43,12 @@ jobs:
           gh release download offline-maps -R ${{ github.repository }} -p 'pois.tar.gz' -D . --clobber && tar xzf pois.tar.gz -C www && rm pois.tar.gz || echo "No stops data built yet"
           ls www/pois | wc -l || true
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: www
+      - name: Let GitHub register the upload (large site with offline maps)
+        run: sleep 60
       - id: deployment
         uses: actions/deploy-pages@v4
         with:
-          timeout: 1800000   # 30 min: the site carries ~450 MB of offline maps, which GitHub can take a while to publish
+          timeout: 600000   # 10 min, GitHub's maximum
