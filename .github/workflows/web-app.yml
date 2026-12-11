@@ -1,6 +1,6 @@
 # Publishes the web app (the www folder) to GitHub Pages on every push to main.
-# App:          https://<your-username>.github.io/<repo>/
-# Friends page: https://<your-username>.github.io/<repo>/install.html
+# App:          https://comeoff.in/ (custom domain, set in Settings > Pages)
+# Friends page: https://comeoff.in/install.html
 # One-time setup: repo Settings > Pages > Build and deployment > Source: GitHub Actions.
 name: Web app
 

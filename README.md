@@ -35,7 +35,7 @@ Two GitHub workflows do the work on every push to `main`:
 - **Android test build** (`.github/workflows/android-test-build.yml`) builds `ComeOff.apk` and publishes it as the latest GitHub Release. Friends download it from `https://github.com/<user>/<repo>/releases/latest/download/ComeOff.apk`. Every build is signed with the same test-only key (`android/app/comeoff-test.keystore`), so new builds install over old ones. Never use that key for the Play Store.
 - **Web app** (`.github/workflows/web-app.yml`) publishes the `www` folder to GitHub Pages. One-time setup: repo Settings > Pages > Source: GitHub Actions.
 
-Share this one link with friends: `https://<user>.github.io/<repo>/install.html`. It shows Android users the APK download and the home screen option, and iPhone users the Safari "Add to Home Screen" steps.
+Share this one link with friends: `https://comeoff.in/install.html` (the old github.io address redirects there). It shows Android users the APK download and the home screen option, and iPhone users the Safari "Add to Home Screen" steps.
 
 The repo must be public for friends to download the APK without a GitHub login. Nothing secret is in it: the Supabase key in the app is a publishable key (read-only for free rides), and the signing key is test-only.
 

@@ -752,7 +752,7 @@ const NET={
  wayanad:{lvl:'patchy',where:'Fine in the towns; drops in the deep forest and on trails.',src:[['Way to India: Wayanad','https://www.waytoindia.com/travel-guide/kerala/wayanad']]}
 };
 // The Android/iOS app serves its pages from inside the app, so offline maps come from the website
-const OFF_BASE=(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())?'https://gautamr2310.github.io/comeoff/':'';
+const OFF_BASE=(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())?'https://comeoff.in/':'';
 const OFF={
   idx:store.get('offline',{}),             // id -> {bytes, at, build}
   list:null,                               // offline/index.json: sizes of the maps on the server
@@ -1288,8 +1288,7 @@ $('#hf').addEventListener('change',async e=>{
 $('#createBtn').addEventListener('click',()=>startRide(newCode(),true));
 $('#joinBtn').addEventListener('click',()=>{const c=$('#codeIn').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length<4){toast('Enter the ride code your group shared.');return;}startRide(c,false);});
 $('#shareBtn').addEventListener('click',async()=>{
-  const web=/^https?:/.test(location.protocol)&&!/localhost/.test(location.host);
-  const link=web?location.origin+location.pathname+'?ride='+R.code:'';
+  const link='https://comeoff.in/?ride='+R.code; // works for everyone: opens the web app, or tells them how to install
   const text=`ComeOff? Join my ride with code ${R.code}. Open ComeOff, tap Ride and enter the code.${link?' '+link:''}`;
   try{if(SHARE){await SHARE.share({title:'Join my ComeOff ride',text});return;}if(navigator.share){await navigator.share({title:'Join my ComeOff ride',text});return;}}catch(e){}
   try{await navigator.clipboard.writeText(text);toast('Invite link copied. Paste it in your WhatsApp group.',true);}catch(e){toast(text,true,10000);}
