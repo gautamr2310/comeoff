@@ -235,7 +235,26 @@ input,select{min-height:48px;font-size:16px;background:var(--card);border:2px so
 .more{border-bottom:2px solid var(--line)}
 .rid{display:flex;flex-direction:column;gap:2px}.rbtns{display:flex;gap:8px}.rbtns .btn{min-height:40px;padding:0 14px;font-size:15px}
 .net{font-size:12px;font-weight:600;color:var(--mute);display:flex;align-items:center;gap:5px}.net::before{content:"";width:8px;height:8px;border-radius:50%;background:#e0a526;flex:none}.net.ok::before{background:#5aa82c}
-body[data-v=ride] .from{display:none}
+body[data-v=ride] .from,body[data-v=me] .from{display:none}#cInApp{width:100%}
+.pacts{display:flex;gap:8px;padding:10px 16px;border-bottom:2px dashed var(--line)}.pacts .btn{flex:1;min-height:42px;font-size:14px;padding:0 10px}
+.me{padding:16px 16px 120px;display:grid;gap:14px;max-width:640px;margin:0 auto}
+.card2{background:var(--card);border:2px solid var(--ink);border-radius:18px;box-shadow:0 4px 0 var(--ink);padding:14px 16px;display:grid;gap:10px}
+.card2 h2{margin:0;font-size:24px}.card2 h3{margin:0;font-size:17px}.card2 p{margin:0}
+.meh{display:flex;gap:12px;align-items:center}.meh img,.meh .av{width:56px;height:56px;border-radius:50%;border:2px solid var(--ink);object-fit:cover;flex:none;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px;background:var(--acc)}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;font-weight:700;font-size:16px}.gbtn svg{width:22px;height:22px}
+.list{display:grid;gap:8px;margin:0;padding:0;list-style:none}.list li{display:flex;gap:10px;align-items:center;padding:10px 12px;border:2px solid var(--line);border-radius:14px;background:#fff;cursor:pointer}
+.list li .grow{flex:1;min-width:0}.list li small{display:block;color:var(--mute)}.list li.inv{border-color:var(--acc);background:#e6f9fa}
+.list .x{background:none;border:0;font-size:20px;color:var(--mute);cursor:pointer;padding:4px 6px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fld{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--mute)}.fld input,.fld textarea{font-size:16px;color:var(--ink)}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:14px}.chk input{width:22px;min-height:22px;margin-top:1px;accent-color:var(--acc)}
+.rsvp .btn[aria-pressed=true]{background:var(--acc)}
+.mem{display:flex;flex-wrap:wrap;gap:6px}.mem span{padding:4px 10px;border-radius:999px;border:2px solid var(--line);font-size:13px;font-weight:600;background:#fff}.mem span.going{border-color:#75ad3d;background:#eef8e6}.mem span.maybe{border-color:#f1b24a}.mem span.invited{border-style:dashed}
+.sheet{position:fixed;inset:0;z-index:2000;background:rgba(22,19,15,.45);display:flex;align-items:flex-end;justify-content:center}
+.sheet-in{background:var(--bg);width:100%;max-width:560px;max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;border:2px solid var(--ink);padding:18px 16px calc(18px + var(--sab));display:grid;gap:12px}
+.sheet-in h3{margin:0;font-size:20px}.clist{display:grid;gap:6px;max-height:44vh;overflow:auto}.clist label{display:flex;gap:10px;align-items:center;padding:8px 10px;border:2px solid var(--line);border-radius:12px;background:#fff;font-size:14px}
+.clist label small{color:var(--mute);display:block}.clist .on{margin-left:auto;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;background:var(--acc);border:2px solid var(--ink);white-space:nowrap}
+.wa{display:flex;flex-wrap:wrap;gap:6px}.wa a{font-size:13px;padding:6px 10px;border-radius:999px;border:2px solid var(--ink);background:#dff6d8;color:var(--ink);text-decoration:none;font-weight:600}
 .notifbar{display:flex;gap:10px;align-items:center;margin:8px 16px 0;padding:8px 10px 8px 12px;border:2px solid var(--ink);border-radius:14px;background:#fff7d6;font-size:13.5px;line-height:1.35}
 .notifbar .btn{min-height:38px;padding:0 12px;font-size:14px;flex:none}.notifbar .x{background:none;border:0;font-size:20px;line-height:1;padding:4px 6px;cursor:pointer;color:var(--mute);flex:none}.notifbar>span{flex:1}
 #rplan{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:8px 12px!important;margin:8px 16px!important}
@@ -278,6 +297,7 @@ body[data-v=ride] .from{display:none}
 .banner.y{background:var(--ink);color:#fff}
 .lvl{height:6px;border-radius:3px;background:#f1e2bd;overflow:hidden;width:90px}.lvl i{display:block;height:100%;width:0;background:var(--grn)}
 </style>
+<section id="v-me" class="hide"><div id="meBody" class="me"></div></section>
 <section id="v-ride" class="hide">
   <div id="rideJoin" class="join">
     <h1>Ride together</h1>
@@ -314,7 +334,7 @@ body[data-v=ride] .from{display:none}
 </main>
 
 <style>
-nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:1300;display:grid;grid-template-columns:repeat(3,1fr);background:var(--ink);padding-bottom:var(--sab)}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:1300;display:grid;grid-template-columns:repeat(4,1fr);background:var(--ink);padding-bottom:var(--sab)}
 nav.tabs button{min-height:68px;background:none;border:0;color:#b8b0a2;font:700 12px/1 Inter,sans-serif;letter-spacing:.3px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
 nav.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 nav.tabs button[aria-current=page]{color:#fff}
@@ -326,7 +346,9 @@ nav.tabs button[aria-current=page] svg{stroke:var(--acc)}
   <button data-v="discover" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Explore</button>
   <button data-v="plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19c3 0 3-5 6-7s6-1 6-6"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/></svg>Plan</button>
   <button data-v="ride"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="16" r="3.5"/><circle cx="18" cy="16" r="3.5"/><path d="M6 16l4-6h5l3 6M13 10l-1-3h-2"/></svg>Ride</button>
+  <button data-v="me"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span id="meTab">You</span></button>
 </nav>
+<div id="sheet" class="sheet hide" role="dialog" aria-modal="true"><div class="sheet-in" id="sheetIn"></div></div>
 <div id="banner" class="banner hide" role="alert"></div>
 <audio id="player" playsinline></audio>
 
@@ -1074,6 +1096,7 @@ function buildAndRender(status,retry){
     <h4>Sources</h4><ul class="plain src">${R0.src.map(s=>`<li><a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join('')}${(S.cur||[]).filter(p=>P.stops.some(s=>s.cur===p)&&p.src).map(p=>`<li><a href="${esc(p.src)}" target="_blank" rel="noopener">${esc(p.name)}: rider breakfast guide</a></li>`).join('')}</ul></div>`:'';
   $('#planBody').innerHTML=`
     <div class="ticket"><div class="ptitle"><div><h2>${esc(d.name)}</h2><div class="small mute">${esc(d.tags)} · ride ${esc(dayLbl)}</div></div><button class="btn sharep" id="sharePlan" aria-label="Share this ride plan">Share plan</button></div>
+    <div class="pacts"><button class="btn" id="savePlan">Save to my rides</button><button class="btn pri" id="schedPlan">Plan a group ride</button></div>
     ${ropts}
     <div class="slots" role="group" aria-label="When are you riding?"><span class="small mute">When</span>${SLOTS.map(x=>`<button class="chip" data-slot="${x.id}" aria-pressed="${x.id===P.slot&&S.leave==null}">${x.t}</button>`).join('')}<label class="lv">Leave at <input type="time" id="leaveIn" value="${hhmm(P.crew?P.crew[0].leave:P.dep)}"></label></div>
     ${P.timeWarn.map(n=>`<div class="warn">${esc(n)}</div>`).join('')}${P.timeWarn.length&&TIMES[d.id]?`<p class="small mute" style="padding:0 16px">Timings from: ${TIMES[d.id].src.map(x=>`<a href="${x[1]}" target="_blank" rel="noopener">${esc(x[0])}</a>`).join(' · ')}</p>`:''}
@@ -1122,7 +1145,8 @@ function buildAndRender(status,retry){
 /* ---------- tabs ---------- */
 function go(v){
   document.body.dataset.v=v;
-  for(const s of ['discover','plan','ride'])$('#v-'+s).classList.toggle('hide',s!==v);
+  for(const s of ['discover','plan','ride','me'])$('#v-'+s).classList.toggle('hide',s!==v);
+  if(v==='me')renderMe();
   document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v?'page':'false'));
   window.scrollTo(0,0);
   if(v==='plan'){ensurePmap();setTimeout(()=>pmap.invalidateSize(),60);}
@@ -1575,6 +1599,246 @@ $('#hf').addEventListener('change',async e=>{
   }else{clearInterval(vad);vad=null;$('#sensL').classList.add('hide');$('#lvlw').classList.add('hide');stopTalk();releaseMic(true);$('#lvl').style.width='0';}
 });
 
+/* ---------- Accounts: sign in, profile, saved plans, scheduled group rides, invites, history ---------- */
+const SB_URL='https://fttreqayejhsemphkqyj.supabase.co';
+const ACC={user:null,profile:null,priv:null,data:null,view:null,loading:false};
+let SBP=null;
+function sbc(){if(SBP)return SBP;SBP=new Promise((res,rej)=>{const mk=()=>{try{res(window.supabase.createClient(SB_URL,DB_KEY,{auth:{flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:!CAP,storageKey:'co_auth'}}));}catch(e){rej(e);}};
+  if(window.supabase&&window.supabase.createClient)return mk();const sc=document.createElement('script');sc.src='vendor/supabase.js';sc.onload=mk;sc.onerror=()=>{SBP=null;rej(new Error('Could not load sign-in. Check your connection.'));};document.head.appendChild(sc);});return SBP;}
+const firstName=n=>String(n||'Rider').trim().split(/\s+/)[0];
+const dtLbl=t=>new Date(t).toLocaleString('en-IN',{weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+function untilLbl(t){const m=Math.round((new Date(t)-Date.now())/60000);if(m<-90)return 'done';if(m<0)return 'started';if(m<90)return `in ${m} min`;if(m<36*60)return `in ${Math.round(m/60)} h`;return `in ${Math.round(m/1440)} days`;}
+async function accBoot(){
+  const want=!!localStorage.getItem('co_auth')||/[?&]code=/.test(location.search)||qs.get('r');
+  if(!want)return;
+  try{const c=await sbc();c.auth.onAuthStateChange((ev,ses)=>{setTimeout(()=>setUser(ses&&ses.user||null,ev),0);});
+    const {data}=await c.auth.getSession();await setUser(data.session&&data.session.user||null,'BOOT');
+    if(/[?&]code=/.test(location.search)){const k=new URLSearchParams(location.search);k.delete('code');k.delete('state');history.replaceState(null,'',location.pathname+(k.toString()?'?'+k:''));}
+  }catch(e){}
+}
+async function setUser(u,ev){
+  const was=ACC.user&&ACC.user.id;ACC.user=u;
+  if(!u){ACC.profile=ACC.priv=ACC.data=null;$('#meTab').textContent='You';if(!$('#v-me').classList.contains('hide'))renderMe();return;}
+  if(was===u.id&&ACC.profile&&ev!=='USER_UPDATED'){return;}
+  const c=await sbc();
+  let {data:p}=await c.from('profiles').select('*').eq('id',u.id).maybeSingle();
+  if(!p){const m=u.user_metadata||{};p={id:u.id,name:(m.full_name||m.name||(u.email||'').split('@')[0]||'Rider').slice(0,40),avatar:m.avatar_url||m.picture||null};await c.from('profiles').insert(p);}
+  ACC.profile=p;$('#meTab').textContent=firstName(p.name);
+  if(!$('#myName').value||$('#myName').value==='Rider'){$('#myName').value=firstName(p.name);}
+  if(p.bike&&!$('#myBike').value)$('#myBike').value=p.bike;
+  if(ev==='SIGNED_IN'&&!was)toast(`Signed in as ${p.name}.`,false,3000);
+  userPushSub();
+  if(!$('#v-me').classList.contains('hide'))renderMe();
+}
+async function signInGoogle(){
+  try{const c=await sbc();
+    if(CAP){const {data,error}=await c.auth.signInWithOAuth({provider:'google',options:{redirectTo:'in.comeoff.app://auth',skipBrowserRedirect:true}});if(error)throw error;if(BROWSER)await BROWSER.open({url:data.url,presentationStyle:'popover'});else location.href=data.url;return;}
+    const back=location.origin+location.pathname+(ACC.view&&ACC.view.slug?'?r='+ACC.view.slug:'');
+    const {error}=await c.auth.signInWithOAuth({provider:'google',options:{redirectTo:back}});if(error)throw error;
+  }catch(e){toast(/provider is not enabled|Unsupported provider/i.test(e.message||'')?'Google sign-in is not switched on yet. Use the email link for now.':'Sign-in failed: '+(e.message||e),true,6000);}
+}
+async function signInEmail(email){
+  if(!/^\S+@\S+\.\S+$/.test(email)){toast('Enter your email address.');return;}
+  try{const c=await sbc();const {error}=await c.auth.signInWithOtp({email,options:{emailRedirectTo:CAP?'in.comeoff.app://auth':location.origin+location.pathname+(ACC.view&&ACC.view.slug?'?r='+ACC.view.slug:'')}});if(error)throw error;
+    toast('Check your email and tap the sign-in link on this phone.',true,8000);}catch(e){toast('Could not send the link: '+(e.message||e),true,6000);}
+}
+window.onDeepLink=async url=>{
+  if(!/^in\.comeoff\.app:\/\/auth/.test(url||''))return;
+  try{BROWSER&&BROWSER.close();}catch(e){}
+  const u=new URL(url.replace(/^in\.comeoff\.app:\/\//,'https://x/'));const code=u.searchParams.get('code'),err=u.searchParams.get('error_description');
+  if(err){toast('Sign-in cancelled: '+err,true);return;}
+  if(code){try{const c=await sbc();const {error}=await c.auth.exchangeCodeForSession(code);if(error)throw error;go('me');}catch(e){toast('Sign-in failed: '+(e.message||e),true);}}
+};
+function needSignIn(why){if(ACC.user)return false;go('me');toast(`Sign in to ${why}.`,true,4000);return true;}
+async function loadMine(){
+  if(!ACC.user)return;const c=await sbc(),me=ACC.user.id,since=new Date(Date.now()-36e5*12).toISOString();
+  const [pl,gr,mm,hi,pv]=await Promise.all([
+    c.from('saved_plans').select('id,title,dest,plan,updated_at').order('updated_at',{ascending:false}).limit(50),
+    c.from('group_rides').select('id,slug,title,starts_at,dest,owner,code').gte('starts_at',since).order('starts_at').limit(50),
+    c.from('group_ride_members').select('ride_id,status').eq('user_id',me),
+    c.from('ride_history').select('id,title,km,riders,started_at').order('started_at',{ascending:false}).limit(20),
+    c.from('profile_private').select('*').eq('id',me).maybeSingle()]);
+  const st={};(mm.data||[]).forEach(r=>st[r.ride_id]=r.status);
+  ACC.data={plans:pl.data||[],rides:(gr.data||[]).map(r=>({...r,mine:r.owner===me,st:st[r.id]})),hist:hi.data||[]};ACC.priv=pv.data||null;
+}
+async function renderMe(){
+  const b=$('#meBody');if(ACC.view){return renderGRide();}
+  if(!ACC.user){
+    b.innerHTML=`<div class="card2"><h2>Your ComeOff</h2><p>Sign in to save rides, plan group rides with a date and RSVPs, invite friends from your contacts and keep a ride history.</p>
+      <button class="btn pri gbtn" id="gIn"><svg viewBox="0 0 24 24"><path fill="#4285F4" d="M23 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.2a5.3 5.3 0 0 1-2.3 3.5v2.9h3.7c2.2-2 3.4-5 3.4-8.5z"/><path fill="#34A853" d="M12 23.5c3.1 0 5.7-1 7.6-2.8l-3.7-2.9c-1 .7-2.3 1.1-3.9 1.1-3 0-5.5-2-6.4-4.7H1.8v3A11.5 11.5 0 0 0 12 23.5z"/><path fill="#FBBC05" d="M5.6 14.2a6.9 6.9 0 0 1 0-4.4v-3H1.8a11.5 11.5 0 0 0 0 10.4z"/><path fill="#EA4335" d="M12 5.1c1.7 0 3.2.6 4.4 1.7l3.3-3.3A11.5 11.5 0 0 0 1.8 6.8l3.8 3c.9-2.8 3.4-4.7 6.4-4.7z"/></svg>Continue with Google</button>
+      <details><summary class="small mute">Or get a sign-in link by email</summary><div class="two" style="margin-top:8px;display:grid;grid-template-columns:1fr auto;gap:8px"><input id="emIn" type="email" placeholder="you@example.com" autocomplete="email"><button class="btn" id="emGo">Send link</button></div></details></div>`;
+    return;}
+  if(!ACC.data&&!ACC.loading){ACC.loading=true;b.innerHTML=`<div class="card2"><p class="mute">Loading your rides…</p></div>`;try{await loadMine();}catch(e){}ACC.loading=false;}
+  const p=ACC.profile||{},D=ACC.data||{plans:[],rides:[],hist:[]},pv=ACC.priv||{};
+  const inv=D.rides.filter(r=>r.st==='invited'),up=D.rides.filter(r=>r.st!=='invited'&&r.st!=='no');
+  const rideLi=r=>`<li data-gr="${esc(r.slug)}" class="${r.st==='invited'?'inv':''}"><div class="grow"><b>${esc(r.title)}</b><small>${esc(dtLbl(r.starts_at))} · ${esc(untilLbl(r.starts_at))} · ${r.mine?'you are hosting':r.st==='invited'?'you are invited':esc(r.st||'')}</small></div><span aria-hidden="true">›</span></li>`;
+  b.innerHTML=`<div class="card2"><div class="meh">${p.avatar?`<img src="${esc(p.avatar)}" alt="" referrerpolicy="no-referrer">`:`<span class="av">${esc(initials(p.name))}</span>`}<div><h2>${esc(p.name||'Rider')}</h2><div class="small mute">${esc(ACC.user.email||'')}</div></div></div>
+      <div class="row2"><label class="fld">Name<input id="pfName" maxlength="40" value="${esc(p.name||'')}"></label><label class="fld">Bike<input id="pfBike" maxlength="60" placeholder="e.g. Himalayan 450" value="${esc(p.bike||'')}"></label></div>
+      <label class="fld">Phone number (optional)<input id="pfPhone" type="tel" inputmode="tel" maxlength="20" placeholder="98xxxxxxxx" value="${esc(pv.phone||'')}"></label>
+      <label class="chk"><input type="checkbox" id="pfFind" ${pv.discoverable?'checked':''}> <span>Let friends who have my number find me on ComeOff, so they can invite me in the app</span></label>
+      <button class="btn" id="pfSave">Save profile</button></div>
+    ${inv.length?`<div class="card2"><h3>Invites</h3><ul class="list">${inv.map(rideLi).join('')}</ul></div>`:''}
+    <div class="card2"><h3>Upcoming group rides</h3>${up.length?`<ul class="list">${up.map(rideLi).join('')}</ul>`:`<p class="small mute">None yet. Open a ride in Plan and tap <b>Plan a group ride</b> to set a date and invite friends.</p>`}</div>
+    <div class="card2"><h3>Saved rides</h3>${D.plans.length?`<ul class="list">${D.plans.map(x=>`<li data-sp="${esc(x.id)}"><div class="grow"><b>${esc(x.title)}</b><small>${esc((x.plan&&x.plan.label)||'')}${x.plan&&x.plan.km?' · '+Math.round(x.plan.km)+' km':''}</small></div><button class="x" data-spdel="${esc(x.id)}" aria-label="Delete">×</button></li>`).join('')}</ul>`:`<p class="small mute">Tap <b>Save to my rides</b> on any plan to keep it here.</p>`}</div>
+    <div class="card2"><h3>Ride history</h3>${D.hist.length?`<ul class="list">${D.hist.map(h=>`<li style="cursor:default"><div class="grow"><b>${esc(h.title||'Group ride')}</b><small>${esc(dtLbl(h.started_at))}${h.km?' · '+Math.round(h.km)+' km':''}${h.riders>1?' · '+h.riders+' riders':''}</small></div></li>`).join('')}</ul>`:`<p class="small mute">Group rides you join are added here when you leave the ride.</p>`}</div>
+    <button class="btn" id="signOut">Sign out</button>`;
+}
+async function saveProfile(){
+  const c=await sbc(),me=ACC.user.id,name=$('#pfName').value.trim().slice(0,40)||'Rider',bike=$('#pfBike').value.trim().slice(0,60);
+  const ph=normPhone($('#pfPhone').value),find=$('#pfFind').checked;
+  const r1=await c.from('profiles').update({name,bike,updated_at:new Date().toISOString()}).eq('id',me);
+  const r2=await c.from('profile_private').upsert({id:me,phone:ph||null,phone_hash:ph?await phoneHash(ph):null,discoverable:!!(ph&&find),updated_at:new Date().toISOString()});
+  if(r1.error||r2.error){toast('Could not save: '+((r1.error||r2.error).message),true);return;}
+  ACC.profile={...ACC.profile,name,bike};ACC.priv={phone:ph,discoverable:!!(ph&&find)};$('#meTab').textContent=firstName(name);toast('Profile saved',false,2000);
+  if(find&&!ph)toast('Add your number so friends can find you.',true,4000);
+}
+async function savePlanToAcc(){
+  if(!S.plan||needSignIn('save rides'))return;
+  const d=S.dest,P=S.plan,r=S.routes[S.ri]||{},c=await sbc();
+  const title=`${d.name} · ${{early:'early morning',day:'day ride',night:'night ride'}[P.slot]||'ride'}`;
+  const {error}=await c.from('saved_plans').insert({title:title.slice(0,80),dest:{id:d.id,name:d.name,lat:d.lat,lon:d.lon,custom:!!d.custom},plan:{link:planLink(),label:r.label||'',km:r.km||null,slot:P.slot}});
+  if(error){toast('Could not save: '+error.message,true);return;}ACC.data=null;toast('Saved to your rides (You tab).',false,3000);
+}
+function openSavedLink(link){try{const u=new URL(link);history.replaceState(null,'',location.pathname+u.search);openFromQuery(new URLSearchParams(u.search));}catch(e){}}
+function scheduleSheet(){
+  if(!S.plan||needSignIn('plan group rides'))return;
+  const d=S.dest,P=S.plan,dt=dayDate(S.day),lv=P.crew?P.crew[0].leave:P.dep;
+  const ds=`${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;
+  openSheet(`<h3>Plan a group ride</h3><label class="fld">Name<input id="gTitle" maxlength="80" value="${esc('Ride to '+d.name)}"></label>
+    <div class="row2"><label class="fld">Date<input id="gDate" type="date" value="${ds}"></label><label class="fld">Leave at<input id="gTimeS" type="time" value="${hhmm(lv)}"></label></div>
+    ${P.meet&&P.meet.meet?`<p class="small mute">Meetup: ${esc(P.meet.meet.name)}</p>`:''}
+    <label class="fld">Note for the group (optional)<textarea id="gNotes" maxlength="500" rows="2" placeholder="Full gear, fuel up before, breakfast at Kamat"></textarea></label>
+    <div class="row2"><button class="btn" data-close>Cancel</button><button class="btn pri" id="gCreate">Create and invite</button></div>`);
+}
+const rid10=()=>{const a='abcdefghjkmnpqrstuvwxyz23456789';let s='';const r=crypto.getRandomValues(new Uint8Array(10));for(const x of r)s+=a[x%a.length];return s;};
+async function createGRide(){
+  const d=S.dest,P=S.plan,r=S.routes[S.ri]||{};const t=$('#gTitle').value.trim()||('Ride to '+d.name);const day=$('#gDate').value,tm=$('#gTimeS').value||'06:00';
+  if(!day){toast('Pick a date.');return;}const starts=new Date(`${day}T${tm}:00`);
+  const m=P.meet&&P.meet.meet?{name:P.meet.meet.name,lat:P.meet.meet.lat,lon:P.meet.meet.lon,kind:meetKind(P.meet.meet)}:null;
+  const row={id:crypto.randomUUID(),slug:rid10(),title:t.slice(0,80),starts_at:starts.toISOString(),dest:{id:d.id,name:d.name,lat:d.lat,lon:d.lon},meet:m,plan:{link:planLink(),label:r.label||'',km:r.km||null,slot:P.slot},code:newCode(),notes:($('#gNotes').value||'').trim().slice(0,500)||null};
+  $('#gCreate').disabled=true;
+  const c=await sbc();const {error}=await c.from('group_rides').insert(row);
+  if(error){$('#gCreate').disabled=false;toast('Could not create: '+error.message,true);return;}
+  closeSheet();ACC.data=null;await openGRide(row.slug);inviteSheet();
+}
+async function openGRide(slug){ACC.view={slug,ride:null};go('me');await renderGRide();}
+async function renderGRide(){
+  const b=$('#meBody'),v=ACC.view;if(!v)return renderMe();
+  if(!v.ride){b.innerHTML=`<div class="card2"><p class="mute">Loading ride…</p></div>`;try{const c=await sbc();const {data,error}=await c.rpc('ride_by_slug',{s:v.slug});if(error)throw error;v.ride=data;}catch(e){b.innerHTML=`<div class="card2"><p>Could not load this ride. Check your connection.</p><button class="btn" id="grBack">Back</button></div>`;return;}}
+  const g=v.ride;if(!g){b.innerHTML=`<div class="card2"><h3>Ride not found</h3><p>The link may be old or the host deleted the ride.</p><button class="btn" id="grBack">Back</button></div>`;return;}
+  const grp={going:[],maybe:[],invited:[],no:[]};(g.members||[]).forEach(m=>(grp[m.status]||grp.no).push(m.name));
+  const going=grp.going.length+1,my=g.my_status;
+  b.innerHTML=`<button class="btn" id="grBack" style="justify-self:start">‹ Your rides</button>
+   <div class="card2"><h2>${esc(g.title)}</h2>
+    <div><b>${esc(dtLbl(g.starts_at))}</b> <span class="small mute">· ${esc(untilLbl(g.starts_at))}</span></div>
+    <div class="small">To <b>${esc(g.dest&&g.dest.name||'')}</b>${g.meet?` · meet at <b>${esc(g.meet.name)}</b>`:''}</div>
+    <div class="small mute">Hosted by ${esc(g.owner_name||'a rider')}</div>
+    ${g.notes?`<p class="small" style="white-space:pre-wrap">${esc(g.notes)}</p>`:''}
+    <div><div class="small mute" style="margin-bottom:6px">${going} going${grp.maybe.length?` · ${grp.maybe.length} maybe`:''}${grp.invited.length?` · ${grp.invited.length} invited`:''}</div>
+     <div class="mem"><span class="going">${esc(g.owner_name||'Host')} (host)</span>${grp.going.map(n=>`<span class="going">${esc(n)}</span>`).join('')}${grp.maybe.map(n=>`<span class="maybe">${esc(n)} · maybe</span>`).join('')}${grp.invited.map(n=>`<span class="invited">${esc(n)} · invited</span>`).join('')}</div></div>
+    ${g.mine?'':ACC.user?`<div class="row3 rsvp"><button class="btn" data-rsvp="going" aria-pressed="${my==='going'}">Going</button><button class="btn" data-rsvp="maybe" aria-pressed="${my==='maybe'}">Maybe</button><button class="btn" data-rsvp="no" aria-pressed="${my==='no'}">Can't</button></div>`:`<button class="btn pri" id="gIn">Sign in with Google to say you're going</button>`}
+   </div>
+   <div class="card2"><div class="row2"><button class="btn" id="grPlan">Open the plan</button><button class="btn" id="grCal">Add to calendar</button></div>
+    <div class="row2"><button class="btn" id="grShare">Share invite link</button><button class="btn" id="grInv">Invite from contacts</button></div>
+    ${g.code?`<button class="btn pri" id="grLive">${g.mine?'Start the live ride':'Join the live ride'}</button><p class="small mute" style="text-align:center">Live ride code ${esc(g.code)}</p>`:''}
+    ${g.mine?`<button class="linkb" id="grDel" style="justify-self:center">Delete this ride</button>`:''}</div>`;
+}
+function rideInviteText(g){return `Join my ComeOff ride: ${g.title}, ${dtLbl(g.starts_at)}${g.meet?`, meet at ${g.meet.name}`:''}. Say if you're in: https://comeoff.in/?r=${g.slug}`;}
+async function rsvp(st){
+  const v=ACC.view;if(!v||!ACC.user)return;try{const c=await sbc();const {data,error}=await c.rpc('join_ride',{s:v.slug,st});if(error)throw error;v.ride=data;ACC.data=null;renderGRide();
+    toast(st==='going'?"You're in. The host has been told.":st==='maybe'?'Marked as maybe.':"Got it, you can't make it.",false,3000);
+    authCall({a:'notify_rsvp',slug:v.slug,status:st});}catch(e){toast('Could not update: '+(e.message||e),true);}
+}
+function calLinks(g){const s=new Date(g.starts_at),e=new Date(s.getTime()+6*36e5),f=d=>d.toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+  const det=`${g.meet?'Meet at '+g.meet.name+'. ':''}Ride details: https://comeoff.in/?r=${g.slug}`;
+  const gc=`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(g.title)}&dates=${f(s)}/${f(e)}&details=${encodeURIComponent(det)}&location=${encodeURIComponent(g.meet?g.meet.name:(g.dest&&g.dest.name)||'')}`;
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ComeOff//EN','BEGIN:VEVENT',`UID:${g.slug}@comeoff.in`,`DTSTAMP:${f(new Date())}`,`DTSTART:${f(s)}`,`DTEND:${f(e)}`,`SUMMARY:${g.title.replace(/[,;]/g,' ')}`,`DESCRIPTION:${det.replace(/[,;]/g,' ')}`,`LOCATION:${(g.meet?g.meet.name:(g.dest&&g.dest.name)||'').replace(/[,;]/g,' ')}`,'BEGIN:VALARM','TRIGGER:-PT90M','ACTION:DISPLAY','DESCRIPTION:Ride soon','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  return {gc,ics};}
+function calSheet(){const g=ACC.view.ride,{gc,ics}=calLinks(g);const url=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));
+  openSheet(`<h3>Add to calendar</h3><a class="btn pri" href="${gc}" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center">Google Calendar</a><a class="btn" href="${url}" download="${esc(g.slug)}.ics" style="display:flex;align-items:center;justify-content:center">iPhone or other calendar (.ics)</a><p class="small mute">Includes a reminder 90 minutes before you leave.</p><button class="btn" data-close>Close</button>`);}
+async function shareText(text,title){try{if(SHARE){await SHARE.share({title,text,dialogTitle:title});return;}if(navigator.share){await navigator.share({title,text});return;}}catch(e){if(e&&e.name==='AbortError')return;}
+  try{await navigator.clipboard.writeText(text);toast('Copied. Paste it in WhatsApp.',false,3000);}catch(e){location.href='https://wa.me/?text='+encodeURIComponent(text);}}
+async function authCall(body){try{const c=await sbc();const {data}=await c.auth.getSession();const tok=data.session&&data.session.access_token;if(!tok)return null;
+  return await fetch(PUSH_FN,{method:'POST',headers:{'Content-Type':'application/json',apikey:DB_KEY,Authorization:'Bearer '+tok},body:JSON.stringify(body)}).then(r=>r.json());}catch(e){return null;}}
+async function userPushSub(){if(!ACC.user||!PUSHOK||Notification.permission!=='granted')return;try{const key=await pushKey();if(!key)return;const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();
+  if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:ub64(key)});authCall({a:'usub',sub:sub.toJSON()});}catch(e){}}
+function accHistory(){if(!ACC.user||!R.code||!R.joinedAt||Date.now()-R.joinedAt<300000)return;
+  const row={title:(S.dest&&S.dest.name)||'Group ride',dest:S.dest?{id:S.dest.id,name:S.dest.name}:null,code:R.code,km:NX.prog!=null?Math.round(NX.prog*10)/10:null,riders:Object.keys(R.riders||{}).length||1,started_at:new Date(R.joinedAt).toISOString()};
+  sbc().then(c=>c.from('ride_history').insert(row)).then(()=>{ACC.data=null;}).catch(()=>{});}
+function openSheet(h){$('#sheetIn').innerHTML=h;$('#sheet').classList.remove('hide');}
+function closeSheet(){$('#sheet').classList.add('hide');$('#sheetIn').innerHTML='';}
+
+/* ---------- Invite from contacts ---------- */
+function normPhone(x){let d=String(x||'').replace(/\D/g,'');if(!d)return '';d=d.replace(/^00/,'');if(d.length===11&&d[0]==='0')d=d.slice(1);if(d.length===12&&d.startsWith('91'))d=d.slice(2);return d.length>=8?d:'';}
+async function phoneHash(n){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('comeoff:'+n));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}
+const CANPICK=()=>(CAP&&CONTACTS)||('contacts' in navigator&&'ContactsManager' in window);
+const INV={list:[],sel:new Set(),matches:{}};
+async function pickContacts(){
+  try{
+    if(CAP&&CONTACTS){let p=await CONTACTS.checkPermissions();if(p.contacts!=='granted')p=await CONTACTS.requestPermissions();if(p.contacts!=='granted'){toast('Allow contacts access to pick friends.',true);return;}
+      const r=await CONTACTS.getContacts({projection:{name:true,phones:true}});
+      INV.all=(r.contacts||[]).map(x=>({name:(x.name&&(x.name.display||[x.name.given,x.name.family].filter(Boolean).join(' ')))||'',phones:(x.phones||[]).map(p=>p.number)})).filter(x=>x.phones.length).sort((a,b)=>a.name.localeCompare(b.name));
+      INV.list=[];renderPicker();return;}
+    const r=await navigator.contacts.select(['name','tel'],{multiple:true});
+    addPicked(r.map(x=>({name:(x.name&&x.name[0])||'',phones:x.tel||[]})));
+  }catch(e){if(e&&e.name!=='AbortError')toast('Could not open contacts on this phone.',true);}
+}
+function renderPicker(){const q=($('#cSearch')&&$('#cSearch').value||'').toLowerCase();const rows=INV.all.filter(x=>!q||x.name.toLowerCase().includes(q)||x.phones.some(p=>p.includes(q))).slice(0,200);
+  $('#cPick').innerHTML=`<input id="cSearch" placeholder="Search ${INV.all.length} contacts" value="${esc(q)}"><div class="clist">${rows.map(x=>{const i=INV.all.indexOf(x);return `<label><input type="checkbox" data-ci="${i}" ${x.chk?'checked':''}><span>${esc(x.name||x.phones[0])}<small>${esc(x.phones[0])}</small></span></label>`;}).join('')||'<p class="small mute">No matches</p>'}</div><button class="btn pri" id="cDone">Add selected</button>`;
+  const si=$('#cSearch');si.oninput=()=>{const pos=si.selectionStart;renderPicker();const n=$('#cSearch');n.focus();n.setSelectionRange(pos,pos);};}
+async function addPicked(arr){
+  for(const x of arr){const ph=[...new Set(x.phones.map(normPhone).filter(Boolean))];if(!ph.length)continue;if(INV.list.some(y=>y.ph===ph[0]))continue;INV.list.push({name:x.name||ph[0],ph:ph[0],all:ph});}
+  $('#cPick')&&($('#cPick').innerHTML='');
+  if(ACC.user&&INV.list.length){try{const hs={};for(const x of INV.list)for(const p of x.all)hs[await phoneHash(p)]=x;const c=await sbc();const {data}=await c.rpc('match_contacts',{hashes:Object.keys(hs)});
+    (data||[]).forEach(m=>{const x=hs[m.phone_hash];if(x){x.uid=m.id;x.app=m.name;}});}catch(e){}}
+  renderInvite();
+}
+function inviteCtx(){const g=ACC.view&&ACC.view.ride;if(INV.live||!g)return {text:`Join our ComeOff ride. Open https://comeoff.in/?ride=${R.code} and tap Join ride (code ${R.code}).`,title:'Join my ComeOff ride',g:null};return {text:rideInviteText(g),title:g.title,g};}
+function inviteSheet(live){INV.live=!!live;INV.list=[];
+  openSheet(`<h3>Invite riders</h3><p class="small mute">${INV.live?'Send the live ride link.':'Friends get the ride card and can say if they are going.'}</p>
+   ${CANPICK()?`<button class="btn pri" id="cOpen">Choose from contacts</button>`:`<p class="small mute">Picking contacts isn't available in this browser${/iPhone|iPad/.test(navigator.userAgent)?' on iPhone':''}. Share the link to your WhatsApp group instead.</p>`}
+   <div id="cPick"></div><div id="cOut"></div><button class="btn" id="cShare">Share the link instead</button><button class="btn" data-close>Done</button>`);}
+function renderInvite(){const o=$('#cOut');if(!o)return;const {text,g}=inviteCtx();
+  const onApp=INV.list.filter(x=>x.uid),rest=INV.list.filter(x=>!x.uid);
+  const wa=n=>`https://wa.me/${n.length===10?'91'+n:n}?text=${encodeURIComponent(text)}`;
+  const nums=rest.map(x=>x.ph.length===10?'+91'+x.ph:'+'+x.ph);
+  const sms=/iPhone|iPad/.test(navigator.userAgent)?`sms:/open?addresses=${nums.join(',')}&body=${encodeURIComponent(text)}`:`sms:${nums.join(',')}?body=${encodeURIComponent(text)}`;
+  o.innerHTML=`${onApp.length?`<div class="clist">${onApp.map(x=>`<label><span>${esc(x.name)}<small>${esc(x.app&&x.app!==x.name?x.app+' on ComeOff · ':'')}${esc(x.ph)}</small></span><span class="on">On ComeOff</span></label>`).join('')}</div>${g&&ACC.user?`<button class="btn pri" id="cInApp">Invite ${onApp.length} in the app</button>`:''}`:''}
+   ${rest.length?`<div class="clist">${rest.map(x=>`<label><span>${esc(x.name)}<small>${esc(x.ph)}</small></span></label>`).join('')}</div>
+   <a class="btn pri" href="${sms}" style="display:flex;align-items:center;justify-content:center">Text ${rest.length===1?esc(firstName(rest[0].name)):rest.length+' people'}</a>
+   <div class="small mute">Or on WhatsApp, one at a time:</div><div class="wa">${rest.map(x=>`<a href="${wa(x.ph)}" target="_blank" rel="noopener">${esc(firstName(x.name))} ↗</a>`).join('')}</div>`:''}`;}
+async function inviteInApp(){const g=ACC.view&&ACC.view.ride;const ids=INV.list.filter(x=>x.uid).map(x=>x.uid);if(!g||!ids.length)return;
+  try{const c=await sbc();const {data,error}=await c.rpc('invite_to_ride',{r:g.id,users:ids});if(error)throw error;authCall({a:'notify_invite',ride:g.id,users:ids});
+    toast(`Invited ${ids.length} on ComeOff. They'll see it in the app.`,false,4000);ACC.view.ride=null;renderGRide();$('#cInApp')&&($('#cInApp').disabled=true);}catch(e){toast('Could not invite: '+(e.message||e),true);}}
+
+document.addEventListener('click',async e=>{const t=e.target;
+  if(t.closest('[data-close]')||t===$('#sheet')){closeSheet();return;}
+  if(t.closest('#gIn')){signInGoogle();return;}
+  if(t.closest('#emGo')){signInEmail($('#emIn').value.trim());return;}
+  if(t.closest('#signOut')){const c=await sbc();await c.auth.signOut();ACC.view=null;renderMe();return;}
+  if(t.closest('#pfSave')){saveProfile();return;}
+  if(t.closest('#savePlan')){savePlanToAcc();return;}
+  if(t.closest('#schedPlan')){scheduleSheet();return;}
+  if(t.closest('#gCreate')){createGRide();return;}
+  const sd=t.closest('[data-spdel]');if(sd){e.stopPropagation();const c=await sbc();await c.from('saved_plans').delete().eq('id',sd.dataset.spdel);ACC.data=null;renderMe();return;}
+  const sp=t.closest('[data-sp]');if(sp){const x=((ACC.data||{}).plans||[]).find(y=>y.id===sp.dataset.sp);if(x&&x.plan&&x.plan.link)openSavedLink(x.plan.link);return;}
+  const gr=t.closest('[data-gr]');if(gr){openGRide(gr.dataset.gr);return;}
+  if(t.closest('#grBack')){ACC.view=null;history.replaceState(null,'',location.pathname);renderMe();return;}
+  const rv=t.closest('[data-rsvp]');if(rv){rsvp(rv.dataset.rsvp);return;}
+  if(t.closest('#grPlan')){const g=ACC.view.ride;if(g.plan&&g.plan.link)openSavedLink(g.plan.link);return;}
+  if(t.closest('#grCal')){calSheet();return;}
+  if(t.closest('#grShare')){const g=ACC.view.ride;shareText(rideInviteText(g),g.title);return;}
+  if(t.closest('#grInv')){inviteSheet(false);return;}
+  if(t.closest('#grLive')){const g=ACC.view.ride;if(g.plan&&g.plan.link&&(!S.dest||!S.plan))openSavedLink(g.plan.link);go('ride');if(R.code!==g.code){if(R.code)leaveRide();startRide(g.code,!!g.mine);}return;}
+  if(t.closest('#grDel')){showConfirm('Delete this group ride for everyone?',async()=>{const c=await sbc();await c.from('group_rides').delete().eq('id',ACC.view.ride.id);ACC.view=null;ACC.data=null;renderMe();toast('Ride deleted',false,2500);},'Delete ride');return;}
+  if(t.closest('#cOpen')){pickContacts();return;}
+  if(t.closest('#cDone')){addPicked(INV.all.filter(x=>x.chk));return;}
+  const ci=t.closest('[data-ci]');if(ci){INV.all[+ci.dataset.ci].chk=ci.checked;return;}
+  if(t.closest('#cShare')){const {text,title}=inviteCtx();shareText(text,title);return;}
+  if(t.closest('#cInApp')){inviteInApp();return;}
+});
+window.__co={sbc,ACC,openGRide,phoneHash,normPhone,addPicked,accHistory,ageRide:ms=>{if(R.joinedAt)R.joinedAt-=ms;}};
+
 /* ---------- Notifications: reach riders whose phone is locked or the app is in the background ---------- */
 const PUSH_FN='https://fttreqayejhsemphkqyj.supabase.co/functions/v1/ride-push';
 const PUSH={key:null,ep:null,hb:null,voiceAt:0,hidden:store.get('nbarX')||0};
@@ -1626,7 +1890,7 @@ document.addEventListener('click',e=>{if(e.target.closest('#nOn'))pushSubscribe(
 /* create / join / share / leave */
 $('#createBtn').addEventListener('click',()=>startRide(newCode(),true));
 $('#joinBtn').addEventListener('click',()=>{const c=$('#codeIn').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length<4){toast('Enter the ride code your group shared.');return;}startRide(c,false);});
-$('#shareBtn').addEventListener('click',async()=>{
+$('#shareBtn').addEventListener('click',async()=>{if(CANPICK()){inviteSheet(true);return;}
   const link='https://comeoff.in/?ride='+R.code; // works for everyone: opens the web app, or tells them how to install
   const text=`ComeOff? Join my ride with code ${R.code}. Open ComeOff, tap Ride and enter the code.${link?' '+link:''}`;
   try{if(SHARE){await SHARE.share({title:'Join my ComeOff ride',text});return;}if(navigator.share){await navigator.share({title:'Join my ComeOff ride',text});return;}}catch(e){}
@@ -1634,6 +1898,7 @@ $('#shareBtn').addEventListener('click',async()=>{
 });
 $('#leaveBtn').addEventListener('click',()=>showConfirm(R.leader?'Leave this ride? You are the lead, so the group stops getting your position, gap alerts and the meetup start from you.':'Leave this ride? The group will stop seeing where you are.',leaveRide,'Leave ride'));
 function leaveRide(){
+  accHistory();
   try{if(R.client){R.client.publish(T('pos/'+R.me),'',{retain:true});R.client.end();}}catch(e){}
   if(R.watch!=null)navigator.geolocation.clearWatch(R.watch);
   if(BG&&R.bgId)BG.removeWatcher({id:R.bgId}).catch(()=>{});
@@ -1649,7 +1914,12 @@ function leaveRide(){
 
 /* ---------- boot ---------- */
 fillStart();renderBudgets();renderList();renderRecent();
-if(CAP){console.log('COMEOFF-SELFTEST boot ok');try{APPP&&APPP.addListener('appUrlOpen',e=>{console.log('COMEOFF-SELFTEST deeplink '+(e&&e.url||''));try{window.onDeepLink&&window.onDeepLink(e.url);}catch(err){}});}catch(e){}}
+if(CAP){console.log('COMEOFF-SELFTEST boot ok');
+  const onUrl=u=>{if(!u)return;console.log('COMEOFF-SELFTEST deeplink '+u);try{window.onDeepLink&&window.onDeepLink(u);}catch(err){}};
+  const app=APPP||(window.Capacitor.Plugins&&window.Capacitor.Plugins.App);
+  if(!app)console.log('COMEOFF-SELFTEST listener fail no App plugin');
+  else{Promise.resolve(app.addListener('appUrlOpen',e=>onUrl(e&&e.url))).then(()=>console.log('COMEOFF-SELFTEST listener ok')).catch(e=>console.log('COMEOFF-SELFTEST listener fail '+e));
+    Promise.resolve(app.getLaunchUrl&&app.getLaunchUrl()).then(r=>{if(r&&r.url&&!/^https?:/.test(r.url))onUrl(r.url);}).catch(()=>{});}}
 
 /* ---------- live ride data from Supabase (ComeOff project); built-in data is the offline fallback ---------- */
 const DB_URL='https://fttreqayejhsemphkqyj.supabase.co/rest/v1/',DB_KEY='sb_publishable_TpohBTreqijbT5C3sG_HlQ_amcuf0H_';
@@ -1689,7 +1959,7 @@ const APK_URL=window.COMEOFF_APK||'';
 (function(){
   const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
   if(CAP||standalone)return;
-  if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!R.code&&!sessionStorage.co_rl){sessionStorage.co_rl=1;location.reload();}});}
+  if(!CAP&&'serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!R.code&&!sessionStorage.co_rl){sessionStorage.co_rl=1;location.reload();}});}
   if(store.get('instDismissed',false))return;
   const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&'ontouchend' in document),android=/Android/.test(ua);
   if(!ios&&!android)return;
@@ -1705,7 +1975,7 @@ const APK_URL=window.COMEOFF_APK||'';
   $('#instX').onclick=()=>{card.classList.add('hide');store.set('instDismissed',true);};
 })();
 const qs=new URLSearchParams(location.search),qp=qs.get('ride');
-if(qs.get('go')){ // a shared ride plan: same ride, route, day and time, planned from this rider's own start point
+function openFromQuery(qs){ // a shared ride plan: same ride, route, day and time, planned from this rider's own start point
   let d=findDest(qs.get('go'));
   if(!d&&qs.get('la'))d=addCustom({name:qs.get('n')||'Shared place',lat:+qs.get('la'),lon:+qs.get('lo')});
   if(d){const sd=qs.get('d');if(sd){const t=new Date(sd+'T00:00:00');const off=Math.round((t-dayDate(0))/864e5);S.day=off>=0&&off<=6?off:0;}
@@ -1713,6 +1983,9 @@ if(qs.get('go')){ // a shared ride plan: same ride, route, day and time, planned
     try{renderBudgets();renderList();renderRecent();}catch(e){}openPlan(d.id,+(qs.get('r')||0));
     history.replaceState(null,'',location.pathname);}
 }
+if(qs.get('go'))openFromQuery(qs);
+if(qs.get('r')&&/^[a-z0-9]{6,16}$/.test(qs.get('r')))openGRide(qs.get('r'));
+accBoot();
 if(qp){$('#codeIn').value=qp.toUpperCase();go('ride');toast('Enter your name and tap Join ride.',true);}
 if(CAP)document.documentElement.classList.add('native');
 if(!window.L)toast('Map library did not load. Check your connection and reload.');

@@ -32,14 +32,15 @@ jobs:
           APP=$(find build/Build/Products/Debug-iphonesimulator -maxdepth 1 -name '*.app' | head -1)
           xcrun simctl install "$UDID" "$APP"
           xcrun simctl privacy "$UDID" grant location in.comeoff.app || true
-          xcrun simctl launch "$UDID" in.comeoff.app
+          xcrun simctl launch --terminate-running-process --stdout="$PWD/ios-out.txt" --stderr="$PWD/ios-err.txt" "$UDID" in.comeoff.app
           sleep 40
           xcrun simctl io "$UDID" screenshot ios-start.png
           xcrun simctl openurl "$UDID" "in.comeoff.app://auth?selftest=1"; sleep 6
           xcrun simctl io "$UDID" screenshot ios-deeplink.png
-          xcrun simctl spawn "$UDID" log show --last 3m --style compact --predicate 'eventMessage CONTAINS "⚡️" OR eventMessage CONTAINS "COMEOFF-SELFTEST"' > ios-log.txt || true
-          tail -80 ios-log.txt
+          sleep 2; cat ios-out.txt ios-err.txt > ios-log.txt 2>/dev/null || true
+          grep -E "COMEOFF|⚡️|error" ios-log.txt | tail -60
           grep -q "COMEOFF-SELFTEST boot ok" ios-log.txt || { echo "APP DID NOT FINISH STARTING"; exit 1; }
+          grep -q "COMEOFF-SELFTEST deeplink in.comeoff.app://auth" ios-log.txt || { echo "SIGN-IN LINK DID NOT REACH THE APP"; exit 1; }
           if grep -E "\[error\].*(TypeError|ReferenceError|SyntaxError|Uncaught)" ios-log.txt; then echo "ERRORS FOUND"; exit 1; fi
           echo "IOS SIMULATOR OK"
       - uses: actions/upload-artifact@v4

@@ -14,8 +14,9 @@ adb shell input keyevent KEYCODE_HOME
 sleep 20
 adb shell pidof in.comeoff.app || { echo "APP NOT RUNNING"; adb logcat -d > logcat.txt; exit 1; }
 adb logcat -d > logcat.txt
-grep -E "Capacitor|chromium|AndroidRuntime" logcat.txt | tail -120
+grep -E "Capacitor/Console|AppPlugin|AndroidRuntime|chromium" logcat.txt | tail -80
 if grep -E "AndroidRuntime: FATAL|Capacitor/Console.*(Uncaught|TypeError|ReferenceError|SyntaxError)" logcat.txt; then echo "ERRORS FOUND"; exit 1; fi
 grep -E "COMEOFF-SELFTEST" logcat.txt
 grep -q "COMEOFF-SELFTEST boot ok" logcat.txt || { echo "APP DID NOT FINISH STARTING"; exit 1; }
+grep -q "COMEOFF-SELFTEST deeplink in.comeoff.app://auth" logcat.txt || { echo "SIGN-IN LINK DID NOT REACH THE APP"; exit 1; }
 echo "ANDROID SMOKE OK"

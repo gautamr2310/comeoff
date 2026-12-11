@@ -59,6 +59,52 @@ Deno.serve(async (req) => {
     if (q.a === 'fg') { if (typeof q.endpoint !== 'string') return json({ error: 'bad' }, 400); await db.from('ride_push_subs').update({ fg: !!q.fg, updated_at: new Date().toISOString() }).eq('endpoint', q.endpoint); return json({ ok: true }); }
     if (q.a === 'off') { if (typeof q.endpoint !== 'string') return json({ error: 'bad' }, 400); await db.from('ride_push_subs').delete().eq('endpoint', q.endpoint); return json({ ok: true }); }
 
+    // ---- signed-in actions: verify the rider's own session token
+    if (q.a === 'usub' || q.a === 'notify_invite' || q.a === 'notify_rsvp') {
+      const tok = (req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '');
+      const { data: ud } = tok ? await db.auth.getUser(tok) : { data: null };
+      const me = ud?.user?.id;
+      if (!me) return json({ error: 'sign in first' }, 401);
+      if (q.a === 'usub') {
+        const s = q.sub; let host = '';
+        try { const u = new URL(s.endpoint); if (u.protocol !== 'https:') throw 0; host = u.hostname; } catch { return json({ error: 'bad endpoint' }, 400); }
+        if (!PUSH_HOSTS.test(host) || !s.keys?.p256dh || !s.keys?.auth) return json({ error: 'bad subscription' }, 400);
+        await db.from('user_push_subs').upsert({ endpoint: s.endpoint, user_id: me, sub: { endpoint: s.endpoint, keys: { p256dh: s.keys.p256dh, auth: s.keys.auth } }, updated_at: new Date().toISOString() });
+        return json({ ok: true });
+      }
+      const { data: prof } = await db.from('profiles').select('name').eq('id', me).maybeSingle();
+      const who = name(prof?.name);
+      const pushUsers = async (ids: string[], payload: any) => {
+        if (!ids.length) return 0;
+        const { data: subs } = await db.from('user_push_subs').select('endpoint,sub').in('user_id', ids);
+        const v = await vapid(); let n = 0;
+        await Promise.all((subs || []).map(async r => { try { const resp = await sendPush(r.sub, payload, v, { ttl: 86400, urgency: 'normal' });
+          if (resp.status === 404 || resp.status === 410) await db.from('user_push_subs').delete().eq('endpoint', r.endpoint); else if (resp.status < 300) n++; } catch { /* skip */ } }));
+        return n;
+      };
+      const when = (t: string) => new Date(t).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
+      if (q.a === 'notify_invite') {
+        if (typeof q.ride !== 'string' || !Array.isArray(q.users)) return json({ error: 'bad' }, 400);
+        const { data: g } = await db.from('group_rides').select('id,slug,title,starts_at,owner').eq('id', q.ride).maybeSingle();
+        if (!g) return json({ error: 'not found' }, 404);
+        const { data: mem } = await db.from('group_ride_members').select('user_id').eq('ride_id', g.id).eq('user_id', me).maybeSingle();
+        if (g.owner !== me && !mem) return json({ error: 'not your ride' }, 403);
+        // only people the inviter actually invited to this ride
+        const { data: inv } = await db.from('group_ride_members').select('user_id').eq('ride_id', g.id).eq('status', 'invited').eq('invited_by', me).in('user_id', q.users.slice(0, 50));
+        const n = await pushUsers((inv || []).map(r => r.user_id), { t: `${who} invited you to a ride`, b: `${g.title} · ${when(g.starts_at)}`, tag: `co-inv-${g.slug}`, url: `/?r=${g.slug}` });
+        return json({ ok: true, sent: n });
+      }
+      if (q.a === 'notify_rsvp') {
+        const { data: g } = await db.from('group_rides').select('id,slug,title,owner').eq('slug', String(q.slug || '')).maybeSingle();
+        if (!g || g.owner === me) return json({ ok: true, sent: 0 });
+        const { data: mem } = await db.from('group_ride_members').select('status').eq('ride_id', g.id).eq('user_id', me).maybeSingle();
+        if (!mem || !['going', 'maybe', 'no'].includes(mem.status)) return json({ ok: true, sent: 0 });
+        const txt = mem.status === 'going' ? 'is going' : mem.status === 'maybe' ? 'might come' : "can't make it";
+        const n = await pushUsers([g.owner], { t: `${who} ${txt}`, b: g.title, tag: `co-rsvp-${g.slug}-${me}`, url: `/?r=${g.slug}` });
+        return json({ ok: true, sent: n });
+      }
+    }
+
     if (q.a === 'send') {
       if (!okCode(q.code) || !okId(q.from)) return json({ error: 'bad' }, 400);
       const n = name(q.n), m = message(String(q.k), n, q.x, q.code);
