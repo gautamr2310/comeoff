@@ -32,12 +32,13 @@ jobs:
           APP=$(find build/Build/Products/Debug-iphonesimulator -maxdepth 1 -name '*.app' | head -1)
           xcrun simctl install "$UDID" "$APP"
           xcrun simctl privacy "$UDID" grant location in.comeoff.app || true
-          xcrun simctl launch --terminate-running-process --stdout="$PWD/ios-out.txt" --stderr="$PWD/ios-err.txt" "$UDID" in.comeoff.app
+          SIMCTL_CHILD_NSUnbufferedIO=YES xcrun simctl launch --terminate-running-process --stdout="$PWD/ios-out.txt" --stderr="$PWD/ios-err.txt" "$UDID" in.comeoff.app
           sleep 40
           xcrun simctl io "$UDID" screenshot ios-start.png
           xcrun simctl openurl "$UDID" "in.comeoff.app://auth?selftest=1"; sleep 6
           xcrun simctl io "$UDID" screenshot ios-deeplink.png
-          sleep 2; cat ios-out.txt ios-err.txt > ios-log.txt 2>/dev/null || true
+          sleep 2; xcrun simctl terminate "$UDID" in.comeoff.app || true; sleep 2
+          cat ios-out.txt ios-err.txt > ios-log.txt 2>/dev/null || true; wc -c ios-log.txt
           grep -E "COMEOFF|⚡️|error" ios-log.txt | tail -60
           grep -q "COMEOFF-SELFTEST boot ok" ios-log.txt || { echo "APP DID NOT FINISH STARTING"; exit 1; }
           grep -q "COMEOFF-SELFTEST deeplink in.comeoff.app://auth" ios-log.txt || { echo "SIGN-IN LINK DID NOT REACH THE APP"; exit 1; }
