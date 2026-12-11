@@ -144,7 +144,8 @@ input,select{min-height:48px;font-size:16px;background:var(--card);border:2px so
 <style>
 #pmap{height:38vh;min-height:240px;background:#f3e6c4}
 .ticket{margin:-28px 16px 8px;position:relative;z-index:800;background:var(--card);border:2px solid var(--ink);border-radius:20px;box-shadow:0 4px 0 var(--ink);overflow:hidden}
-.ptitle{padding:14px 16px 10px;border-bottom:2px dashed var(--line)}
+.ptitle{padding:14px 16px 10px;border-bottom:2px dashed var(--line);display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.ptitle .sharep{flex:none;min-height:40px;padding:0 14px;font-size:14px}
 .ptitle h2{font-size:34px}
 .sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 .sum div{padding:10px 12px;border-right:1px solid var(--line)}
@@ -684,6 +685,39 @@ function bestMeet(rt,people){
 const meetKind=m=>m.type==='fuel'?'Fuel up and regroup':m.type==='cafe'?'Coffee and regroup':'Regroup';
 const tAt=(dep,kmh,km,extra)=>dep+km/kmh*60+(extra||0);
 
+/* ---------- Share a ride plan: readable summary for WhatsApp + a link that opens the same plan ---------- */
+function planLink(){
+  const d=S.dest,P=S.plan,q=new URLSearchParams();const dt=dayDate(S.day);
+  q.set('go',d.id);if(S.ri)q.set('r',S.ri);q.set('d',`${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`);
+  q.set('s',P.slot||S.slot);if(S.leave!=null)q.set('t',hhmm(S.leave).replace(':',''));
+  if(d.custom){q.set('n',d.name);q.set('la',d.lat.toFixed(5));q.set('lo',d.lon.toFixed(5));}
+  return 'https://comeoff.in/?'+q.toString();
+}
+function planText(){
+  const d=S.dest,P=S.plan,r=S.routes[S.ri]||{},dt=dayDate(S.day),i=S.day;
+  const L={start:'Start',meet:'Meet up',fuel:'Fuel',food:'Breakfast',break:'Break',photo:'Photo stop',dest:'Arrive'};
+  const slotT={early:'Early morning',day:'Day ride',night:'Night ride'}[P.slot]||'';
+  const lines=[`*ComeOff ride plan: ${d.name}*`,`${dt.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})} · ${slotT}`,
+    `Leave ${fmt(atMin(i,P.crew?P.crew[0].leave:P.dep))} from ${S.start.label} · arrive ${fmt(atMin(i,P.arrive))}`,
+    `Route: ${r.label||'Main route'} · ${Math.round(r.km)} km, ${dur(P.rideMin)} riding`];
+  if(P.crew&&P.meet)lines.push('',`*Meet at ${P.meet.name}* at ${fmt(atMin(i,P.meet.time))}`,...P.crew.map(c=>`${c.n}: leave by ${fmt(atMin(i,c.leave))} (${Math.round(c.km)} km)`));
+  lines.push('','*Stops*');
+  for(const s of P.stops){if(s.t==='start')continue;const t=s.t==='fuel'?(s.refuel?'Refuel':'Fuel'):(s.lbl||L[s.t]);
+    lines.push(`${fmt(atMin(i,s.time))}  ${t}: ${s.name}${s.t!=='dest'&&s.km>0.5?` (${Math.round(s.km)} km)`:''}`);}
+  if(P.back)lines.push(`Back home around ${fmt(atMin(i,P.back))}`);
+  const heads=[...(P.timeWarn||[]),...(P.notes||[]).filter(n=>!/^Night ride:/.test(n)).slice(0,3)];
+  if(heads.length)lines.push('','*Heads-up*',...heads.map(n=>'• '+n));
+  if(P.tmin!=null)lines.push('',`Weather: ${Math.round(P.tmin)} to ${Math.round(P.tmax)}°C${P.rain!=null?`, rain chance ${P.rain}%`:''}`);
+  lines.push('','Open this plan in ComeOff: '+planLink());
+  if(S.navUrl)lines.push('Navigate in Google Maps: '+S.navUrl);
+  return lines.join('\n');
+}
+async function sharePlan(){
+  if(!S.plan)return;const text=planText(),title=`Ride plan: ${S.dest.name}`;
+  try{if(SHARE){await SHARE.share({title,text,dialogTitle:'Share ride plan'});return;}if(navigator.share){await navigator.share({title,text});return;}}catch(e){if(e&&e.name==='AbortError')return;}
+  try{await navigator.clipboard.writeText(text);toast('Ride plan copied. Paste it in WhatsApp.',false,4000);}
+  catch(e){location.href='https://wa.me/?text='+encodeURIComponent(text);}
+}
 /* ---------- Ride time: early morning, day or night ---------- */
 const SLOTS=[{id:'early',t:'Early morning'},{id:'day',t:'Day'},{id:'night',t:'Night'}];
 const hhmm=m=>{m=((Math.round(m)%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');};
@@ -730,8 +764,9 @@ function buildStops(rt,pois,d,kmh,early,dep){
   if(meal){
     // the meal this ride passes through, at a place that should be open then: rider picks first, then places from the map
     const late=meal.k==='Late-night food',bkf=meal.k==='Breakfast';
-    const cands=[...cs.filter(p=>p.off<3&&p.along>8&&p.along<D-3).map(p=>({p,cur:1})),
-      ...(pois||[]).filter(p=>p.c==='food'&&p.name&&p.off<0.6&&p.along>10&&p.along<D-3).map(p=>({p,cur:0}))];
+    const after=meet?base+3:0; // in a group, eat together after the rendezvous
+    const cands=[...cs.filter(p=>p.off<3&&p.along>Math.max(8,after)&&p.along<D-3).map(p=>({p,cur:1})),
+      ...(pois||[]).filter(p=>p.c==='food'&&p.name&&p.off<0.6&&p.along>Math.max(10,after)&&p.along<D-3).map(p=>({p,cur:0}))];
     const sc=c=>{const p=c.p,t=tAt(dep,kmh,p.along,p.along>base?mDur:0),o=openAt(p.hours,t);c.t=t;c.open=o;
       return Math.abs(t-meal.c)/12+p.off*(c.cur?2:6)-(p.own?3:0)-(c.cur?(bkf?3:1):0)-(!c.cur&&BK.test(p.name)?2:0)
         +(o===false?60:0)+(bkf&&((t%1440)<385)?20:0)+(late&&o!==true&&!LATE.test(p.name)?20:0)+(!bkf&&c.cur&&isNight(t)?12:0);};
@@ -853,7 +888,7 @@ function buildPlan(){
   if(arrRain!=null&&arrRain>=50)notes.push(`Rain likely around arrival (${arrRain}% chance). Pack rain gear and plan for slower ghats.`);
   // group: when each rider should leave home to make the meetup
   const ms=stops.find(s=>s.t==='meet');let crew=null;
-  if(ms){const people=[{n:'You',...S.start},...S.riders];crew=people.map((p,k)=>{const km=ms.meet.ds[k];return {n:p.n,km,leave:ms.time-km/28*60-5};});}
+  if(ms){const people=[{n:'You',...S.start},...S.riders];crew=people.map((p,k)=>{const km=ms.meet.ds[k];return {n:p.n,km,leave:k===0?dep:ms.time-km/28*60-5};});}
   S.plan={stops,dep,arrive,back,rideMin,kmh,multi,sr,ss,rain,tmin,tmax,arrRain,notes,retBk,early,crew,meet:ms,slot,timeWarn,tDep,tArr,darkKm};
 }
 
@@ -928,7 +963,7 @@ function wireOffCard(d){
 }
 // Offline: rebuild a ride's plan from the saved pack when routing servers can't be reached
 function packFor(id){const p=store.get('pack_'+id,null);return p&&p.routes&&p.routes.length?p:null;}
-async function openPlan(id){
+async function openPlan(id,ri0){
   const d=findDest(id);if(!d)return;
   S.dest=d;S.rt=null;S.wx=null;S.pois=null;S.plan=null;S.lastFill=null;S.routes=[];S.ri=0;
   go('plan');ensurePmap();pLayer.clearLayers();
@@ -940,7 +975,7 @@ async function openPlan(id){
     if(S.dest!==d)return;
     S.routes=opts.map((o,k)=>res[k].status==='fulfilled'?{...o,...res[k].value}:null).filter(Boolean);
     if(!S.routes.length)throw new Error('no routes');
-    S.wx=wx;await selectRoute(0);
+    S.wx=wx;await selectRoute(ri0>0&&ri0<S.routes.length?ri0:0);
   }catch(e){
     if(S.dest!==d)return;
     const pk=packFor(d.id);
@@ -1000,7 +1035,7 @@ function buildAndRender(status,retry){
     ${R0.photo&&R0.photo.length?`<h4>Photo spots riders mention</h4><ul class="plain">${R0.photo.map(p=>`<li><b>${esc(p[0])}</b>: ${esc(p[1])} <a href="${gq(p[0]+' '+d.name)}" target="_blank" rel="noopener">Maps</a></li>`).join('')}</ul>`:''}
     <h4>Sources</h4><ul class="plain src">${R0.src.map(s=>`<li><a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join('')}${(S.cur||[]).filter(p=>P.stops.some(s=>s.cur===p)&&p.src).map(p=>`<li><a href="${esc(p.src)}" target="_blank" rel="noopener">${esc(p.name)}: rider breakfast guide</a></li>`).join('')}</ul></div>`:'';
   $('#planBody').innerHTML=`
-    <div class="ticket"><div class="ptitle"><div><h2>${esc(d.name)}</h2><div class="small mute">${esc(d.tags)} · ride ${esc(dayLbl)}</div></div></div>
+    <div class="ticket"><div class="ptitle"><div><h2>${esc(d.name)}</h2><div class="small mute">${esc(d.tags)} · ride ${esc(dayLbl)}</div></div><button class="btn sharep" id="sharePlan" aria-label="Share this ride plan">Share plan</button></div>
     ${ropts}
     <div class="slots" role="group" aria-label="When are you riding?"><span class="small mute">When</span>${SLOTS.map(x=>`<button class="chip" data-slot="${x.id}" aria-pressed="${x.id===P.slot&&S.leave==null}">${x.t}</button>`).join('')}<label class="lv">Leave at <input type="time" id="leaveIn" value="${hhmm(P.crew?P.crew[0].leave:P.dep)}"></label></div>
     ${P.timeWarn.map(n=>`<div class="warn">${esc(n)}</div>`).join('')}${P.timeWarn.length&&TIMES[d.id]?`<p class="small mute" style="padding:0 16px">Timings from: ${TIMES[d.id].src.map(x=>`<a href="${x[1]}" target="_blank" rel="noopener">${esc(x[0])}</a>`).join(' · ')}</p>`:''}
@@ -1036,7 +1071,8 @@ function buildAndRender(status,retry){
   document.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{S.riders.splice(+b.dataset.rm,1);store.set('riders',S.riders);buildAndRender(status,retry);});
   $('#addRider').onchange=e=>{const a=AREAS[+e.target.value];if(!a)return;S.riders.push({n:a[0],lat:a[1],lon:a[2]});store.set('riders',S.riders);buildAndRender(status,retry);};
   const r=$('#retryPois');if(r)r.onclick=()=>{r.disabled=true;selectRoute(S.ri);};
-  wireOffCard(d);
+  wireOffCard(d);S.navUrl=nav;
+  $('#sharePlan').onclick=sharePlan;
   document.querySelectorAll('[data-slot]').forEach(b=>b.onclick=()=>{S.slot=b.dataset.slot;S.leave=null;store.set('slot',S.slot);renderBudgets();renderList();buildAndRender(status,retry);});
   $('#leaveIn').onchange=e=>{const v=e.target.value;if(!v)return;const [h,m]=v.split(':').map(Number);const t=h*60+m;
     S.leave=P.crew?t+(P.dep-P.crew[0].leave):t;const c=((t%1440)+1440)%1440;S.slot=c>=1140||c<180?'night':c<600?'early':'day';buildAndRender(status,retry);};
@@ -1491,7 +1527,15 @@ const APK_URL=window.COMEOFF_APK||'';
   }
   $('#instX').onclick=()=>{card.classList.add('hide');store.set('instDismissed',true);};
 })();
-const qp=new URLSearchParams(location.search).get('ride');
+const qs=new URLSearchParams(location.search),qp=qs.get('ride');
+if(qs.get('go')){ // a shared ride plan: same ride, route, day and time, planned from this rider's own start point
+  let d=findDest(qs.get('go'));
+  if(!d&&qs.get('la'))d=addCustom({name:qs.get('n')||'Shared place',lat:+qs.get('la'),lon:+qs.get('lo')});
+  if(d){const sd=qs.get('d');if(sd){const t=new Date(sd+'T00:00:00');const off=Math.round((t-dayDate(0))/864e5);S.day=off>=0&&off<=6?off:0;}
+    const sl=qs.get('s');if(SLOTS.some(x=>x.id===sl))S.slot=sl;const tt=qs.get('t');S.leave=tt&&/^\d{4}$/.test(tt)?(+tt.slice(0,2))*60+ +tt.slice(2):null;
+    try{renderBudgets();renderList();renderRecent();}catch(e){}openPlan(d.id,+(qs.get('r')||0));
+    history.replaceState(null,'',location.pathname);}
+}
 if(qp){$('#codeIn').value=qp.toUpperCase();go('ride');toast('Enter your name and tap Join ride.',true);}
 if(CAP)document.documentElement.classList.add('native');
 if(!window.L)toast('Map library did not load. Check your connection and reload.');
