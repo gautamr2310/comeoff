@@ -69,6 +69,31 @@ Fill the brackets in `www/privacy.html` and host it (for example on Netlify Drop
 ### 6. Store assets
 Icon and splash screens are already generated into the native projects. You still need phone screenshots (Explore, Plan, Ride), a short description, a full description, and the privacy link.
 
+## Turn on Google sign-in (one time, about 10 minutes)
+
+Accounts (saved rides, group rides with RSVPs, invites, history) use Supabase Auth in the ComeOff project.
+Google sign-in needs two dashboard steps only you can do, signed in as your personal Google account:
+
+1. **Google Cloud** (console.cloud.google.com, personal account): create a project "ComeOff", open
+   *APIs & Services > OAuth consent screen*, choose External, app name ComeOff, your email as support contact, save.
+   Then *Credentials > Create credentials > OAuth client ID > Web application* with this
+   **Authorized redirect URI**: `https://fttreqayejhsemphkqyj.supabase.co/auth/v1/callback`. Copy the Client ID and Client secret.
+   While the consent screen is in "Testing", add your friends' Gmail addresses as test users, or press *Publish app*.
+2. **Supabase** (ComeOff project): *Authentication > Sign In / Providers > Google*: turn on, paste the Client ID and secret, save.
+   Then *Authentication > URL Configuration*: Site URL `https://comeoff.in`, and add these Redirect URLs:
+   `https://comeoff.in/**` and `in.comeoff.app://auth`.
+
+Email sign-in links work too, but Supabase's built-in mailer only sends to members of your Supabase team.
+For friends to use email links, add a mail sender under *Authentication > Emails > SMTP settings* (for example Resend or Brevo).
+
+## Automated checks (GitHub Actions)
+
+- **Android test build**: builds the APK, then installs and runs it on an Android 14 emulator, checks it keeps running in the
+  background, that sign-in links reach the app, and that no script errors are logged.
+- **iOS simulator build**: builds the iPhone app on a Mac (no Apple account needed for the simulator), runs it, checks sign-in links.
+- **Push self-test**: after every website deploy, a real Chrome subscribes on comeoff.in and must receive a pushed group message
+  through Google's push service (the one Android phones use).
+
 ## Updating the app
 Edit files in `www`, commit and push, then start the workflows in Codemagic. Each build bumps its own version number.
 
