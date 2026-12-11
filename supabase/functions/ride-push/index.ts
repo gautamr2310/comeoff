@@ -1,0 +1,84 @@
+// @ts-nocheck
+// ComeOff group-ride push notifications.
+// Riders' phones register here when they join a ride; when someone sends a quick message, SOS, status, voice clip,
+// reaches the meetup or starts the ride, every other rider whose app isn't on screen gets a notification.
+// Only fixed message types are sent, so this can't be used to push arbitrary text to people.
+import { createClient } from 'jsr:@supabase/supabase-js@2';
+import { newVapid, sendPush } from './webpush.ts';
+
+const db = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, { auth: { persistSession: false } });
+const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'authorization, apikey, content-type, x-client-info', 'Access-Control-Allow-Methods': 'POST, OPTIONS' };
+const json = (b: unknown, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { ...CORS, 'Content-Type': 'application/json' } });
+
+const QUICK = ['Fuel stop ahead', 'Slow down', 'Pull over', 'Police check ahead', 'Pothole ahead', 'All good', 'Wait for me'];
+const GSTAT: Record<string, string> = { leaving: 'Leaving now', late: 'Running 10 min late', fuel: 'At a fuel stop', traffic: 'Stuck in traffic', here: "I'm at the meetup" };
+const PUSH_HOSTS = /(^|\.)(googleapis\.com|push\.apple\.com|mozilla\.com|mozaws\.net|notify\.windows\.com)$/;
+const okCode = (c: unknown) => typeof c === 'string' && /^[A-Z0-9]{4,8}$/.test(c);
+const okId = (c: unknown) => typeof c === 'string' && /^[\w-]{3,40}$/.test(c);
+const name = (n: unknown) => String(n || 'A rider').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 24) || 'A rider';
+
+let VAPID: { pub: string; jwk: JsonWebKey } | null = null;
+async function vapid() {
+  if (VAPID) return VAPID;
+  let { data } = await db.from('push_keys').select('pub,jwk').eq('id', 1).maybeSingle();
+  if (!data) { const k = await newVapid(); await db.from('push_keys').upsert({ id: 1, pub: k.pub, jwk: k.jwk }, { onConflict: 'id', ignoreDuplicates: true }); ({ data } = await db.from('push_keys').select('pub,jwk').eq('id', 1).single()); }
+  return (VAPID = data);
+}
+
+function message(k: string, n: string, x: unknown, code: string) {
+  switch (k) {
+    case 'msg': return QUICK.includes(x as string) ? { t: `${n}: ${x}`, b: `Group ride ${code}` } : null;
+    case 'st': return GSTAT[x as string] ? { t: `${n}: ${GSTAT[x as string]}`, b: `Group ride ${code}` } : null;
+    case 'sos': return { t: `SOS from ${n}`, b: 'They need help. Open ComeOff to see where they are.', sos: true };
+    case 'voice': return { t: `${n} sent a voice message`, b: 'Open ComeOff to hear it.' };
+    case 'here': return { t: `${n} reached the meetup`, b: `Group ride ${code}` };
+    case 'go': return { t: `${n} started the ride`, b: 'Ride out. Ride safe.' };
+  }
+  return null;
+}
+
+const recent = new Map<string, number[]>();
+function limited(code: string) { const now = Date.now(), a = (recent.get(code) || []).filter(t => now - t < 60000); a.push(now); recent.set(code, a); return a.length > 40; }
+
+Deno.serve(async (req) => {
+  if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS });
+  if (req.method !== 'POST') return json({ error: 'POST only' }, 405);
+  let q: any; try { q = await req.json(); } catch { return json({ error: 'bad json' }, 400); }
+  try {
+    if (q.a === 'key') return json({ key: (await vapid()).pub });
+
+    if (q.a === 'sub') {
+      const s = q.sub;
+      if (!okCode(q.code) || !okId(q.rider) || !s || typeof s.endpoint !== 'string' || !s.keys?.p256dh || !s.keys?.auth) return json({ error: 'bad subscription' }, 400);
+      let host = ''; try { const u = new URL(s.endpoint); if (u.protocol !== 'https:') throw 0; host = u.hostname; } catch { return json({ error: 'bad endpoint' }, 400); }
+      if (!PUSH_HOSTS.test(host)) return json({ error: 'unknown push service' }, 400);
+      await db.from('ride_push_subs').upsert({ endpoint: s.endpoint, code: q.code, rider: q.rider, sub: { endpoint: s.endpoint, keys: { p256dh: s.keys.p256dh, auth: s.keys.auth } }, fg: !!q.fg, updated_at: new Date().toISOString() });
+      await db.from('ride_push_subs').delete().lt('updated_at', new Date(Date.now() - 3 * 86400000).toISOString());
+      return json({ ok: true });
+    }
+    if (q.a === 'fg') { if (typeof q.endpoint !== 'string') return json({ error: 'bad' }, 400); await db.from('ride_push_subs').update({ fg: !!q.fg, updated_at: new Date().toISOString() }).eq('endpoint', q.endpoint); return json({ ok: true }); }
+    if (q.a === 'off') { if (typeof q.endpoint !== 'string') return json({ error: 'bad' }, 400); await db.from('ride_push_subs').delete().eq('endpoint', q.endpoint); return json({ ok: true }); }
+
+    if (q.a === 'send') {
+      if (!okCode(q.code) || !okId(q.from)) return json({ error: 'bad' }, 400);
+      const n = name(q.n), m = message(String(q.k), n, q.x, q.code);
+      if (!m) return json({ error: 'unknown message' }, 400);
+      if (limited(q.code)) return json({ error: 'slow down' }, 429);
+      // phones that reported being on screen in the last 3 minutes already show it in the app
+      const fresh = new Date(Date.now() - 180000).toISOString();
+      const { data: subs } = await db.from('ride_push_subs').select('endpoint,sub,fg,updated_at').eq('code', q.code).neq('rider', q.from);
+      const targets = (subs || []).filter(r => !(r.fg && r.updated_at > fresh));
+      const v = await vapid();
+      const payload = { ...m, code: q.code, tag: `co-${q.k}-${q.from}`, url: `/?ride=${q.code}` };
+      const res = await Promise.all(targets.map(async r => {
+        try {
+          const resp = await sendPush(r.sub, payload, v, { ttl: q.k === 'sos' ? 3600 : 900, urgency: 'high' });
+          if (resp.status === 404 || resp.status === 410) await db.from('ride_push_subs').delete().eq('endpoint', r.endpoint);
+          return resp.status;
+        } catch (e) { return 'err'; }
+      }));
+      return json({ ok: true, sent: res.filter(s => typeof s === 'number' && s < 300).length, skipped: (subs || []).length - targets.length, status: res });
+    }
+    return json({ error: 'unknown action' }, 400);
+  } catch (e) { return json({ error: String(e?.message || e) }, 500); }
+});

@@ -236,6 +236,8 @@ input,select{min-height:48px;font-size:16px;background:var(--card);border:2px so
 .rid{display:flex;flex-direction:column;gap:2px}.rbtns{display:flex;gap:8px}.rbtns .btn{min-height:40px;padding:0 14px;font-size:15px}
 .net{font-size:12px;font-weight:600;color:var(--mute);display:flex;align-items:center;gap:5px}.net::before{content:"";width:8px;height:8px;border-radius:50%;background:#e0a526;flex:none}.net.ok::before{background:#5aa82c}
 body[data-v=ride] .from{display:none}
+.notifbar{display:flex;gap:10px;align-items:center;margin:8px 16px 0;padding:8px 10px 8px 12px;border:2px solid var(--ink);border-radius:14px;background:#fff7d6;font-size:13.5px;line-height:1.35}
+.notifbar .btn{min-height:38px;padding:0 12px;font-size:14px;flex:none}.notifbar .x{background:none;border:0;font-size:20px;line-height:1;padding:4px 6px;cursor:pointer;color:var(--mute);flex:none}.notifbar>span{flex:1}
 #rplan{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:8px 12px!important;margin:8px 16px!important}
 #ptt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}#ptt .lvl{width:60%}
 .ptt{min-height:66px;border-radius:20px;border:2px solid var(--ink);background:var(--card);font:800 19px/1.1 'Baloo 2',system-ui,sans-serif;letter-spacing:.5px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 4px 0 var(--ink)}
@@ -291,6 +293,7 @@ body[data-v=ride] .from{display:none}
       <div class="rid"><span class="code" id="rcode">------</span><span id="netState" class="net">Connecting…</span></div>
       <div class="rbtns"><button class="btn" id="shareBtn">Invite</button><button class="btn" id="leaveBtn">Leave</button></div>
     </div>
+    <div id="notifBar" class="notifbar hide" role="status"></div>
     <div id="rplan" class="info hide"></div>
     <div id="netbar" class="netbar hide" role="status"></div>
     <div id="rnext" class="rnext hide" aria-live="polite"></div>
@@ -1131,7 +1134,7 @@ document.querySelector('nav.tabs').addEventListener('click',e=>{const b=e.target
 /* native (Capacitor) adapters: used when running as the Android or iOS app */
 const CAP=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
 const plug=n=>{try{return CAP&&window.Capacitor.registerPlugin?window.Capacitor.registerPlugin(n):null;}catch(e){return null;}};
-const BG=plug('BackgroundGeolocation'),AWAKE=plug('KeepAwake'),SHARE=plug('Share');
+const BG=plug('BackgroundGeolocation'),AWAKE=plug('KeepAwake'),SHARE=plug('Share'),LN=plug('LocalNotifications');
 const BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
 const R={code:null,client:null,me:store.get('uid',null),name:store.get('name',''),bike:store.get('bike',''),riders:{},markers:{},watch:null,lastPub:0,lastPos:null,wake:null,behindWarned:{}};
 if(!R.me){R.me=Math.random().toString(36).slice(2,10);store.set('uid',R.me);}
@@ -1156,7 +1159,7 @@ function connect(){
 }
 async function startRide(code,leader){
   R.name=$('#myName').value.trim()||'Rider';R.bike=$('#myBike').value.trim();store.set('name',R.name);store.set('bike',R.bike);
-  {const bn=$('#banner');toast.q=(toast.q||[]).filter(x=>!/tap Join ride/.test(x.msg));if(/tap Join ride/.test(bn.textContent)){bn.className='banner hide';toast.q=[];}}R.code=code;R.leader=leader;R.joinedAt=Date.now();R.gapSaid={};R.meet=null;R.meetDone=false;R.sugg=null;R.hist={};R.arr={};R.st={};R.d0={};R.stopSaid={};R.allHere=false;R.fitN=0;unlockAudio();
+  {const bn=$('#banner');toast.q=(toast.q||[]).filter(x=>!/tap Join ride/.test(x.msg));if(/tap Join ride/.test(bn.textContent)){bn.className='banner hide';toast.q=[];}}R.code=code;R.leader=leader;R.joinedAt=Date.now();setTimeout(notifyStart,1500);R.gapSaid={};R.meet=null;R.meetDone=false;R.sugg=null;R.hist={};R.arr={};R.st={};R.d0={};R.stopSaid={};R.allHere=false;R.fitN=0;unlockAudio();
   $('#rideJoin').classList.add('hide');$('#rideLive').classList.remove('hide');$('#rcode').textContent=code;
   try{history.replaceState(null,'',location.pathname+'?ride='+code);}catch(e){}
   if(!rmap){rmap=L.map('rmap',{zoomControl:false}).setView([S.start.lat,S.start.lon],12);addTiles(rmap);rLayer=L.layerGroup().addTo(rmap);}
@@ -1291,15 +1294,15 @@ function onMsg(topic,payload){
   }
   if(sub==='plan'){let m;try{m=JSON.parse(txt);}catch(e){return;}if(!R.leader&&R.planSeen!==txt){if(R.planSeen)ping();R.planSeen=txt;}const el=$('#rplan');el.classList.remove('hide');el.textContent=`${m.name} · leave ${m.dep} from ${m.meet} · planned by ${m.by}`;el.title=`Ride to ${m.name} on ${m.day}. Meet at ${m.meet}, leaving ${m.dep}. Planned by ${m.by}.`;if(Array.isArray(m.stops)&&!R.leader){R.planStops=m.stops;NX.rt=null;drawRideRoute();}
     if(!S.dest||S.dest.id!==m.dest){const d=findDest(m.dest)||(m.dlat!=null?addCustom({name:m.name,lat:m.dlat,lon:m.dlon}):null);if(d){S.dest=d;const ro=(RES[d.id]&&RES[d.id].routes[m.ri||0])||{via:[]};getRoute(S.start,d,ro.via.map(v=>({lat:v[1],lon:v[2]}))).then(rt=>{S.rt=rt;drawRideRoute();}).catch(()=>{});}}return;}
-  if(sub==='voice'){let m;try{m=JSON.parse(txt);}catch(e){return;}if(m.u===R.me)return;queueVoice(m);return;}
-  if(sub==='msg'){let m;try{m=JSON.parse(txt);}catch(e){return;}if(m.u===R.me)return;ping();toast(`${m.n}: ${m.x}`,true,6000);say(`${m.n} says ${m.x}`);return;}
+  if(sub==='voice'){let m;try{m=JSON.parse(txt);}catch(e){return;}if(m.u===R.me)return;bgNote(`${m.n} sent a voice message`,'Open ComeOff to hear it.');queueVoice(m);return;}
+  if(sub==='msg'){let m;try{m=JSON.parse(txt);}catch(e){return;}if(m.u===R.me)return;ping();toast(`${m.n}: ${m.x}`,true,6000);bgNote(`${m.n}: ${m.x}`);say(`${m.n} says ${m.x}`);return;}
   if(sub==='meet'){let m;try{m=JSON.parse(txt);}catch(e){return;}if(!m||typeof m.lat!=='number')return;const same=R.meet&&R.meet.at===m.at;if(R.meet&&(R.meet.lat!==m.lat||R.meet.lon!==m.lon)){R.arr={};R.d0={};R.allHere=false;}R.meet=m;NX.rt=null;drawRideRoute();renderRoster();
     if(!same&&m.by!==R.me){ping();toast(`${m.n} set the rendezvous: ${m.name}. ${m.kind}.`,true,7000);say(`Rendezvous at ${m.name}`);}return;}
   if(sub==='st'){let m;try{m=JSON.parse(txt);}catch(e){return;}if(!m||!GSTAT[m.s]||Date.now()-m.at>1800000)return;const fresh=!R.st[m.u]||R.st[m.u].at!==m.at;R.st[m.u]=m;
-    if(fresh&&m.u!==R.me){ping();toast(`${m.n}: ${GSTAT[m.s]}`,true,6000);say(`${m.n}: ${GSTAT[m.s]}`);}renderRoster();return;}
-  if(sub==='go'){let m;try{m=JSON.parse(txt);}catch(e){return;}if(R.meetDone||Date.now()-m.at>3600000)return;rideOut(m.by===R.me);return;}
+    if(fresh&&m.u!==R.me){bgNote(`${m.n}: ${GSTAT[m.s]}`);ping();toast(`${m.n}: ${GSTAT[m.s]}`,true,6000);say(`${m.n}: ${GSTAT[m.s]}`);}renderRoster();return;}
+  if(sub==='go'){let m;try{m=JSON.parse(txt);}catch(e){return;}if(R.meetDone||Date.now()-m.at>3600000)return;if(m.by!==R.me)bgNote(`${m.n||'The lead'} started the ride`,'Ride out. Ride safe.');rideOut(m.by===R.me);return;}
   if(sub==='alert'){let m;try{m=JSON.parse(txt);}catch(e){return;}if(m.by===R.me||Date.now()-m.at>120000)return;onAlert(m);return;}
-  if(sub==='sos'){let m;try{m=JSON.parse(txt);}catch(e){return;}if(m.u===R.me)return;sosAlert(m);return;}
+  if(sub==='sos'){let m;try{m=JSON.parse(txt);}catch(e){return;}if(m.u===R.me)return;sosAlert(m);bgNote(`SOS from ${m.n}`,'They need help. Open ComeOff to see where they are.');return;}
 }
 function placeRider(id,m){
   const col=`hsl(${hue(id)} 80% 60%)`;const stale=Date.now()-m.t>120000;
@@ -1381,7 +1384,7 @@ function gTrack(id,m){
   const h=(R.hist[id]=R.hist[id]||[]),now=Date.now();h.push({t:now,lat:m.lat,lon:m.lon});while(h.length>2&&now-h[0].t>900000)h.shift();
   if(!gathering())return;
   if(R.d0[id]==null)R.d0[id]=hav(m,R.meet)*1.3;
-  if(hav(m,R.meet)<0.35&&!R.arr[id]){R.arr[id]=now;
+  if(hav(m,R.meet)<0.35&&!R.arr[id]){R.arr[id]=now;if(id===R.me&&now-R.joinedAt>4000)notifyGroup('here');else if(id!==R.me)bgNote(`${m.n} reached the meetup`);
     if(id!==R.me&&now-R.joinedAt>4000){ping();toast(`${m.n} reached the meetup.`,false,5000);say(`${m.n} has reached the meetup`);}
     const act=Object.keys(R.riders).filter(k=>now-(R.riders[k].rt||0)<120000);
     if(act.length>1&&act.every(k=>R.arr[k])&&!R.allHere){R.allHere=true;ping('alert');toast(R.leader?'Everyone is at the meetup. Tap Start the ride when you are set.':'Everyone is at the meetup.',true,8000);say('Everyone is at the meetup');}}
@@ -1424,11 +1427,11 @@ function rideOut(mine){
   R.meetDone=true;NX.rt=null;if(NX.pos&&S.rt)nxPos(NX.pos);else drawRideRoute();
   ping('alert');const nx=NX.stops&&NX.stops.find(x=>x.t!=='meet');
   toast(`Ride out!${nx?' Next: '+stopLbl(nx)+' at '+nx.name+'.':''}`,true,7000);say('Ride out. Ride safe.');
-  if(mine)try{R.client.publish(T('go'),JSON.stringify({by:R.me,n:R.name,at:Date.now()}),{retain:true});}catch(e){}
+  if(mine){try{R.client.publish(T('go'),JSON.stringify({by:R.me,n:R.name,at:Date.now()}),{retain:true});}catch(e){}notifyGroup('go');}
   renderRoster();
 }
 document.addEventListener('click',e=>{
-  const b=e.target.closest('[data-gs]');if(b&&R.client){const m={u:R.me,n:R.name,s:b.dataset.gs,at:Date.now()};R.st[R.me]=m;try{R.client.publish(T('st'),JSON.stringify(m));}catch(err){}toast('Sent: '+GSTAT[m.s],false,2500);renderRoster();return;}
+  const b=e.target.closest('[data-gs]');if(b&&R.client){const m={u:R.me,n:R.name,s:b.dataset.gs,at:Date.now()};R.st[R.me]=m;try{R.client.publish(T('st'),JSON.stringify(m));}catch(err){}toast('Sent: '+GSTAT[m.s],false,2500);notifyGroup('st',m.s);renderRoster();return;}
   if(e.target.closest('#gGo')){rideOut(true);return;}
 });
 document.addEventListener('change',e=>{if(e.target.id!=='gTime'||!R.meet)return;const v=e.target.value;if(!v)return;const [h,mm]=v.split(':').map(Number);const t=new Date();t.setHours(h,mm,0,0);if(t.getTime()<Date.now()-6*3600000)t.setDate(t.getDate()+1);
@@ -1464,7 +1467,7 @@ setInterval(()=>{if(R.code)renderRoster();},15000);
 /* quick messages */
 const QUICK=['Fuel stop ahead','Slow down','Pull over','Police check ahead','Pothole ahead','All good','Wait for me'];
 function renderQuick(){$('#quick').innerHTML=QUICK.map(q=>`<button class="btn" data-q="${esc(q)}">${esc(q)}</button>`).join('');}
-$('#quick').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b||!R.client)return;R.client.publish(T('msg'),JSON.stringify({u:R.me,n:R.name,x:b.dataset.q}));toast('Sent: '+b.dataset.q,true,2000);setMore(false);});
+$('#quick').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b||!R.client)return;R.client.publish(T('msg'),JSON.stringify({u:R.me,n:R.name,x:b.dataset.q}));toast('Sent: '+b.dataset.q,true,2000);setMore(false);notifyGroup('msg',b.dataset.q);});
 function setMore(on){$('#morePanel').classList.toggle('hide',!on);$('#moreBtn').setAttribute('aria-expanded',on?'true':'false');}
 $('#moreBtn').addEventListener('click',()=>setMore($('#morePanel').classList.contains('hide')));
 function say(t){try{if('speechSynthesis' in window){const u=new SpeechSynthesisUtterance(t);u.lang='en-IN';speechSynthesis.speak(u);}}catch(e){}}
@@ -1475,7 +1478,7 @@ $('#sosBtn').addEventListener('click',()=>{
   const p=R.lastPos;
   showConfirm('Send SOS to everyone on this ride with your location?',()=>{
     R.client.publish(T('sos'),JSON.stringify({u:R.me,n:R.name,lat:p?p.lat:null,lon:p?p.lon:null,t:Date.now()}));
-    toast('SOS sent to your group. If anyone is hurt, also call 112.',false,9000);
+    toast('SOS sent to your group. If anyone is hurt, also call 112.',false,9000);notifyGroup('sos');
   });
 });
 function showConfirm(msg,ok,yes='Send SOS'){
@@ -1532,6 +1535,7 @@ async function sendClip(){
   if(b64.length>MAXB64){toast('That clip was too big to send. Try a shorter message.',true,4000);return;}
   if(!R.client||!R.client.connected){toast('No signal, the voice message was not sent.',true,4000);return;}
   R.client.publish(T('voice'),JSON.stringify({u:R.me,n:R.name,m:blob.type,d:b64,ms}),{},err=>{if(err)toast('Voice message failed to send. Try again.',true,4000);});
+  notifyGroup('voice');
   if(!$('#hf').checked)toast('Sent to the group',false,1500);
 }
 function queueVoice(m){vq.push(m);if(!playing)playNext();}
@@ -1571,6 +1575,54 @@ $('#hf').addEventListener('change',async e=>{
   }else{clearInterval(vad);vad=null;$('#sensL').classList.add('hide');$('#lvlw').classList.add('hide');stopTalk();releaseMic(true);$('#lvl').style.width='0';}
 });
 
+/* ---------- Notifications: reach riders whose phone is locked or the app is in the background ---------- */
+const PUSH_FN='https://fttreqayejhsemphkqyj.supabase.co/functions/v1/ride-push';
+const PUSH={key:null,ep:null,hb:null,voiceAt:0,hidden:store.get('nbarX')||0};
+const PUSHOK=!CAP&&'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&location.protocol==='https:';
+const IOS_TAB=/iPhone|iPad|iPod/.test(navigator.userAgent)&&!navigator.standalone&&!(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
+function pushCall(body,keep){return fetch(PUSH_FN,{method:'POST',keepalive:!!keep,headers:{'Content-Type':'application/json',apikey:DB_KEY},body:JSON.stringify(body)}).then(r=>r.json()).catch(()=>null);}
+const ub64=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return Uint8Array.from(atob(s),c=>c.charCodeAt(0));};
+async function pushKey(){if(PUSH.key)return PUSH.key;const r=await pushCall({a:'key'});if(r&&r.key)PUSH.key=r.key;return PUSH.key;}
+function notifBar(){
+  const b=$('#notifBar');if(!b)return;let h='';
+  if(R.code&&Date.now()-PUSH.hidden>86400000){
+    if(CAP){if(LN&&PUSH.lnDenied)h=`<span>Notifications are off for ComeOff. Turn them on in your phone's app settings so you hear the group when your screen is off.</span>`;}
+    else if(IOS_TAB)h=`<span><b>Get alerts with your phone locked:</b> tap Share, then Add to Home Screen, and open ComeOff from your Home Screen.</span>`;
+    else if(PUSHOK&&Notification.permission==='default')h=`<span>Hear the group even with your screen off.</span><button class="btn pri" id="nOn">Turn on alerts</button>`;
+    else if(PUSHOK&&Notification.permission==='denied')h=`<span>Alerts are blocked for comeoff.in. Allow notifications in your browser settings to get them with your phone locked.</span>`;
+  }
+  b.innerHTML=h?h+`<button class="x" id="nX" aria-label="Hide">×</button>`:'';b.classList.toggle('hide',!h);
+}
+async function pushSubscribe(ask){
+  if(!PUSHOK||!R.code)return false;
+  try{
+    if(ask&&Notification.permission==='default'){const pm=Notification.requestPermission();const key=pushKey();if(await pm!=='granted'){notifBar();return false;}await key;}
+    if(Notification.permission!=='granted')return false;
+    const key=await pushKey();if(!key){if(ask)toast('Could not set up alerts right now. Check your internet and try again.',true);return false;}
+    const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();
+    if(sub&&sub.options&&sub.options.applicationServerKey){const a=new Uint8Array(sub.options.applicationServerKey),k=ub64(key);if(a.length!==k.length||a.some((v,i)=>v!==k[i])){await sub.unsubscribe();sub=null;}}
+    if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:ub64(key)});
+    const r=await pushCall({a:'sub',code:R.code,rider:R.me,sub:sub.toJSON(),fg:!document.hidden});
+    if(!r||!r.ok){if(ask)toast('Could not set up alerts right now. Try again in a minute.',true);return false;}
+    PUSH.ep=sub.endpoint;notifBar();if(ask)toast('Alerts on. You will get group messages even with your phone locked.',false,4000);
+    clearInterval(PUSH.hb);PUSH.hb=setInterval(()=>{if(!document.hidden&&PUSH.ep)pushCall({a:'fg',endpoint:PUSH.ep,fg:true});},120000);
+    return true;
+  }catch(e){if(ask)toast('Could not turn on alerts on this browser.',true);return false;}
+}
+async function notifyStart(){
+  if(CAP&&LN){try{let p=await LN.checkPermissions();if(p.display!=='granted')p=await LN.requestPermissions();PUSH.lnDenied=p.display!=='granted';}catch(e){}}
+  else if(PUSHOK){pushKey();if(Notification.permission==='granted')pushSubscribe(false);}
+  notifBar();
+}
+function notifyStop(){clearInterval(PUSH.hb);PUSH.hb=null;if(PUSH.ep)pushCall({a:'off',endpoint:PUSH.ep},true);PUSH.ep=null;notifBar();}
+/* tell every other rider's phone, even if it's locked */
+function notifyGroup(k,x){if(!R.code)return;if(k==='voice'){if(Date.now()-PUSH.voiceAt<60000)return;PUSH.voiceAt=Date.now();}
+  pushCall({a:'send',code:R.code,from:R.me,n:R.name,k,x});}
+/* Android app: show a notification when ComeOff is in the background */
+let lnId=1;function bgNote(title,body){if(!CAP||!LN||!document.hidden||!R.code)return;try{LN.schedule({notifications:[{id:(lnId++)%100000,title,body:body||('Group ride '+R.code)}]});}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(PUSH.ep)pushCall({a:'fg',endpoint:PUSH.ep,fg:!document.hidden},true);});
+document.addEventListener('click',e=>{if(e.target.closest('#nOn'))pushSubscribe(true);if(e.target.closest('#nX')){PUSH.hidden=Date.now();store.set('nbarX',PUSH.hidden);notifBar();}});
+
 /* create / join / share / leave */
 $('#createBtn').addEventListener('click',()=>startRide(newCode(),true));
 $('#joinBtn').addEventListener('click',()=>{const c=$('#codeIn').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length<4){toast('Enter the ride code your group shared.');return;}startRide(c,false);});
@@ -1592,7 +1644,7 @@ function leaveRide(){
   clearTimeout(R.failT);R.failT=null;Object.assign(R,{code:null,client:null,riders:{},markers:{},watch:null,bgId:null,leader:false,planStops:null});placeRider.fitted=false;NX.rt=null;NX.prog=null;$('#rnext').classList.add('hide');
   $('#rideLive').classList.add('hide');$('#rideJoin').classList.remove('hide');$('#rplan').classList.add('hide');
   try{history.replaceState(null,'',location.pathname);}catch(e){}
-  releaseMic(true);
+  releaseMic(true);notifyStop();
 }
 
 /* ---------- boot ---------- */
