@@ -424,7 +424,7 @@ function renderList(){
 /* discover map */
 let dmap=null,dLayer=null;
 function renderDmap(){
-  if(!dmap){dmap=L.map('dmap',{zoomControl:false});L.tileLayer(TILE,{attribution:ATTR,subdomains:'abcd',maxZoom:19}).addTo(dmap);dLayer=L.layerGroup().addTo(dmap);}
+  if(!dmap){dmap=L.map('dmap',{zoomControl:false});addTiles(dmap);dLayer=L.layerGroup().addTo(dmap);}
   dLayer.clearLayers();
   const pts=[[S.start.lat,S.start.lon]];
   L.marker([S.start.lat,S.start.lon],{icon:pin('start',26)}).bindTooltip('You start here',{className:'rl'}).addTo(dLayer);
@@ -444,10 +444,14 @@ $('#mode').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(
 $('#list').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)openPlan(c.dataset.id);});
 
 /* ---------- maps ---------- */
-const TILE='https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png';
-const ATTR='&copy; OpenStreetMap contributors &copy; CARTO';
+// Free map tiles, no API key. OpenStreetMap first; if its tiles keep failing, switch to Esri's street map.
+const TILES=[
+ {u:'https://tile.openstreetmap.org/{z}/{x}/{y}.png',a:'&copy; OpenStreetMap contributors'},
+ {u:'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',a:'&copy; OpenStreetMap contributors, Tiles &copy; Esri'}];
+function addTiles(m){let i=0,errs=0,layer;const make=()=>{const t=TILES[i];layer=L.tileLayer(t.u,{attribution:t.a,maxZoom:19});
+ layer.on('tileerror',()=>{if(++errs>5&&i<TILES.length-1){m.removeLayer(layer);i++;errs=0;make();}});layer.addTo(m);};make();}
 let pmap=null,pLayer=null,rmap=null,rLayer=null,rRoute=null;
-function ensurePmap(){if(pmap)return;pmap=L.map('pmap',{zoomControl:false}).setView([S.start.lat,S.start.lon],9);pmap.attributionControl.setPosition('topright');L.tileLayer(TILE,{attribution:ATTR,subdomains:'abcd',maxZoom:19}).addTo(pmap);pLayer=L.layerGroup().addTo(pmap);}
+function ensurePmap(){if(pmap)return;pmap=L.map('pmap',{zoomControl:false}).setView([S.start.lat,S.start.lon],9);pmap.attributionControl.setPosition('topright');addTiles(pmap);pLayer=L.layerGroup().addTo(pmap);}
 const COLORS={start:'#ffffff',meet:'#31c3fa',fuel:'#75ad3d',food:'#ffc233',break:'#f1d49a',photo:'#c58af9',dest:'#ff2a0e'};
 const LETTER={start:'S',meet:'M',fuel:'F',food:'B',break:'R',photo:'P',dest:'D'};
 function pin(type,size){const s=size||22;return L.divIcon({className:'',iconSize:[s,s],iconAnchor:[s/2,s/2],html:`<div class="pin" style="width:${s}px;height:${s}px;background:${COLORS[type]}">${LETTER[type]}</div>`});}
@@ -789,7 +793,7 @@ async function startRide(code,leader){
   R.code=code;R.leader=leader;unlockAudio();
   $('#rideJoin').classList.add('hide');$('#rideLive').classList.remove('hide');$('#rcode').textContent=code;
   try{history.replaceState(null,'',location.pathname+'?ride='+code);}catch(e){}
-  if(!rmap){rmap=L.map('rmap',{zoomControl:false}).setView([S.start.lat,S.start.lon],12);L.tileLayer(TILE,{attribution:ATTR,subdomains:'abcd',maxZoom:19}).addTo(rmap);rLayer=L.layerGroup().addTo(rmap);}
+  if(!rmap){rmap=L.map('rmap',{zoomControl:false}).setView([S.start.lat,S.start.lon],12);addTiles(rmap);rLayer=L.layerGroup().addTo(rmap);}
   setTimeout(()=>rmap.invalidateSize(),80);
   setNet('Connecting to ride relay…');
   try{R.client=await connect();}catch(e){setNet('Could not reach the relay. Check mobile data.');toast('Could not connect. Check your internet and try again.');return;}
