@@ -560,7 +560,24 @@ async function getWeather(d){
   return fetchJ(u,12000);
 }
 const OVERPASS=['https://overpass-api.de/api/interpreter','https://maps.mail.ru/osm/tools/overpass/api/interpreter','https://overpass.private.coffee/api/interpreter'];
+// ComeOff's own stops data (OpenStreetMap, rebuilt weekly into 0.25 degree tiles on our site): fast and always there
+const PK={f:['amenity','fuel'],c:['amenity','cafe'],r:['amenity','restaurant'],q:['amenity','fast_food'],v:['tourism','viewpoint'],w:['waterway','waterfall'],m:['shop','motorcycle'],s:['tourism','hotel']};
+const poiTiles=new Map();
+async function poiTile(k){if(poiTiles.has(k))return poiTiles.get(k);
+  const pr=fetch(`${OFF_BASE}pois/${k}.json`).then(r=>r.status===404?[]:r.ok?r.json():Promise.reject(new Error('tile '+r.status)));
+  poiTiles.set(k,pr);pr.catch(()=>poiTiles.delete(k));return pr;}
+async function poisFromTiles(rt,d,multi){
+  const ok=await fetch(`${OFF_BASE}pois/index.json`).then(r=>r.ok);if(!ok)throw new Error('no stops data on the site yet');
+  const keys=new Set(),add=(la,lo)=>keys.add(Math.floor(la*4)+'_'+Math.floor(lo*4)),e=0.012;
+  for(const q of sampleLine(rt,Math.max(60,Math.round(rt.km*1.5)))){add(q[0]+e,q[1]+e);add(q[0]-e,q[1]-e);add(q[0]+e,q[1]-e);add(q[0]-e,q[1]+e);}
+  for(const a of [-0.06,0,0.06])for(const o of [-0.06,0,0.06])add(d.lat+a,d.lon+o);
+  const rows=(await Promise.all([...keys].map(poiTile))).flat();
+  const els=rows.map(a=>{const k=PK[a[2]];if(!k)return null;const t={[k[0]]:k[1]};if(a[3])t.name=a[3];if(a[4])t.opening_hours=a[4];if(a[5])t.cuisine=a[5];if(a[6])t.brand=a[6];return {lat:a[0],lon:a[1],tags:t};}).filter(Boolean);
+  const stayR=multi?8:0;
+  return parsePois(els,rt,d).filter(p=>p.c==='view'?p.off<1.5||p.dDest<6:p.c==='stay'?p.dDest<stayR:p.c==='fuel'?p.off<0.45||p.dDest<3:p.off<0.4||p.dDest<3);
+}
 async function getPois(rt,d,multi){
+  try{const own=await poisFromTiles(rt,d,multi);if(own.some(p=>p.c==='fuel'||p.c==='food'))return own;}catch(e){}
   const pts=sampleLine(rt,Math.min(120,Math.max(25,Math.round(rt.km/4)))).map(p=>p[0].toFixed(4)+','+p[1].toFixed(4)).join(',');
   const dl=d.lat+','+d.lon;
   const ex=exitKm(rt),win=[];for(let i=0,last=-9;i<rt.coords.length;i++){const k=rt.cum[i];if(k<ex-2||k>ex+20)continue;if(k-last>=0.7){win.push(rt.coords[i]);last=k;}}

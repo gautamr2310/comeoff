@@ -1,0 +1,54 @@
+# Builds ComeOff's own stops data (fuel, food, viewpoints, waterfalls, bike shops, stays) for South India
+# from OpenStreetMap, so plans don't depend on the busy public map-data servers. Weekly, or on demand.
+name: Stops data
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 21 * * 0'    # Monday 2:30 AM India time
+  push:
+    branches: [main]
+    paths: ['tools/pois/**', '.github/workflows/stops-data.yml']
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: stops-data
+  cancel-in-progress: true
+
+jobs:
+  stops:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - name: Tools
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool
+      - name: Download OpenStreetMap for South India (Geofabrik)
+        run: |
+          curl -sSfL -o south.osm.pbf https://download.geofabrik.de/asia/india/southern-zone-latest.osm.pbf
+          ls -la south.osm.pbf
+          echo "BUILD=$(date -u +%Y%m%d)" >> "$GITHUB_ENV"
+      - name: Keep only stops
+        run: |
+          osmium tags-filter south.osm.pbf nwr/amenity=fuel,cafe,restaurant,fast_food nwr/tourism=viewpoint,hotel,guest_house,hostel,motel,camp_site nwr/waterway=waterfall nwr/shop=motorcycle -o stops.osm.pbf --overwrite
+          osmium export stops.osm.pbf -f geojsonseq -o stops.geojsonseq --overwrite
+          wc -l stops.geojsonseq
+      - name: Cut into tiles
+        run: |
+          python tools/pois/build_pois.py stops.geojsonseq out/pois
+          du -sh out/pois
+          tar czf pois.tar.gz -C out pois
+          ls -la pois.tar.gz
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view offline-maps > /dev/null 2>&1 || gh release create offline-maps --title "Offline ride maps" --latest=false --notes "Offline maps and stops data for ComeOff, rebuilt weekly from OpenStreetMap."
+          gh release upload offline-maps pois.tar.gz --clobber
+      - name: Redeploy the website with the new stops
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run web-app.yml --ref main
