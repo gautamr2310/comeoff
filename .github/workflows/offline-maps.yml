@@ -1,0 +1,83 @@
+# Builds one offline map per ride (vector tiles cut from the latest OpenStreetMap build by Protomaps),
+# publishes them on the "offline-maps" release, then redeploys the website so the app can download them.
+# Runs weekly, when the ride corridors change, or when you press "Run workflow".
+name: Offline maps
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 20 * * 0'   # Monday 2:00 AM India time
+  push:
+    branches: [main]
+    paths: ['tools/offline/**', '.github/workflows/offline-maps.yml']
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: offline-maps
+  cancel-in-progress: true
+
+jobs:
+  maps:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install shapely
+
+      - name: Work out each ride's map area
+        run: python tools/offline/build_regions.py
+
+      - name: Get the pmtiles tool
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download -R protomaps/go-pmtiles -p '*Linux_x86_64.tar.gz' -O pmtiles.tgz
+          mkdir pmt && tar xzf pmtiles.tgz -C pmt
+          sudo install "$(find pmt -type f -name pmtiles | head -1)" /usr/local/bin/pmtiles
+          pmtiles version || true
+
+      - name: Find the newest OpenStreetMap build
+        run: |
+          for i in $(seq 0 14); do
+            d=$(date -u -d "-$i day" +%Y%m%d)
+            if pmtiles show "https://build.protomaps.com/$d.pmtiles" > /dev/null 2>&1; then
+              echo "SRC=https://build.protomaps.com/$d.pmtiles" >> "$GITHUB_ENV"; echo "BUILD=$d" >> "$GITHUB_ENV"; echo "Using build $d"; exit 0
+            fi
+          done
+          echo "No recent build found"; exit 1
+
+      - name: Cut one map per ride
+        run: |
+          mkdir -p out
+          for f in tools/offline/regions/*.geojson; do
+            id=$(basename "$f" .geojson)
+            z=$(python -c "import json;print(json.load(open('tools/offline/regions/zooms.json'))['$id'])")
+            echo "::group::$id (z$z)"
+            pmtiles extract "$SRC" "out/$id.pmtiles" --region="$f" --maxzoom="$z" --download-threads=4 || echo "FAILED $id"
+            echo "::endgroup::"
+          done
+          python - <<'PY'
+          import json, os, glob
+          maps = {os.path.basename(p)[:-8]: {'bytes': os.path.getsize(p)} for p in glob.glob('out/*.pmtiles')}
+          json.dump({'build': os.environ['BUILD'], 'maps': maps}, open('out/index.json', 'w'))
+          print(len(maps), 'maps,', round(sum(m['bytes'] for m in maps.values()) / 1e6), 'MB total')
+          for k, v in sorted(maps.items(), key=lambda x: -x[1]['bytes']): print(f"  {k}: {v['bytes'] / 1e6:.1f} MB")
+          PY
+
+      - name: Publish the maps
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view offline-maps > /dev/null 2>&1 || gh release create offline-maps --title "Offline ride maps" --latest=false --notes "One offline map per ride, rebuilt weekly from OpenStreetMap (© OpenStreetMap contributors, via Protomaps). The website copies these in; nothing to download here."
+          gh release upload offline-maps out/* --clobber
+
+      - name: Redeploy the website with the new maps
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run web-app.yml --ref main

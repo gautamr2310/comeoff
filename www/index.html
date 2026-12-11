@@ -164,6 +164,14 @@ input,select{min-height:48px;font-size:16px;background:var(--card);border:2px so
 .actions .btn{flex:1}
 .set{display:flex;gap:10px;align-items:center;padding:4px 16px;font-size:14px;color:var(--mute);font-weight:600}
 .set input{width:100px;min-height:40px}
+.info.warn{background:#ffe9e5;border-color:#ff8a78}
+.sig{background:#ffe9e5!important;color:#a3240f!important;font-weight:700}.sig.ok{background:#e4f5dc!important;color:#2f6f22!important}
+.offc{margin:10px 16px;padding:12px 14px;border:3px solid var(--ink);border-radius:16px;background:#fff;box-shadow:4px 4px 0 var(--ink)}
+.offc.bad{background:#fff4f1}.offc h3{margin:0 0 4px;font-size:17px}.offc p{margin:4px 0;font-size:14px}
+.offc .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}.offc .btn{min-height:42px}
+.offc .bar{height:8px;border-radius:6px;background:#f1d49a;overflow:hidden;flex:1;min-width:120px}.offc .bar i{display:block;height:100%;background:var(--green,#3f8f2f);width:0}
+.offc .src{font-size:12px;color:var(--mute)}.offc .src a{color:inherit}
+.netbar{margin:8px 16px;padding:8px 12px;border-radius:12px;background:#0d0d12;color:#fef5da;font-size:13px;font-weight:600}
 .pin{display:grid;place-items:center;border-radius:50%;border:2px solid #0d0d12;font:800 11px/1 Inter,sans-serif;color:#0d0d12;box-shadow:0 2px 0 #0d0d12}
 
 .ropts{display:flex;gap:8px;padding:10px 16px 4px}
@@ -217,6 +225,15 @@ input,select{min-height:48px;font-size:16px;background:var(--card);border:2px so
 .opts input[type=checkbox]{width:22px;min-height:22px;accent-color:var(--acc)}
 .opts input[type=range]{width:100px;min-height:22px;padding:0;accent-color:var(--acc);border:0;background:none}
 .roster{padding:10px 16px 12px;display:grid;gap:8px}
+.rnext{margin:8px 16px;padding:12px 14px;background:#fff;border:3px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink)}
+.rnext .nl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.rnext .nh{display:flex;gap:10px;align-items:center;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:21px;line-height:1.15;margin:2px 0}
+.rnext .nh .dot{width:28px;height:28px;border-radius:50%;border:2px solid var(--ink);display:inline-flex;align-items:center;justify-content:center;font:800 13px Inter,sans-serif;flex:none}
+.rnext .ns{font-weight:700}.rnext .nt,.rnext .nf{font-size:13px;color:var(--mute);margin-top:6px}
+.rnext .nf.low{color:#c41d05;font-weight:700}
+.rnext .nb{display:flex;gap:8px;margin-top:8px}.rnext .nb .btn{min-height:40px;padding:0 14px}
+.linkb{background:none;border:0;padding:0 0 0 6px;color:#0a6fb3;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
+.smk{width:22px;height:22px;border-radius:50%;border:2px solid #0d0d12;display:flex;align-items:center;justify-content:center;font:800 11px Inter,sans-serif;color:#0d0d12}
 .rr{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:14px;background:var(--card);border:2px solid var(--line);font-size:14px}
 .av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:800 12px/1 Inter,sans-serif;color:#111;flex:none;border:2px solid #0d0d12}
 .talking{border-color:var(--acc)!important;box-shadow:0 0 0 3px #a8f3f4}
@@ -242,6 +259,8 @@ input,select{min-height:48px;font-size:16px;background:var(--card);border:2px so
       <div style="display:flex;gap:8px"><button class="btn" id="shareBtn">Invite</button><button class="btn" id="leaveBtn">Leave</button></div>
     </div>
     <div id="rplan" class="info hide"></div>
+    <div id="netbar" class="netbar hide" role="status"></div>
+    <div id="rnext" class="rnext hide" aria-live="polite"></div>
     <div id="rmap"></div>
     <div class="roster" id="roster"></div>
     <div class="dock">
@@ -278,6 +297,8 @@ nav.tabs button[aria-current=page] svg{stroke:var(--acc)}
 <script src="config.js"></script>
 <script src="vendor/leaflet.js"></script>
 <script src="vendor/mqtt.min.js"></script>
+<script src="vendor/pmtiles.js"></script>
+<script src="vendor/protomaps-leaflet.js"></script>
 <script>
 {
 /* ---------- data (curated for v1) ---------- */
@@ -358,10 +379,14 @@ const dur=m=>{m=Math.round(m);const h=Math.floor(m/60),r=m%60;return h?(h+'h'+(r
 const gq=q=>`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
 const gm=(lat,lon)=>`https://www.google.com/maps/search/?api=1&query=${lat.toFixed(5)},${lon.toFixed(5)}`;
 async function fetchJ(url,ms,opt){const ac=new AbortController();const t=setTimeout(()=>ac.abort(),ms||15000);try{const r=await fetch(url,{...(opt||{}),signal:ac.signal});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json();}finally{clearTimeout(t);}}
-function toast(msg,yellow,ms){const b=$('#banner');b.textContent=msg;b.className='banner'+(yellow?' y':'');clearTimeout(toast.t);toast.t=setTimeout(()=>b.className='banner hide',ms||5000);}
+function toast(msg,yellow,ms){const b=$('#banner'),now=Date.now();ms=ms||5000;
+  // alerts stack (up to 3) so a second rider alert doesn't wipe the first
+  toast.q=(toast.q||[]).filter(x=>x.until>now&&x.msg!==msg&&x.yellow&&yellow).concat([{msg,yellow,until:now+ms}]).slice(-3);
+  b.textContent=toast.q.map(x=>x.msg).join('\n');b.className='banner'+(yellow?' y':'');b.style.whiteSpace='pre-line';
+  clearTimeout(toast.t);const end=Math.max(...toast.q.map(x=>x.until))-now;toast.t=setTimeout(()=>{b.className='banner hide';toast.q=[];},end);}
 
 /* ---------- state ---------- */
-const S={mode:'list',items:[],start:store.get('start',CENTRE),budget:store.get('budget','d1'),day:0,range:store.get('range',250),dest:null,rt:null,wx:null,pois:null,plan:null};
+const S={mode:'list',items:[],start:store.get('start',CENTRE),budget:store.get('budget','d1'),day:0,range:store.get('range',250),fuelNow:null,dest:null,rt:null,wx:null,pois:null,plan:null};
 
 /* ---------- start point ---------- */
 function fillStart(){
@@ -418,7 +443,7 @@ function renderList(){
         <div class="ctop"><h3>${esc(d.name)}</h3><span class="when">${d.arrive==='sunrise'?'Sunrise':d.stay>=8?'Stay over':'Morning'}</span></div>
         <p>${esc(d.blurb)}</p>
         <div class="worth"><div class="meter"><i style="width:${(d.score*10).toFixed(0)}%"></i></div><span><b>${d.score.toFixed(1)}</b> worth it</span></div>
-        <div class="meta"><span>~${dur(d.hrs*60)} each way</span>${d.tags.split(' · ').map(t=>`<span>${esc(t)}</span>`).join('')}</div>
+        <div class="meta">${NET[d.id]?`<span class="sig">${NET[d.id].lvl==='none'?'No signal stretches':'Patchy signal'}</span>`:''}${OFF.has(d.id)?'<span class="sig ok">Offline map saved</span>':''}<span>~${dur(d.hrs*60)} each way</span>${d.tags.split(' · ').map(t=>`<span>${esc(t)}</span>`).join('')}</div>
       </div>
     </button>`).join('');
 }
@@ -550,7 +575,7 @@ function bestMeet(rt,people){
 const tAt=(dep,kmh,km,extra)=>dep+km/kmh*60+(extra||0);
 
 function buildStops(rt,pois,d,kmh,early,dep){
-  const D=rt.km,out=[],group=S.riders.length>0;
+  const D=rt.km,out=[],group=S.riders.length>0;S.fuelWarn=null;
   out.push({t:'start',km:0,name:S.start.label,lat:S.start.lat,lon:S.start.lon,dur:0});
   let meet=null;
   if(group){meet=bestMeet(rt,[S.start,...S.riders]);
@@ -566,8 +591,16 @@ function buildStops(rt,pois,d,kmh,early,dep){
   if(pois){
     const fuel=pois.filter(p=>p.c==='fuel'&&p.off<0.6&&p.along<D-2);
     const food=pois.filter(p=>p.c==='food'&&p.off<0.6&&p.along<D-3);
-    const fwin=fuel.filter(p=>p.along>=base-1&&p.along<=base+30);const fu=(group?fwin.sort((a,b)=>a.along-b.along):fwin.filter(p=>p.along>=base+6).sort((a,b)=>Math.abs(a.along-base-15)-Math.abs(b.along-base-15)).concat(fwin.sort((a,b)=>a.along-b.along)))[0];
-    if(fu)out.push({t:'fuel',km:fu.along,poi:fu,dur:10,name:fu.name||fu.brand||'Fuel station',refuel:true,note:group?'Fill up together before the open road.':'Last easy fill-up before the open road.'});
+    const left=S.fuelNow!=null?Math.min(S.fuelNow,S.range):S.range, low=left<S.range&&left<2*D*1.1+10, dl=Math.max(left-12,0);
+    let fu=null;
+    if(low){ // not enough fuel for the round trip: first stop is a pump you can reach with a safe reserve
+      const reach=fuel.filter(p=>p.along<=dl);const tgt=Math.min(base+15,dl*0.6);
+      fu=reach.sort((a,b)=>Math.abs(a.along-tgt)-Math.abs(b.along-tgt))[0]||null;
+      if(fu)out.push({t:'fuel',km:fu.along,poi:fu,dur:10,name:fu.name||fu.brand||'Fuel station',refuel:true,must:true,note:`You have about ${Math.round(left)} km of fuel. Fill up here first.`});
+      else S.fuelWarn=`You have about ${Math.round(left)} km of fuel and there's no mapped pump on this route within ${Math.round(dl)} km. Fill up before you leave.`;
+    }
+    const fwin=fuel.filter(p=>p.along>=base-1&&p.along<=base+30);if(!fu){fu=(group?fwin.sort((a,b)=>a.along-b.along):fwin.filter(p=>p.along>=base+6).sort((a,b)=>Math.abs(a.along-base-15)-Math.abs(b.along-base-15)).concat(fwin.sort((a,b)=>a.along-b.along)))[0];
+    if(fu)out.push({t:'fuel',km:fu.along,poi:fu,dur:10,name:fu.name||fu.brand||'Fuel station',refuel:true,note:group?'Fill up together before the open road.':'Last easy fill-up before the open road.'});}
     if(!bk&&D>=35&&!early){
       const tgt=Math.min(Math.max(D*0.4,30),90,D-5);
       const sc=p=>Math.abs(p.along-tgt)+p.off*8-(BK.test(p.name)?6:0)-(/indian|regional|vegetarian/.test(p.cuisine)?2:0);
@@ -587,7 +620,7 @@ function buildStops(rt,pois,d,kmh,early,dep){
     const views=pois.filter(p=>p.c==='view'&&p.off<1.5&&p.along<D-4&&p.along>5).sort((a,b)=>(b.named-a.named)||(a.off-b.off)).slice(0,2);
     for(const v of views)out.push({t:'photo',km:v.along,poi:v,dur:10,name:v.name||v.kind,note:v.kind+(v.off>0.3?`, ${v.off.toFixed(1)} km off the road`:' right by the road')});
     out.sort((a,b)=>a.km-b.km);
-    let lastFill=fu?fu.along:0;
+    let lastFill=fu?fu.along:left-S.range;
     for(const s of out){if(s.t==='break'&&s.isFuel&&s.km-lastFill>S.range*0.45){s.t='fuel';s.refuel=true;s.note='Refuel here and take a break.';lastFill=s.km;}}
     if(D-lastFill>S.range*0.7){
       const tg=lastFill+S.range*0.5;const f=fuel.slice().sort((a,b)=>Math.abs(a.along-tg)-Math.abs(b.along-tg))[0];
@@ -652,6 +685,73 @@ function buildPlan(){
 }
 
 /* ---------- plan view ---------- */
+/* ---------- Offline maps and weak-signal info ----------
+   One vector map per ride (OpenStreetMap data, cut weekly by .github/workflows/offline-maps.yml) lives in offline/<id>.pmtiles.
+   "Download" stores the file in the phone's Cache Storage plus a copy of the plan (routes, stops) so the ride works with no signal. */
+// Researched weak/no-signal stretches (sources: rider guides and forums, Dec 2026). The daily check can extend this.
+const NET={
+ brhills:{lvl:'patchy',where:'Signal thins out past Kollegal and is limited inside the BRT Tiger Reserve.',src:[['Ridivo: Bangalore to BR Hills','https://www.ridivo.com/blogs/bangalore-to-br-hills-bike-ride-guide-august-2026'],['BLR Cabs: BR Hills guide','https://blrcabs.com/guides/bangalore-to-br-hills-road-trip']]},
+ agumbe:{lvl:'none',where:'Patchy in Agumbe town; no signal in the rainforest and down the Someshwara ghat hairpins.',src:[['Tripunder: Agumbe','https://tripunder.com/destinations/agumbe'],['Hidden Routes: Agumbe','https://hi.hiddenroutes.in/guide/agumbe']]},
+ bheemeshwari:{lvl:'none',where:'No mobile network at the riverside camp and around the water activities.',src:[['Team-BHP: Bheemeshwari','https://www.team-bhp.com/forum/travelogues/306299-cauvery-wildlife-sanctuary-bheemeshwari.html']]},
+ kabini:{lvl:'none',where:'Signal drops to nothing past Antharasanthe, for roughly the last 40 km.',src:[['Komyut: Bangalore to Kabini','https://www.komyut.io/bangalore-to-kabini-car-rental']]},
+ ooty:{lvl:'none',where:'Long dead stretches through Bandipur, Mudumalai and the Gudalur ghat. Agree regroup points before the forest.',src:[['Wandr: Bangalore to Ooty','https://www.getwandr.in/blog/bangalore-to-ooty-bike-trip-route-guide']]},
+ chikmagalur:{lvl:'patchy',where:'Weakens after the Kaimara check post and gone at the Mullayanagiri summit. Save your pass offline.',src:[['Isharethese: Mullayanagiri','https://isharethese.com/road-trip-mullayanagiri-peak-chikmagalur'],['Chikmagalur Tourism','https://chikmagalurtourism.org.in/mullayanagiri-chikmagalur']]},
+ valparai:{lvl:'none',where:'Weak or none on the Aliyar ghat and outside Valparai town; BSNL is the most reliable.',src:[['Valparai Online','https://valparaionline.com/valparai/about-valparai'],['Wikivoyage: Valparai','https://en.wikivoyage.org/wiki/Valparai']]},
+ munnar:{lvl:'patchy',where:'Drops in and out between Pollachi and Marayoor, through Chinnar.',src:[['StayVista: Bangalore to Munnar','https://www.stayvista.com/blog/bangalore-to-munnar-road-trip-in-monsoon-2026-route-stops-distance-travel-tips/']]},
+ gokarna:{lvl:'patchy',where:'Fine in town, Kudle and Om; thins out on Half Moon, Paradise and the cliff paths.',src:[['Way to India: Gokarna','https://www.waytoindia.com/travel-guide/karnataka/gokarna'],['Coastal Trails: beach trek','https://coastaltrails.in/gokarna/5-beach-trek']]},
+ wayanad:{lvl:'patchy',where:'Fine in the towns; drops in the deep forest and on trails.',src:[['Way to India: Wayanad','https://www.waytoindia.com/travel-guide/kerala/wayanad']]}
+};
+const OFF={
+  idx:store.get('offline',{}),             // id -> {bytes, at, build}
+  list:null,                               // offline/index.json: sizes of the maps on the server
+  has(id){return !!this.idx[id];},
+  async info(){if(this.list)return this.list;try{const r=await fetch('offline/index.json',{cache:'no-cache'});if(r.ok)this.list=await r.json();}catch(e){}return this.list||{maps:{}};},
+  async download(id,onp){
+    const r=await fetch(`offline/${id}.pmtiles`,{cache:'no-cache'});if(!r.ok)throw new Error('not built yet');
+    const total=+r.headers.get('content-length')||0;const rd=r.body.getReader();const parts=[];let got=0;
+    for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;onp&&onp(got,total);}
+    const blob=new Blob(parts,{type:'application/octet-stream'});
+    const c=await caches.open('comeoff-offline');await c.put(`offline/${id}.pmtiles`,new Response(blob));
+    // keep the plan for this ride so it opens with no signal
+    if(S.dest&&S.dest.id===id&&S.routes.length){try{store.set('pack_'+id,{routes:S.routes.map(x=>({...x,pois:x.pois||null})),wx:S.wx,at:Date.now()});}catch(e){}}
+    this.idx[id]={bytes:blob.size,at:Date.now(),build:(this.list&&this.list.build)||''};store.set('offline',this.idx);this.blobs[id]=blob;
+  },
+  async remove(id){try{const c=await caches.open('comeoff-offline');await c.delete(`offline/${id}.pmtiles`);}catch(e){}delete this.idx[id];delete this.blobs[id];store.set('offline',this.idx);try{localStorage.removeItem('co_pack_'+id);}catch(e){}},
+  blobs:{},
+  async blob(id){if(this.blobs[id])return this.blobs[id];try{const c=await caches.open('comeoff-offline');const r=await c.match(`offline/${id}.pmtiles`);if(r){this.blobs[id]=await r.blob();return this.blobs[id];}}catch(e){}return null;},
+  async layer(id){
+    if(!window.protomapsL||!window.pmtiles)return null;const b=await this.blob(id);if(!b)return null;
+    const src={getKey:()=>'off-'+id,getBytes:async(o,l)=>({data:await b.slice(o,o+l).arrayBuffer()})};
+    return protomapsL.leafletLayer({url:new pmtiles.PMTiles(src),flavor:'light',lang:'en',maxDataZoom:15,attribution:'&copy; OpenStreetMap contributors · Protomaps'});
+  }
+};
+// Show the saved offline map on a Leaflet map, on top of the online tiles (which simply fail when there is no signal)
+const offLayers=new Map();
+async function showOffline(map,id){
+  const cur=offLayers.get(map);if(cur&&cur.id===id)return;if(cur){map.removeLayer(cur.layer);offLayers.delete(map);}
+  if(!id||!OFF.has(id))return;const ly=await OFF.layer(id);if(!ly)return;ly.addTo(map);offLayers.set(map,{id,layer:ly});
+}
+const mb=b=>b>=1e6?(b/1e6).toFixed(b>=1e7?0:1)+' MB':Math.max(1,Math.round(b/1e3))+' KB';
+function offCard(d){
+  const n=NET[d.id],has=OFF.has(d.id);
+  const head=n?`<h3>${n.lvl==='none'?'No signal on parts of this ride':'Patchy signal on this ride'}</h3><p>${esc(n.where)}</p>`:`<h3>Offline map</h3><p>Save this ride's map so it still works if the signal drops.</p>`;
+  const src=n?`<div class="src">From: ${n.src.map(x=>`<a href="${x[1]}" target="_blank" rel="noopener">${esc(x[0])}</a>`).join(' · ')}</div>`:'';
+  const act=has?`<div class="row"><b style="color:#2f6f22">Saved offline · ${mb(OFF.idx[d.id].bytes)}</b><button class="btn" id="offDel">Remove</button></div>`
+    :`<div class="row"><button class="btn${n?' pri':''}" id="offGet">Download offline map<span id="offSz"></span></button><div class="bar hide" id="offBar"><i></i></div></div>`;
+  return `<div class="offc${n&&!has?' bad':''}" id="offCard">${head}${act}${n&&!has?'<p class="small mute">Download it on Wi-Fi before you leave. Your route and stops are saved with it.</p>':''}${src}</div>`;
+}
+function wireOffCard(d){
+  const g=$('#offGet'),x=$('#offDel');
+  if(g){OFF.info().then(l=>{const m=l.maps&&l.maps[d.id];const el=$('#offSz');if(el)el.textContent=m?' · '+mb(m.bytes):'';});
+    g.onclick=async()=>{g.disabled=true;g.textContent='Downloading…';const bar=$('#offBar');bar.classList.remove('hide');
+      try{await OFF.download(d.id,(a,t)=>{bar.firstElementChild.style.width=(t?Math.round(a/t*100):30)+'%';g.textContent=`Downloading… ${mb(a)}`;});
+        toast(`Offline map saved for ${d.name}.`,false,4000);showOffline(pmap,d.id);
+      }catch(e){toast(e.message==='not built yet'?'Offline maps are still being prepared. Try again in a little while.':'Download failed. Check your connection and try again.',true);}
+      $('#offCard').outerHTML=offCard(d);wireOffCard(d);};}
+  if(x)x.onclick=async()=>{await OFF.remove(d.id);showOffline(pmap,null);$('#offCard').outerHTML=offCard(d);wireOffCard(d);};
+}
+// Offline: rebuild a ride's plan from the saved pack when routing servers can't be reached
+function packFor(id){const p=store.get('pack_'+id,null);return p&&p.routes&&p.routes.length?p:null;}
 async function openPlan(id){
   const d=DEST.find(x=>x.id===id);if(!d)return;
   S.dest=d;S.rt=null;S.wx=null;S.pois=null;S.plan=null;S.lastFill=null;S.routes=[];S.ri=0;
@@ -667,6 +767,8 @@ async function openPlan(id){
     S.wx=wx;await selectRoute(0);
   }catch(e){
     if(S.dest!==d)return;
+    const pk=packFor(d.id);
+    if(pk){S.routes=pk.routes;S.wx=pk.wx||null;toast('No signal: showing the plan you saved offline.',true,5000);await selectRoute(0);return;}
     $('#planBody').innerHTML=`<div class="ticket"><div class="ptitle"><h2>${esc(d.name)}</h2></div></div><div class="warn">Could not get a route right now. Check your connection and try again.</div><div class="actions"><button class="btn pri" id="retryRoute">Retry</button></div>`;
     $('#retryRoute').onclick=()=>openPlan(d.id);
   }
@@ -676,11 +778,12 @@ async function selectRoute(k){
   const multi=['d2','d3'].includes(S.budget)||d.stay>=8;
   if(S.pois){buildAndRender('');return;}
   buildAndRender('Finding fuel, food and photo stops along this route…');
-  try{const p=await getPois(S.rt,d,multi);S.rt.pois=p;if(S.dest!==d||S.rt!==S.routes[k])return;S.pois=p;buildAndRender('');}
+  try{const p=await getPois(S.rt,d,multi);S.rt.pois=p;if(OFF.has(d.id)){try{store.set('pack_'+d.id,{routes:S.routes.map(x=>({...x,pois:x.pois||null})),wx:S.wx,at:Date.now()});}catch(e){}}if(S.dest!==d||S.rt!==S.routes[k])return;S.pois=p;buildAndRender('');}
   catch(e){if(S.dest===d&&S.ri===k)buildAndRender('Could not load live fuel and food stops right now (map data server busy). Rider-recommended stops are shown.',true);}
 }
 function buildAndRender(status,retry){
   buildPlan();const d=S.dest,P=S.plan,i=S.day,R0=RES[d.id]||{};
+  showOffline(pmap,d.id);
   pLayer.clearLayers();
   S.routes.forEach((r,k)=>{if(k!==S.ri)L.polyline(r.coords,{color:'#0d0d12',weight:4,opacity:.55,dashArray:'6 8'}).on('click',()=>selectRoute(k)).addTo(pLayer);});
   L.polyline(S.rt.coords,{color:'#0d0d12',weight:9,opacity:.9}).addTo(pLayer);const line=L.polyline(S.rt.coords,{color:'#00e4e6',weight:5,opacity:1}).addTo(pLayer);
@@ -734,6 +837,9 @@ function buildAndRender(status,retry){
     ${(R0.warn||[]).concat(d.note&&!(R0.warn||[]).length?[d.note]:[]).map(n=>`<div class="info">${esc(n)}</div>`).join('')}
     ${P.notes.map(n=>`<div class="warn">${esc(n)}</div>`).join('')}
     ${status?`<div class="status">${esc(status)} ${retry?'<button class="btn" id="retryPois" style="min-height:36px">Retry stops</button>':''}</div>`:''}
+    ${offCard(d)}
+    <div class="set"><label for="fuelIn">Fuel in your tank right now</label><input id="fuelIn" type="number" inputmode="numeric" min="5" max="900" step="5" placeholder="Full" value="${S.fuelNow??''}"> km left</div>
+    ${S.fuelWarn?`<div class="info warn">${esc(S.fuelWarn)}</div>`:''}
     <ol class="tl">${tl}</ol>
     ${rb}
     ${!P.multi&&P.back!=null?`<p class="small mute" style="padding:0 16px">Back-home time includes ${d.stay} h at ${esc(d.name)}${P.early?', breakfast':''} and short breaks on the way back.</p>`:''}
@@ -752,6 +858,8 @@ function buildAndRender(status,retry){
   document.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{S.riders.splice(+b.dataset.rm,1);store.set('riders',S.riders);buildAndRender(status,retry);});
   $('#addRider').onchange=e=>{const a=AREAS[+e.target.value];if(!a)return;S.riders.push({n:a[0],lat:a[1],lon:a[2]});store.set('riders',S.riders);buildAndRender(status,retry);};
   const r=$('#retryPois');if(r)r.onclick=()=>{r.disabled=true;selectRoute(S.ri);};
+  wireOffCard(d);
+  $('#fuelIn').onchange=e=>{const v=+e.target.value;S.fuelNow=v>0?Math.min(v,S.range):null;buildAndRender(status,retry);};
   $('#rangeIn').onchange=e=>{const v=Math.max(80,Math.min(900,+e.target.value||250));S.range=v;store.set('range',v);buildAndRender(status,retry);};
   $('#toRide').onclick=()=>{go('ride');if(!R.code)$('#myName').focus();};
 }
@@ -779,7 +887,7 @@ const T=s=>`comeoff/v1/${R.code}/${s}`;
 const hue=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%360;return h;};
 const initials=n=>(n||'?').split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
 function newCode(){const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<6;i++)s+=a[Math.floor(Math.random()*a.length)];return s;}
-function unlockAudio(){try{const p=$('#player');p.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';p.play().catch(()=>{});}catch(e){} try{if('speechSynthesis' in window)speechSynthesis.speak(new SpeechSynthesisUtterance(''));}catch(e){}}
+function unlockAudio(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume();}catch(e){} try{const p=$('#player');p.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';p.play().catch(()=>{});}catch(e){} try{if('speechSynthesis' in window)speechSynthesis.speak(new SpeechSynthesisUtterance(''));}catch(e){}}
 
 function connect(){
   return new Promise((res,rej)=>{
@@ -795,7 +903,7 @@ function connect(){
 }
 async function startRide(code,leader){
   R.name=$('#myName').value.trim()||'Rider';R.bike=$('#myBike').value.trim();store.set('name',R.name);store.set('bike',R.bike);
-  R.code=code;R.leader=leader;unlockAudio();
+  R.code=code;R.leader=leader;R.joinedAt=Date.now();R.gapSaid={};unlockAudio();
   $('#rideJoin').classList.add('hide');$('#rideLive').classList.remove('hide');$('#rcode').textContent=code;
   try{history.replaceState(null,'',location.pathname+'?ride='+code);}catch(e){}
   if(!rmap){rmap=L.map('rmap',{zoomControl:false}).setView([S.start.lat,S.start.lon],12);addTiles(rmap);rLayer=L.layerGroup().addTo(rmap);}
@@ -803,19 +911,91 @@ async function startRide(code,leader){
   setNet('Connecting to ride relay…');
   try{R.client=await connect();}catch(e){setNet('Could not reach the relay. Check mobile data.');toast('Could not connect. Check your internet and try again.');return;}
   setNet('Connected');
-  R.client.on('reconnect',()=>setNet('Reconnecting…'));R.client.on('connect',()=>setNet('Connected'));R.client.on('offline',()=>setNet('Offline, will retry'));
-  R.client.subscribe(T('#'));
-  R.client.on('message',onMsg);
+  wireClient(R.client);
   if(leader&&S.dest&&S.plan){
-    R.client.publish(T('plan'),JSON.stringify({dest:S.dest.id,name:S.dest.name,ri:S.ri,meet:(S.plan.meet||S.plan.stops[0]).name,dep:fmt(atMin(S.day,(S.plan.meet||S.plan.stops[0]).time)),day:dayDate(S.day).toDateString(),by:R.name}),{retain:true});
+    R.client.publish(T('plan'),JSON.stringify({dest:S.dest.id,name:S.dest.name,ri:S.ri,meet:(S.plan.meet||S.plan.stops[0]).name,dep:fmt(atMin(S.day,(S.plan.meet||S.plan.stops[0]).time)),day:dayDate(S.day).toDateString(),by:R.name,stops:S.plan.stops.filter(x=>x.t!=='start'&&x.lat!=null).map(x=>({t:x.t,name:x.name,lat:+x.lat.toFixed(5),lon:+x.lon.toFixed(5),refuel:!!x.refuel}))}),{retain:true});
   }
-  drawRideRoute();
+  drawRideRoute();netBar();
+  if(S.dest&&NET[S.dest.id]&&!OFF.has(S.dest.id))toast(`Heads up: ${S.dest.name} has ${NET[S.dest.id].lvl==='none'?'no-signal':'patchy'} stretches. Save the offline map from the Plan tab while you still have signal.`,true,9000);
   startGps();keepAwake();
   renderQuick();
 }
 function setNet(t){$('#netState').textContent=t;}
-function drawRideRoute(){if(rRoute){rRoute.remove();rRoute=null;}if(S.rt&&rmap){rRoute=L.polyline(S.rt.coords,{color:'#0d0d12',weight:4,opacity:.75,dashArray:'2 9',lineCap:'round'}).addTo(rmap);}}
+function wireClient(c){
+  c.on('reconnect',()=>setNet('Reconnecting…'));
+  c.on('connect',()=>{setNet('Connected');clearTimeout(R.failT);R.failT=null;});
+  c.on('offline',()=>{setNet('Connection dropped, reconnecting…');armFailover();});
+  c.on('close',()=>armFailover());
+  c.subscribe(T('#'));c.on('message',onMsg);
+}
+function armFailover(){if(R.failT||!R.code)return;R.failT=setTimeout(async()=>{R.failT=null;if(!R.client||R.client.connected||!R.code)return;
+  setNet('Switching relay…');try{R.client.end(true);}catch(e){}try{R.client=await connect();wireClient(R.client);setNet('Connected');if(R.lastPos)publishPos(R.lastPos);}catch(e){setNet('No connection. Retrying…');armFailover();}},15000);}
+function kickRelay(){if(R.client&&R.code&&!R.client.connected){setNet('Reconnecting…');try{R.client.reconnect();}catch(e){}armFailover();}}
+window.addEventListener('online',kickRelay);
+function netBar(){const el=$('#netbar');if(!el)return;if(navigator.onLine||!R.code){el.classList.add('hide');return;}
+  const id=S.dest&&S.dest.id;el.classList.remove('hide');
+  el.textContent=id&&OFF.has(id)?'No signal. Using your offline map. Next-stop guidance keeps working; the group sees you again when signal returns.':'No signal, and this ride has no offline map saved. Next-stop guidance keeps working on GPS.';}
+window.addEventListener('online',netBar);window.addEventListener('offline',()=>{netBar();if(R.code)ping('alert');});
+function drawRideRoute(){if(rRoute){rRoute.remove();rRoute=null;}if(S.rt&&rmap){
+  rRoute=L.layerGroup([L.polyline(S.rt.coords,{color:'#0d0d12',weight:4,opacity:.75,dashArray:'2 9',lineCap:'round'})]).addTo(rmap);
+  nxSetup();for(const x of NX.stops)L.marker([x.lat,x.lon],{icon:L.divIcon({className:'',iconSize:[22,22],iconAnchor:[11,11],html:`<div class="smk" style="background:${COLORS[x.t]||'#fff'}">${LETTER[x.t]||'•'}</div>`})}).bindTooltip(stopLbl(x)+': '+x.name,{direction:'top',offset:[0,-10]}).addTo(rRoute);}
+  if(S.dest&&rmap)showOffline(rmap,S.dest.id);
+  nxRender();}
+// ---- Live "next stop" guidance: where you are on the route, what's next, fuel left ----
+const STOPLBL={meet:'Meet up',fuel:'Fuel',food:'Breakfast',break:'Break',photo:'Photo stop',dest:'Finish'};
+const stopLbl=x=>x.t==='fuel'&&x.refuel?'Refuel':(STOPLBL[x.t]||'Stop');
+const NX={rt:null,stops:[],done:{},said:{},prog:null,off:null,pos:null,fuelBase:null,fuelProg:0,lowSaid:false};
+function routeIdx(rt,pt){let bi=0,bd=Infinity;const c=rt.coords;const st=c.length>3000?2:1;for(let k=0;k<c.length;k+=st){const d=hav(pt,{lat:c[k][0],lon:c[k][1]});if(d<bd){bd=d;bi=k;}}return {i:bi,d:bd};}
+function nxSetup(){
+  const rt=S.rt;if(!rt){NX.rt=null;NX.stops=[];return;}
+  if(NX.rt===rt)return;NX.rt=rt;NX.done={};NX.said={};NX.lowSaid=false;
+  const src=(R.leader||!R.planStops)&&S.plan?S.plan.stops.filter(x=>x.t!=='start'&&x.lat!=null):(R.planStops||[]);
+  NX.stops=src.map(x=>{const n=routeIdx(rt,x);return {...x,along:rt.cum[n.i]};}).sort((a,b)=>a.along-b.along);
+  if(!NX.stops.length&&S.dest)NX.stops=[{t:'dest',name:S.dest.name,lat:S.dest.lat,lon:S.dest.lon,along:rt.km}];
+  NX.fuelBase=S.fuelNow!=null?Math.min(S.fuelNow,S.range):S.range;NX.fuelProg=null;
+}
+function nxPos(me){
+  if(!S.rt)return;nxSetup();NX.pos=me;
+  const n=routeIdx(S.rt,me);NX.prog=S.rt.cum[n.i];NX.off=n.d;
+  if(NX.fuelProg==null)NX.fuelProg=NX.prog;
+  for(const x of NX.stops){const k=x.t+x.name+x.along.toFixed(1);if(NX.done[k])continue;
+    if(hav(me,x)<0.35){NX.done[k]=1;if(x.t==='dest'){toast(`You've arrived at ${x.name}.`,true);say(`You have arrived at ${x.name}`);}else{toast(`Arrived: ${stopLbl(x)} at ${x.name}`,true);say(`Arrived. ${stopLbl(x)} at ${x.name}`);}
+      if(x.t==='fuel'||(x.t==='break'&&x.isFuel)){NX.fuelBase=S.range;NX.fuelProg=NX.prog;}}
+    else if(NX.prog>x.along+1.5&&NX.off<1)NX.done[k]=1;}
+  nxRender();
+}
+function nxRender(){
+  const el=$('#rnext');if(!el)return;
+  if(!R.code||!S.rt||!NX.stops.length){el.classList.add('hide');return;}
+  el.classList.remove('hide');
+  const left=NX.stops.filter(x=>!NX.done[x.t+x.name+x.along.toFixed(1)]);
+  if(NX.prog==null){el.innerHTML=`<div class="nl">Next stop</div><div class="nh">${left[0]?esc(stopLbl(left[0])+' · '+left[0].name):''}</div><div class="nt">Waiting for your GPS to see where you are on the route…</div>`;return;}
+  const nx=left[0];
+  const spd=NX.pos&&NX.pos.spd>3?NX.pos.spd*3.6:(S.plan?S.plan.kmh:45);
+  const fuelLeft=Math.max(0,NX.fuelBase-(NX.prog-NX.fuelProg));
+  const pumps=(S.pois||[]).filter(p=>p.c==='fuel'&&p.off<0.6&&p.along>NX.prog+0.2).sort((a,b)=>a.along-b.along);
+  const pump=pumps[0];const lowF=fuelLeft<25;
+  if(lowF&&!NX.lowSaid){NX.lowSaid=true;say(`Low fuel. About ${Math.round(fuelLeft)} kilometres left.${pump?' Nearest pump ahead in '+Math.round(pump.along-NX.prog)+' kilometres.':''}`);}
+  const offTxt=NX.off>1.5?`<div class="nf low">You're ${NX.off.toFixed(1)} km off the planned route.</div>`:'';
+  let h='';
+  if(nx){
+    const raw=nx.along-NX.prog,dist=Math.max(0,raw);const mins=Math.max(1,Math.round(dist/spd*60));
+    const key=nx.t+nx.name+nx.along.toFixed(1);
+    if(dist<2&&dist>0.4&&!NX.said[key]){NX.said[key]=1;say(`In ${dist<1?'under a kilometre':Math.round(dist)+' kilometres'}, ${stopLbl(nx)} at ${nx.name}`);}
+    const after=left[1];
+    h=`<div class="nl">${nx.t==='dest'?'Destination':'Next stop'}</div>
+      <div class="nh"><span class="dot" style="background:${COLORS[nx.t]||'#fff'}">${LETTER[nx.t]||'•'}</span><span>${esc(stopLbl(nx))} · ${esc(nx.name)}</span></div>
+      <div class="ns">${raw<-0.4?'Just passed, '+(-raw).toFixed(1)+' km back':dist<0.4?'You are here':dist.toFixed(1)+' km · about '+mins+' min'}</div>
+      ${after?`<div class="nt">Then: ${esc(stopLbl(after))} · ${esc(after.name)}, ${Math.max(0,after.along-NX.prog).toFixed(0)} km</div>`:''}
+      <div class="nb"><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${nx.lat.toFixed(5)},${nx.lon.toFixed(5)}&travelmode=two-wheeler" target="_blank" rel="noopener">Directions</a>${nx.t!=='dest'?`<button class="btn" id="nxSkip">Skip this stop</button>`:''}</div>`;
+  }else h=`<div class="nl">Ride complete</div><div class="nh">All stops done</div>`;
+  h+=`<div class="nf${lowF?' low':''}">Fuel left ≈ ${Math.round(fuelLeft)} km${pump?` · Nearest pump ahead: ${esc(pump.name||pump.brand||'Fuel station')}, ${(pump.along-NX.prog).toFixed(1)} km`:''} <button class="linkb" id="nxFill">Filled up</button></div>`+offTxt;
+  el.innerHTML=h;
+  $('#nxFill').onclick=()=>{NX.fuelBase=S.range;NX.fuelProg=NX.prog;NX.lowSaid=false;toast(`Fuel reset to a full tank (${S.range} km).`,false,3000);nxRender();};
+  const sk=$('#nxSkip');if(sk&&nx)sk.onclick=()=>{NX.done[nx.t+nx.name+nx.along.toFixed(1)]=1;nxRender();};
+}
 function onPos(me){
+  try{nxPos(me);}catch(e){}
   const now=Date.now();
   const moved=R.lastPos?hav(R.lastPos,me)*1000:999;
   if(now-R.lastPub>5000||moved>30){R.lastPub=now;R.lastPos=me;publishPos(me);}
@@ -834,7 +1014,7 @@ function startGps(){
 }
 function publishPos(me){if(!R.client)return;R.client.publish(T('pos/'+R.me),JSON.stringify({n:R.name,b:R.bike,lat:me.lat,lon:me.lon,spd:me.spd,t:Date.now(),lead:!!R.leader}),{retain:true});}
 async function keepAwake(){try{if(AWAKE){await AWAKE.keepAwake();return;}if('wakeLock' in navigator)R.wake=await navigator.wakeLock.request('screen');}catch(e){}}
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&R.code)keepAwake();});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&R.code){keepAwake();kickRelay();}});
 
 function onMsg(topic,payload){
   const sub=topic.slice(T('').length);const txt=payload.toString();
@@ -843,12 +1023,14 @@ function onMsg(topic,payload){
     if(!txt){delete R.riders[id];if(R.markers[id]){R.markers[id].remove();delete R.markers[id];}renderRoster();return;}
     let m;try{m=JSON.parse(txt);}catch(e){return;}
     if(typeof m.lat!=='number'||typeof m.lon!=='number')return;
+    if(!R.riders[id]&&id!==R.me&&Date.now()-m.t<120000&&R.joinedAt&&Date.now()-R.joinedAt>4000){ping();toast(`${m.n} joined the ride.`,false,3000);}
     R.riders[id]=m;placeRider(id,m);renderRoster();return;
   }
-  if(sub==='plan'){let m;try{m=JSON.parse(txt);}catch(e){return;}const el=$('#rplan');el.classList.remove('hide');el.textContent=`Ride to ${m.name} on ${m.day}. Meet at ${m.meet}, leaving ${m.dep}. Planned by ${m.by}.`;
+  if(sub==='plan'){let m;try{m=JSON.parse(txt);}catch(e){return;}if(!R.leader&&R.planSeen!==txt){if(R.planSeen)ping();R.planSeen=txt;}const el=$('#rplan');el.classList.remove('hide');el.textContent=`Ride to ${m.name} on ${m.day}. Meet at ${m.meet}, leaving ${m.dep}. Planned by ${m.by}.`;if(Array.isArray(m.stops)&&!R.leader){R.planStops=m.stops;NX.rt=null;drawRideRoute();}
     if(!S.dest||S.dest.id!==m.dest){const d=DEST.find(x=>x.id===m.dest);if(d){S.dest=d;const ro=(RES[d.id]&&RES[d.id].routes[m.ri||0])||{via:[]};getRoute(S.start,d,ro.via.map(v=>({lat:v[1],lon:v[2]}))).then(rt=>{S.rt=rt;drawRideRoute();}).catch(()=>{});}}return;}
   if(sub==='voice'){let m;try{m=JSON.parse(txt);}catch(e){return;}if(m.u===R.me)return;queueVoice(m);return;}
-  if(sub==='msg'){let m;try{m=JSON.parse(txt);}catch(e){return;}if(m.u===R.me)return;toast(`${m.n}: ${m.x}`,true,6000);say(`${m.n} says ${m.x}`);return;}
+  if(sub==='msg'){let m;try{m=JSON.parse(txt);}catch(e){return;}if(m.u===R.me)return;ping();toast(`${m.n}: ${m.x}`,true,6000);say(`${m.n} says ${m.x}`);return;}
+  if(sub==='alert'){let m;try{m=JSON.parse(txt);}catch(e){return;}if(m.by===R.me||Date.now()-m.at>120000)return;onAlert(m);return;}
   if(sub==='sos'){let m;try{m=JSON.parse(txt);}catch(e){return;}if(m.u===R.me)return;sosAlert(m);return;}
 }
 function placeRider(id,m){
@@ -859,18 +1041,63 @@ function placeRider(id,m){
   else{R.markers[id].setLatLng([m.lat,m.lon]);R.markers[id].setIcon(icon);}
   if(!placeRider.fitted&&Object.keys(R.markers).length){placeRider.fitted=true;rmap.setView([m.lat,m.lon],13);}
 }
+// Position along the planned route (km from start). Without a route, fall back to distance left to the destination.
+function alongOf(m){if(S.rt){const k=routeIdx(S.rt,m);return {a:S.rt.cum[k.i],off:k.d};}if(S.dest)return {a:-hav(m,S.dest),off:0};return null;}
+const LAG_KM=2,FAST_KM=1.5,GAP_EVERY=180000;
+function groupGaps(act){
+  const pos={};for(const id of act){const p=alongOf(R.riders[id]);if(p)pos[id]=p.a;}
+  const lead=act.find(id=>R.riders[id].lead)||null;
+  return {pos,lead};
+}
+function round5(x){return Math.max(20,Math.round(x/5)*5);}
+function checkGaps(act,g){
+  if(!R.leader||!R.client||act.length<2||g.pos[R.me]==null)return;
+  const me=R.riders[R.me]||{},myA=g.pos[R.me],now=Date.now();
+  for(const id of act){if(id===R.me||g.pos[id]==null)continue;const m=R.riders[id];
+    const gap=myA-g.pos[id];
+    if(gap>LAG_KM){
+      const vLag=m.spd!=null&&m.spd>2?m.spd*3.6:35;const target=vLag-gap*6; // close the gap in about 10 minutes
+      const text=target>=25?`${m.n} is ${gap.toFixed(1)} km behind. Slow down to about ${round5(target)} km/h.`:`${m.n} is ${gap.toFixed(1)} km behind. Pull over at a safe spot and wait about ${Math.max(2,Math.round(gap/Math.max(vLag,20)*60))} min.`;
+      sendAlert({kind:'lag',id,n:m.n,gap:+gap.toFixed(1),wait:target<25,text});
+    }else if(-gap>FAST_KM){
+      sendAlert({kind:'fast',id,n:m.n,gap:+(-gap).toFixed(1),text:`${m.n} is ${(-gap).toFixed(1)} km ahead of the lead. Take a short break and let the group catch up.`});
+    }else if(R.gapSaid[id]&&now-R.gapSaid[id].t>30000&&R.gapSaid[id].k!=='ok'){R.gapSaid[id]={k:'ok',t:now};sendAlert({kind:'ok',id,n:m.n,text:`${m.n} is back with the group.`});}
+  }
+}
+function sendAlert(a){const now=Date.now(),last=R.gapSaid[a.id];
+  if(last&&last.k===a.kind&&now-last.t<GAP_EVERY)return;
+  R.gapSaid[a.id]={k:a.kind,t:now};a.by=R.me;a.at=now;
+  try{R.client.publish(T('alert'),JSON.stringify(a));}catch(e){}
+  onAlert(a,true);
+}
+function onAlert(a,mine){
+  if(a.kind==='ok'){ping();toast(a.text,false,4000);return;}
+  ping('alert');
+  if(a.kind==='lag'){
+    if(mine){toast(a.text,true,9000);say(a.text);}
+    else if(a.id===R.me){const w=a.wait?'The group will wait for you':'The lead is slowing down for you';toast(`You're ${a.gap} km behind the group. ${w}. Ride safe, don't rush.`,true,9000);say(`You are ${a.gap} kilometres behind. ${w}.`);}
+    else toast(`${a.n} is ${a.gap} km behind. ${a.wait?'The lead will pull over and wait.':'The lead is slowing down.'}`,true,6000);
+  }else if(a.kind==='fast'){
+    if(a.id===R.me){toast(`You're ${a.gap} km ahead of the lead. Take a short break and let the group catch up.`,true,10000);say(`You are ${a.gap} kilometres ahead of the lead. Take a short break and let the group catch up.`);}
+    else toast(a.text,true,6000);
+  }
+}
 function renderRoster(){
   const ids=Object.keys(R.riders);const now=Date.now();
   const act=ids.filter(id=>now-R.riders[id].t<120000);
   let spread=0;for(const a of act)for(const b of act)spread=Math.max(spread,hav(R.riders[a],R.riders[b]));
+  const g=groupGaps(act);try{checkGaps(act,g);}catch(e){}
+  const rel=id=>{if(id===R.me||!act.includes(id))return '';const mine=R.riders[R.me];
+    if(g.pos[id]!=null&&g.pos[R.me]!=null){const d=g.pos[id]-g.pos[R.me];return Math.abs(d)<0.2?'with you':`${Math.abs(d).toFixed(1)} km ${d>0?'ahead of':'behind'} you`;}
+    return mine?`${hav(mine,R.riders[id]).toFixed(1)} km from you`:'';};
+  if(Object.keys(g.pos).length===ids.length)ids.sort((a,b)=>g.pos[b]-g.pos[a]);
   const rows=ids.map(id=>{
     const m=R.riders[id];const age=Math.round((now-m.t)/1000);
     let near=Infinity;for(const o of act)if(o!==id)near=Math.min(near,hav(m,R.riders[o]));
     const behind=act.length>1&&near!==Infinity&&near>2;
-    if(behind&&!R.behindWarned[id]&&id!==R.me){R.behindWarned[id]=1;toast(`${m.n} is ${near.toFixed(1)} km from the group.`,true);}
-    if(!behind)R.behindWarned[id]=0;
+    const where=rel(id);
     const spd=m.spd!=null&&m.spd>=0?Math.round(m.spd*3.6)+' km/h':'';
-    return `<div class="rr" id="rr-${esc(id)}"><div class="av" style="background:hsl(${hue(id)} 80% 60%)">${esc(initials(m.n))}</div><div style="flex:1"><b>${esc(m.n)}</b>${id===R.me?' <span class="mute">(you)</span>':''}${m.lead?' <span class="tag">Lead</span>':''}<div class="small mute">${esc([m.b,spd,age<20?'live':age<120?age+'s ago':'last seen '+Math.round(age/60)+' min ago'].filter(Boolean).join(' · '))}${behind?' · <b style="color:var(--red)">'+near.toFixed(1)+' km from group</b>':''}</div></div><a class="small" href="${gm(m.lat,m.lon)}" target="_blank" rel="noopener">Locate</a></div>`;
+    return `<div class="rr" id="rr-${esc(id)}"><div class="av" style="background:hsl(${hue(id)} 80% 60%)">${esc(initials(m.n))}</div><div style="flex:1"><b>${esc(m.n)}</b>${id===R.me?' <span class="mute">(you)</span>':''}${m.lead?' <span class="tag">Lead</span>':''}<div class="small mute">${esc([m.b,spd,age<20?'live':age<120?age+'s ago':'last seen '+Math.round(age/60)+' min ago'].filter(Boolean).join(' · '))}</div>${where?`<div class="small" style="font-weight:700;color:${/behind/.test(where)&&g.pos[R.me]-g.pos[id]>LAG_KM||/ahead/.test(where)&&g.pos[id]-g.pos[R.me]>FAST_KM&&R.leader?'var(--red)':'var(--ink)'}">${esc(where)}</div>`:''}</div></div><a class="small" href="${gm(m.lat,m.lon)}" target="_blank" rel="noopener">Locate</a></div>`;
   }).join('');
   let fair='';
   if(S.rt&&act.length>1){const bm=bestMeet(S.rt,act.map(id=>R.riders[id]));if(bm)fair=`<div class="info" style="margin:0 0 4px">Fairest meetup for everyone live right now: <b>${esc(bm.name)}</b>. Nobody rides more than ${Math.round(bm.mx)} km. <a href="${gm(bm.lat,bm.lon)}" target="_blank" rel="noopener">Maps</a></div>`;}
@@ -905,6 +1132,11 @@ function sosAlert(m){
   beep();say(`S O S from ${m.n}`);
 }
 let actx=null;
+// Short two-tone ping for group updates (messages, plan changes, gap alerts, riders joining)
+function ping(kind){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();
+  const t=actx.currentTime,f=kind==='alert'?[988,740,988]:[880,1318];
+  f.forEach((hz,k)=>{const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=hz;const s0=t+k*0.16;g.gain.setValueAtTime(0.0001,s0);g.gain.exponentialRampToValueAtTime(0.35,s0+0.02);g.gain.exponentialRampToValueAtTime(0.0001,s0+0.15);o.connect(g).connect(actx.destination);o.start(s0);o.stop(s0+0.16);});}catch(e){}
+  try{navigator.vibrate&&navigator.vibrate(kind==='alert'?[200,100,200]:[120]);}catch(e){}}
 function beep(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.type='square';o.frequency.value=880;g.gain.value=0.15;o.connect(g).connect(actx.destination);o.start();o.stop(actx.currentTime+1.2);}catch(e){}}
 
 /* voice: push-to-talk and hands-free over the relay */
@@ -983,7 +1215,7 @@ $('#leaveBtn').addEventListener('click',()=>{
   try{R.wake&&R.wake.release();}catch(e){}
   $('#hf').checked=false;clearInterval(vad);stopTalk();
   Object.values(R.markers).forEach(m=>m.remove());
-  Object.assign(R,{code:null,client:null,riders:{},markers:{},watch:null,bgId:null,leader:false});placeRider.fitted=false;
+  clearTimeout(R.failT);R.failT=null;Object.assign(R,{code:null,client:null,riders:{},markers:{},watch:null,bgId:null,leader:false,planStops:null});placeRider.fitted=false;NX.rt=null;NX.prog=null;$('#rnext').classList.add('hide');
   $('#rideLive').classList.add('hide');$('#rideJoin').classList.remove('hide');$('#rplan').classList.add('hide');
   try{history.replaceState(null,'',location.pathname);}catch(e){}
 });
@@ -1029,7 +1261,7 @@ const APK_URL=window.COMEOFF_APK||'';
 (function(){
   const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
   if(CAP||standalone)return;
-  if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+  if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!R.code&&!sessionStorage.co_rl){sessionStorage.co_rl=1;location.reload();}});}
   if(store.get('instDismissed',false))return;
   const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&'ontouchend' in document),android=/Android/.test(ua);
   if(!ios&&!android)return;

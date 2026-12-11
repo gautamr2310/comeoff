@@ -29,6 +29,13 @@ jobs:
       - name: Point the install page at this repo's Android download
         run: |
           echo "window.COMEOFF_APK = 'https://github.com/${{ github.repository }}/releases/latest/download/ComeOff.apk';" > www/config.js
+      - name: Add the offline ride maps
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p www/offline
+          gh release download offline-maps -R ${{ github.repository }} -D www/offline -p '*' --clobber || echo "No offline maps built yet"
+          ls -la www/offline
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
