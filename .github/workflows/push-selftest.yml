@@ -1,0 +1,19 @@
+# Checks group-ride notifications end to end against real Mozilla and Google push services.
+name: Push self-test
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Web app"]
+    types: [completed]
+jobs:
+  push:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - run: pip install selenium==4.27.1
+      - name: Wait for the new site to be served
+        run: sleep 45
+      - name: Real browsers receive a pushed quick message
+        run: xvfb-run -a python3 tools/selftest/push_selftest.py firefox chrome
