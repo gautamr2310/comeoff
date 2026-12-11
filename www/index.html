@@ -1632,7 +1632,7 @@ async function setUser(u,ev){
 }
 async function signInGoogle(){
   try{const c=await sbc();
-    if(CAP){const {data,error}=await c.auth.signInWithOAuth({provider:'google',options:{redirectTo:'in.comeoff.app://auth',skipBrowserRedirect:true}});if(error)throw error;if(BROWSER)await BROWSER.open({url:data.url,presentationStyle:'popover'});else location.href=data.url;return;}
+    if(CAP){const {data,error}=await c.auth.signInWithOAuth({provider:'google',options:{redirectTo:'in.comeoff.app://auth',skipBrowserRedirect:true}});if(error)throw error;if(BROWSER){ACC.browserOpen=true;await BROWSER.open({url:data.url,presentationStyle:'popover'});}else location.href=data.url;return;}
     const back=location.origin+location.pathname+(ACC.view&&ACC.view.slug?'?r='+ACC.view.slug:'');
     const {error}=await c.auth.signInWithOAuth({provider:'google',options:{redirectTo:back}});if(error)throw error;
   }catch(e){toast(/provider is not enabled|Unsupported provider/i.test(e.message||'')?'Google sign-in is not switched on yet. Use the email link for now.':'Sign-in failed: '+(e.message||e),true,6000);}
@@ -1644,7 +1644,7 @@ async function signInEmail(email){
 }
 window.onDeepLink=async url=>{
   if(!/^in\.comeoff\.app:\/\/auth/.test(url||''))return;
-  try{BROWSER&&BROWSER.close();}catch(e){}
+  if(ACC.browserOpen){ACC.browserOpen=false;try{BROWSER&&BROWSER.close().catch(()=>{});}catch(e){}}
   const u=new URL(url.replace(/^in\.comeoff\.app:\/\//,'https://x/'));const code=u.searchParams.get('code'),err=u.searchParams.get('error_description');
   if(err){toast('Sign-in cancelled: '+err,true);return;}
   if(code){try{const c=await sbc();const {error}=await c.auth.exchangeCodeForSession(code);if(error)throw error;go('me');}catch(e){toast('Sign-in failed: '+(e.message||e),true);}}

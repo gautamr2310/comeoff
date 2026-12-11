@@ -12,9 +12,9 @@ sleep 6
 adb exec-out screencap -p > android-deeplink.png
 adb shell input keyevent KEYCODE_HOME
 sleep 20
-adb shell pidof in.comeoff.app || { echo "APP NOT RUNNING"; adb logcat -d > logcat.txt; exit 1; }
 adb logcat -d > logcat.txt
-grep -E "Capacitor/Console|AppPlugin|AndroidRuntime|chromium" logcat.txt | tail -80
+grep -E "Capacitor/Console|AppPlugin|AndroidRuntime|ActivityManager.*comeoff|lowmemorykiller|Process in.comeoff|FATAL|crash" logcat.txt | tail -100
+adb shell pidof in.comeoff.app || { echo "APP NOT RUNNING"; exit 1; }
 if grep -E "AndroidRuntime: FATAL|Capacitor/Console.*(Uncaught|TypeError|ReferenceError|SyntaxError)" logcat.txt; then echo "ERRORS FOUND"; exit 1; fi
 grep -E "COMEOFF-SELFTEST" logcat.txt
 grep -q "COMEOFF-SELFTEST boot ok" logcat.txt || { echo "APP DID NOT FINISH STARTING"; exit 1; }
