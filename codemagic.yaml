@@ -1,0 +1,74 @@
+# ComeOff cloud builds on Codemagic (codemagic.io).
+# Builds the Android app (AAB for Google Play) on Linux and the iOS app (IPA for TestFlight)
+# on Codemagic's Macs, so no Mac is needed. Set up the signing and store keys in the
+# Codemagic dashboard first (see README.md, steps 4 and 5). Names in <angle brackets> or
+# marked "set in Codemagic" must match what you create there.
+
+workflows:
+  android:
+    name: ComeOff Android
+    instance_type: linux_x2
+    max_build_duration: 60
+    environment:
+      node: 24
+      java: 21
+      android_signing:
+        - comeoff_upload_key          # set in Codemagic: Team settings > Code signing > Android keystores
+      groups:
+        - google_play                 # set in Codemagic: variable GCLOUD_SERVICE_ACCOUNT_CREDENTIALS
+    scripts:
+      - name: Install
+        script: npm ci
+      - name: Sync web app into Android
+        script: npx cap sync android
+      - name: Point Gradle at the Android SDK
+        script: echo "sdk.dir=$ANDROID_SDK_ROOT" > "$CM_BUILD_DIR/android/local.properties"
+      - name: Build signed App Bundle
+        script: |
+          cd android
+          sed -i "s/versionCode [0-9]*/versionCode $((BUILD_NUMBER + 1))/" app/build.gradle
+          ./gradlew bundleRelease
+    artifacts:
+      - android/app/build/outputs/**/*.aab
+    publishing:
+      google_play:
+        credentials: $GCLOUD_SERVICE_ACCOUNT_CREDENTIALS
+        track: internal
+        submit_as_draft: true
+
+  ios:
+    name: ComeOff iOS
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    integrations:
+      app_store_connect: ComeOff App Store key   # set in Codemagic: Team settings > Integrations > Developer Portal
+    environment:
+      node: 24
+      xcode: latest
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: in.comeoff.app
+      vars:
+        XCODE_PROJECT: "ios/App/App.xcodeproj"
+        XCODE_SCHEME: "App"
+        APP_STORE_APPLE_ID: 0000000000          # replace with the Apple ID number of the ComeOff app in App Store Connect
+    scripts:
+      - name: Install
+        script: npm ci
+      - name: Sync web app into iOS
+        script: npx cap sync ios
+      - name: Set up code signing
+        script: xcode-project use-profiles
+      - name: Bump build number
+        script: |
+          LATEST=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID" 2>/dev/null || echo 0)
+          NEXT=$((LATEST + 1))
+          sed -i '' "s/CURRENT_PROJECT_VERSION = [0-9]*;/CURRENT_PROJECT_VERSION = $NEXT;/g" "$XCODE_PROJECT/project.pbxproj"
+      - name: Build IPA
+        script: xcode-project build-ipa --project "$XCODE_PROJECT" --scheme "$XCODE_SCHEME"
+    artifacts:
+      - build/ios/ipa/*.ipa
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true

@@ -1,0 +1,31 @@
+{
+  "background_color": "#fef5da",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "name": "ComeOff",
+  "short_name": "ComeOff",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "theme_color": "#fef5da",
+  "description": "Plan the ride, ride together.",
+  "scope": "./",
+  "orientation": "portrait"
+}

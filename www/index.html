@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ComeOff · Plan the ride, ride together</title>
+<meta name="theme-color" content="#fef5da">
+<meta name="description" content="ComeOff plans motorcycle rides from Bangalore: pick how much time you have, see places worth riding to, get the route with fuel, breakfast, breaks and photo stops, then ride together on a live group map with push-to-talk voice.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ComeOff">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: the ComeOff logo: a folded map with pins, chunky outlined lettering; a mate in the group chat saying "ComeOff, Sunday?", confident and local
+   IDEA: a printed ride ticket and a highway sign, read in harsh sunlight
+   PICTURE: huge budget numbers and distance figures; the route map is the hero once you pick
+   COLOUR+TYPE: sunlight paper, road-ink black, signal orange, fuel green; Baloo 2 (rounded, like the logo lettering) for headings and numbers, Inter for text
+   LAYOUT: phone first, app-style bottom tabs with icons, controls within thumb reach */
+:root{--bg:#fef5da;--card:#fffaee;--ink:#0d0d12;--mute:#6b6150;--line:#ecd9ae;--acc:#00e4e6;--acc-d:#00757b;--pin:#ff2a0e;--grn:#3f8f2f;--hill:#75ad3d;--lake:#31c3fa;--tan:#f1d49a;--red:#e8240a;--blu:#1764c0;--sab:env(safe-area-inset-bottom,0px);--sat:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.dsp{font-family:'Baloo 2',system-ui,sans-serif;font-weight:800;margin:0;line-height:1.08;letter-spacing:-.2px}
+button,select,input{font:inherit;color:inherit}
+a{color:var(--blu);font-weight:600}
+.btn{min-height:48px;padding:0 18px;border-radius:14px;border:2px solid var(--ink);background:var(--card);font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:var(--ink)}
+.btn.pri{background:var(--acc);border-color:var(--ink);color:var(--ink);box-shadow:0 3px 0 var(--ink)}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible,select:focus-visible,input:focus-visible,.tile:focus-visible,.chip:focus-visible,.card:focus-visible{outline:3px solid var(--blu);outline-offset:2px}
+input,select{min-height:48px;font-size:16px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:0 14px;width:100%}
+.mute{color:var(--mute)}.small{font-size:13px}.hide{display:none!important}
+.scroll{overflow-x:auto;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:1300;background:var(--bg);border-bottom:2px solid var(--ink);padding:calc(var(--sat) + 10px) 16px 10px}
+.top .row{display:flex;align-items:center;gap:12px;max-width:900px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:8px;flex:none;text-decoration:none;color:var(--ink)}
+.brand img{height:56px;width:auto;display:block}
+.brand b{font:800 24.3px/1.1 'Baloo 2',system-ui,sans-serif;letter-spacing:.3px}
+.brand b i{font-style:normal;color:var(--acc)}
+.from{flex:1;display:flex;align-items:center;gap:6px;justify-content:flex-end}
+.from label{font-size:12px;color:var(--mute);flex:none;font-weight:600}
+.from select{min-height:40px;font-size:14px;padding:0 8px;max-width:230px;font-weight:600}
+</style>
+<header class="top"><div class="row">
+  <div class="brand"><img src="data:image/webp;base64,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" alt="ComeOff" width="80" height="52"></div>
+  <div class="from"><label for="startSel">From</label><select id="startSel"></select></div>
+</div></header>
+
+<main id="app" style="max-width:900px;margin:0 auto;padding-bottom:calc(92px + var(--sab))">
+
+<style>
+.hero{padding:22px 16px 10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='220' viewBox='0 0 360 220'%3E%3Cg fill='none' stroke='%23f1d49a' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M-10 60c40-30 80 20 120-5s60-40 110-10 80 10 150-20'/%3E%3Cpath d='M-10 120c50-20 90 25 140 0s70-30 120 0 70 15 120-10'/%3E%3Cpath d='M20 200c30-25 70-5 100-20s50-30 90-5'/%3E%3C/g%3E%3Cpath d='M250 205l28-40 28 40z' fill='%2375ad3d' opacity='.35'/%3E%3Cpath d='M290 205l20-28 20 28z' fill='%233f8f2f' opacity='.3'/%3E%3C/svg%3E") right bottom/360px auto no-repeat}
+.hero h1{font-size:46px;text-wrap:balance}
+.hero h1 i{font-style:normal;color:var(--acc);-webkit-text-stroke:5px var(--ink);paint-order:stroke fill;text-shadow:0 4px 0 var(--ink)}
+.hero p{margin:6px 0 0;color:var(--mute);font-size:16px}
+.budgets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:14px 16px 6px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:0;padding:12px 12px 10px;border-radius:18px;border:3px solid var(--ink);background:var(--card);cursor:pointer;text-align:left;box-shadow:0 4px 0 var(--ink)}
+.tile b{font:800 30.6px/1.1 'Baloo 2',system-ui,sans-serif;white-space:nowrap}
+.tile span{font-weight:700;font-size:13px;margin-top:2px}
+.tile small{font-size:12px;color:var(--mute);margin-top:4px}
+.tile[aria-pressed=true]{background:var(--acc);border-color:var(--ink);color:var(--ink)}
+.tile[aria-pressed=true] small{color:#05393b}
+@media(max-width:360px){.tile b{font-size:28px}}
+.chips{display:flex;gap:8px;padding:10px 16px 2px}
+.chip{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-weight:600;cursor:pointer;white-space:nowrap;font-size:14px}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.lhead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 16px 4px}
+.lhead h2{font-size:28px}
+.seg{display:flex;border:2px solid var(--ink);border-radius:12px;overflow:hidden;flex:none}
+.seg button{min-height:38px;padding:0 14px;border:0;background:var(--card);font-weight:700;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.note{margin:2px 16px 0;font-size:12px;color:var(--mute)}
+.inst{position:relative;margin:8px 16px 4px;padding:12px 44px 12px 14px;border:3px solid var(--ink);border-radius:18px;background:#d6fafa;box-shadow:0 4px 0 var(--ink)}
+.inst p{margin:4px 0 8px;font-size:14px}.inst .row{display:flex;gap:8px;flex-wrap:wrap}.inst .btn{min-height:42px}
+.inst .x{position:absolute;top:6px;right:6px;width:36px;height:36px;border:0;background:none;font-size:22px;cursor:pointer}
+#dmapWrap{padding:10px 16px;scroll-margin-top:80px}
+#dmap{height:62vh;min-height:340px;border-radius:18px;border:2px solid var(--ink);overflow:hidden}
+.mpin{transform:translate(-50%,-110%);background:var(--card);border:2px solid var(--ink);border-radius:10px;padding:4px 8px;white-space:nowrap;box-shadow:0 2px 0 var(--ink);cursor:pointer;text-align:center}
+.mdot{width:18px;height:18px;border-radius:50%;background:var(--pin);border:2px solid var(--ink);cursor:pointer}
+.mpin b{display:block;font-size:12px;line-height:1.2}.mpin span{font-size:11px;color:var(--acc-d);font-weight:700}
+.list{display:grid;gap:12px;padding:10px 16px 16px}
+@media(min-width:760px){.list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card{display:grid;grid-template-columns:78px minmax(0,1fr);gap:0;padding:0;border-radius:20px;background:var(--card);border:3px solid var(--ink);cursor:pointer;text-align:left;width:100%;overflow:hidden;box-shadow:0 4px 0 var(--ink)}
+.dist{background:var(--ink);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 4px}
+.dist b{font:800 28.8px/1.1 'Baloo 2',system-ui,sans-serif;color:var(--acc)}
+.dist span{font-size:12px;font-weight:700;letter-spacing:.5px}
+.cbody{padding:12px 14px}
+.ctop{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.card h3{font-size:24px}
+.when{flex:none;font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px;background:#d6fafa;color:var(--acc-d);border:1.5px solid var(--ink)}
+.card p{margin:4px 0 8px;font-size:14px;color:#3d3830}
+.worth{display:flex;align-items:center;gap:10px;font-size:13px}
+.worth b{font-weight:800}
+.meter{flex:1;max-width:150px;height:10px;border-radius:5px;background:#f4e6c4;overflow:hidden;border:1.5px solid var(--ink)}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--grn),var(--hill))}
+.meta{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:6px;font-size:12px;color:var(--mute)}
+.meta span+span::before{content:"· ";}
+.empty{padding:30px 16px;text-align:center;color:var(--mute)}
+</style>
+<section id="v-discover">
+  <div class="hero">
+    <h1>ComeOff, <i>where to?</i></h1>
+    <p>How much time have you got?</p>
+  </div>
+  <div id="installCard" class="inst hide" role="region" aria-label="Install ComeOff">
+    <button class="x" id="instX" aria-label="Dismiss">×</button>
+    <b>Put ComeOff on your home screen</b>
+    <p id="instTxt"></p>
+    <div class="row"><button class="btn pri hide" id="instBtn">Install app</button><a class="btn hide" id="apkBtn" href="#">Get the Android app</a></div>
+  </div>
+  <div class="budgets" id="budgets" role="group" aria-label="Time or distance budget"></div>
+  <div class="chips scroll" id="days" role="group" aria-label="Ride day"></div>
+  <div class="lhead"><h2 id="count">Rides that fit</h2>
+    <div class="seg" id="mode" role="group" aria-label="View"><button data-m="list" aria-pressed="true">List</button><button data-m="map" aria-pressed="false">Map</button></div>
+  </div>
+  <p class="note">Shortlist and worth-it scores are curated picks for this early version. Distances are estimates until you open a place.</p>
+  <div id="dmapWrap" class="hide"><div id="dmap"></div></div>
+  <div class="list" id="list"></div>
+</section>
+
+<style>
+#pmap{height:38vh;min-height:240px;background:#f3e6c4}
+.ticket{margin:-28px 16px 8px;position:relative;z-index:800;background:var(--card);border:2px solid var(--ink);border-radius:20px;box-shadow:0 4px 0 var(--ink);overflow:hidden}
+.ptitle{padding:14px 16px 10px;border-bottom:2px dashed var(--line)}
+.ptitle h2{font-size:34px}
+.sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.sum div{padding:10px 12px;border-right:1px solid var(--line)}
+.sum div:last-child{border-right:0}
+.sum b{display:block;font:800 21.6px/1.1 'Baloo 2',system-ui,sans-serif;white-space:nowrap}
+.sum div:nth-child(3) b{color:var(--pin)}
+.sum span{font-size:12px;color:var(--mute);font-weight:600}
+@media(max-width:440px){.sum{grid-template-columns:repeat(2,minmax(0,1fr))}.sum div:nth-child(2){border-right:0}.sum div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+.wx{padding:10px 16px;background:#f8ebc8;font-size:13px;display:flex;flex-wrap:wrap;gap:4px 14px;font-weight:600;border-top:1px solid var(--line)}
+.warn{margin:8px 16px;padding:10px 14px;border-radius:14px;background:#fdecea;border:2px solid #f3b4ad;font-size:14px}
+.info{margin:8px 16px;padding:10px 14px;border-radius:14px;background:#e3fbfb;border:2px solid #8fe6e8;font-size:14px}
+.status{margin:8px 16px;font-size:13px;color:var(--mute)}
+.tl{list-style:none;margin:14px 0 6px;padding:0 16px}
+.tl li{display:grid;grid-template-columns:70px 26px minmax(0,1fr);gap:10px;padding-bottom:18px;position:relative}
+.tl li::after{content:"";position:absolute;left:92px;top:24px;bottom:0;width:3px;background:var(--line)}
+.tl li:last-child::after{display:none}
+.tl .tm{font:800 17.1px/1.15 'Baloo 2',system-ui,sans-serif;text-align:right;white-space:nowrap;padding-top:2px}
+.tl .dot{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:800 11px/1 Inter,sans-serif;color:#0d0d12;z-index:1;border:2px solid var(--ink)}
+.tl h4{margin:0;font-size:16px}
+.tl .sub{font-size:13px;color:var(--mute)}
+.tl .alts{font-size:13px;margin-top:2px}
+.tl a{font-size:13px}
+.extra{padding:4px 16px 12px}
+.extra h3{font-size:24px;margin:16px 0 8px}
+.extra ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.extra li{padding:10px 14px;background:var(--card);border:2px solid var(--line);border-radius:14px;display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:14px}
+.actions{position:sticky;bottom:calc(76px + var(--sab));display:flex;gap:10px;padding:12px 16px;background:linear-gradient(rgba(254,245,218,0),var(--bg) 35%);z-index:1200}
+.actions .btn{flex:1}
+.set{display:flex;gap:10px;align-items:center;padding:4px 16px;font-size:14px;color:var(--mute);font-weight:600}
+.set input{width:100px;min-height:40px}
+.pin{display:grid;place-items:center;border-radius:50%;border:2px solid #0d0d12;font:800 11px/1 Inter,sans-serif;color:#0d0d12;box-shadow:0 2px 0 #0d0d12}
+
+.ropts{display:flex;gap:8px;padding:10px 16px 4px}
+.ropt{flex:none;min-width:150px;max-width:230px;text-align:left;padding:9px 12px;border-radius:14px;border:2px solid var(--line);background:var(--card);cursor:pointer;display:flex;flex-direction:column;gap:1px}
+.ropt b{font-size:13px}.ropt span{font:800 18px/1.1 'Baloo 2',system-ui,sans-serif}.ropt small{font-size:12px;color:var(--mute);white-space:normal}
+.ropt[aria-pressed=true]{border-color:var(--ink);background:#d6fafa;box-shadow:0 3px 0 var(--ink)}
+.rnote{margin:4px 16px 10px;font-size:13px;color:#3d3830}
+.riders{margin:10px 16px;padding:12px 14px;border:2px solid var(--line);border-radius:16px;background:var(--card)}
+.riders h3{font-size:22px;margin-bottom:8px}
+.rchips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.rchip{display:inline-flex;align-items:center;gap:4px;padding:4px 4px 4px 10px;border-radius:999px;background:#f8ebc8;font-size:13px;font-weight:600}
+.rchip.me{background:var(--ink);color:#fff;padding-right:10px}
+.rchip button{width:28px;height:28px;border-radius:50%;border:0;background:transparent;cursor:pointer;font-size:16px;line-height:1}
+.riders select{min-height:42px;font-size:15px}
+.crew p{margin:10px 0 6px;font-size:14px}
+.crew ul{list-style:none;padding:0;margin:0;display:grid;gap:4px}
+.crew li{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.rec{display:inline-block;font:700 11px/1 Inter,sans-serif;padding:3px 7px;border-radius:999px;background:var(--grn);color:#fff;vertical-align:2px;margin-left:4px}
+.research h4{margin:14px 0 4px;font-size:15px}
+.research p{margin:0;font-size:14px}
+.research .facts li{display:flex;justify-content:space-between;gap:12px}
+.research .facts span{color:var(--mute)}
+.research ul.plain{display:grid;gap:6px}
+.research ul.plain li{display:block;font-size:14px}
+.research ul.src li{font-size:13px}
+.empty-plan{padding:40px 16px;text-align:center}
+.empty-plan h2{font-size:32px;margin-bottom:6px}
+</style>
+<section id="v-plan" class="hide">
+  <div id="pmap"></div>
+  <div id="planBody"><div class="ticket"><div class="empty-plan"><h2>No ride picked yet</h2><p class="mute">Choose a place on Explore and ComeOff builds the whole ride: when to leave, where to meet, fuel, breakfast and photo stops.</p></div></div></div>
+</section>
+
+<style>
+#rmap{height:42vh;min-height:240px;background:#f3e6c4}
+.rhead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:2px solid var(--line)}
+.code{-webkit-text-stroke:4px var(--ink);paint-order:stroke fill;font:800 28.8px/1.1 'Baloo 2',system-ui,sans-serif;letter-spacing:3px;color:var(--acc)}
+.join{padding:22px 16px;display:grid;gap:12px;max-width:520px}
+.join h1{font-size:44px}
+.join .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.or{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:13px;font-weight:600}.or::before,.or::after{content:"";flex:1;height:2px;background:var(--line)}
+.dock{position:sticky;bottom:calc(68px + var(--sab));z-index:1200;background:var(--bg);border-top:2px solid var(--ink);padding-top:2px}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr) 116px;gap:10px;padding:0 16px 10px}
+.ptt{min-height:86px;border-radius:20px;border:2px solid var(--ink);background:var(--card);font:800 23.4px/1.1 'Baloo 2',system-ui,sans-serif;letter-spacing:.5px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 4px 0 var(--ink)}
+.ptt.on{background:var(--acc);color:var(--ink);transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.sos{min-height:86px;border-radius:20px;border:2px solid var(--ink);background:var(--red);color:#fff;font:800 27px/1.1 'Baloo 2',system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 0 var(--ink)}
+.qrow{display:flex;gap:8px;padding:8px 16px}
+.qrow .btn{flex:none;min-height:42px;font-size:14px;border-width:2px;padding:0 14px}
+.opts{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:0 16px 8px;font-size:14px;font-weight:600}
+.opts label{display:flex;gap:8px;align-items:center}
+.opts input[type=checkbox]{width:22px;min-height:22px;accent-color:var(--acc)}
+.opts input[type=range]{width:100px;min-height:22px;padding:0;accent-color:var(--acc);border:0;background:none}
+.roster{padding:10px 16px 12px;display:grid;gap:8px}
+.rr{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:14px;background:var(--card);border:2px solid var(--line);font-size:14px}
+.av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:800 12px/1 Inter,sans-serif;color:#111;flex:none;border:2px solid #0d0d12}
+.talking{border-color:var(--acc)!important;box-shadow:0 0 0 3px #a8f3f4}
+.tag{font-size:11px;padding:2px 8px;border-radius:999px;background:var(--ink);color:#fff;font-weight:700}
+#rplan{font-size:13px}
+.banner{position:fixed;left:12px;right:12px;top:calc(var(--sat) + 72px);z-index:1400;padding:14px 16px;border-radius:16px;background:var(--red);color:#fff;font-weight:600;border:2px solid var(--ink);box-shadow:0 4px 0 var(--ink)}
+.banner.y{background:var(--ink);color:#fff}
+.lvl{height:6px;border-radius:3px;background:#f1e2bd;overflow:hidden;width:90px}.lvl i{display:block;height:100%;width:0;background:var(--grn)}
+</style>
+<section id="v-ride" class="hide">
+  <div id="rideJoin" class="join">
+    <h1>Ride together</h1>
+    <p class="mute" style="margin:0">The whole group on one live map, talking over mobile data. Phone in the mount, Bluetooth headset in the helmet.</p>
+    <div class="two"><input id="myName" placeholder="Your name" autocomplete="nickname"><input id="myBike" placeholder="Bike (optional)"></div>
+    <button class="btn pri" id="createBtn">Start a group ride</button>
+    <div class="or">or join your gang</div>
+    <div class="two"><input id="codeIn" placeholder="Ride code" autocapitalize="characters" maxlength="8"><button class="btn" id="joinBtn">Join ride</button></div>
+    <p class="small mute" style="margin:0">Early version: rides go through a public test relay, so anyone with the ride code can see positions. Fine for testing with friends; the store release moves to a private server.</p>
+  </div>
+  <div id="rideLive" class="hide">
+    <div class="rhead">
+      <div><div class="small mute" style="font-weight:600">Ride code</div><div class="code" id="rcode">------</div></div>
+      <div style="display:flex;gap:8px"><button class="btn" id="shareBtn">Invite</button><button class="btn" id="leaveBtn">Leave</button></div>
+    </div>
+    <div id="rplan" class="info hide"></div>
+    <div id="rmap"></div>
+    <div class="roster" id="roster"></div>
+    <div class="dock">
+      <div class="qrow scroll" id="quick"></div>
+      <div class="opts">
+        <label><input type="checkbox" id="hf"> Hands-free</label>
+        <label>Sensitivity <input type="range" id="sens" min="1" max="10" value="5"></label>
+        <span class="lvl" aria-hidden="true"><i id="lvl"></i></span>
+        <span id="netState" class="small mute">Connecting…</span>
+      </div>
+      <div class="ctl"><button class="ptt" id="ptt">HOLD TO TALK</button><button class="sos" id="sosBtn">SOS</button></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:1300;display:grid;grid-template-columns:repeat(3,1fr);background:var(--ink);padding-bottom:var(--sab)}
+nav.tabs button{min-height:68px;background:none;border:0;color:#b8b0a2;font:700 12px/1 Inter,sans-serif;letter-spacing:.3px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+nav.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+nav.tabs button[aria-current=page]{color:#fff}
+nav.tabs button[aria-current=page] svg{stroke:var(--acc)}
+.leaflet-container{font:13px/1.4 Inter,sans-serif}
+.leaflet-tooltip.rl{background:var(--ink);color:#fff;border:0;font-weight:700;padding:2px 7px}
+</style>
+<nav class="tabs" aria-label="Sections">
+  <button data-v="discover" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Explore</button>
+  <button data-v="plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19c3 0 3-5 6-7s6-1 6-6"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/></svg>Plan</button>
+  <button data-v="ride"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="16" r="3.5"/><circle cx="18" cy="16" r="3.5"/><path d="M6 16l4-6h5l3 6M13 10l-1-3h-2"/></svg>Ride</button>
+</nav>
+<div id="banner" class="banner hide" role="alert"></div>
+<audio id="player" playsinline></audio>
+
+<script src="config.js"></script>
+<script src="vendor/leaflet.js"></script>
+<script src="vendor/mqtt.min.js"></script>
+<script>
+{
+/* ---------- data (curated for v1) ---------- */
+// [id, name, lat, lon, tags, arrive, stayHrs, scenery(1-5), riding(1-5), blurb, note]
+const DEST=[
+['nandi','Nandi Hills',13.3702,77.6835,'Hills · Sunrise','sunrise',2,4,3,'Sunrise above the clouds at about 1,480 m, the classic Bangalore dawn run.','Gates open around 6 AM and the weekend queue forms well before that.'],
+['savandurga','Savandurga',12.9195,77.2925,'Monolith · Lake','morning',2,3,3,'One of the largest monolith hills in Asia, with quiet roads out past Magadi.',''],
+['ramanagara','Ramanagara hills',12.7400,77.2960,'Boulders · Heritage','morning',2,3,3,'Granite boulder country around Ramadevara Betta, the hills from Sholay.',''],
+['manchanabele','Manchanabele Dam',12.8670,77.3390,'Backwaters','sunrise',1.5,3,3,'Backwaters ringed by hills, a short sunrise loop off Magadi Road.',''],
+['devarayanadurga','Devarayanadurga',13.3753,77.2108,'Hill temple · Forest','morning',2,3,4,'Hill temple reached by a winding forest climb past Tumakuru.',''],
+['antargange','Antara Gange, Kolar',13.1453,78.1486,'Caves · Boulders','morning',2,3,3,'Volcanic caves and boulder trails above Kolar town.',''],
+['lepakshi','Lepakshi',13.8036,77.6085,'Heritage','morning',2,4,3,'Vijayanagara temple with the hanging pillar and a giant monolith Nandi.',''],
+['horsley','Horsley Hills',13.6604,78.3984,'Hills · Twisties','morning',3,4,5,'Twisty climb to about 1,265 m in Andhra, eucalyptus and cool air.',''],
+['bheemeshwari','Bheemeshwari',12.3075,77.3022,'River · Forest','morning',3,3,4,'Cauvery riverside camp through the forest stretch past Halagur.',''],
+['mekedatu','Sangama and Mekedatu',12.2683,77.4334,'River · Ghats','morning',3,4,4,'Where the Arkavathi meets the Cauvery, through the Kanakapura ghats.','Private vehicles stop at Sangama; a local bus runs the last stretch to Mekedatu.'],
+['shivanasamudra','Shivanasamudra Falls',12.2921,77.1676,'Waterfall','morning',2.5,5,3,'Bharachukki and Gaganachukki falls, at their roaring best from July to October.',''],
+['talakadu','Talakadu',12.1867,77.0272,'Heritage · River','morning',2.5,3,3,'Temples half buried in sand dunes on a bend of the Cauvery.',''],
+['srirangapatna','Srirangapatna',12.4216,76.6810,'Heritage · River','morning',3,4,3,'The island fortress and Ranganathaswamy temple, a Mysore Road classic.',''],
+['melkote','Melkote',12.6611,76.6481,'Hill temple','morning',2.5,4,4,'Hilltop temple town with stepped tanks and quiet back roads.',''],
+['yelagiri','Yelagiri',12.5784,78.6406,'Hills · Hairpins','morning',4,4,5,'Fourteen hairpin bends up to a small hill station in Tamil Nadu.',''],
+['hogenakkal','Hogenakkal Falls',12.1192,77.7752,'Waterfall · River','morning',3,4,4,'The smoking rocks of the Kaveri, coracle rides and fresh fish fry.',''],
+['brhills','BR Hills',11.9947,77.1406,'Forest · Hills','morning',4,4,4,'Biligiriranga temple hills inside a tiger reserve forest.','Forest roads: ride in daylight and watch for wildlife.'],
+['yercaud','Yercaud',11.7753,78.2093,'Hills · Hairpins','any',8,4,5,'Twenty hairpin bends up from Salem to coffee country and the lake.',''],
+['shettihalli','Shettihalli Rosary Church',12.9617,76.0593,'Heritage · Backwaters','morning',2,4,3,'A gothic church ruin that half floods in the monsoon, near Hassan.',''],
+['sakleshpur','Sakleshpur',12.9442,75.7847,'Coffee · Hills','any',8,5,4,'Misty coffee and cardamom estates and the star-shaped Manjarabad Fort.',''],
+['chikmagalur','Chikmagalur and Mullayanagiri',13.3905,75.7213,'Coffee · Peak','any',8,5,5,'Karnataka\'s highest peak, up a narrow twisty road through coffee estates.','The last climb is narrow; expect traffic on weekends.'],
+['coorg','Madikeri, Coorg',12.4244,75.7382,'Coffee · Hills','any',10,5,4,'Coffee country, Abbey Falls and sunsets from Raja\'s Seat.',''],
+['kabini','Kabini',11.9306,76.3417,'Forest · River','any',10,4,3,'Riverside forest lodges and elephant herds on the Kabini backwaters.',''],
+['ooty','Ooty via Bandipur',11.4102,76.6950,'Forest · Hairpins','any',12,5,5,'Through Bandipur and Mudumalai forests, then the hairpins up the Nilgiris.','Forest checkposts close to traffic from 9 PM to 6 AM.'],
+['wayanad','Wayanad (Kalpetta)',11.6085,76.0830,'Forest · Hills','any',12,5,4,'Edakkal caves, Banasura dam and misty plantations.',''],
+['pondicherry','Pondicherry',11.9416,79.8083,'Coast · Town','any',12,4,3,'French Quarter cafes and the sea promenade, a long weekend classic.',''],
+['hampi','Hampi',15.3350,76.4600,'Heritage · Boulders','any',14,5,3,'Boulder landscapes and Vijayanagara ruins, sunset from Hemakuta hill.',''],
+['agumbe','Agumbe',13.5027,75.0952,'Rainforest · Ghat','any',12,5,5,'Rainforest, the Agumbe ghat hairpins and its famous sunset point.',''],
+['jog','Jog Falls',14.2269,74.7920,'Waterfall','any',12,5,4,'One of India\'s highest plunge falls, spectacular in the monsoon.',''],
+['kodaikanal','Kodaikanal',10.2381,77.4892,'Hills · Ghat','any',14,5,5,'The princess of hill stations, up the long Palani ghat climb.',''],
+['gokarna','Gokarna',14.5479,74.3188,'Coast · Beaches','any',16,5,4,'Cliffside beaches like Om and Kudle on the Karnataka coast.',''],
+['valparai','Valparai',10.3270,76.9550,'Tea · Hairpins','any',14,5,5,'Forty hairpin bends up from Aliyar into tea estates.',''],
+['munnar','Munnar',10.0889,77.0595,'Tea · Hills','any',16,5,5,'Tea-carpeted hills, riding in through Udumalpet and the Chinnar forest.','']
+].map(a=>({id:a[0],name:a[1],lat:a[2],lon:a[3],tags:a[4],arrive:a[5],stay:a[6],sc:a[7],rd:a[8],blurb:a[9],note:a[10]}));
+
+/* Researched ride plans: routes, meetups, breakfast, fuel, photo spots, warnings and sources from rider blogs, articles, Team-BHP, Reddit and social posts (Dec 2026) */
+const RES={"nandi":{"start":"4:00 to 4:30 AM for sunrise","season":"All year; winter for the sea of clouds","routes":[{"label":"NH44 via Devanahalli","kind":"shortest","via":[["Devanahalli",13.2468,77.7116]],"note":"Most direct and what most riders take: Hebbal, Yelahanka, Devanahalli, then left at Nandi Cross (Karahalli Cross) onto the hill road. Good surface; roadwork near Devanahalli can cost 15 to 20 min."},{"label":"Village roads via Hoskote and Chikkaballapur","kind":"scenic","via":[["Hoskote",13.0707,77.7982],["Sulibele",13.164,77.803],["Chikkaballapur",13.4355,77.7315]],"note":"Slower but trades highway noise for village roads. Good if NH44 is jammed."}],"meet":[["Hebbal flyover",13.0358,77.597]],"bk":[["Stalls at the Nandi Hills entrance","Nandi Hills",13.38,77.685,"Quick breakfast on the way down after sunrise"]],"fuel":["Fill up in the city or at Devanahalli; few pumps until you get close to Chikkaballapur."],"photo":[["Sunrise point at the summit","Sea of clouds on winter mornings"],["Tipu's Drop","Cliff viewpoint on the summit"]],"warn":["Gates open around 6 AM; parking holds only about 300 vehicles, so weekend queues can stretch over a kilometre.","Police at the base checkpost have asked bikers for valid papers; carry your documents.","Part of the hill road has been under resurfacing with patchy sections.","Entry has been closed on New Year's Eve and Valentine's Day."],"src":[["Onn Bikes: Bangalore to Nandi Hills guide","https://www.onnbikes.com/blog/bangalore-to-nandi-hills-travel-guide-with-route-timings-cost-rental-bikes"],["Bangalore to Nandi Hills bike ride: route, parking and stops","https://gagandeluxelodge.in/bangalore-to-nandi-hills-bike-ride"],["ReiseMoto: planning your Nandi Hills ride","https://www.reisemoto.com/blogs/stories/bengaluru-to-nandi-hills-planning-your-day-ride-perfectly"],["Ridivo: Nandi Hills sunrise ride","https://www.ridivo.com/discover/bike/sunrise-rides/bangalore-to-nandi-hills"]]},"savandurga":{"start":"5:30 to 6:30 AM","season":"October to February; heat builds after 10 AM","routes":[{"label":"Via Big Banyan Tree and Manchanabele","kind":"scenic","via":[["Dodda Alada Mara (Big Banyan Tree)",12.9089,77.3956],["Manchanabele Dam",12.867,77.339]],"note":"The route riders call the best: NICE Road to the Mysore Road exit, Kengeri, Big Banyan Tree, Manchanabele reservoir, then through Savandurga State Forest. Smooth rural roads, light traffic, about 50 km."},{"label":"Magadi Road via Tavarekere","kind":"shortest","via":[["Tavarekere",12.948,77.414],["Magadi",12.957,77.224],["Nayakanapalya",12.905,77.28]],"note":"Quiet road via Tavarekere to Magadi, then towards Ramanagara and left at Nayakanapalya. The last 3 km to the foothills has been rough."}],"meet":[["Kengeri (Mysore Road)",12.9085,77.484]],"bk":[["Small restaurant at Nayakanapalya junction","Nayakanapalya",12.905,77.28,"Right at the turn-off to Savandurga"],["Snack shops near the temple","Savandurga",12.9195,77.2925,"Snacks only, no proper menu"]],"fuel":["Fill up in the city or on Mysore Road; village stretches near the forest have no pumps."],"photo":[["Manchanabele reservoir viewpoint","Hills around the backwaters; entry to the dam and water is prohibited"],["Savandurga State Forest stretch","Green tunnel road before the foothills"]],"warn":["Entry to Manchanabele Dam and the water is prohibited after past accidents.","Last 3 km from Nayakanapalya to the foothills is rough.","Villages near the hill have little food; eat on Mysore Road if you want a menu and washrooms."],"src":[["Be On The Road: Savandurga rustic Sunday ride","https://www.beontheroad.com/2019/10/savandurga-rustic-sunday-motorcycling-trip-from-bangalore.html"],["Ridivo: Savandurga and Manchanabele Dam ride","https://www.ridivo.com/discover/bike/scenic-rides/bangalore-to-savandurga-manchanabele-dam"],["My Camera Log: one day trek to Savandurga","https://mycameralog.com/2014/02/01/one-day-trek-to-savandurga"],["The Traveller's Story: Savandurga via Manchanabele","http://thetravellersstory.blogspot.com/2015/05"]]},"ramanagara":{"start":"6:00 AM; hill gate opens at 9 AM","season":"October to February","routes":[{"label":"Old Mysore Road via Bidadi","kind":"shortest","via":[["Bidadi",12.7975,77.3855],["Ramanagara town",12.7209,77.2799]],"note":"Through Bidadi and Ramanagara town on the old highway. The turn to Ramadevara Betta is at the big Hanuman statue on the right; the last 3 km run past boulders through the vulture sanctuary."}],"meet":[["Kengeri (Mysore Road)",12.9085,77.484]],"bk":[["Renukamba Tiffanys (thatte idli)","Bidadi",12.7975,77.3855,"Plate-sized thatte idli, a Mysore Road ritual"],["Shashi Thatte Idli","Bidadi",12.7975,77.3855,"Thatte idli in Bidadi"],["Kamat Lokaruchi","Ramanagara",12.733,77.317,"Big parking for groups, North Karnataka meals and tiffin"]],"fuel":["Plenty of pumps on the old Mysore Road through Bidadi and Ramanagara."],"photo":[["Ramadevara Betta summit","360 degree view over the Sholay boulders, Savandurga in the distance"],["Boulder road to the gate","Narrow road lined with giant rocks"]],"warn":["Ramadevara Betta gate opens at 9 AM and closes at 5 PM; entry fee about Rs 25 per person and Rs 10 per bike.","Two-wheelers are not allowed on the Bengaluru-Mysuru Expressway; stay on the service road or the old road through the towns."],"src":[["Ethereal Yana: day trek to Ramadevara Betta","https://etherealyana.com/a-day-trek-from-bangalore-to-ramadevara-betta"],["Travel Twosome: Ramadevara Betta and Kanva day trip","http://traveltwosome.com/ramadevara-betta-kanva-reservoir-one-day-trip-guide"],["India Travel Blog: solo ride to Ramadevara Betta","https://www.indiatravelblog.com/resources/6386-solo-ride-to-ramadevara-betta-hill-ramanagara"],["Ridivo: best breakfast rides under 100 km","https://www.ridivo.com/blogs/best-breakfast-rides-under-100-km-from-bangalore-august-2026"]]},"manchanabele":{"start":"Leave by 4:45 AM for sunrise","season":"Monsoon and winter for green hills and full backwaters","routes":[{"label":"Via Kengeri and the Big Banyan Tree","kind":"scenic","via":[["Dodda Alada Mara (Big Banyan Tree)",12.9089,77.3956]],"note":"Cross Mysore Road at Kengeri and ride through farms and nurseries past the 400-year-old Big Banyan Tree. Very good rolling roads; rough patches near the dam slow you down."}],"meet":[["Kengeri (Mysore Road)",12.9085,77.484]],"bk":[["Village breakfast shacks past the Big Banyan Tree","Dodda Alada Mara",12.9089,77.3956,"Rustic village breakfast a few km after the banyan tree"]],"fuel":["Fill up on Mysore Road or at Kengeri; the farm roads have no pumps."],"photo":[["Descent to the dam","The reservoir opens up as you ride down the last stretch"],["Viewpoint above the dam","Park at the spot before the descent, cross the road and climb about 10 min for the panorama"],["Big Banyan Tree","400-year-old banyan on the way"]],"warn":["Entry into the dam area and the water is restricted after past accidents.","Watch for lorries even on the inside roads.","Heat builds quickly after 10 AM; carry water."],"src":[["Be On The Road: Manchinbele Dam Sunday ride","https://www.beontheroad.com/2020/08/manchinbele-dam-perfect-sunday-morning-ride-near-Bangalore.html"],["Bums on the Saddle: Manchanabele route","https://blog.bumsonthesaddle.com/2018/07/26/ride-route-manchanabele-dam"],["Ridivo: best sunrise rides near Bangalore","https://www.ridivo.com/blogs/best-sunrise-bike-rides-near-bangalore"]]},"devarayanadurga":{"start":"5:15 AM meet; famous for sunset too","season":"October to February; monsoon for green forest","routes":[{"label":"Tumkur Road via Nelamangala and Dobbaspet","kind":"shortest","via":[["Nelamangala",13.097,77.393],["Dobbaspet",13.238,77.237],["Urdigere",13.293,77.226]],"note":"NH48 past Nelamangala and Dobbaspet, then off the highway towards Urdigere and the forest climb to the hill temple. Use NICE Road or leave very early: the Yeshwantpur stretch fills with trucks and buses."}],"meet":[["Goraguntepalya signal (Tumkur Road)",13.0285,77.538]],"bk":[["Thatte idli near Kyathsandra","Kyathsandra",13.31,77.145,"Famous thatte idli near the Siddaganga mutt turn"]],"fuel":["Plenty of pumps on NH48 up to Dobbaspet; none in the forest section."],"photo":[["Hill temple viewpoint","Views over the forest and Tumakuru plains"],["Devarayanadurga forest road","Scenic winding climb through the reserve forest"]],"warn":["Tumkur Road out of the city is heavy with trucks and interstate buses; start early.","Forest section: ride slowly and watch for animals."],"src":[["Trails of Inju: hidden gems of DD Hills","https://trailsofinju.com/ride-devarayanadurga-hills-bangalore"],["Vicky's Blog: ride to Devarayanadurga","https://themevicky.blogspot.com/"],["Bangalore Bikers group: ride to Devarayanadurga","https://groups.google.com/g/bangalore-bikers/c/9oRbIsUKi7o"],["Team-BHP: Civved to Devarayanadurga","https://www.team-bhp.com/forum/travelogues/137653-civved-devarayanadurga-4.html"]]},"antargange":{"start":"6:00 AM","season":"Winter; sunrise from the top","routes":[{"label":"Old Madras Road and NH75 via Hoskote","kind":"shortest","via":[["Hoskote",13.0707,77.7982]],"note":"Fast highway to Kolar via Hoskote. At Kolar the road doubles back and winds up the hill; you can ride to the top or park at the temple and climb about 200 steps."}],"meet":[["Hoskote (Old Madras Road)",13.07,77.798]],"bk":[["Vasudev Adigas, Kolar Road","Narsapura",13.129,77.965,"Biker favourite highway joint with huge parking, CCD and Polar Bear on site"],["Sri Shanthi Sagar, NH 4 Kondaranahalli","Kolar",13.13,78.11,"Classic South Indian tiffin before the climb"]],"fuel":["Pumps all along the Hoskote to Kolar highway."],"photo":[["Antara Gange hilltop","Boulder trails and views over Kolar; shorter than Nandi but a superb vista"],["The caves","Volcanic rock caves on the trek up"]],"warn":["The Bangalore to Kolar highway is known for fast, reckless riders; keep to the left lane.","Two roads go up: the temple steps or the road to the top by bike."],"src":[["Tripoto: day ride to Antargange","https://www.tripoto.com/kolar/trips/day-ride-to-antargange-904127"],["Team-BHP: bike ride to Adima near Kolar","https://www.team-bhp.com/forum/travelogues/162883-bike-ride-adima-folk-village-near-kolar-karnataka.html"],["Team-BHP: beyond the usual breakfast stops on the Kolar highway","https://www.team-bhp.com/news/riding-beyond-usual-breakfast-stops-bangalore-kolar-highway"],["The Hindu: Bengaluru bikers' favourite destinations","https://www.thehindu.com/news/cities/bangalore/best-places-to-cycle-in-bangalore/article65917120.ece"]]},"lepakshi":{"start":"6:00 AM","season":"October to February","routes":[{"label":"NH44 via Chikkaballapur and Bagepalli","kind":"shortest","via":[["Chikkaballapur",13.4355,77.7315],["Bagepalli",13.784,77.793]],"note":"Almost all on the NH44 Hyderabad highway, smooth enough to hold a steady cruise. Cross into Andhra, turn off at Kodikonda checkpost; the last 15 km is a small road to the temple."}],"meet":[["Hebbal flyover",13.0358,77.597]],"bk":[],"fuel":["Fill up before the border; eateries are limited on the Andhra stretch."],"photo":[["Monolith Nandi","One of India's largest Nandi statues, on the road in"],["Veerabhadra temple hanging pillar","Vijayanagara murals and the pillar that doesn't touch the floor"]],"warn":["Very few eateries past Chikkaballapur; plan breakfast on the highway in Karnataka.","Last 15 km is a narrow village road."],"src":[["Gowheelo: best one-day bike trips from Bangalore","https://gowheelo.com/blogs/bike-trips-from-bangalore"],["Tripoto: Nandi Hills, Lepakshi bike trip","https://www.tripoto.com/andhra-pradesh/trips/bangalore-nandi-durgh-le-pakshi-5e85e25902f71"],["Ease India Trip: Bangalore to Lepakshi guide","https://www.easeindiatrip.com/blog/bangalore-to-lepakshi-one-day-tour-guide"]]},"horsley":{"start":"5:00 AM to reach for the early morning views","season":"October to March; a summer escape too","routes":[{"label":"Via Hoskote, Chintamani and Madanapalle","kind":"better_roads","via":[["Hoskote",13.0707,77.7982],["Chintamani",13.4,78.057],["Madanapalle",13.5503,78.5029]],"note":"The route most riders suggest: mostly straights, single road after Hoskote in good shape, then the fun final 10.5 km climb with hairpins."}],"meet":[["ITI Gate, KR Puram (after the Hanging Bridge)",13.008,77.69]],"bk":[],"fuel":["Fill up at Hoskote or Chintamani; Madanapalle is the last big town before the climb."],"photo":[["Horsley Hills viewpoint","Hilltop views over the Chittoor plains"],["Ghat road climb","The final 10.5 km of bends to the top"]],"warn":["Potholes and patches after Chintamani; a bad stretch at the railway underpass in Chintamani.","Enters Andhra Pradesh; carry your bike documents."],"src":[["My Camera Log: Horsley Hills","https://mycameralog.com/2024/07/06/horsley-hills/"],["TVS Motor: weekend riding getaways from Bengaluru","https://www.tvsmotor.com/media/blog/five-weekend-riding-getaways-from-bengaluru-bangalore"],["Team-BHP: Bangalore Sunday morning short rides","https://www.team-bhp.com/forum/motorbikes/77018-bangalore-sunday-morning-short-rides-30.html"]]},"bheemeshwari":{"start":"5:30 to 6:00 AM","season":"Post-monsoon to February","routes":[{"label":"Kanakapura Road via Sathanur and Muthathi road","kind":"scenic","via":[["Kanakapura",12.5463,77.4199],["Sathanur",12.438,77.43]],"note":"Good road with fuel options to Kanakapura; the stretch from Sathanur through the forest towards Muthathi and Bheemeshwari is the highlight."}],"meet":[["Thalaghattapura (Kanakapura Road)",12.859,77.544]],"bk":[],"fuel":["Last reliable pumps at Kanakapura; none in the forest section."],"photo":[["Cauvery riverbank at Bheemeshwari","Rocky river banks for a long break"],["Muthathi forest road","Green tunnel along the Cauvery Wildlife Sanctuary"]],"warn":["Forest stretch in the Cauvery Wildlife Sanctuary; ride in daylight and watch for animals."],"src":[["Kishu's World: ride to Muthathi and Bheemeshwari","https://kishusworld.blogspot.com/2015/03/ride-to-muthathi-bheemeswari.html"],["Wandering Bong: Bheemeshwari and Mekedatu Sangam","https://wanderingbong.com/blog/my-escapades-from-bangalore-a-day-trip-to-bheemeshwari-sangam"],["LBB: bike rides from Bangalore under 250 km","https://lbb.in/bangalore/bike-ride-destinations-not-nandi-hills"]]},"mekedatu":{"start":"6:00 AM","season":"July to February","routes":[{"label":"Kanakapura Road, then Sangama road","kind":"shortest","via":[["Kanakapura",12.5463,77.4199]],"note":"Good road to Kanakapura, then left to Sangama: a small ghat section with hairpin bends and a patchy last stretch through the Cauvery Wildlife Sanctuary."}],"meet":[["Thalaghattapura (Kanakapura Road)",12.859,77.544]],"bk":[["Fish fry at Sangama","Sangama",12.2683,77.4334,"Fresh river fish at the confluence"]],"fuel":["Fill up at Kanakapura; no pumps on the Sangama road."],"photo":[["Sangama confluence","Arkavathi meets the Cauvery"],["Chunchi Falls","Short diversion on the Sangama road"]],"warn":["Private vehicles stop at Sangama; the last stretch to Mekedatu is by local bus or on foot.","Patchy road after Kanakapura with a small hairpin ghat."],"src":[["Ridivo: Sangama and Mekedatu ride","https://www.ridivo.com/discover/bike/scenic-rides/bangalore-to-sangama-mekedatu"],["Travelmax: Mekedatu Sangam bike ride","https://travelmax.in/india/karnataka/mekedatu-sangam-trip-bike-ride-from-bangalore"],["Team-BHP: day trip to Mekedatu","https://www.team-bhp.com/forum/travelogues/40247-day-trip-bangalore-mekedatu-bangalore.html"]]},"shivanasamudra":{"start":"5:00 AM","season":"July to October when the falls roar","routes":[{"label":"Kanakapura Road via Halagur and Malavalli","kind":"better_roads","via":[["Kanakapura",12.5463,77.4199],["Halagur",12.424,77.231],["Malavalli",12.3858,77.0607]],"note":"Very good roads and less traffic than Mysore Road."},{"label":"Old Mysore Road via Maddur and Malavalli","kind":"alternate","via":[["Channapatna",12.6518,77.2089],["Maddur",12.5843,77.0447],["Malavalli",12.3858,77.0607]],"note":"Through the Mysore Road breakfast chain; use the old road through the towns, bikes are not allowed on the expressway."}],"meet":[["Thalaghattapura (Kanakapura Road)",12.859,77.544],["Kengeri (Mysore Road)",12.9085,77.484]],"bk":[],"fuel":["Kanakapura and Malavalli have pumps; fill up at Malavalli before the falls."],"photo":[["Gaganachukki viewpoint","The wide horseshoe falls"],["Bharachukki","Second falls a few km away, closer to the water"]],"warn":["Crowded on monsoon weekends; viewpoints close if water levels are dangerous."],"src":[["Travel Twosome: Shivanasamudra and Talakadu day trip","https://traveltwosome.com/shivanasamudra-falls-talakadu-one-day-trip-guide"],["Trails of Inju: Shivanasamudra trip","https://trailsofinju.com/shivanasamudra-trip-bangalore-waterfalls"],["Travel Twosome: BR Hills and Shivanasamudra weekend","http://traveltwosome.com/weekend-getaways-br-hills-national-park"]]},"talakadu":{"start":"6:00 AM","season":"October to February","routes":[{"label":"Kanakapura Road via Malavalli","kind":"better_roads","via":[["Kanakapura",12.5463,77.4199],["Malavalli",12.3858,77.0607]],"note":"Very good roads; combine with Shivanasamudra on the way."},{"label":"Old Mysore Road via Maddur","kind":"alternate","via":[["Channapatna",12.6518,77.2089],["Maddur",12.5843,77.0447],["Malavalli",12.3858,77.0607]],"note":"Longer winding country roads after Maddur."}],"meet":[["Thalaghattapura (Kanakapura Road)",12.859,77.544]],"bk":[],"fuel":["Fill up at Malavalli."],"photo":[["Temples in the sand","Half-buried temples among the dunes"],["Cauvery riverbank","Sandy beach on the river bend"]],"warn":["Long stretches of narrow country roads after Malavalli."],"src":[["Travel Twosome: Shivanasamudra and Talakadu day trip","https://traveltwosome.com/shivanasamudra-falls-talakadu-one-day-trip-guide"],["TravelingBeats: ride to Talakad","https://travelingbeats.com/ride-to-talakad-talakadu"]]},"srirangapatna":{"start":"5:30 to 6:00 AM","season":"October to February","routes":[{"label":"Old Mysore Road through the towns","kind":"shortest","via":[["Bidadi",12.7975,77.3855],["Channapatna",12.6518,77.2089],["Maddur",12.5843,77.0447],["Mandya",12.5223,76.8975]],"note":"Bikes are not allowed on the Bengaluru-Mysuru Expressway, so this runs on the old highway and service road straight through Bidadi, Ramanagara, Channapatna, Maddur and Mandya, which puts every classic breakfast stop on your route."}],"meet":[["Kengeri (Mysore Road)",12.9085,77.484]],"bk":[],"fuel":["Pumps in every town on the old road; fill up at Kengeri before you leave the city."],"photo":[["Ranganathittu bird sanctuary","Just past Srirangapatna, best early morning"],["Cauvery sangama and the fort walls","Riverside ramparts on the island"]],"warn":["Two-wheelers have been banned from the Bengaluru-Mysuru Expressway main carriageway since 1 August 2023; follow the service road signs."],"src":[["Ridivo: Bangalore to Mysore ride","https://www.ridivo.com/discover/bike/road-trips/bangalore-to-mysore"],["Ridivo: best cafes along the Bangalore-Mysore highway","https://www.ridivo.com/blogs/best-cafes-along-bangalore-mysore-highway-august-2026"],["Ziyam: Bangalore to Mysuru and Srirangapatna","https://ziyam.in/guides/bangalore-to-mysuru-srirangapatna"]]},"melkote":{"start":"6:00 AM","season":"October to February","routes":[{"label":"Old Mysore Road, right after Mandya","kind":"better_roads","via":[["Channapatna",12.6518,77.2089],["Maddur",12.5843,77.0447],["Mandya",12.5223,76.8975],["Pandavapura",12.495,76.675]],"note":"Smooth SH17 to Mandya, then right through Pandavapura and quiet lake country up to the hill town."},{"label":"NH75 via Nelamangala and Nagamangala","kind":"alternate","via":[["Nelamangala",13.097,77.393],["Kunigal",13.023,77.0284],["Nagamangala",12.819,76.755]],"note":"Hassan highway, often emptier early on; joins Melkote from the north."}],"meet":[["Kengeri (Mysore Road)",12.9085,77.484]],"bk":[],"fuel":["Tank up at Kengeri or Mandya; pumps thin out after Pandavapura."],"photo":[["Yoga Narasimha temple hilltop","Views over the lake-dotted plains"],["Tonnur Kere","Peaceful lake 20 km away, good for a nap under the trees"],["Pancha Kalyani steps","Stepped tank in town"]],"warn":["Quiet village roads after Mandya; watch for cattle and tractors."],"src":[["The Loapers: Melukote and Tonnur Kere","https://www.theloapers.com/2015/05/94-melukote-tonnur-kere-2352014.html"],["Team-BHP: Thumping solo to Melukote","https://www.team-bhp.com/forum/travelogues/88432-thumping-solo-melukote.html"],["Team-BHP: Shravanabelagola and Melukote day trip","https://www.team-bhp.com/forum/travelogues/159879-wanderlust-traveller-one-day-trip-shravanabelagola-melukote.html"]]},"yelagiri":{"start":"5:00 to 5:30 AM","season":"October to March","routes":[{"label":"Hosur, Krishnagiri, Vaniyambadi","kind":"better_roads","via":[["Hosur",12.7409,77.8253],["Krishnagiri",12.5266,78.215],["Vaniyambadi",12.682,78.62]],"note":"Faster route on excellent highway: after the Vaniyambadi toll take the underpass towards Tirupattur, turn at Ponneri and climb 14 hairpins."}],"meet":[["Electronic City (Hosur Road)",12.8452,77.6602]],"bk":[],"fuel":["Last petrol pump is after the turn at Ponneri, before the ghat; there are no pumps on the hill."],"photo":[["Hairpin viewpoints","Wider bends on the 14-hairpin ghat"],["Punganoor lake and Swamimalai","Hilltop lake and trek views"]],"warn":["Ghat road is narrow; you can only stop at the wider hairpins.","Enters Tamil Nadu; carry your documents."],"src":[["Ridivo: Bangalore to Yelagiri ride guide","https://www.ridivo.com/blogs/bangalore-to-yelagiri-bike-ride-guide-august-2026"],["Wikivoyage: Yelagiri","https://en.wikivoyage.org/wiki/Yelagiri_Hills"],["Team-BHP: Bangalore to Yelagiri route query","https://www.team-bhp.com/forum/route-travel-queries/56286-bangalore-yelagiri-route-query.html"]]},"hogenakkal":{"start":"5:30 AM","season":"After the monsoon, August to January","routes":[{"label":"Forest road via Denkanikottai and Anchetty","kind":"scenic","via":[["Hosur",12.7409,77.8253],["Denkanikottai",12.53,77.788],["Anchetty",12.405,77.715]],"note":"Shorter and far more scenic: Attibele, Hosur, Denkanikottai, then the Anchetty forest road to Hogenakkal. Twisty and empty."},{"label":"Highway via Krishnagiri and Dharmapuri","kind":"better_roads","via":[["Krishnagiri",12.5266,78.215],["Dharmapuri",12.1277,78.158],["Pennagaram",12.133,77.896]],"note":"Longer, about 175 km, but excellent roads and usually quicker; fast winding road from Pennagaram."}],"meet":[["Electronic City (Hosur Road)",12.8452,77.6602]],"bk":[],"fuel":["Fill up at Hosur or Denkanikottai; none in the Anchetty forest."],"photo":[["Coracle ride at the falls","The smoking rocks from water level"],["Anchetty forest road","Empty curves through the reserve forest"]],"warn":["Forest stretch on the Anchetty route: daylight only, watch for elephants.","Enters Tamil Nadu; carry your documents."],"src":[["Trails of Inju: Hogenakkal from Bangalore","https://trailsofinju.com/bike-trip-hogenakkal-falls-bangalore"],["Steps Together: Hogenakkal one day trip","https://stepstogether.in/2015/09/22/hogenakkal-falls"],["MotoFoodie: Denkanikottai forest circuit","https://motofoodie.in/2024/10/14/denkanikottai-forest-circuit-short-rides-from-bengaluru"]]},"brhills":{"start":"6:00 AM","season":"October to March","routes":[{"label":"Kanakapura, Malavalli, Kollegal","kind":"better_roads","via":[["Kanakapura",12.5463,77.4199],["Malavalli",12.3858,77.0607],["Kollegal",12.153,77.11],["Yelandur",12.07,77.03]],"note":"The pros' favourite: Kanakapura Road and Kollegal, then Yelandur and the forest climb through the BRT Tiger Reserve. About 185 km."}],"meet":[["Thalaghattapura (Kanakapura Road)",12.859,77.544]],"bk":[],"fuel":["Fill up at Kollegal or Yelandur before the tiger reserve."],"photo":[["Biligiriranganatha Swamy temple","Hilltop temple and viewpoints over the forest"],["Forest twisties","Climb through the tiger reserve"]],"warn":["Tiger reserve: entry gates and through-traffic timings can change; plan to be through the forest in daylight."],"src":[["Ridivo: Bangalore to BR Hills ride guide","https://www.ridivo.com/blogs/bangalore-to-br-hills-bike-ride-guide-august-2026"],["LBB: bike rides under 250 km","https://lbb.in/bangalore/bike-ride-destinations-not-nandi-hills"],["MileMarked: Bangalore to BR Hills","https://milemarked.com/trips/bangalore-to-br-hills-bike-trip"]]},"yercaud":{"start":"5:30 AM","season":"October to June","routes":[{"label":"Hosur, Krishnagiri, Dharmapuri, Salem","kind":"better_roads","via":[["Hosur",12.7409,77.8253],["Krishnagiri",12.5266,78.215],["Dharmapuri",12.1277,78.158],["Salem",11.6643,78.146]],"note":"Easy, open NH44 all the way to Salem, then 20 numbered hairpins up to Yercaud. About 215 to 230 km."}],"meet":[["Electronic City (Hosur Road)",12.8452,77.6602]],"bk":[],"fuel":["Fill up in Salem before the climb."],"photo":[["Hairpin bends","20 numbered bends with views over Salem"],["Yercaud lake and the 32 km loop road","Coffee estates and viewpoints"]],"warn":["Enters Tamil Nadu; carry your documents."],"src":[["Ridivo: Bangalore to Yercaud","https://www.ridivo.com/discover/bike/twisty-roads/bangalore-to-yercaud"],["RydrLoop: 2-day bike trips from Bangalore","https://rydrloop.com/blog/2-day-bike-trips-from-bangalore"]]},"sakleshpur":{"start":"4:30 AM","season":"June to September for monsoon green, October to February for clear skies","routes":[{"label":"NH75 via Kunigal and Hassan","kind":"better_roads","via":[["Nelamangala",13.097,77.393],["Kunigal",13.023,77.0284],["Channarayapatna",12.905,76.388],["Hassan",13.0072,76.0962]],"note":"Mostly four-lane highway, smooth till Hassan and scenic from Hassan to Sakleshpur; the Sakleshpur to Maranahalli section has been widened. About 220 km, 5 hours."}],"meet":[["Nelamangala (NH48 / Tumkur Road)",13.097,77.393]],"bk":[["Swathi Delicacy","Yediyur",12.999,76.87,"Famous South Indian breakfast stop on NH75"]],"fuel":["Plenty of pumps along NH75 up to Hassan."],"photo":[["Bisle ghat viewpoint","Western Ghats ranges from the ghat road"],["Manjarabad Fort","Star-shaped fort with views over the ghats"],["Shettihalli Rosary Church","Gothic ruin near Hassan, an easy detour"]],"warn":["Estate roads are narrow and turn slippery in the monsoon.","Watch for trucks joining NH75 from side roads."],"src":[["Yatraways: bike ride to Sakleshpur","https://www.yatraways.com/bike-event/sakleshpur"],["RydrLoop: Bangalore to Sakleshpur on NH75","https://rydrloop.com/blog/explore-rides/bangalore-to-sakleshpur-route"],["MileMarked: Bangalore to Sakleshpur","https://milemarked.com/trips/bangalore-to-sakleshpur-bike-trip"]]},"chikmagalur":{"start":"4:30 to 5:00 AM","season":"September to March","routes":[{"label":"NH75 via Hassan and Belur","kind":"better_roads","via":[["Nelamangala",13.097,77.393],["Kunigal",13.023,77.0284],["Channarayapatna",12.905,76.388],["Hassan",13.0072,76.0962],["Belur",13.165,75.865]],"note":"Recommended route: excellent highway most of the way, plenty of fuel, good breakfast around Hassan, then Belur and on to Chikmagalur. About 245 km."}],"meet":[["Nelamangala (NH48 / Tumkur Road)",13.097,77.393]],"bk":[["Swathi Delicacy","Yediyur",12.999,76.87,"South Indian breakfast stop on NH75"]],"fuel":["Plenty of fuel on NH75; fill up in Chikmagalur town before Mullayanagiri."],"photo":[["Mullayanagiri summit","Karnataka's highest peak, best at sunrise"],["Belur Chennakeshava temple","Hoysala carvings on the way"],["Baba Budangiri road","Coffee estates and ridge views"]],"warn":["Since September 2025, vehicles going up to Mullayanagiri and Baba Budangiri need an online entry pass; about 600 vehicles a day in two slots, and weekend slots fill up.","December mornings bring fog and wet leaves on the ghat; ride slow."],"src":[["Ridivo: Chikmagalur bike trip guide","https://www.ridivo.com/blogs/chikmagalur-bike-trip-guide-july-2026"],["MotoWave: Bengaluru to Chikkamagaluru by bike","https://motowave.in/blog/bengaluru-to-chikmagalur-by-bike"],["RydrLoop: 2-day bike trips from Bangalore","https://rydrloop.com/blog/2-day-bike-trips-from-bangalore"]]},"coorg":{"start":"5:00 AM","season":"September to March","routes":[{"label":"Old Mysore Road, Hunsur, Kushalnagar","kind":"shortest","via":[["Maddur",12.5843,77.0447],["Mandya",12.5223,76.8975],["Hunsur",12.3093,76.2908],["Periyapatna",12.336,76.099],["Kushalnagar",12.458,75.959]],"note":"The default corridor, on the old road and service road since bikes are off the expressway: Srirangapatna, Hunsur, Bylakuppe's monasteries, Kushalnagar, then the climb to Madikeri."},{"label":"Quieter via Kanakapura and Malavalli","kind":"scenic","via":[["Kanakapura",12.5463,77.4199],["Malavalli",12.3858,77.0607],["Hunsur",12.3093,76.2908],["Kushalnagar",12.458,75.959]],"note":"Quieter, more scenic alternative for riders who want to skip Mysore Road traffic."}],"meet":[["Kengeri (Mysore Road)",12.9085,77.484]],"bk":[],"fuel":["Fill up at Hunsur or Kushalnagar before the hills."],"photo":[["Namdroling monastery, Bylakuppe","Golden Temple on the way in"],["Raja's Seat","Sunset over the hills in Madikeri"]],"warn":["Inner estate roads are narrow, broken in places and steep; slick with moss and mud in the monsoon.","Madikeri bypass jams on long weekends."],"src":[["The Leela: Coorg by road from Bangalore","https://www.theleela.com/travel-diaries/coorg-by-road-bangalore-the-drive-begins-the-stay"],["RydrLoop: Mysuru to Madikeri","https://rydrloop.com/blog/explore-rides/mysuru-to-madikeri-route"],["RydrLoop: 2-day bike trips from Bangalore","https://rydrloop.com/blog/2-day-bike-trips-from-bangalore"]]},"ooty":{"start":"5:00 AM so the forest is crossed well before 9 PM","season":"October to June","routes":[{"label":"Mysuru, Bandipur, Mudumalai, Gudalur","kind":"shortest","via":[["Maddur",12.5843,77.0447],["Mysuru",12.2958,76.6394],["Gundlupet",11.81,76.69],["Theppakadu",11.58,76.585],["Gudalur",11.503,76.493]],"note":"Classic route through two tiger reserves on well-kept forest roads with humps, then the Gudalur ghat up to Ooty. About 280 km."}],"meet":[["Kengeri (Mysore Road)",12.9085,77.484]],"bk":[],"fuel":["Fill up at Gundlupet before Bandipur; next reliable pumps are at Gudalur."],"photo":[["Bandipur and Mudumalai forest roads","Elephants and deer on the roadside, no stopping inside"],["Pykara and Ooty viewpoints","Grasslands and lakes on the plateau"]],"warn":["Bandipur and Mudumalai forest roads close to traffic every night from 9 PM to 6 AM.","Since May 2026 the Masinagudi to Kalhatti 36-hairpin shortcut is mostly off-limits to tourists.","Karnataka to Tamil Nadu border checkpost checks vehicles thoroughly; carry documents."],"src":[["MileMarked: Bandipur road timings 2026","https://milemarked.com/blog/bandipur-mudumalai-road-timings"],["MileMarked: Ooty and Coorg by bike","https://milemarked.com/blog/ooty-coorg-bike-trip-guide"],["Vargis Khan: Bangalore to Ooty by bike","https://vargiskhan.com/log/bike-trip-to-ooty-a-bike-ride-from-bangalore-to-ooty"]]},"kabini":{"start":"5:30 AM","season":"October to June","routes":[{"label":"Mysuru and HD Kote","kind":"shortest","via":[["Maddur",12.5843,77.0447],["Mysuru",12.2958,76.6394],["HD Kote",12.088,76.329]],"note":"Mysore Road cruise, then rural HD Kote roads to the backwaters between Nagarhole and Bandipur. About 210 km."}],"meet":[["Kengeri (Mysore Road)",12.9085,77.484]],"bk":[],"fuel":["Fill up in Mysuru or HD Kote."],"photo":[["Kabini backwaters","Sunset over the reservoir with elephant herds"]],"warn":["Forest roads around Nagarhole close at night and elephants cross during the day; never stop near a herd."],"src":[["Ridivo: Bangalore to Kabini","https://www.ridivo.com/discover/bike/forest-rides/bangalore-to-kabini-bike-ride"],["RydrLoop: 2-day bike trips from Bangalore","https://rydrloop.com/blog/2-day-bike-trips-from-bangalore"]]},"wayanad":{"start":"5:00 AM","season":"September to May","routes":[{"label":"Via Mysuru, Gundlupet and Sulthan Bathery","kind":"shortest","via":[["Mysuru",12.2958,76.6394],["Gundlupet",11.81,76.69],["Sulthan Bathery",11.665,76.26]],"note":"Through Bandipur and Muthanga forests; closed to traffic at night."},{"label":"Via HD Kote and Mananthavady","kind":"scenic","via":[["Mysuru",12.2958,76.6394],["HD Kote",12.088,76.329],["Mananthavady",11.801,76.004]],"note":"Northern approach past Kabini and the Nagarhole forest edge."}],"meet":[["Kengeri (Mysore Road)",12.9085,77.484]],"bk":[],"fuel":["Fill up at Gundlupet or HD Kote before the forest stretch."],"photo":[["Banasura Sagar dam","Islands in Asia's largest earth dam"],["Edakkal caves","Prehistoric carvings and valley views"]],"warn":["Forest stretches through Bandipur, Muthanga and Nagarhole close to traffic at night; time the crossing for daylight."],"src":[["Tapioca: Bangalore to Mananthavady via HD Kote","https://tapioca.co.in/bangalore-to-mananthavady-via-hd-kote"],["Red Earth: biking trip to Kabini and Wayanad","https://redearth.in/blog/2021/01/19/plan-a-biking-trip-to-kabini-and-wayanad-for-your-next-holiday"],["MileMarked: Bandipur road timings 2026","https://milemarked.com/blog/bandipur-mudumalai-road-timings"]]},"shettihalli":{"start":"5:30 AM","season":"Monsoon to winter, when the reservoir floods the church (August to November)","routes":[{"label":"NH75 via Kunigal and Channarayapatna","kind":"better_roads","via":[["Nelamangala",13.097,77.393],["Kunigal",13.023,77.0284],["Channarayapatna",12.905,76.388],["Hassan",13.0072,76.0962]],"note":"Smooth four-lane NH75 to Hassan, then about 20 km of village road to the church on the Hemavathi backwaters."}],"meet":[["Nelamangala (NH48 / Tumkur Road)",13.097,77.393]],"bk":[["Swathi Delicacy","Yediyur",12.999,76.87,"South Indian breakfast stop on NH75"]],"fuel":["Fill up in Hassan; the last 20 km has no pumps."],"photo":[["Shettihalli Rosary Church","Gothic ruin, half underwater after the monsoon"]],"warn":["Village road from Hassan is narrow; the church area floods in the monsoon."],"src":[["MileMarked: Bangalore to Sakleshpur via Shettihalli","https://milemarked.com/trips/bangalore-to-sakleshpur-bike-trip"],["Yatraways: bike ride to Sakleshpur","https://www.yatraways.com/bike-event/sakleshpur"]]},"pondicherry":{"start":"4:30 to 5:00 AM","season":"October to March","routes":[{"label":"Four-lane via Vellore, Arcot and Tindivanam","kind":"better_roads","via":[["Hosur",12.7409,77.8253],["Krishnagiri",12.5266,78.215],["Vellore",12.9165,79.1325],["Arcot",12.905,79.319],["Vandavasi",12.504,79.62],["Tindivanam",12.234,79.655]],"note":"Longer but four-lane highway almost all the way to Arcot; riders pick it because the default map route is in poor shape."},{"label":"Via Tiruvannamalai and Villupuram","kind":"shortest","via":[["Krishnagiri",12.5266,78.215],["Tiruvannamalai",12.2253,79.0747],["Villupuram",11.9401,79.4861]],"note":"Shorter, about 310 km, but blogs report rough stretches; good if you want to stop at Tiruvannamalai."}],"meet":[["Electronic City (Hosur Road)",12.8452,77.6602]],"bk":[],"fuel":["Plenty of pumps on the national highways; fill up at Krishnagiri."],"photo":[["Promenade beach at sunrise","Rock beach on the French Quarter"],["White Town lanes","Yellow French villas and bougainvillea"]],"warn":["Long highway day in heat; plan breaks every 90 minutes and carry water.","Enters Tamil Nadu and Puducherry; carry your documents."],"src":[["Zeel Shah: solo bike trip to Pondicherry","https://medium.com/@zeelshah/solo-bike-trip-to-pondicherry-from-bengaluru-34e6fa926963"],["Invisible Cities: Bangalore to Pondicherry by bike","https://medium.com/@contact.invisiblecities/a-memorable-bike-trip-from-bangalore-to-pondicherry-b2efa62f18f9"]]},"hampi":{"start":"4:30 AM; it is about 8 hours with breaks","season":"October to February","routes":[{"label":"NH48 via Tumakuru, Chitradurga and Hosapete","kind":"better_roads","via":[["Tumakuru",13.3379,77.1173],["Hiriyur",13.946,76.617],["Chitradurga",14.2306,76.398],["Hosapete",15.2689,76.3909]],"note":"Up the wide NH48 to Chitradurga, then on to Hosapete and Hampi. About 344 km."}],"meet":[["Goraguntepalya (Tumkur Road)",13.0285,77.538]],"bk":[],"fuel":["Plenty of fuel on NH48; fill up at Hosapete."],"photo":[["Matanga hill or Hemakuta at sunrise","Boulder landscape lighting up"],["Vittala temple stone chariot","Best early morning"],["Chitradurga fort","Worth a stop on the way"]],"warn":["Long, hot highway day; ride the NH48 stretch early."],"src":[["RydrLoop: 2-day bike trips from Bangalore","https://rydrloop.com/blog/2-day-bike-trips-from-bangalore"],["Team-BHP: Bangalore to Hampi on a Meteor 350","https://www.team-bhp.com/news/bangalore-hampi-back-meteor-350-monochromatic-photologue"],["Treebo: road trips from Bangalore to Hampi","https://www.treebo.com/blog/bangalore-to-hampi-by-road"]]},"agumbe":{"start":"5:00 AM","season":"Monsoon for rainforest, October to February for clear sunsets","routes":[{"label":"Via Tiptur, Kadur and Shivamogga","kind":"shortest","via":[["Tumakuru",13.3379,77.1173],["Tiptur",13.256,76.477],["Kadur",13.553,76.011],["Shivamogga",13.9299,75.5681],["Thirthahalli",13.688,75.244]],"note":"Plains to Shivamogga, then forest roads through Thirthahalli to the top of the Agumbe ghat."},{"label":"Via Chikmagalur and Sringeri","kind":"scenic","via":[["Hassan",13.0072,76.0962],["Chikmagalur",13.3161,75.772],["Sringeri",13.417,75.256]],"note":"The Western Ghats way, through coffee country and Sringeri."}],"meet":[["Nelamangala (NH48 / Tumkur Road)",13.097,77.393]],"bk":[],"fuel":["Fill up at Shivamogga or Thirthahalli; pumps are sparse in the rainforest."],"photo":[["Agumbe sunset point","Sunset over the Arabian Sea side of the ghats"],["Agumbe ghat hairpins","Rainforest bends down towards Udupi"]],"warn":["Very heavy rain in the monsoon; leeches and slick roads.","Ghat road is narrow with tight hairpins."],"src":[["Ridivo: Karnataka motorcycle touring itinerary","https://www.ridivo.com/blogs/karnataka-motorcycle-touring-itinerary-august-2026"],["Tripoto: Shimoga and Agumbe by bike","https://www.tripoto.com/karnataka/trips/exploring-shimoga-and-agumbe-5ac23dff3955d"]]},"jog":{"start":"4:30 AM","season":"July to October for full falls","routes":[{"label":"Via Tiptur, Shivamogga and Sagar","kind":"shortest","via":[["Tumakuru",13.3379,77.1173],["Tiptur",13.256,76.477],["Kadur",13.553,76.011],["Shivamogga",13.9299,75.5681],["Sagar",14.1667,75.0333]],"note":"Long plains run to Shivamogga, then Sagar and the forest road to the falls."}],"meet":[["Nelamangala (NH48 / Tumkur Road)",13.097,77.393]],"bk":[],"fuel":["Fill up at Shivamogga or Sagar."],"photo":[["Jog Falls viewpoint","Raja, Rani, Rocket and Roarer plunging over 250 m"]],"warn":["Falls are thin outside the monsoon; monsoon roads are wet and misty."],"src":[["Ridivo: best weekend bike trips in Karnataka","https://www.ridivo.com/blogs/best-weekend-bike-trips-in-karnataka"],["Tripoto: cycling along the Western Ghats","https://www.tripoto.com/karnataka/trips/cycling-along-western-ghats-9911"]]},"gokarna":{"start":"4:00 AM, or split over two days","season":"October to March","routes":[{"label":"Fast: NH48 via Chitradurga and Hubli","kind":"better_roads","via":[["Tumakuru",13.3379,77.1173],["Chitradurga",14.2306,76.398],["Haveri",14.7936,75.4045],["Hubballi",15.3647,75.124],["Yellapur",14.964,74.71]],"note":"Mostly wide, well-maintained highway; the faster choice."},{"label":"Scenic: Sirsi and Devimane Ghat","kind":"scenic","via":[["Tumakuru",13.3379,77.1173],["Chitradurga",14.2306,76.398],["Haveri",14.7936,75.4045],["Sirsi",14.6195,74.8354],["Kumta",14.425,74.418]],"note":"Through Sirsi and down the Devimane Ghat to the coast at Kumta."}],"meet":[["Goraguntepalya (Tumkur Road)",13.0285,77.538]],"bk":[],"fuel":["Fill up at Haveri or Sirsi before the ghats."],"photo":[["Om Beach","Om-shaped cove, sunset from the cliff"],["Devimane Ghat","Forest bends down to the coast"]],"warn":["450 to 500 km: a full day; don't ride the ghat after dark."],"src":[["Ridivo: Bangalore to Gokarna","https://www.ridivo.com/discover/bike/coastal-rides/bangalore-to-gokarna-bike-ride"],["MileMarked: Bangalore to Gokarna","https://milemarked.com/trips/bangalore-to-gokarna-bike-trip"],["Team-BHP: Bangalore to Kumta and back","https://www.team-bhp.com/news/bangalore-kumta-and-back-places-interesr-road-conditions"]]},"kodaikanal":{"start":"4:00 AM; about 460 km","season":"September to May","routes":[{"label":"Krishnagiri, Salem, Karur, Dindigul","kind":"better_roads","via":[["Krishnagiri",12.5266,78.215],["Dharmapuri",12.1277,78.158],["Salem",11.6643,78.146],["Karur",10.9601,78.0766],["Dindigul",10.3624,77.9695],["Batlagundu",10.164,77.759]],"note":"National highways down to Dindigul and Batlagundu, then the gradual pine-forest climb up the Palani Hills."}],"meet":[["Electronic City (Hosur Road)",12.8452,77.6602]],"bk":[],"fuel":["Fill up at Batlagundu before the ghat."],"photo":[["Coaker's Walk","Valley views over the plains"],["Pine forest","Misty pines on the way in"]],"warn":["Long day; plan the ghat climb for daylight.","Enters Tamil Nadu; carry documents."],"src":[["Team-BHP: roller coaster ride to Kodaikanal and Munnar","https://www.team-bhp.com/forum/travelogues/210789-roller-coaster-motorcycle-ride-kodaikanal-munnar.html"],["Team-BHP: Bangalore to Kerala via Kodaikanal","https://www.team-bhp.com/news/6-friends-quick-bike-trip-bangalore-kerala-kodaikanal"]]},"valparai":{"start":"4:00 AM; about 460 km","season":"September to May","routes":[{"label":"Salem, Erode, Pollachi, Aliyar","kind":"better_roads","via":[["Krishnagiri",12.5266,78.215],["Salem",11.6643,78.146],["Erode",11.341,77.7172],["Pollachi",10.6589,77.0089]],"note":"Highways to Pollachi, then Aliyar dam and 40 hairpins up into the tea estates."}],"meet":[["Electronic City (Hosur Road)",12.8452,77.6602]],"bk":[],"fuel":["Fill up at Pollachi; very few pumps on the hill."],"photo":[["Loam's viewpoint","On the 40-hairpin ghat"],["Sholayar dam and Malakkapara","Forest road beyond Valparai"],["Monkey Falls","At the foot of the ghat"]],"warn":["Anamalai Tiger Reserve: wildlife on the road, avoid riding at night."],"src":[["Indigo Diaries: Bangalore to Valparai by bike","https://medium.com/@abframezz/two-wheeled-odyssey-riding-from-bangalore-to-kerala-via-tamil-nadu-4a1cbff11f36"],["Ridivo: best weekend bike trips in Tamil Nadu","https://www.ridivo.com/blogs/best-weekend-bike-trips-in-tamil-nadu"]]},"munnar":{"start":"4:00 AM, or split with a night at Kodaikanal or Udumalpet","season":"September to May","routes":[{"label":"Via Udumalpet and Chinnar","kind":"scenic","via":[["Salem",11.6643,78.146],["Erode",11.341,77.7172],["Udumalpet",10.588,77.248],["Marayoor",10.277,77.162]],"note":"Through the Chinnar wildlife sanctuary and Marayoor's sandalwood forests into the tea hills."},{"label":"Via Theni and the Bodi ghat","kind":"alternate","via":[["Salem",11.6643,78.146],["Karur",10.9601,78.0766],["Dindigul",10.3624,77.9695],["Theni",10.0104,77.4768],["Bodinayakanur",10.011,77.35]],"note":"The return route riders use, climbing the Bodi Mettu ghat."}],"meet":[["Electronic City (Hosur Road)",12.8452,77.6602]],"bk":[],"fuel":["Fill up at Udumalpet or Theni before the ghats."],"photo":[["Tea estates around Munnar","Rolling tea carpets"],["Chinnar and Marayoor","Forest and sandalwood stretch"]],"warn":["About 500 km; most groups split this over two days.","Forest checkposts at Chinnar have time limits."],"src":[["Team-BHP: roller coaster ride to Kodaikanal and Munnar","https://www.team-bhp.com/forum/travelogues/210789-roller-coaster-motorcycle-ride-kodaikanal-munnar.html"],["Tripoto: Bangalore to Munnar bike ride","https://www.tripoto.com/munnar/trips/bangalore-munnar-bike-ride"]]}};
+/* Rider-recommended breakfast stops by highway corridor: [name, where, lat, lon, known for, source]; coordinates approximate */
+const STOPS=[["Indian Paratha Company","NH44 near the airport turn",13.165,77.623,"Long paratha menu with chai and lassi, big parking; the go-to before a Nandi run","https://www.ridivo.com/blogs/best-breakfast-stops-for-riders-near-bangalore-june-2026"],["Nandi Upachar","NH44 near Nandi Cross",13.33,77.693,"Highway breakfast stop on the Nandi and Lepakshi side","https://gowheelo.com/blogs/bike-trips-from-bangalore"],["Rasta Cafe","Mysore Road near Bidadi",12.81,77.4,"The original biker hangout on Mysore Road: open-air, continental and coffee, big parking","https://www.ridivo.com/blogs/best-breakfast-stops-for-riders-near-bangalore-june-2026"],["Renukamba Tiffanys (thatte idli)","Bidadi",12.7975,77.3855,"Plate-sized thatte idli","http://traveltwosome.com/ramadevara-betta-kanva-reservoir-one-day-trip-guide"],["Kamat Lokaruchi","Mysore Road near Ramanagara",12.733,77.317,"South Indian and Mangalorean breakfast, spacious and rider-friendly","https://www.ridivo.com/blogs/best-breakfast-stops-for-riders-near-bangalore-june-2026"],["Hotel Vaishali","Channapatna",12.6518,77.2089,"Kerala-style breakfast, kheema dosa","https://www.ridivo.com/blogs/best-breakfast-stops-for-riders-near-bangalore-june-2026"],["Maddur Tiffanys","Maddur",12.5843,77.0447,"The Maddur vade itself, ghee-roast dosa","https://www.ridivo.com/blogs/best-breakfast-stops-for-riders-near-bangalore-june-2026"],["Shark Dhaba","NH75 between Solur and Kunigal",13.005,77.12,"Thatte idli and masala dosa, big parking","https://www.ridivo.com/blogs/best-breakfast-stops-for-riders-near-bangalore-june-2026"],["Kunigal Thatte Idli","Kunigal",13.023,77.0284,"Thatte idli with chutney","https://www.ridivo.com/blogs/best-breakfast-stops-for-riders-near-bangalore-june-2026"],["Hotel Yoga Prasanna","Kaggalipura, Kanakapura Road",12.794,77.512,"Excellent thatte idli with saagu; small lot","http://traveltwosome.com/weekend-getaways-br-hills-national-park"],["Vasu Hotel","Kanakapura",12.5463,77.4199,"Masala dosa and filter coffee, since 1969","https://www.theloapers.com/2026/02/hosadurga-betta-trek-lost-priest-chap.html"],["A2B and CCD, Shoolagiri","Hosur Road, Shoolagiri",12.668,78.013,"24/7 meetup stop on the Krishnagiri highway","https://www.ridivo.com/blogs/best-breakfast-stops-for-riders-near-bangalore-june-2026"],["Vasudev Adigas, Kolar Road","NH75 towards Kolar",13.129,77.965,"Biker favourite highway joint with huge parking, CCD and Polar Bear","https://www.tripoto.com/kolar/trips/day-ride-to-antargange-904127"],["Sri Shanthi Sagar, Kondaranahalli","Kolar",13.124,78.09,"Classic South Indian tiffin","https://www.team-bhp.com/forum/travelogues/162883-bike-ride-adima-folk-village-near-kolar-karnataka.html"]];
+// Suggested meetup points at city exits (approximate, curated)
+const MEET=[
+{name:'Hebbal flyover (Bellary Road, north)',lat:13.0358,lon:77.5970},
+{name:'Goraguntepalya (Tumkur Road)',lat:13.0285,lon:77.5380},
+{name:'Nelamangala (NH48 / Tumkur Road)',lat:13.0970,lon:77.3930},
+{name:'Kengeri (Mysore Road)',lat:12.9085,lon:77.4840},
+{name:'Thalaghattapura (Kanakapura Road)',lat:12.8590,lon:77.5440},
+{name:'Electronic City (Hosur Road)',lat:12.8452,lon:77.6602},
+{name:'Hoskote (Old Madras Road)',lat:13.0700,lon:77.7980},
+{name:'Magadi Road (Sunkadakatte)',lat:12.9870,lon:77.4900}
+];
+const CENTRE={label:'MG Road (city centre)',lat:12.9756,lon:77.6067};
+
+const BUDGETS=[
+{id:'q',big:'3-4',unit:'hours',label:'Quick spin',min:0,max:75},
+{id:'k1',big:'100',unit:'km',label:'Breakfast run',min:0,max:110},
+{id:'k2',big:'200',unit:'km',label:'Long morning',min:0,max:210},
+{id:'d1',big:'1',unit:'day',label:'Day out',min:60,max:200},
+{id:'d2',big:'2',unit:'days',label:'Weekend',min:180,max:360},
+{id:'d3',big:'3',unit:'days',label:'Long weekend',min:280,max:540}
+];
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rad=x=>x*Math.PI/180;
+function hav(a,b){const dLa=rad(b.lat-a.lat),dLo=rad(b.lon-a.lon);const h=Math.sin(dLa/2)**2+Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(dLo/2)**2;return 12742*Math.asin(Math.sqrt(h));}
+const store={get(k,d){try{const v=localStorage.getItem('co_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('co_'+k,JSON.stringify(v))}catch(e){}}};
+function dayDate(off){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+off);return d;}
+const atMin=(off,min)=>new Date(dayDate(off).getTime()+Math.round(min)*60000);
+const fmt=d=>d.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit',hour12:true}).replace(' am',' AM').replace(' pm',' PM');
+const hm=s=>{const t=String(s).split('T')[1].split(':');return Number(t[0])*60+Number(t[1]);};
+const dur=m=>{m=Math.round(m);const h=Math.floor(m/60),r=m%60;return h?(h+'h'+(r?' '+r+'m':'')):r+'m';};
+const gq=q=>`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+const gm=(lat,lon)=>`https://www.google.com/maps/search/?api=1&query=${lat.toFixed(5)},${lon.toFixed(5)}`;
+async function fetchJ(url,ms,opt){const ac=new AbortController();const t=setTimeout(()=>ac.abort(),ms||15000);try{const r=await fetch(url,{...(opt||{}),signal:ac.signal});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json();}finally{clearTimeout(t);}}
+function toast(msg,yellow,ms){const b=$('#banner');b.textContent=msg;b.className='banner'+(yellow?' y':'');clearTimeout(toast.t);toast.t=setTimeout(()=>b.className='banner hide',ms||5000);}
+
+/* ---------- state ---------- */
+const S={mode:'list',items:[],start:store.get('start',CENTRE),budget:store.get('budget','d1'),day:0,range:store.get('range',250),dest:null,rt:null,wx:null,pois:null,plan:null};
+
+/* ---------- start point ---------- */
+function fillStart(){
+  const sel=$('#startSel');
+  const opts=[['gps','My location (GPS)'],['centre',CENTRE.label],...MEET.map((m,i)=>['m'+i,m.name])];
+  sel.innerHTML=opts.map(o=>`<option value="${o[0]}">${esc(o[1])}</option>`).join('');
+  const cur=S.start.key||'centre';
+  sel.value=opts.some(o=>o[0]===cur)?cur:'centre';
+  if(cur==='gps'){sel.options[0].textContent='My location ('+S.start.label+')';}
+}
+$('#startSel').addEventListener('change',e=>{
+  const v=e.target.value;
+  if(v==='gps'){
+    if(!navigator.geolocation){toast('Location is not available in this browser.');return;}
+    toast('Finding your location…',true,3000);
+    navigator.geolocation.getCurrentPosition(p=>{
+      S.start={key:'gps',label:'GPS fix',lat:p.coords.latitude,lon:p.coords.longitude};store.set('start',S.start);fillStart();renderList();if(S.dest)openPlan(S.dest.id);
+    },()=>{toast('Could not get your location. Allow location access, or pick a start point.');fillStart();},{enableHighAccuracy:true,timeout:15000});
+    return;
+  }
+  if(v==='centre')S.start={key:'centre',...CENTRE};
+  else{const m=MEET[+v.slice(1)];S.start={key:v,label:m.name,lat:m.lat,lon:m.lon};}
+  store.set('start',S.start);renderList();if(S.dest)openPlan(S.dest.id);
+});
+
+/* ---------- discover ---------- */
+function worth(d,b){
+  let s=d.sc*1.1+d.rd*0.9;
+  if(d.km>b.max*0.85)s-=0.6;
+  if(d.km<b.max*0.5)s+=0.3;
+  return Math.max(1,Math.min(10,s));
+}
+function renderBudgets(){
+  $('#budgets').innerHTML=BUDGETS.map(b=>`<button class="tile" data-b="${b.id}" aria-pressed="${b.id===S.budget}"><b>${esc(b.big)}</b><span>${esc(b.unit)}</span><small>${esc(b.label)}</small></button>`).join('');
+  const days=[];for(let i=0;i<7;i++){const d=dayDate(i);days.push(i===0?'Today':i===1?'Tomorrow':d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric'}));}
+  $('#days').innerHTML=days.map((t,i)=>`<button class="chip" data-d="${i}" aria-pressed="${i===S.day}">${esc(t)}</button>`).join('');
+}
+$('#budgets').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;S.budget=b.dataset.b;store.set('budget',S.budget);renderBudgets();renderList();});
+$('#days').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;S.day=+b.dataset.d;renderBudgets();if(S.dest&&S.rt)buildAndRender();});
+function renderList(){
+  const b=BUDGETS.find(x=>x.id===S.budget)||BUDGETS[3];
+  const items=DEST.map(d=>{const km=Math.round(hav(S.start,d)*1.3);return {...d,km,hrs:km/45};})
+    .filter(d=>d.km>=b.min&&d.km<=b.max)
+    .map(d=>({...d,score:worth(d,b)}))
+    .sort((x,y)=>y.score-x.score||x.km-y.km);
+  S.items=items;
+  $('#count').textContent=items.length?`${items.length} ride${items.length===1?'':'s'} fit`:'No rides fit';
+  if(S.mode==='map')renderDmap();
+  if(!items.length){$('#list').innerHTML='<div class="empty">Nothing on the shortlist fits this budget from your start point yet. Try a bigger budget.</div>';return;}
+  $('#list').innerHTML=items.map(d=>`
+    <button class="card" data-id="${d.id}">
+      <div class="dist"><b>${d.km}</b><span>km</span></div>
+      <div class="cbody">
+        <div class="ctop"><h3>${esc(d.name)}</h3><span class="when">${d.arrive==='sunrise'?'Sunrise':d.stay>=8?'Stay over':'Morning'}</span></div>
+        <p>${esc(d.blurb)}</p>
+        <div class="worth"><div class="meter"><i style="width:${(d.score*10).toFixed(0)}%"></i></div><span><b>${d.score.toFixed(1)}</b> worth it</span></div>
+        <div class="meta"><span>~${dur(d.hrs*60)} each way</span>${d.tags.split(' · ').map(t=>`<span>${esc(t)}</span>`).join('')}</div>
+      </div>
+    </button>`).join('');
+}
+/* discover map */
+let dmap=null,dLayer=null;
+function renderDmap(){
+  if(!dmap){dmap=L.map('dmap',{zoomControl:false});L.tileLayer(TILE,{attribution:ATTR,subdomains:'abcd',maxZoom:19}).addTo(dmap);dLayer=L.layerGroup().addTo(dmap);}
+  dLayer.clearLayers();
+  const pts=[[S.start.lat,S.start.lon]];
+  L.marker([S.start.lat,S.start.lon],{icon:pin('start',26)}).bindTooltip('You start here',{className:'rl'}).addTo(dLayer);
+  (S.items||[]).forEach((d,k)=>{
+    const icon=k<4?L.divIcon({className:'',iconSize:null,iconAnchor:[0,0],html:`<div class="mpin"><b>${esc(d.name)}</b><span>${d.km} km · ${d.score.toFixed(1)}</span></div>`})
+      :L.divIcon({className:'',iconSize:[18,18],iconAnchor:[9,9],html:'<div class="mdot"></div>'});
+    const m=L.marker([d.lat,d.lon],{icon,zIndexOffset:k<4?1000-k:0}).on('click',()=>openPlan(d.id)).addTo(dLayer);
+    if(k>=4)m.bindTooltip(`${d.name} · ${d.km} km`,{className:'rl'});
+    pts.push([d.lat,d.lon]);
+  });
+  setTimeout(()=>{dmap.invalidateSize();if(pts.length>1)dmap.fitBounds(pts,{padding:[50,50]});else dmap.setView(pts[0],9);},60);
+}
+$('#mode').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;S.mode=b.dataset.m;
+  document.querySelectorAll('#mode button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  $('#dmapWrap').classList.toggle('hide',S.mode!=='map');$('#list').classList.toggle('hide',S.mode==='map');
+  if(S.mode==='map'){renderDmap();setTimeout(()=>$('#dmapWrap').scrollIntoView({behavior:'smooth',block:'start'}),120);}});
+$('#list').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)openPlan(c.dataset.id);});
+
+/* ---------- maps ---------- */
+const TILE='https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png';
+const ATTR='&copy; OpenStreetMap contributors &copy; CARTO';
+let pmap=null,pLayer=null,rmap=null,rLayer=null,rRoute=null;
+function ensurePmap(){if(pmap)return;pmap=L.map('pmap',{zoomControl:false}).setView([S.start.lat,S.start.lon],9);pmap.attributionControl.setPosition('topright');L.tileLayer(TILE,{attribution:ATTR,subdomains:'abcd',maxZoom:19}).addTo(pmap);pLayer=L.layerGroup().addTo(pmap);}
+const COLORS={start:'#ffffff',meet:'#31c3fa',fuel:'#75ad3d',food:'#ffc233',break:'#f1d49a',photo:'#c58af9',dest:'#ff2a0e'};
+const LETTER={start:'S',meet:'M',fuel:'F',food:'B',break:'R',photo:'P',dest:'D'};
+function pin(type,size){const s=size||22;return L.divIcon({className:'',iconSize:[s,s],iconAnchor:[s/2,s/2],html:`<div class="pin" style="width:${s}px;height:${s}px;background:${COLORS[type]}">${LETTER[type]}</div>`});}
+
+/* ---------- routing, weather, POIs ---------- */
+async function getRoute(a,b,via){
+  const pts=[a,...(via||[]),b].map(p=>`${p.lon.toFixed(5)},${p.lat.toFixed(5)}`).join(';');
+  const u=`https://router.project-osrm.org/route/v1/driving/${pts}?overview=full&geometries=geojson`;
+  const r=await fetchJ(u,20000);
+  if(r.code!=='Ok'||!r.routes||!r.routes.length)throw new Error('No route');
+  const coords=r.routes[0].geometry.coordinates.map(c=>[c[1],c[0]]);
+  const cum=[0];for(let i=1;i<coords.length;i++)cum.push(cum[i-1]+hav({lat:coords[i-1][0],lon:coords[i-1][1]},{lat:coords[i][0],lon:coords[i][1]}));
+  return {coords,cum,km:r.routes[0].distance/1000,min:r.routes[0].duration/60};
+}
+function sampleLine(rt,n){const out=[],D=rt.cum[rt.cum.length-1];let j=0;for(let k=0;k<n;k++){const t=D*k/(n-1);while(j<rt.cum.length-1&&rt.cum[j]<t)j++;out.push(rt.coords[j]);}return out;}
+function nearIdx(rt,p){let best=1e12,bi=0;const kx=Math.cos(rad(p.lat))*111.32,ky=110.57;for(let i=0;i<rt.coords.length;i++){const c=rt.coords[i];const dx=(c[1]-p.lon)*kx,dy=(c[0]-p.lat)*ky;const d=dx*dx+dy*dy;if(d<best){best=d;bi=i;}}return {off:Math.sqrt(best),along:rt.cum[bi],i:bi};}
+async function getWeather(d){
+  const u=`https://api.open-meteo.com/v1/forecast?latitude=${d.lat}&longitude=${d.lon}&hourly=precipitation_probability,temperature_2m&daily=sunrise,sunset,precipitation_probability_max,temperature_2m_min,temperature_2m_max&timezone=Asia%2FKolkata&forecast_days=7`;
+  return fetchJ(u,12000);
+}
+const OVERPASS=['https://overpass-api.de/api/interpreter','https://maps.mail.ru/osm/tools/overpass/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
+async function getPois(rt,d,multi){
+  const pts=sampleLine(rt,Math.min(120,Math.max(25,Math.round(rt.km/4)))).map(p=>p[0].toFixed(4)+','+p[1].toFixed(4)).join(',');
+  const dl=d.lat+','+d.lon;
+  const q=`[out:json][timeout:50];(
+nwr(around:400,${pts})[amenity=fuel];
+nwr(around:350,${pts})[amenity~"^(restaurant|cafe|fast_food)$"][name];
+nwr(around:1500,${pts})[tourism=viewpoint];
+nwr(around:1500,${pts})[waterway=waterfall];
+nwr(around:500,${pts})[shop=motorcycle];
+nwr(around:6000,${dl})[tourism=viewpoint];
+nwr(around:6000,${dl})[waterway=waterfall];
+nwr(around:3000,${dl})[amenity~"^(restaurant|cafe)$"][name];
+nwr(around:3000,${dl})[amenity=fuel];
+${multi?`nwr(around:8000,${dl})[tourism~"^(hotel|guest_house|hostel|motel|chalet)$"][name];`:''}
+);out center tags 900;`;
+  let lastErr;
+  for(const ep of OVERPASS){
+    try{
+      const j=await fetchJ(ep,60000,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'data='+encodeURIComponent(q)});
+      return parsePois(j.elements||[],rt,d);
+    }catch(e){lastErr=e;}
+  }
+  throw lastErr||new Error('POI lookup failed');
+}
+function parsePois(els,rt,d){
+  const seen=new Set(),out=[];
+  for(const e of els){
+    const t=e.tags||{};const lat=e.lat??(e.center&&e.center.lat),lon=e.lon??(e.center&&e.center.lon);if(lat==null)continue;
+    let c=null;
+    if(t.amenity==='fuel')c='fuel';else if(/^(restaurant|cafe|fast_food)$/.test(t.amenity||''))c='food';
+    else if(t.tourism==='viewpoint'||t.waterway==='waterfall')c='view';else if(t.shop==='motorcycle')c='moto';else if(t.tourism)c='stay';
+    if(!c)continue;
+    const name=t.name||t.brand||'';
+    const key=c+name+lat.toFixed(3)+lon.toFixed(3);if(seen.has(key))continue;seen.add(key);
+    const p={c,lat,lon,name,brand:t.brand||'',cuisine:t.cuisine||'',hours:t.opening_hours||'',kind:t.waterway==='waterfall'?'Waterfall':t.tourism==='viewpoint'?'Viewpoint':(t.tourism||'').replace('_',' '),named:t.name?1:0};
+    const n=nearIdx(rt,p);p.off=n.off;p.along=n.along;p.dDest=hav(p,d);
+    out.push(p);
+  }
+  return out;
+}
+
+/* ---------- plan builder (researched routes + live map data) ---------- */
+const BK=/tiffin|darshini|bhavan|upahar|udupi|kamat|adyar|a2b|vada|dosa|idli|thindi|mess|dhaba|hotel|cafe|coffee|kitchen/i;
+const KIND={shortest:'Shortest',better_roads:'Better roads',scenic:'Scenic',alternate:'Alternate'};
+// Bangalore areas for "Who's riding?" (approximate centres)
+const AREAS=[['Koramangala',12.9352,77.6245],['Indiranagar',12.9784,77.6408],['HSR Layout',12.9121,77.6446],['BTM Layout',12.9166,77.6101],['Jayanagar',12.9250,77.5938],['JP Nagar',12.9063,77.5857],['Banashankari',12.9255,77.5468],['Bannerghatta Road',12.8900,77.5970],['Electronic City',12.8452,77.6602],['Sarjapur Road',12.9010,77.6860],['Bellandur',12.9260,77.6762],['Marathahalli',12.9569,77.7011],['Whitefield',12.9698,77.7500],['KR Puram',13.0080,77.6900],['Banaswadi',13.0141,77.6518],['Hennur',13.0358,77.6400],['Hebbal',13.0358,77.5970],['Sahakar Nagar',13.0620,77.5850],['Yelahanka',13.1007,77.5963],['Malleshwaram',13.0035,77.5709],['Rajajinagar',12.9910,77.5520],['Yeshwanthpur',13.0285,77.5409],['Vijayanagar',12.9719,77.5350],['RR Nagar',12.9274,77.5155],['Kengeri',12.9085,77.4840],['MG Road',12.9756,77.6067]];
+S.riders=store.get('riders',[]);S.ri=0;S.routes=[];
+
+function curatedStops(rt,d){
+  const R0=RES[d.id]||{},seen=new Set(),out=[];
+  const add=(b,src,own)=>{if(seen.has(b[0]))return;seen.add(b[0]);const p={name:b[0],town:b[1],lat:b[2],lon:b[3],note:b[4],src,own};const n=nearIdx(rt,p);p.off=n.off;p.along=n.along;p.dDest=hav(p,d);out.push(p);};
+  (R0.bk||[]).forEach(b=>add(b,null,1));STOPS.forEach(b=>add(b,b[5],0));
+  return out;
+}
+function meetCands(rt){
+  const R0=(S.dest&&RES[S.dest.id])||{},seen=new Set(),out=[];
+  for(const m of [...(R0.meet||[]).map(x=>({name:x[0],lat:x[1],lon:x[2],rec:1})),...MEET]){
+    if(seen.has(m.name))continue;seen.add(m.name);const n=nearIdx(rt,m);
+    if(n.off<3&&n.along<Math.min(50,rt.km*0.6))out.push({...m,off:n.off,along:n.along});
+  }
+  if(!out.length){const k=Math.min(15,rt.km*0.2),j=sampleAt(rt,k);out.push({name:`On the route, ${Math.round(k)} km out`,lat:j[0],lon:j[1],along:k,off:0});}
+  return out;
+}
+// fairest meetup: the one where the rider with the longest ride to it rides the least
+function bestMeet(rt,people){
+  let best=null;
+  for(const m of meetCands(rt)){
+    const ds=people.map(p=>hav(p,m)*1.3),mx=Math.max(...ds),tot=ds.reduce((a,b)=>a+b,0);
+    const sc=mx+tot*0.05-(m.rec?1:0);
+    if(!best||sc<best.sc)best={...m,sc,mx,ds};
+  }
+  return best;
+}
+const tAt=(dep,kmh,km,extra)=>dep+km/kmh*60+(extra||0);
+
+function buildStops(rt,pois,d,kmh,early,dep){
+  const D=rt.km,out=[],group=S.riders.length>0;
+  out.push({t:'start',km:0,name:S.start.label,lat:S.start.lat,lon:S.start.lon,dur:0});
+  let meet=null;
+  if(group){meet=bestMeet(rt,[S.start,...S.riders]);
+    if(meet)out.push({t:'meet',km:meet.along,name:meet.name,lat:meet.lat,lon:meet.lon,dur:15,meet,note:'Regroup, brief the route, assign a lead and a sweep rider.'});}
+  const base=meet?meet.along:0,mDur=meet?15:0;
+  const cs=curatedStops(rt,d);S.cur=cs;
+  let bk=null;
+  if(!early&&D>=35){
+    // rider-recommended stop on this route, timed for when kitchens are open (most open 6:30 to 7:00 AM)
+    const cand=cs.filter(p=>p.off<3&&p.along>8&&p.along<D-3).map(p=>{const t=tAt(dep,kmh,p.along,p.along>base?mDur:0);return {p,t,sc:Math.abs(t-435)/12+p.off*2-(p.own?3:0)+(t<385?20:0)+(t>600?10:0)};}).sort((a,b)=>a.sc-b.sc);
+    if(cand.length){bk=cand[0].p;out.push({t:'food',km:bk.along,cur:bk,dur:35,name:bk.name,alts:cand.slice(1,3).map(c=>c.p),note:bk.note,rec:true});}
+  }
+  if(pois){
+    const fuel=pois.filter(p=>p.c==='fuel'&&p.off<0.6&&p.along<D-2);
+    const food=pois.filter(p=>p.c==='food'&&p.off<0.6&&p.along<D-3);
+    const fu=fuel.filter(p=>p.along>=base-1&&p.along<=base+30).sort((a,b)=>a.along-b.along)[0];
+    if(fu)out.push({t:'fuel',km:fu.along,poi:fu,dur:10,name:fu.name||fu.brand||'Fuel station',refuel:true,note:'Fill up together before the open road.'});
+    if(!bk&&D>=35&&!early){
+      const tgt=Math.min(Math.max(D*0.4,30),90,D-5);
+      const sc=p=>Math.abs(p.along-tgt)+p.off*8-(BK.test(p.name)?6:0)-(/indian|regional|vegetarian/.test(p.cuisine)?2:0);
+      const c=food.filter(p=>p.along>10).sort((a,b)=>sc(a)-sc(b));
+      if(c.length){bk=c[0];out.push({t:'food',km:bk.along,poi:bk,dur:35,name:bk.name,alts:c.slice(1,4),note:'Breakfast stop from the map.'});}
+    }
+    const step=kmh*1.5;let last=base;
+    for(let guard=0;guard<30;guard++){
+      const nx=last+step;
+      if(bk&&bk.along>last+1&&bk.along<=nx+5){last=bk.along;continue;}
+      if(nx>D-15)break;
+      const w=p=>Math.abs(p.along-nx)+(p.c==='fuel'?-4:0)+p.off*3;
+      const c=[...fuel,...food].filter(p=>Math.abs(p.along-nx)<15).sort((a,b)=>w(a)-w(b))[0];
+      if(c){out.push({t:'break',km:c.along,poi:c,dur:15,name:c.name||c.brand||(c.c==='fuel'?'Fuel station':'Roadside stop'),isFuel:c.c==='fuel',note:'Stretch, hydrate, count heads.'});last=c.along;}
+      else{const j=sampleAt(rt,nx);out.push({t:'break',km:nx,lat:j[0],lon:j[1],dur:15,name:'Pull over at a safe spot',note:'No mapped fuel or food near here; find a wide shoulder.'});last=nx;}
+    }
+    const views=pois.filter(p=>p.c==='view'&&p.off<1.5&&p.along<D-4&&p.along>5).sort((a,b)=>(b.named-a.named)||(a.off-b.off)).slice(0,2);
+    for(const v of views)out.push({t:'photo',km:v.along,poi:v,dur:10,name:v.name||v.kind,note:v.kind+(v.off>0.3?`, ${v.off.toFixed(1)} km off the road`:' right by the road')});
+    out.sort((a,b)=>a.km-b.km);
+    let lastFill=fu?fu.along:0;
+    for(const s of out){if(s.t==='break'&&s.isFuel&&s.km-lastFill>S.range*0.45){s.t='fuel';s.refuel=true;s.note='Refuel here and take a break.';lastFill=s.km;}}
+    if(D-lastFill>S.range*0.7){
+      const tg=lastFill+S.range*0.5;const f=fuel.slice().sort((a,b)=>Math.abs(a.along-tg)-Math.abs(b.along-tg))[0];
+      if(f){out.push({t:'fuel',km:f.along,poi:f,dur:10,name:f.name||f.brand||'Fuel station',refuel:true,note:'Refuel: your tank range runs short before the destination.'});lastFill=f.along;}
+    }
+    S.lastFill=lastFill;
+  }
+  out.sort((a,b)=>a.km-b.km);
+  out.push({t:'dest',km:D,name:d.name,lat:d.lat,lon:d.lon,dur:0});
+  for(const s of out){const p=s.poi||s.cur;if(p){s.lat=p.lat;s.lon=p.lon;}}
+  return out;
+}
+function sampleAt(rt,km){let j=0;while(j<rt.cum.length-1&&rt.cum[j]<km)j++;return rt.coords[j];}
+const rideMinOf=r=>Math.max(r.min*1.15,r.km/50*60);
+
+function buildPlan(){
+  const d=S.dest,rt=S.rt,wx=S.wx,D=rt.km;
+  const rideMin=rideMinOf(rt),kmh=D/(rideMin/60);
+  const multi=['d2','d3'].includes(S.budget)||d.stay>=8;
+  const early=d.arrive==='sunrise';
+  const i=S.day;
+  let sr=390,ss=1095,rain=null,tmin=null,tmax=null;
+  if(wx&&wx.daily&&wx.daily.sunrise[i]){sr=hm(wx.daily.sunrise[i]);ss=hm(wx.daily.sunset[i]);rain=wx.daily.precipitation_probability_max[i];tmin=wx.daily.temperature_2m_min[i];tmax=wx.daily.temperature_2m_max[i];}
+  const depFor=toDest=>{let dep;if(early)dep=sr-20-toDest;else if(toDest<=240)dep=Math.max(330,540-toDest);else dep=330;return Math.max(dep,240);};
+  // two passes: rough departure, pick stops for that clock, then the real departure
+  let stops=buildStops(rt,S.pois,d,kmh,early,depFor(rideMin+45));
+  let dep=depFor(rideMin+stops.reduce((a,s)=>a+s.dur,0));
+  stops=buildStops(rt,S.pois,d,kmh,early,dep);
+  const stopMin=stops.reduce((a,s)=>a+s.dur,0),toDest=rideMin+stopMin;
+  dep=depFor(toDest);
+  let acc=0;
+  for(const s of stops){s.time=dep+s.km/kmh*60+acc;acc+=s.dur;}
+  const arrive=dep+toDest;
+  let retBk=null;
+  if(early){
+    const cs=S.cur||[];
+    const top=cs.filter(p=>p.dDest<4).sort((a,b)=>(b.own-a.own)||(a.dDest-b.dDest))[0];
+    const way=cs.filter(p=>p.off<3&&p.along<D-3&&p.along>D-50).sort((a,b)=>b.along-a.along)[0];
+    if(top)retBk={p:top,txt:'right at the top, after the sunrise',rec:true};
+    else if(way)retBk={p:way,txt:`about ${Math.round(D-way.along)} km into the ride back`,rec:true};
+    else if(S.pois){
+      const tgt=Math.max(5,D-30);
+      const onWay=S.pois.filter(p=>p.c==='food'&&p.off<0.6&&p.along<D-5).sort((a,b)=>(Math.abs(a.along-tgt)-(BK.test(a.name)?6:0))-(Math.abs(b.along-tgt)-(BK.test(b.name)?6:0)))[0];
+      if(onWay)retBk={p:onWay,txt:`about ${Math.round(D-onWay.along)} km into the ride back`};
+    }
+  }
+  const notes=[];
+  let back=null;
+  if(!multi){
+    const ret=rideMin+15*Math.floor(rideMin/90)+(early?40:0);
+    back=arrive+d.stay*60+ret;
+    if(back>ss+20){const leaveBy=ss-ret;notes.push(leaveBy>arrive+30?`You would ride back after dark (sunset ${fmt(atMin(i,ss))}). To be home by sunset, leave ${d.name} by ${fmt(atMin(i,leaveBy))}.`:`The return lands after dark. This one works better as an overnight trip.`);}
+  }
+  if(S.lastFill!=null&&(D-S.lastFill)+D>S.range*0.75)notes.push('Refuel near the destination before heading back.');
+  let arrRain=null;
+  if(wx&&wx.hourly){const h=Math.min(23,Math.floor(arrive/60));arrRain=wx.hourly.precipitation_probability[i*24+h];}
+  if(arrRain!=null&&arrRain>=50)notes.push(`Rain likely around arrival (${arrRain}% chance). Pack rain gear and plan for slower ghats.`);
+  // group: when each rider should leave home to make the meetup
+  const ms=stops.find(s=>s.t==='meet');let crew=null;
+  if(ms){const people=[{n:'You',...S.start},...S.riders];crew=people.map((p,k)=>{const km=ms.meet.ds[k];return {n:p.n,km,leave:ms.time-km/28*60-5};});}
+  S.plan={stops,dep,arrive,back,rideMin,kmh,multi,sr,ss,rain,tmin,tmax,arrRain,notes,retBk,early,crew,meet:ms};
+}
+
+/* ---------- plan view ---------- */
+async function openPlan(id){
+  const d=DEST.find(x=>x.id===id);if(!d)return;
+  S.dest=d;S.rt=null;S.wx=null;S.pois=null;S.plan=null;S.lastFill=null;S.routes=[];S.ri=0;
+  go('plan');ensurePmap();pLayer.clearLayers();
+  $('#planBody').innerHTML=`<div class="ticket"><div class="ptitle"><h2>${esc(d.name)}</h2></div><div class="status" id="pstat">Working out the route options riders use…</div></div>`;
+  const R0=RES[d.id];
+  const opts=R0&&R0.routes.length?R0.routes:[{label:'Fastest by map',kind:'shortest',via:[],note:''}];
+  try{
+    const [res,wx]=await Promise.all([Promise.allSettled(opts.map(o=>getRoute(S.start,d,o.via.map(v=>({lat:v[1],lon:v[2]}))))),getWeather(d).catch(()=>null)]);
+    if(S.dest!==d)return;
+    S.routes=opts.map((o,k)=>res[k].status==='fulfilled'?{...o,...res[k].value}:null).filter(Boolean);
+    if(!S.routes.length)throw new Error('no routes');
+    S.wx=wx;await selectRoute(0);
+  }catch(e){
+    if(S.dest!==d)return;
+    $('#planBody').innerHTML=`<div class="ticket"><div class="ptitle"><h2>${esc(d.name)}</h2></div></div><div class="warn">Could not get a route right now. Check your connection and try again.</div><div class="actions"><button class="btn pri" id="retryRoute">Retry</button></div>`;
+    $('#retryRoute').onclick=()=>openPlan(d.id);
+  }
+}
+async function selectRoute(k){
+  const d=S.dest;S.ri=k;S.rt=S.routes[k];S.pois=S.rt.pois||null;
+  const multi=['d2','d3'].includes(S.budget)||d.stay>=8;
+  if(S.pois){buildAndRender('');return;}
+  buildAndRender('Finding fuel, food and photo stops along this route…');
+  try{const p=await getPois(S.rt,d,multi);S.rt.pois=p;if(S.dest!==d||S.rt!==S.routes[k])return;S.pois=p;buildAndRender('');}
+  catch(e){if(S.dest===d&&S.ri===k)buildAndRender('Could not load live fuel and food stops right now (map data server busy). Rider-recommended stops are shown.',true);}
+}
+function buildAndRender(status,retry){
+  buildPlan();const d=S.dest,P=S.plan,i=S.day,R0=RES[d.id]||{};
+  pLayer.clearLayers();
+  S.routes.forEach((r,k)=>{if(k!==S.ri)L.polyline(r.coords,{color:'#0d0d12',weight:4,opacity:.55,dashArray:'6 8'}).on('click',()=>selectRoute(k)).addTo(pLayer);});
+  L.polyline(S.rt.coords,{color:'#0d0d12',weight:9,opacity:.9}).addTo(pLayer);const line=L.polyline(S.rt.coords,{color:'#00e4e6',weight:5,opacity:1}).addTo(pLayer);
+  for(const s of P.stops)L.marker([s.lat,s.lon],{icon:pin(s.t,s.t==='dest'||s.t==='start'?26:22)}).bindTooltip(s.name||'',{className:'rl'}).addTo(pLayer);
+  if(P.crew)S.riders.forEach(r=>L.marker([r.lat,r.lon],{icon:pin('start',18)}).bindTooltip(r.n,{className:'rl'}).addTo(pLayer));
+  pmap.fitBounds(line.getBounds(),{padding:[24,24]});setTimeout(()=>pmap.invalidateSize(),60);
+  const dayLbl=i===0?'today':i===1?'tomorrow':dayDate(i).toLocaleDateString('en-IN',{weekday:'long'});
+  const label={start:'Start',meet:'Meet up',fuel:'Fuel',food:'Breakfast',break:'Break',photo:'Photo stop',dest:'Arrive'};
+  const mlink=s=>s.cur?gq(s.cur.name+' '+s.cur.town):gm(s.lat,s.lon);
+  const tl=P.stops.filter(s=>!(P.crew&&s.t==='start')).map(s=>{
+    const t=s.t==='fuel'?(s.refuel?'Refuel':'Fuel'):label[s.t];
+    const meta=[s.km>0.5?Math.round(s.km)+' km':'',s.dur?s.dur+' min stop':''].filter(Boolean).join(' · ');
+    const rec=s.rec?' <span class="rec">Riders recommend</span>':'';
+    const alts=s.alts&&s.alts.length?`<div class="alts mute">Also on this route: ${s.alts.map(a=>esc(a.name)).join(' · ')}</div>`:'';
+    const link=s.lat!=null?`<a href="${mlink(s)}" target="_blank" rel="noopener">Open in Maps</a>`:'';
+    return `<li><div class="tm">${fmt(atMin(i,s.time))}</div><div class="dot" style="background:${COLORS[s.t]}">${LETTER[s.t]}</div><div><h4>${esc(t)}: ${esc(s.name)}${rec}</h4><div class="sub">${esc(meta)}${s.note?' · '+esc(s.note):''}</div>${alts}${link}</div></li>`;
+  }).join('');
+  const destPois=S.pois?S.pois.filter(p=>p.dDest<6):[];
+  const dv=destPois.filter(p=>p.c==='view').sort((a,b)=>b.named-a.named||a.dDest-b.dDest).slice(0,5);
+  const df=destPois.filter(p=>p.c==='food'&&p.dDest<3).sort((a,b)=>a.dDest-b.dDest).slice(0,5);
+  const st=S.pois?S.pois.filter(p=>p.c==='stay').sort((a,b)=>a.dDest-b.dDest).slice(0,8):[];
+  const li=(p,extra)=>`<li><span>${esc(p.name||p.kind||'Unnamed')}<br><span class="small mute">${esc(extra)}</span></span><a href="${gm(p.lat,p.lon)}" target="_blank" rel="noopener">Maps</a></li>`;
+  const wps=P.stops.filter(s=>['meet','fuel','food','break','photo'].includes(s.t)).slice(0,8).map(s=>s.lat.toFixed(5)+','+s.lon.toFixed(5));
+  const nav=`https://www.google.com/maps/dir/?api=1&origin=${S.start.lat},${S.start.lon}&destination=${d.lat},${d.lon}${wps.length?'&waypoints='+encodeURIComponent(wps.join('|')):''}&travelmode=driving`;
+  const shortK=S.routes.reduce((b,r,k)=>r.km<S.routes[b].km?k:b,0);
+  const tag=(r,k)=>k===shortK&&S.routes.length>1?'Shortest':(r.kind==='shortest'?(S.routes.length>1?'Alternate':'Main route'):(KIND[r.kind]||'Route'));
+  const ropts=`<div class="ropts scroll" role="group" aria-label="Route options">${S.routes.map((r,k)=>`<button class="ropt" data-ri="${k}" aria-pressed="${k===S.ri}"><b>${esc(tag(r,k))}${k===0&&S.routes.length>1?' · riders’ pick':''}</b><span>${Math.round(r.km)} km · ${dur(rideMinOf(r))}</span><small>${esc(r.label)}</small></button>`).join('')}</div>${S.rt.note?`<p class="rnote">${esc(S.rt.note)}</p>`:''}`;
+  const crew=P.crew?`<div class="crew"><p><b>Meet at ${esc(P.meet.name)}</b> at ${fmt(atMin(i,P.meet.time))}. It's the fairest point on this route: nobody rides more than ${Math.round(P.meet.meet.mx)} km to get there.</p><ul>${P.crew.map(c=>`<li><span>${esc(c.n)}</span><span class="mute">${Math.round(c.km)} km · leave by <b>${fmt(atMin(i,c.leave))}</b></span></li>`).join('')}</ul></div>`:`<p class="small mute" style="margin:6px 0 0">Riding solo. Add your friends' areas and ComeOff picks the fairest meetup on the route.</p>`;
+  const riders=`<div class="riders"><h3>Who's riding?</h3><div class="rchips"><span class="rchip me">You · ${esc(S.start.label)}</span>${S.riders.map((r,k)=>`<span class="rchip">${esc(r.n)}<button data-rm="${k}" aria-label="Remove ${esc(r.n)}">×</button></span>`).join('')}</div>
+    <select id="addRider" aria-label="Add a rider's area"><option value="">+ Add a rider's area</option>${AREAS.map((a,k)=>`<option value="${k}">${esc(a[0])}</option>`).join('')}</select>${crew}</div>`;
+  const rb=P.retBk?`<div class="info">Sunrise run, so breakfast comes after the sunrise: <b>${esc(P.retBk.p.name)}</b>, ${esc(P.retBk.txt)}.${P.retBk.p.note&&P.retBk.rec?' '+esc(P.retBk.p.note)+'.':''} <a href="${P.retBk.rec?gq(P.retBk.p.name+' '+(P.retBk.p.town||'')):gm(P.retBk.p.lat,P.retBk.p.lon)}" target="_blank" rel="noopener">Open in Maps</a></div>`:(P.early?'<div class="info">Sunrise run, so breakfast comes after the sunrise. Look for a tiffin place on the way down.</div>':'');
+  const research=R0.routes?`<div class="extra research"><h3>From rider blogs and posts</h3>
+    <ul class="facts"><li><span>Riders usually leave</span><b>${esc(R0.start)}</b></li><li><span>Best season</span><b>${esc(R0.season)}</b></li></ul>
+    ${R0.fuel&&R0.fuel.length?`<h4>Fuel</h4><p>${R0.fuel.map(esc).join(' ')}</p>`:''}
+    ${R0.photo&&R0.photo.length?`<h4>Photo spots riders mention</h4><ul class="plain">${R0.photo.map(p=>`<li><b>${esc(p[0])}</b>: ${esc(p[1])} <a href="${gq(p[0]+' '+d.name)}" target="_blank" rel="noopener">Maps</a></li>`).join('')}</ul>`:''}
+    <h4>Sources</h4><ul class="plain src">${R0.src.map(s=>`<li><a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join('')}${(S.cur||[]).filter(p=>P.stops.some(s=>s.cur===p)&&p.src).map(p=>`<li><a href="${esc(p.src)}" target="_blank" rel="noopener">${esc(p.name)}: rider breakfast guide</a></li>`).join('')}</ul></div>`:'';
+  $('#planBody').innerHTML=`
+    <div class="ticket"><div class="ptitle"><div><h2>${esc(d.name)}</h2><div class="small mute">${esc(d.tags)} · ride ${esc(dayLbl)}</div></div></div>
+    ${ropts}
+    <div class="sum">
+      <div><b>${Math.round(S.rt.km)} km</b><span>one way</span></div>
+      <div><b>${dur(P.rideMin)}</b><span>riding time</span></div>
+      <div><b>${fmt(atMin(i,P.crew?P.crew[0].leave:P.dep))}</b><span>${P.crew?'you leave at':'leave at'}</span></div>
+      <div><b>${P.back!=null?fmt(atMin(i,P.back)):fmt(atMin(i,P.arrive))}</b><span>${P.back!=null?'back home':'arrive'}</span></div>
+    </div>
+    <div class="wx">${S.wx?`<span>Sunrise ${fmt(atMin(i,P.sr))}</span><span>Sunset ${fmt(atMin(i,P.ss))}</span><span>${Math.round(P.tmin)} to ${Math.round(P.tmax)}°C</span><span>Rain chance ${P.rain}%</span>`:'<span>Weather unavailable right now</span>'}</div></div>
+    ${riders}
+    ${(R0.warn||[]).concat(d.note&&!(R0.warn||[]).length?[d.note]:[]).map(n=>`<div class="info">${esc(n)}</div>`).join('')}
+    ${P.notes.map(n=>`<div class="warn">${esc(n)}</div>`).join('')}
+    ${status?`<div class="status">${esc(status)} ${retry?'<button class="btn" id="retryPois" style="min-height:36px">Retry stops</button>':''}</div>`:''}
+    <ol class="tl">${tl}</ol>
+    ${rb}
+    ${!P.multi&&P.back!=null?`<p class="small mute" style="padding:0 16px">Back-home time includes ${d.stay} h at ${esc(d.name)}${P.early?', breakfast':''} and short breaks on the way back.</p>`:''}
+    ${P.multi?`<div class="info">Overnight trip: day 1 is the ride out above, the middle day is for exploring around ${esc(d.name)}, and on the last day leave by 9:00 AM to be home around ${fmt(atMin(i,540+P.rideMin+15*Math.floor(P.rideMin/90)))}.</div>`:''}
+    <div class="set"><label for="rangeIn">Your bike's range on a full tank</label><input id="rangeIn" type="number" inputmode="numeric" min="80" max="900" step="10" value="${S.range}"> km</div>
+    ${research}
+    <div class="extra">
+      ${dv.length?`<h3>Viewpoints on the map near ${esc(d.name)}</h3><ul>${dv.map(p=>li(p,p.kind+' · '+p.dDest.toFixed(1)+' km away')).join('')}</ul>`:''}
+      ${df.length?`<h3>Food at the destination</h3><ul>${df.map(p=>li(p,(p.cuisine?p.cuisine.replace(/_/g,' ')+' · ':'')+p.dDest.toFixed(1)+' km away')).join('')}</ul>`:''}
+      ${st.length?`<h3>Places to stay</h3><ul>${st.map(p=>li(p,p.kind+' · '+p.dDest.toFixed(1)+' km away')).join('')}</ul>`:''}
+      <p class="small mute">Fuel, breaks and viewpoints come live from OpenStreetMap; breakfast picks and route advice come from the rider sources listed above. Tap Maps to check reviews and opening hours.</p>
+    </div>
+    <div class="actions"><a class="btn" href="${nav}" target="_blank" rel="noopener">Navigate</a><button class="btn pri" id="toRide">Start group ride</button></div>`;
+  document.querySelectorAll('.ropt').forEach(b=>b.onclick=()=>{const k=+b.dataset.ri;if(k!==S.ri)selectRoute(k);});
+  document.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{S.riders.splice(+b.dataset.rm,1);store.set('riders',S.riders);buildAndRender(status,retry);});
+  $('#addRider').onchange=e=>{const a=AREAS[+e.target.value];if(!a)return;S.riders.push({n:a[0],lat:a[1],lon:a[2]});store.set('riders',S.riders);buildAndRender(status,retry);};
+  const r=$('#retryPois');if(r)r.onclick=()=>{r.disabled=true;selectRoute(S.ri);};
+  $('#rangeIn').onchange=e=>{const v=Math.max(80,Math.min(900,+e.target.value||250));S.range=v;store.set('range',v);buildAndRender(status,retry);};
+  $('#toRide').onclick=()=>{go('ride');if(!R.code)$('#myName').focus();};
+}
+
+/* ---------- tabs ---------- */
+function go(v){
+  for(const s of ['discover','plan','ride'])$('#v-'+s).classList.toggle('hide',s!==v);
+  document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v?'page':'false'));
+  window.scrollTo(0,0);
+  if(v==='plan'){ensurePmap();setTimeout(()=>pmap.invalidateSize(),60);}
+  if(v==='ride'&&rmap)setTimeout(()=>rmap.invalidateSize(),60);
+}
+document.querySelector('nav.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.v);});
+
+/* ---------- group ride ---------- */
+/* native (Capacitor) adapters: used when running as the Android or iOS app */
+const CAP=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
+const plug=n=>{try{return CAP&&window.Capacitor.registerPlugin?window.Capacitor.registerPlugin(n):null;}catch(e){return null;}};
+const BG=plug('BackgroundGeolocation'),AWAKE=plug('KeepAwake'),SHARE=plug('Share');
+const BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
+const R={code:null,client:null,me:store.get('uid',null),name:store.get('name',''),bike:store.get('bike',''),riders:{},markers:{},watch:null,lastPub:0,lastPos:null,wake:null,behindWarned:{}};
+if(!R.me){R.me=Math.random().toString(36).slice(2,10);store.set('uid',R.me);}
+$('#myName').value=R.name;$('#myBike').value=R.bike;
+const T=s=>`comeoff/v1/${R.code}/${s}`;
+const hue=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%360;return h;};
+const initials=n=>(n||'?').split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
+function newCode(){const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<6;i++)s+=a[Math.floor(Math.random()*a.length)];return s;}
+function unlockAudio(){try{const p=$('#player');p.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';p.play().catch(()=>{});}catch(e){} try{if('speechSynthesis' in window)speechSynthesis.speak(new SpeechSynthesisUtterance(''));}catch(e){}}
+
+function connect(){
+  return new Promise((res,rej)=>{
+    let i=0,done=false;
+    const tryOne=()=>{
+      if(i>=BROKERS.length){rej(new Error('No relay reachable'));return;}
+      const c=mqtt.connect(BROKERS[i],{clientId:'co_'+R.me+'_'+Math.random().toString(16).slice(2,6),clean:true,connectTimeout:8000,reconnectPeriod:3000,keepalive:30});
+      const t=setTimeout(()=>{if(!done){c.end(true);i++;tryOne();}},9000);
+      c.once('connect',()=>{if(done)return;done=true;clearTimeout(t);res(c);});
+    };
+    tryOne();
+  });
+}
+async function startRide(code,leader){
+  R.name=$('#myName').value.trim()||'Rider';R.bike=$('#myBike').value.trim();store.set('name',R.name);store.set('bike',R.bike);
+  R.code=code;R.leader=leader;unlockAudio();
+  $('#rideJoin').classList.add('hide');$('#rideLive').classList.remove('hide');$('#rcode').textContent=code;
+  try{history.replaceState(null,'',location.pathname+'?ride='+code);}catch(e){}
+  if(!rmap){rmap=L.map('rmap',{zoomControl:false}).setView([S.start.lat,S.start.lon],12);L.tileLayer(TILE,{attribution:ATTR,subdomains:'abcd',maxZoom:19}).addTo(rmap);rLayer=L.layerGroup().addTo(rmap);}
+  setTimeout(()=>rmap.invalidateSize(),80);
+  setNet('Connecting to ride relay…');
+  try{R.client=await connect();}catch(e){setNet('Could not reach the relay. Check mobile data.');toast('Could not connect. Check your internet and try again.');return;}
+  setNet('Connected');
+  R.client.on('reconnect',()=>setNet('Reconnecting…'));R.client.on('connect',()=>setNet('Connected'));R.client.on('offline',()=>setNet('Offline, will retry'));
+  R.client.subscribe(T('#'));
+  R.client.on('message',onMsg);
+  if(leader&&S.dest&&S.plan){
+    R.client.publish(T('plan'),JSON.stringify({dest:S.dest.id,name:S.dest.name,ri:S.ri,meet:(S.plan.meet||S.plan.stops[0]).name,dep:fmt(atMin(S.day,(S.plan.meet||S.plan.stops[0]).time)),day:dayDate(S.day).toDateString(),by:R.name}),{retain:true});
+  }
+  drawRideRoute();
+  startGps();keepAwake();
+  renderQuick();
+}
+function setNet(t){$('#netState').textContent=t;}
+function drawRideRoute(){if(rRoute){rRoute.remove();rRoute=null;}if(S.rt&&rmap){rRoute=L.polyline(S.rt.coords,{color:'#0d0d12',weight:4,opacity:.75,dashArray:'2 9',lineCap:'round'}).addTo(rmap);}}
+function onPos(me){
+  const now=Date.now();
+  const moved=R.lastPos?hav(R.lastPos,me)*1000:999;
+  if(now-R.lastPub>5000||moved>30){R.lastPub=now;R.lastPos=me;publishPos(me);}
+}
+function startGps(){
+  if(BG){
+    BG.addWatcher({backgroundTitle:'ComeOff ride is live',backgroundMessage:'Sharing your location with your group until the ride ends.',requestPermissions:true,stale:false,distanceFilter:15},
+      (loc,err)=>{if(err){if(err.code==='NOT_AUTHORIZED')toast('Location is off. Allow location so the group can see you.');return;}
+        onPos({lat:loc.latitude,lon:loc.longitude,spd:loc.speed,acc:loc.accuracy});})
+      .then(id=>{R.bgId=id;}).catch(()=>toast('Could not start location sharing.'));
+    return;
+  }
+  if(!navigator.geolocation){toast('This browser cannot share location.');return;}
+  R.watch=navigator.geolocation.watchPosition(p=>onPos({lat:p.coords.latitude,lon:p.coords.longitude,spd:p.coords.speed,acc:p.coords.accuracy}),
+    ()=>toast('Location is off. Allow location so the group can see you.'),{enableHighAccuracy:true,maximumAge:3000,timeout:20000});
+}
+function publishPos(me){if(!R.client)return;R.client.publish(T('pos/'+R.me),JSON.stringify({n:R.name,b:R.bike,lat:me.lat,lon:me.lon,spd:me.spd,t:Date.now(),lead:!!R.leader}),{retain:true});}
+async function keepAwake(){try{if(AWAKE){await AWAKE.keepAwake();return;}if('wakeLock' in navigator)R.wake=await navigator.wakeLock.request('screen');}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&R.code)keepAwake();});
+
+function onMsg(topic,payload){
+  const sub=topic.slice(T('').length);const txt=payload.toString();
+  if(sub.startsWith('pos/')){
+    const id=sub.slice(4);
+    if(!txt){delete R.riders[id];if(R.markers[id]){R.markers[id].remove();delete R.markers[id];}renderRoster();return;}
+    let m;try{m=JSON.parse(txt);}catch(e){return;}
+    if(typeof m.lat!=='number'||typeof m.lon!=='number')return;
+    R.riders[id]=m;placeRider(id,m);renderRoster();return;
+  }
+  if(sub==='plan'){let m;try{m=JSON.parse(txt);}catch(e){return;}const el=$('#rplan');el.classList.remove('hide');el.textContent=`Ride to ${m.name} on ${m.day}. Meet at ${m.meet}, leaving ${m.dep}. Planned by ${m.by}.`;
+    if(!S.dest||S.dest.id!==m.dest){const d=DEST.find(x=>x.id===m.dest);if(d){S.dest=d;const ro=(RES[d.id]&&RES[d.id].routes[m.ri||0])||{via:[]};getRoute(S.start,d,ro.via.map(v=>({lat:v[1],lon:v[2]}))).then(rt=>{S.rt=rt;drawRideRoute();}).catch(()=>{});}}return;}
+  if(sub==='voice'){let m;try{m=JSON.parse(txt);}catch(e){return;}if(m.u===R.me)return;queueVoice(m);return;}
+  if(sub==='msg'){let m;try{m=JSON.parse(txt);}catch(e){return;}if(m.u===R.me)return;toast(`${m.n}: ${m.x}`,true,6000);say(`${m.n} says ${m.x}`);return;}
+  if(sub==='sos'){let m;try{m=JSON.parse(txt);}catch(e){return;}if(m.u===R.me)return;sosAlert(m);return;}
+}
+function placeRider(id,m){
+  const col=`hsl(${hue(id)} 80% 60%)`;const stale=Date.now()-m.t>120000;
+  const html=`<div class="av" style="background:${stale?'#666':col}">${esc(initials(m.n))}</div>`;
+  const icon=L.divIcon({className:'',iconSize:[30,30],iconAnchor:[15,15],html});
+  if(!R.markers[id])R.markers[id]=L.marker([m.lat,m.lon],{icon}).bindTooltip(m.n+(id===R.me?' (you)':''),{permanent:true,direction:'top',offset:[0,-14],className:'rl'}).addTo(rLayer);
+  else{R.markers[id].setLatLng([m.lat,m.lon]);R.markers[id].setIcon(icon);}
+  if(!placeRider.fitted&&Object.keys(R.markers).length){placeRider.fitted=true;rmap.setView([m.lat,m.lon],13);}
+}
+function renderRoster(){
+  const ids=Object.keys(R.riders);const now=Date.now();
+  const act=ids.filter(id=>now-R.riders[id].t<120000);
+  let spread=0;for(const a of act)for(const b of act)spread=Math.max(spread,hav(R.riders[a],R.riders[b]));
+  const rows=ids.map(id=>{
+    const m=R.riders[id];const age=Math.round((now-m.t)/1000);
+    let near=Infinity;for(const o of act)if(o!==id)near=Math.min(near,hav(m,R.riders[o]));
+    const behind=act.length>1&&near!==Infinity&&near>2;
+    if(behind&&!R.behindWarned[id]&&id!==R.me){R.behindWarned[id]=1;toast(`${m.n} is ${near.toFixed(1)} km from the group.`,true);}
+    if(!behind)R.behindWarned[id]=0;
+    const spd=m.spd!=null&&m.spd>=0?Math.round(m.spd*3.6)+' km/h':'';
+    return `<div class="rr" id="rr-${esc(id)}"><div class="av" style="background:hsl(${hue(id)} 80% 60%)">${esc(initials(m.n))}</div><div style="flex:1"><b>${esc(m.n)}</b>${id===R.me?' <span class="mute">(you)</span>':''}${m.lead?' <span class="tag">Lead</span>':''}<div class="small mute">${esc([m.b,spd,age<20?'live':age<120?age+'s ago':'last seen '+Math.round(age/60)+' min ago'].filter(Boolean).join(' · '))}${behind?' · <b style="color:var(--red)">'+near.toFixed(1)+' km from group</b>':''}</div></div><a class="small" href="${gm(m.lat,m.lon)}" target="_blank" rel="noopener">Locate</a></div>`;
+  }).join('');
+  let fair='';
+  if(S.rt&&act.length>1){const bm=bestMeet(S.rt,act.map(id=>R.riders[id]));if(bm)fair=`<div class="info" style="margin:0 0 4px">Fairest meetup for everyone live right now: <b>${esc(bm.name)}</b>. Nobody rides more than ${Math.round(bm.mx)} km. <a href="${gm(bm.lat,bm.lon)}" target="_blank" rel="noopener">Maps</a></div>`;}
+  $('#roster').innerHTML=fair+`<div class="small mute">${act.length} rider${act.length===1?'':'s'} live${act.length>1?' · group spread '+spread.toFixed(1)+' km':''}</div>`+rows;
+}
+setInterval(()=>{if(R.code)renderRoster();},15000);
+
+/* quick messages */
+const QUICK=['Fuel stop ahead','Slow down','Pull over','Police check ahead','Pothole ahead','All good','Wait for me'];
+function renderQuick(){$('#quick').innerHTML=QUICK.map(q=>`<button class="btn" data-q="${esc(q)}">${esc(q)}</button>`).join('');}
+$('#quick').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b||!R.client)return;R.client.publish(T('msg'),JSON.stringify({u:R.me,n:R.name,x:b.dataset.q}));toast('Sent: '+b.dataset.q,true,2000);});
+function say(t){try{if('speechSynthesis' in window){const u=new SpeechSynthesisUtterance(t);u.lang='en-IN';speechSynthesis.speak(u);}}catch(e){}}
+
+/* SOS */
+$('#sosBtn').addEventListener('click',()=>{
+  if(!R.client)return;
+  const p=R.lastPos;
+  showConfirm('Send SOS to everyone on this ride with your location?',()=>{
+    R.client.publish(T('sos'),JSON.stringify({u:R.me,n:R.name,lat:p?p.lat:null,lon:p?p.lon:null,t:Date.now()}));
+    toast('SOS sent to your group. If anyone is hurt, also call 112.',false,9000);
+  });
+});
+function showConfirm(msg,ok){
+  const b=$('#banner');b.className='banner';b.innerHTML=`<div>${esc(msg)}</div><div style="display:flex;gap:8px;margin-top:10px"><button class="btn" id="cNo" style="flex:1">Cancel</button><button class="btn pri" id="cYes" style="flex:1">Send SOS</button></div>`;
+  clearTimeout(toast.t);$('#cNo').onclick=()=>b.className='banner hide';$('#cYes').onclick=()=>{b.className='banner hide';ok();};
+}
+function sosAlert(m){
+  const b=$('#banner');b.className='banner';
+  b.innerHTML=`<div style="font:700 26px/1 'Barlow Condensed',sans-serif">SOS from ${esc(m.n)}</div><div style="margin-top:6px">They need help.${m.lat!=null?` <a style="color:#fff;text-decoration:underline" href="${gm(m.lat,m.lon)}" target="_blank" rel="noopener">Open their location</a>`:''} Emergency number in India: 112.</div><button class="btn" id="sosOk" style="margin-top:10px;width:100%">OK</button>`;
+  clearTimeout(toast.t);$('#sosOk').onclick=()=>b.className='banner hide';
+  try{navigator.vibrate&&navigator.vibrate([400,200,400,200,800]);}catch(e){}
+  beep();say(`S O S from ${m.n}`);
+}
+let actx=null;
+function beep(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.type='square';o.frequency.value=880;g.gain.value=0.15;o.connect(g).connect(actx.destination);o.start();o.stop(actx.currentTime+1.2);}catch(e){}}
+
+/* voice: push-to-talk and hands-free over the relay */
+let mic=null,rec=null,chunks=[],recStart=0,maxT=null,playing=false;const vq=[];
+async function ensureMic(){if(mic)return mic;mic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});return mic;}
+function pickMime(){if(!window.MediaRecorder)return null;for(const m of ['audio/webm;codecs=opus','audio/ogg;codecs=opus','audio/mp4','audio/webm'])if(MediaRecorder.isTypeSupported(m))return m;return '';}
+async function startTalk(){
+  if(!R.client)return;
+  try{await ensureMic();}catch(e){toast('Microphone blocked. Allow mic access to talk.');return;}
+  if(rec&&rec.state==='recording')return;
+  const mime=pickMime();if(mime===null){toast('Voice recording is not supported in this browser.');return;}
+  chunks=[];rec=new MediaRecorder(mic,mime?{mimeType:mime,audioBitsPerSecond:24000}:{});
+  rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data);};
+  rec.onstop=sendClip;rec.start();recStart=Date.now();
+  clearTimeout(maxT);maxT=setTimeout(stopTalk,15000);
+  $('#ptt').classList.add('on');$('#ptt').textContent='TALKING…';
+}
+function stopTalk(){clearTimeout(maxT);if(rec&&rec.state==='recording')rec.stop();$('#ptt').classList.remove('on');$('#ptt').textContent='HOLD TO TALK';}
+async function sendClip(){
+  const ms=Date.now()-recStart;if(ms<450||!chunks.length)return;
+  const blob=new Blob(chunks,{type:rec.mimeType||'audio/webm'});
+  const b64=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(String(fr.result).split(',')[1]);fr.readAsDataURL(blob);});
+  R.client.publish(T('voice'),JSON.stringify({u:R.me,n:R.name,m:blob.type,d:b64,ms}));
+}
+function queueVoice(m){vq.push(m);if(!playing)playNext();}
+function playNext(){
+  const m=vq.shift();if(!m){playing=false;document.querySelectorAll('.talking').forEach(e=>e.classList.remove('talking'));return;}
+  playing=true;
+  const bin=atob(m.d);const arr=new Uint8Array(bin.length);for(let k=0;k<bin.length;k++)arr[k]=bin.charCodeAt(k);
+  const url=URL.createObjectURL(new Blob([arr],{type:m.m}));
+  const p=$('#player');p.src=url;
+  const row=document.getElementById('rr-'+m.u);if(row)row.classList.add('talking');
+  toast(`${m.n} is talking`,true,Math.max(2000,m.ms+800));
+  p.onended=p.onerror=()=>{URL.revokeObjectURL(url);if(row)row.classList.remove('talking');playNext();};
+  p.play().catch(()=>{toast(`Tap anywhere to hear ${m.n}`,true);document.addEventListener('click',()=>p.play().catch(()=>{}),{once:true});});
+}
+const ptt=$('#ptt');
+ptt.addEventListener('pointerdown',e=>{e.preventDefault();ptt.setPointerCapture(e.pointerId);startTalk();});
+['pointerup','pointercancel','lostpointercapture'].forEach(ev=>ptt.addEventListener(ev,()=>{if(!$('#hf').checked)stopTalk();}));
+ptt.addEventListener('contextmenu',e=>e.preventDefault());
+
+let vad=null;
+$('#hf').addEventListener('change',async e=>{
+  if(e.target.checked){
+    try{await ensureMic();}catch(err){toast('Microphone blocked. Allow mic access for hands-free.');e.target.checked=false;return;}
+    actx=actx||new (window.AudioContext||window.webkitAudioContext)();await actx.resume();
+    const src=actx.createMediaStreamSource(mic),an=actx.createAnalyser();an.fftSize=1024;src.connect(an);
+    const buf=new Float32Array(an.fftSize);let loudAt=0;
+    vad=setInterval(()=>{
+      an.getFloatTimeDomainData(buf);let s=0;for(const v of buf)s+=v*v;const rms=Math.sqrt(s/buf.length);
+      $('#lvl').style.width=Math.min(100,rms*600)+'%';
+      const thr=0.09-(+$('#sens').value)*0.008;
+      const now=Date.now();
+      if(rms>thr&&!playing){loudAt=now;if(!(rec&&rec.state==='recording'))startTalk();}
+      else if(rec&&rec.state==='recording'&&now-loudAt>1200)stopTalk();
+    },100);
+    toast('Hands-free on: just speak and the group hears you.',true,3500);
+  }else{clearInterval(vad);vad=null;stopTalk();$('#lvl').style.width='0';}
+});
+
+/* create / join / share / leave */
+$('#createBtn').addEventListener('click',()=>startRide(newCode(),true));
+$('#joinBtn').addEventListener('click',()=>{const c=$('#codeIn').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length<4){toast('Enter the ride code your group shared.');return;}startRide(c,false);});
+$('#shareBtn').addEventListener('click',async()=>{
+  const web=/^https?:/.test(location.protocol)&&!/localhost/.test(location.host);
+  const link=web?location.origin+location.pathname+'?ride='+R.code:'';
+  const text=`ComeOff? Join my ride with code ${R.code}. Open ComeOff, tap Ride and enter the code.${link?' '+link:''}`;
+  try{if(SHARE){await SHARE.share({title:'Join my ComeOff ride',text});return;}if(navigator.share){await navigator.share({title:'Join my ComeOff ride',text});return;}}catch(e){}
+  try{await navigator.clipboard.writeText(text);toast('Invite link copied. Paste it in your WhatsApp group.',true);}catch(e){toast(text,true,10000);}
+});
+$('#leaveBtn').addEventListener('click',()=>{
+  try{if(R.client){R.client.publish(T('pos/'+R.me),'',{retain:true});R.client.end();}}catch(e){}
+  if(R.watch!=null)navigator.geolocation.clearWatch(R.watch);
+  if(BG&&R.bgId)BG.removeWatcher({id:R.bgId}).catch(()=>{});
+  try{AWAKE&&AWAKE.allowSleep();}catch(e){}
+  try{R.wake&&R.wake.release();}catch(e){}
+  $('#hf').checked=false;clearInterval(vad);stopTalk();
+  Object.values(R.markers).forEach(m=>m.remove());
+  Object.assign(R,{code:null,client:null,riders:{},markers:{},watch:null,bgId:null,leader:false});placeRider.fitted=false;
+  $('#rideLive').classList.add('hide');$('#rideJoin').classList.remove('hide');$('#rplan').classList.add('hide');
+  try{history.replaceState(null,'',location.pathname);}catch(e){}
+});
+
+/* ---------- boot ---------- */
+fillStart();renderBudgets();renderList();
+
+/* ---------- live ride data from Supabase (ComeOff project); built-in data is the offline fallback ---------- */
+const DB_URL='https://fttreqayejhsemphkqyj.supabase.co/rest/v1/',DB_KEY='sb_publishable_TpohBTreqijbT5C3sG_HlQ_amcuf0H_';
+function applyDb(db){
+  if(!db||!db.rides||!db.rides.length)return false;
+  const by=(arr,k)=>arr.reduce((m,x)=>((m[x[k]]=m[x[k]]||[]).push(x),m),{});
+  const ro=by(db.routes,'ride_id'),st=by(db.stops.filter(s=>s.ride_id),'ride_id'),tp=by(db.tips,'ride_id'),sr=by(db.sources.filter(s=>s.ride_id),'ride_id');
+  DEST.length=0;
+  for(const r of db.rides){
+    DEST.push({id:r.id,name:r.name,lat:r.lat,lon:r.lon,tags:r.tags||'',arrive:r.timing||'morning',stay:+r.stay_hours||2,sc:r.scenery||3,rd:r.riding||3,blurb:r.description||'',note:r.destination_note||''});
+    const S2=st[r.id]||[],T=tp[r.id]||[];
+    RES[r.id]={start:r.usual_start||'',season:r.season||'',
+      routes:(ro[r.id]||[]).sort((a,b)=>a.option-b.option).map(x=>({label:x.label,kind:x.kind||'alternate',via:(x.via||[]).map(v=>[v.name,v.lat,v.lon]),note:x.notes||''})),
+      meet:S2.filter(s=>s.type==='meetup'&&s.lat!=null).map(s=>[s.name,s.lat,s.lon]),
+      bk:S2.filter(s=>s.type==='breakfast'&&s.lat!=null).map(s=>[s.name,s.area||'',s.lat,s.lon,s.notes||'']),
+      photo:S2.filter(s=>s.type==='photo').map(s=>[s.name,s.notes||'']),
+      fuel:T.filter(t=>t.type==='fuel').map(t=>t.text),warn:T.filter(t=>t.type==='warning').map(t=>t.text),
+      src:(sr[r.id]||[]).map(s=>[s.title,s.url])};
+  }
+  STOPS.length=0;
+  for(const s of db.stops)if(!s.ride_id&&s.type==='breakfast'&&s.lat!=null)STOPS.push([s.name,s.area||'',s.lat,s.lon,s.notes||'',s.source_url||'']);
+  return true;
+}
+async function loadDb(){
+  try{const c=store.get('db',null);if(c&&applyDb(c))renderList();}catch(e){}
+  try{
+    const get=t=>fetchJ(DB_URL+t,15000,{headers:{apikey:DB_KEY}});
+    const [rides,routes,stops,tips,sources]=await Promise.all([get('rides?select=*&order=id'),get('routes?select=*'),get('stops?select=*'),get('tips?select=*'),get('sources?select=*')]);
+    const db={rides,routes,stops,tips,sources};
+    if(applyDb(db)){store.set('db',db);renderList();}
+  }catch(e){}
+}
+loadDb();
+
+/* ---------- install on home screen (web version only) ---------- */
+const APK_URL=window.COMEOFF_APK||'';
+(function(){
+  const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  if(CAP||standalone)return;
+  if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+  if(store.get('instDismissed',false))return;
+  const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&'ontouchend' in document),android=/Android/.test(ua);
+  if(!ios&&!android)return;
+  const card=$('#installCard'),txt=$('#instTxt');let deferred=null;
+  if(ios){txt.textContent=/CriOS|FxiOS|EdgiOS/.test(ua)?'Open this page in Safari, tap the Share button, then Add to Home Screen.':'Tap the Share button at the bottom of Safari, then Add to Home Screen. ComeOff opens full screen like an app.';card.classList.remove('hide');}
+  if(android){
+    txt.textContent='Install it from Chrome so it opens full screen like an app.';card.classList.remove('hide');
+    if(APK_URL){const a=$('#apkBtn');a.href=APK_URL;a.classList.remove('hide');txt.textContent='Install the web app, or get the full Android app (keeps your location live with the screen off during rides).';}
+    window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('#instBtn').classList.remove('hide');});
+    $('#instBtn').onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice.catch(()=>{});deferred=null;card.classList.add('hide');};
+    if(!APK_URL)txt.textContent+=' If no button shows, open Chrome’s menu and tap Install app or Add to Home screen.';
+  }
+  $('#instX').onclick=()=>{card.classList.add('hide');store.set('instDismissed',true);};
+})();
+const qp=new URLSearchParams(location.search).get('ride');
+if(qp){$('#codeIn').value=qp.toUpperCase();go('ride');toast('Enter your name and tap Join ride.',true);}
+if(CAP)document.documentElement.classList.add('native');
+if(!window.L)toast('Map library did not load. Check your connection and reload.');
+}
+
+</script>
+</body>
+</html>

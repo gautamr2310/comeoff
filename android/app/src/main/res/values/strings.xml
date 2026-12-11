@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">ComeOff</string>
+    <string name="title_activity_main">ComeOff</string>
+    <string name="package_name">in.comeoff.app</string>
+    <string name="custom_url_scheme">in.comeoff.app</string>
+    <string name="capacitor_background_geolocation_notification_channel_name">Live ride</string>
+    <string name="capacitor_background_geolocation_notification_color">#00E4E6</string>
+</resources>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Install ComeOff</title>
+<meta name="theme-color" content="#fef5da">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a friend's WhatsApp instructions, short and clear
+   IDEA: the ComeOff map sticker; numbered steps like route stops
+   PICTURE: the logo up top, then one card for your phone
+   COLOUR+TYPE: map cream, ink, cyan, pin red; Baloo 2 + Inter
+   LAYOUT: phone first, one column, your platform first */
+:root{--bg:#fef5da;--card:#fffaee;--ink:#0d0d12;--mute:#6b6150;--line:#ecd9ae;--acc:#00e4e6;--pin:#ff2a0e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 20px) 16px 48px}
+h1,h2{font-family:'Baloo 2',system-ui,sans-serif;font-weight:800;line-height:1.1;margin:0}
+.logo{display:block;width:min(260px,70vw);height:auto;margin:0 auto 6px}
+h1{font-size:34px;text-align:center}
+.lead{text-align:center;color:var(--mute);margin:6px 0 18px}
+.tabs{display:flex;gap:8px;justify-content:center;margin-bottom:14px}
+.tabs button{min-height:44px;padding:0 18px;border:3px solid var(--ink);border-radius:999px;background:var(--card);font:700 15px Inter,sans-serif;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--acc)}
+.card{background:var(--card);border:3px solid var(--ink);border-radius:20px;box-shadow:0 4px 0 var(--ink);padding:16px 16px 6px;margin-bottom:16px}
+.card h2{font-size:26px;margin-bottom:2px}
+.tag{display:inline-block;font:700 12px Inter,sans-serif;background:var(--ink);color:#fff;border-radius:999px;padding:3px 9px;margin-left:6px;vertical-align:4px}
+.sub{color:var(--mute);font-size:14px;margin:0 0 10px}
+ol{list-style:none;padding:0;margin:0 0 10px;counter-reset:s}
+ol li{counter-increment:s;position:relative;padding:0 0 12px 44px}
+ol li::before{content:counter(s);position:absolute;left:0;top:-1px;width:30px;height:30px;border-radius:50%;border:2px solid var(--ink);background:var(--acc);display:grid;place-items:center;font:800 14px Inter,sans-serif}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:14px;border:3px solid var(--ink);background:var(--acc);color:var(--ink);font:700 16px Inter,sans-serif;text-decoration:none;box-shadow:0 3px 0 var(--ink);margin:4px 0 12px}
+.btn.alt{background:var(--card)}
+.note{font-size:13px;color:var(--mute);margin:0 0 12px}
+.hide{display:none}
+.check{background:#e3fbfb;border:2px solid #8fe6e8;border-radius:16px;padding:12px 14px;font-size:14px}
+.check h2{font-size:22px}
+.check ul{margin:6px 0 0;padding-left:18px}
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="icons/logo-wide.png" alt="ComeOff">
+  <h1>Install ComeOff</h1>
+  <p class="lead">Test version for friends. Takes about a minute.</p>
+  <div class="tabs" role="group" aria-label="Your phone">
+    <button id="tA" aria-pressed="false">Android</button>
+    <button id="tI" aria-pressed="false">iPhone</button>
+  </div>
+
+  <section id="android">
+    <div class="card" id="apkCard">
+      <h2>Android app <span class="tag">Best</span></h2>
+      <p class="sub">The full app. Keeps sharing your location with the group even with the screen off.</p>
+      <ol>
+        <li>Tap <b>Download ComeOff.apk</b> below.</li>
+        <li>When the download finishes, tap <b>Open</b>. If Chrome asks, allow <b>Install unknown apps</b> for Chrome, then go back.</li>
+        <li>Tap <b>Install</b>. If Play Protect warns that the app is unknown, tap <b>Install anyway</b>: it's a test build, not from the Play Store yet.</li>
+        <li>Open ComeOff and allow <b>Location</b> (choose <b>Allow all the time</b> if you want to stay visible on rides with the screen off), <b>Microphone</b> for talking, and <b>Notifications</b>.</li>
+      </ol>
+      <a class="btn" id="apkLink" href="#">Download ComeOff.apk</a>
+      <p class="note" id="apkMissing">The Android app download isn't ready yet. Use the home screen version below for now.</p>
+    </div>
+    <div class="card">
+      <h2>Home screen app</h2>
+      <p class="sub">No download. Works right away in Chrome.</p>
+      <ol>
+        <li>Tap <b>Open ComeOff</b> below in <b>Chrome</b>.</li>
+        <li>Tap <b>Install app</b> on the banner, or Chrome's menu (three dots) and <b>Add to Home screen</b> or <b>Install app</b>.</li>
+        <li>Open ComeOff from your home screen and allow <b>Location</b> and <b>Microphone</b> when asked.</li>
+      </ol>
+      <a class="btn alt" href="index.html">Open ComeOff</a>
+    </div>
+  </section>
+
+  <section id="iphone">
+    <div class="card">
+      <h2>iPhone</h2>
+      <p class="sub">Installs from Safari onto your home screen. The App Store version comes later.</p>
+      <ol>
+        <li>Open this page in <b>Safari</b> (not Chrome or the WhatsApp browser), then tap <b>Open ComeOff</b> below.</li>
+        <li>Tap the <b>Share</b> button (square with an arrow) at the bottom.</li>
+        <li>Scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>.</li>
+        <li>Open ComeOff from your home screen. Allow <b>Location</b> and <b>Microphone</b> when asked.</li>
+      </ol>
+      <a class="btn" href="index.html">Open ComeOff</a>
+      <p class="note">On iPhone, keep ComeOff open with the screen on during a group ride (the app keeps the screen awake). If you hear nothing when a friend talks, tap the screen once.</p>
+    </div>
+  </section>
+
+  <div class="check">
+    <h2>First test ride</h2>
+    <ul>
+      <li>Pick a time budget on <b>Explore</b>, open a place, and check the plan.</li>
+      <li>One person taps <b>Ride</b>, then <b>Start a group ride</b>, then <b>Invite</b> and shares the code on WhatsApp.</li>
+      <li>Everyone else taps <b>Ride</b>, enters the code and joins. You should all see each other on the map.</li>
+      <li>Hold <b>Talk</b> to send a voice message, and try a quick message like <b>Slow down</b>.</li>
+    </ul>
+    <p class="note" style="margin-top:8px">Test version: rides go through a public test server, so only share ride codes with your group. Send feedback and bugs to Gautam.</p>
+  </div>
+</main>
+<script src="config.js"></script>
+<script>
+{
+  const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&'ontouchend' in document);
+  const A=document.getElementById('android'),I=document.getElementById('iphone'),tA=document.getElementById('tA'),tI=document.getElementById('tI');
+  const show=w=>{A.classList.toggle('hide',w!=='a');I.classList.toggle('hide',w!=='i');tA.setAttribute('aria-pressed',w==='a');tI.setAttribute('aria-pressed',w==='i');};
+  tA.onclick=()=>show('a');tI.onclick=()=>show('i');
+  show(ios?'i':'a');
+  const apk=window.COMEOFF_APK||'';
+  const link=document.getElementById('apkLink'),miss=document.getElementById('apkMissing');
+  if(apk){link.href=apk;miss.classList.add('hide');}else{link.classList.add('hide');}
+}
+</script>
+</body>
+</html>

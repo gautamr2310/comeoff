@@ -1,0 +1,62 @@
+# Builds the ComeOff Android test app on every push to main (or when you press "Run workflow"),
+# then publishes ComeOff.apk as the latest GitHub Release so friends can download it from one fixed link:
+# https://github.com/<your-username>/<repo>/releases/latest/download/ComeOff.apk
+name: Android test build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Install
+        run: npm ci
+
+      - name: Copy the web app into the Android project
+        run: npx cap sync android
+
+      - name: Build the APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          sed -i "s/versionCode [0-9]*/versionCode ${{ github.run_number }}/" app/build.gradle
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Name the APK
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk ComeOff.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ComeOff-apk
+          path: ComeOff.apk
+
+      - name: Publish as the latest release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: ComeOff test build ${{ github.run_number }}
+          body: |
+            Test build for friends. Install ComeOff.apk on Android (allow "Install unknown apps" for your browser).
+            Built from commit ${{ github.sha }}.
+          files: ComeOff.apk
+          make_latest: true

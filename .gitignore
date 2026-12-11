@@ -1,0 +1,17 @@
+node_modules/
+.DS_Store
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/capacitor-cordova-android-plugins/build/
+ios/App/build/
+ios/App/DerivedData/
+*.keystore
+*.jks
+*.p8
+*.p12
+*.mobileprovision
+
+# test-only signing key, safe to share; NOT the store upload key
+!android/app/comeoff-test.keystore

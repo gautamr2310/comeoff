@@ -1,0 +1,15 @@
+{
+  "appId": "in.comeoff.app",
+  "appName": "ComeOff",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#fef5da"
+  },
+  "android": {
+    "backgroundColor": "#fef5da"
+  }
+}
