@@ -1775,9 +1775,9 @@ const CANPICK=()=>(CAP&&CONTACTS)||('contacts' in navigator&&'ContactsManager' i
 const INV={list:[],sel:new Set(),matches:{}};
 async function pickContacts(){
   try{
-    if(CAP&&CONTACTS){let p=await CONTACTS.checkPermissions();if(p.contacts!=='granted')p=await CONTACTS.requestPermissions();if(p.contacts!=='granted'){toast('Allow contacts access to pick friends.',true);return;}
+    if(CAP&&CONTACTS){const okP=x=>x&&(x.contacts==='granted'||x.contacts==='limited');let p=await CONTACTS.checkPermissions();if(!okP(p))p=await CONTACTS.requestPermissions();if(!okP(p)){toast('Allow contacts access to pick friends.',true);return;}
       const r=await CONTACTS.getContacts({projection:{name:true,phones:true}});
-      INV.all=(r.contacts||[]).map(x=>({name:(x.name&&(x.name.display||[x.name.given,x.name.family].filter(Boolean).join(' ')))||'',phones:(x.phones||[]).map(p=>p.number)})).filter(x=>x.phones.length).sort((a,b)=>a.name.localeCompare(b.name));
+      INV.all=(r.contacts||[]).map(x=>({name:(x.name&&(x.name.display||[x.name.given,x.name.family].filter(Boolean).join(' ')))||'',phones:(x.phones||[]).map(p=>p.number).filter(Boolean)})).filter(x=>x.phones.length).sort((a,b)=>a.name.localeCompare(b.name));
       INV.list=[];renderPicker();return;}
     const r=await navigator.contacts.select(['name','tel'],{multiple:true});
     addPicked(r.map(x=>({name:(x.name&&x.name[0])||'',phones:x.tel||[]})));
@@ -1837,7 +1837,7 @@ document.addEventListener('click',async e=>{const t=e.target;
   if(t.closest('#cShare')){const {text,title}=inviteCtx();shareText(text,title);return;}
   if(t.closest('#cInApp')){inviteInApp();return;}
 });
-window.__co={sbc,ACC,openGRide,phoneHash,normPhone,addPicked,accHistory,ageRide:ms=>{if(R.joinedAt)R.joinedAt-=ms;}};
+window.__co={sbc,ACC,openGRide,phoneHash,normPhone,addPicked,accHistory,ageRide:ms=>{if(R.joinedAt)R.joinedAt-=ms;},showPicker:list=>{INV.all=list;renderPicker();},inviteSheet};
 
 /* ---------- Notifications: reach riders whose phone is locked or the app is in the background ---------- */
 const PUSH_FN='https://fttreqayejhsemphkqyj.supabase.co/functions/v1/ride-push';
