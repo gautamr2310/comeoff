@@ -26,6 +26,7 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
+          cache: gradle
 
       - name: Accept Android SDK licences
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
@@ -41,7 +42,7 @@ jobs:
         run: |
           chmod +x gradlew
           sed -i "s/versionCode [0-9]*/versionCode ${{ github.run_number }}/" app/build.gradle
-          ./gradlew assembleDebug --no-daemon
+          ./gradlew assembleDebug --no-daemon || { echo "Retrying once (package servers sometimes rate-limit)"; sleep 60; ./gradlew assembleDebug --no-daemon; }
 
       - name: Name the APK
         run: cp android/app/build/outputs/apk/debug/app-debug.apk ComeOff.apk
