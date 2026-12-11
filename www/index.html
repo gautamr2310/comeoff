@@ -502,8 +502,13 @@ const OVERPASS=['https://overpass-api.de/api/interpreter','https://maps.mail.ru/
 async function getPois(rt,d,multi){
   const pts=sampleLine(rt,Math.min(120,Math.max(25,Math.round(rt.km/4)))).map(p=>p[0].toFixed(4)+','+p[1].toFixed(4)).join(',');
   const dl=d.lat+','+d.lon;
+  const ex=exitKm(rt),win=[];for(let i=0,last=-9;i<rt.coords.length;i++){const k=rt.cum[i];if(k<ex-2||k>ex+20)continue;if(k-last>=0.7){win.push(rt.coords[i]);last=k;}}
+  const wpts=win.slice(0,60).map(p=>p[0].toFixed(4)+','+p[1].toFixed(4)).join(',');
   const q=`[out:json][timeout:50];(
-nwr(around:400,${pts})[amenity=fuel];
+nwr(around:400,${pts})[amenity=fuel];${wpts?`
+nwr(around:300,${wpts})[amenity=fuel];
+nwr(around:300,${wpts})[amenity=cafe][name];
+nwr(around:300,${wpts})[amenity~"^(restaurant|fast_food)$"][name][cuisine~"coffee|tea|breakfast|south_indian|indian"];`:''}
 nwr(around:350,${pts})[amenity~"^(restaurant|cafe|fast_food)$"][name];
 nwr(around:1500,${pts})[tourism=viewpoint];
 nwr(around:1500,${pts})[waterway=waterfall];
@@ -533,7 +538,7 @@ function parsePois(els,rt,d){
     if(!c)continue;
     const name=t.name||t.brand||'';
     const key=c+name+lat.toFixed(3)+lon.toFixed(3);if(seen.has(key))continue;seen.add(key);
-    const p={c,lat,lon,name,brand:t.brand||'',cuisine:t.cuisine||'',hours:t.opening_hours||'',kind:t.waterway==='waterfall'?'Waterfall':t.tourism==='viewpoint'?'Viewpoint':(t.tourism||'').replace('_',' '),named:t.name?1:0};
+    const p={c,lat,lon,name,brand:t.brand||'',cuisine:t.cuisine||'',am:t.amenity||'',hours:t.opening_hours||'',kind:t.waterway==='waterfall'?'Waterfall':t.tourism==='viewpoint'?'Viewpoint':(t.tourism||'').replace('_',' '),named:t.name?1:0};
     const n=nearIdx(rt,p);p.off=n.off;p.along=n.along;p.dDest=hav(p,d);
     out.push(p);
   }
@@ -553,7 +558,24 @@ function curatedStops(rt,d){
   (R0.bk||[]).forEach(b=>add(b,null,1));STOPS.forEach(b=>add(b,b[5],0));
   return out;
 }
+// Where the route leaves city traffic: first point CITY_R km from MG Road (or the start, if you start outside the city)
+const CITY_R=13;
+function exitKm(rt){if(rt._ex!=null)return rt._ex;let k=0;for(let i=0;i<rt.coords.length;i++){if(hav(CENTRE,{lat:rt.coords[i][0],lon:rt.coords[i][1]})>=CITY_R){k=rt.cum[i];break;}}rt._ex=k;return k;}
+const COFFEE=/caf[eé]|coffee|kaapi|chai|tea|darshini|ccd|starbucks|third wave|bakery|tiffin|upahar|sagar|bhavan|kamat|adiga|idli|dosa/i;
+// Rendezvous: a fuel station or coffee spot right on the route, just after it leaves the city, so nobody meets in city traffic
 function meetCands(rt){
+  const ex=exitKm(rt),lo=Math.max(0,ex-2),hi=Math.min(ex+18,rt.km*0.6),out=[],seen=new Set(),R0=(S.dest&&RES[S.dest.id])||{};
+  const add=(m,type,rec,maxOff)=>{const key=m.name+'|'+m.lat.toFixed(3);if(seen.has(key))return;seen.add(key);const n=nearIdx(rt,m);
+    if(n.off>maxOff||n.along<lo||n.along>hi)return;out.push({...m,type,rec,off:n.off,along:n.along});};
+  for(const x of (R0.meet||[]))add({name:x[0],lat:x[1],lon:x[2]},'hub',1,2);
+  for(const p of (S.pois||[])){
+    if(p.c==='fuel')add({name:p.name||(p.brand?p.brand+' petrol bunk':'Petrol bunk'),lat:p.lat,lon:p.lon},'fuel',0,0.5);
+    else if(p.c==='food'&&(p.am==='cafe'||COFFEE.test(p.name+' '+p.cuisine)))add({name:p.name,lat:p.lat,lon:p.lon},'cafe',0,0.5);
+  }
+  for(const m of MEET)add(m,'hub',0,2);
+  return out;
+}
+function meetCandsOld(rt){
   const R0=(S.dest&&RES[S.dest.id])||{},seen=new Set(),out=[];
   for(const m of [...(R0.meet||[]).map(x=>({name:x[0],lat:x[1],lon:x[2],rec:1})),...MEET]){
     if(seen.has(m.name))continue;seen.add(m.name);const n=nearIdx(rt,m);
@@ -562,16 +584,21 @@ function meetCands(rt){
   if(!out.length){const k=Math.min(15,rt.km*0.2),j=sampleAt(rt,k);out.push({name:`On the route, ${Math.round(k)} km out`,lat:j[0],lon:j[1],along:k,off:0});}
   return out;
 }
-// fairest meetup: the one where the rider with the longest ride to it rides the least
+// Fairest rendezvous: keep the longest ride to it short, nobody rides back towards the city,
+// prefer a fuel station (fill up while you wait) or a coffee spot, and stay close to where the route leaves the city.
 function bestMeet(rt,people){
-  let best=null;
-  for(const m of meetCands(rt)){
+  let cands=meetCands(rt),best=null;
+  if(!cands.length)cands=meetCandsOld(rt).map(m=>({...m,type:'hub'}));
+  const ex=exitKm(rt),pa=people.map(p=>{const n=nearIdx(rt,p);return n.off<8?n.along:null;});
+  for(const m of cands){
     const ds=people.map(p=>hav(p,m)*1.3),mx=Math.max(...ds),tot=ds.reduce((a,b)=>a+b,0);
-    const sc=mx+tot*0.05-(m.rec?1:0);
+    const back=pa.reduce((s,a)=>s+(a!=null&&a>m.along+2?a-m.along:0),0);
+    const sc=mx+tot*0.08+back*1.5+m.off*3+Math.max(0,m.along-(ex+10))*0.3+(m.type==='hub'?3:0)-(m.type==='fuel'?1:0)-(m.rec?1.5:0);
     if(!best||sc<best.sc)best={...m,sc,mx,ds};
   }
   return best;
 }
+const meetKind=m=>m.type==='fuel'?'Fuel up and regroup':m.type==='cafe'?'Coffee and regroup':'Regroup';
 const tAt=(dep,kmh,km,extra)=>dep+km/kmh*60+(extra||0);
 
 function buildStops(rt,pois,d,kmh,early,dep){
@@ -579,7 +606,7 @@ function buildStops(rt,pois,d,kmh,early,dep){
   out.push({t:'start',km:0,name:S.start.label,lat:S.start.lat,lon:S.start.lon,dur:0});
   let meet=null;
   if(group){meet=bestMeet(rt,[S.start,...S.riders]);
-    if(meet)out.push({t:'meet',km:meet.along,name:meet.name,lat:meet.lat,lon:meet.lon,dur:15,meet,note:'Regroup, brief the route, assign a lead and a sweep rider.'});}
+    if(meet)out.push({t:'meet',km:meet.along,name:meet.name,lat:meet.lat,lon:meet.lon,dur:15,meet,note:`${meetKind(meet)} just as the route leaves the city. Brief the route, assign a lead and a sweep rider.`});}
   const base=meet?meet.along:0,mDur=meet?15:0;
   const cs=curatedStops(rt,d);S.cur=cs;
   let bk=null;
@@ -599,7 +626,7 @@ function buildStops(rt,pois,d,kmh,early,dep){
       if(fu)out.push({t:'fuel',km:fu.along,poi:fu,dur:10,name:fu.name||fu.brand||'Fuel station',refuel:true,must:true,note:`You have about ${Math.round(left)} km of fuel. Fill up here first.`});
       else S.fuelWarn=`You have about ${Math.round(left)} km of fuel and there's no mapped pump on this route within ${Math.round(dl)} km. Fill up before you leave.`;
     }
-    const fwin=fuel.filter(p=>p.along>=base-1&&p.along<=base+30);if(!fu){fu=(group?fwin.sort((a,b)=>a.along-b.along):fwin.filter(p=>p.along>=base+6).sort((a,b)=>Math.abs(a.along-base-15)-Math.abs(b.along-base-15)).concat(fwin.sort((a,b)=>a.along-b.along)))[0];
+    const fwin=fuel.filter(p=>p.along>=base-1&&p.along<=base+30);if(!fu&&meet&&meet.type==='fuel'){fu={along:meet.along};}else if(!fu){fu=(group?fwin.sort((a,b)=>a.along-b.along):fwin.filter(p=>p.along>=base+6).sort((a,b)=>Math.abs(a.along-base-15)-Math.abs(b.along-base-15)).concat(fwin.sort((a,b)=>a.along-b.along)))[0];
     if(fu)out.push({t:'fuel',km:fu.along,poi:fu,dur:10,name:fu.name||fu.brand||'Fuel station',refuel:true,note:group?'Fill up together before the open road.':'Last easy fill-up before the open road.'});}
     if(!bk&&D>=35&&!early){
       const tgt=Math.min(Math.max(D*0.4,30),90,D-5);
@@ -814,7 +841,7 @@ function buildAndRender(status,retry){
   const shortK=S.routes.reduce((b,r,k)=>r.km<S.routes[b].km?k:b,0);
   const tag=(r,k)=>k===shortK&&S.routes.length>1?'Shortest':(r.kind==='shortest'?(S.routes.length>1?'Alternate':'Main route'):(KIND[r.kind]||'Route'));
   const ropts=`<div class="ropts scroll" role="group" aria-label="Route options">${S.routes.map((r,k)=>`<button class="ropt" data-ri="${k}" aria-pressed="${k===S.ri}"><b>${esc(tag(r,k))}${k===0&&S.routes.length>1?' · riders’ pick':''}</b><span>${Math.round(r.km)} km · ${dur(rideMinOf(r))}</span><small>${esc(r.label)}</small></button>`).join('')}</div>${S.rt.note?`<p class="rnote">${esc(S.rt.note)}</p>`:''}`;
-  const crew=P.crew?`<div class="crew"><p><b>Meet at ${esc(P.meet.name)}</b> at ${fmt(atMin(i,P.meet.time))}. It's the fairest point on this route: nobody rides more than ${Math.round(P.meet.meet.mx)} km to get there.</p><ul>${P.crew.map(c=>`<li><span>${esc(c.n)}</span><span class="mute">${Math.round(c.km)} km · leave by <b>${fmt(atMin(i,c.leave))}</b></span></li>`).join('')}</ul></div>`:`<p class="small mute" style="margin:6px 0 0">Riding solo. Add your friends' areas and ComeOff picks the fairest meetup on the route.</p>`;
+  const crew=P.crew?`<div class="crew"><p><b>Meet at ${esc(P.meet.name)}</b> at ${fmt(atMin(i,P.meet.time))}. ${esc(meetKind(P.meet.meet))}, right where the route leaves city traffic and the fairest point for everyone: nobody rides more than ${Math.round(P.meet.meet.mx)} km to get there.</p><ul>${P.crew.map(c=>`<li><span>${esc(c.n)}</span><span class="mute">${Math.round(c.km)} km · leave by <b>${fmt(atMin(i,c.leave))}</b></span></li>`).join('')}</ul></div>`:`<p class="small mute" style="margin:6px 0 0">Riding solo. Add your friends' areas and ComeOff picks the fairest meetup on the route.</p>`;
   const riders=`<div class="riders"><h3>Who's riding?</h3><div class="rchips"><span class="rchip me">You · ${esc(S.start.label)}</span>${S.riders.map((r,k)=>`<span class="rchip">${esc(r.n)}<button data-rm="${k}" aria-label="Remove ${esc(r.n)}">×</button></span>`).join('')}</div>
     <select id="addRider" aria-label="Add a rider's area"><option value="">+ Add a rider's area</option>${AREAS.map((a,k)=>`<option value="${k}">${esc(a[0])}</option>`).join('')}</select>${crew}</div>`;
   const rb=P.retBk?`<div class="info">Sunrise run, so breakfast comes after the sunrise: <b>${esc(P.retBk.p.name)}</b>, ${esc(P.retBk.txt)}.${P.retBk.p.note&&P.retBk.rec?' '+esc(P.retBk.p.note)+'.':''} <a href="${P.retBk.rec?gq(P.retBk.p.name+' '+(P.retBk.p.town||'')):gm(P.retBk.p.lat,P.retBk.p.lon)}" target="_blank" rel="noopener">Open in Maps</a></div>`:(P.early?'<div class="info">Sunrise run, so breakfast comes after the sunrise. Look for a tiffin place on the way down.</div>':'');
@@ -903,7 +930,7 @@ function connect(){
 }
 async function startRide(code,leader){
   R.name=$('#myName').value.trim()||'Rider';R.bike=$('#myBike').value.trim();store.set('name',R.name);store.set('bike',R.bike);
-  R.code=code;R.leader=leader;R.joinedAt=Date.now();R.gapSaid={};unlockAudio();
+  R.code=code;R.leader=leader;R.joinedAt=Date.now();R.gapSaid={};R.meet=null;R.meetDone=false;R.sugg=null;unlockAudio();
   $('#rideJoin').classList.add('hide');$('#rideLive').classList.remove('hide');$('#rcode').textContent=code;
   try{history.replaceState(null,'',location.pathname+'?ride='+code);}catch(e){}
   if(!rmap){rmap=L.map('rmap',{zoomControl:false}).setView([S.start.lat,S.start.lon],12);addTiles(rmap);rLayer=L.layerGroup().addTo(rmap);}
@@ -915,6 +942,7 @@ async function startRide(code,leader){
   if(leader&&S.dest&&S.plan){
     R.client.publish(T('plan'),JSON.stringify({dest:S.dest.id,name:S.dest.name,ri:S.ri,meet:(S.plan.meet||S.plan.stops[0]).name,dep:fmt(atMin(S.day,(S.plan.meet||S.plan.stops[0]).time)),day:dayDate(S.day).toDateString(),by:R.name,stops:S.plan.stops.filter(x=>x.t!=='start'&&x.lat!=null).map(x=>({t:x.t,name:x.name,lat:+x.lat.toFixed(5),lon:+x.lon.toFixed(5),refuel:!!x.refuel}))}),{retain:true});
   }
+  if(leader&&S.plan&&S.plan.meet&&S.plan.meet.meet)setMeet(S.plan.meet.meet);
   drawRideRoute();netBar();
   if(S.dest&&NET[S.dest.id]&&!OFF.has(S.dest.id))toast(`Heads up: ${S.dest.name} has ${NET[S.dest.id].lvl==='none'?'no-signal':'patchy'} stretches. Save the offline map from the Plan tab while you still have signal.`,true,9000);
   startGps();keepAwake();
@@ -940,7 +968,7 @@ function drawRideRoute(){if(rRoute){rRoute.remove();rRoute=null;}if(S.rt&&rmap){
   rRoute=L.layerGroup([L.polyline(S.rt.coords,{color:'#0d0d12',weight:4,opacity:.75,dashArray:'2 9',lineCap:'round'})]).addTo(rmap);
   nxSetup();for(const x of NX.stops)L.marker([x.lat,x.lon],{icon:L.divIcon({className:'',iconSize:[22,22],iconAnchor:[11,11],html:`<div class="smk" style="background:${COLORS[x.t]||'#fff'}">${LETTER[x.t]||'•'}</div>`})}).bindTooltip(stopLbl(x)+': '+x.name,{direction:'top',offset:[0,-10]}).addTo(rRoute);}
   if(S.dest&&rmap)showOffline(rmap,S.dest.id);
-  nxRender();}
+  if(NX.pos&&S.rt)nxPos(NX.pos);else nxRender();}
 // ---- Live "next stop" guidance: where you are on the route, what's next, fuel left ----
 const STOPLBL={meet:'Meet up',fuel:'Fuel',food:'Breakfast',break:'Break',photo:'Photo stop',dest:'Finish'};
 const stopLbl=x=>x.t==='fuel'&&x.refuel?'Refuel':(STOPLBL[x.t]||'Stop');
@@ -950,7 +978,8 @@ function nxSetup(){
   const rt=S.rt;if(!rt){NX.rt=null;NX.stops=[];return;}
   if(NX.rt===rt)return;NX.rt=rt;NX.done={};NX.said={};NX.lowSaid=false;
   const src=(R.leader||!R.planStops)&&S.plan?S.plan.stops.filter(x=>x.t!=='start'&&x.lat!=null):(R.planStops||[]);
-  NX.stops=src.map(x=>{const n=routeIdx(rt,x);return {...x,along:rt.cum[n.i]};}).sort((a,b)=>a.along-b.along);
+  const src2=R.meet?src.filter(x=>x.t!=='meet'&&!(x.t==='fuel'&&hav(x,R.meet)<0.4)).concat([{t:'meet',name:R.meet.name,lat:R.meet.lat,lon:R.meet.lon}]):src;
+  NX.stops=src2.map(x=>{const n=routeIdx(rt,x);return {...x,along:rt.cum[n.i]};}).sort((a,b)=>a.along-b.along);
   if(!NX.stops.length&&S.dest)NX.stops=[{t:'dest',name:S.dest.name,lat:S.dest.lat,lon:S.dest.lon,along:rt.km}];
   NX.fuelBase=S.fuelNow!=null?Math.min(S.fuelNow,S.range):S.range;NX.fuelProg=null;
 }
@@ -960,6 +989,7 @@ function nxPos(me){
   if(NX.fuelProg==null)NX.fuelProg=NX.prog;
   for(const x of NX.stops){const k=x.t+x.name+x.along.toFixed(1);if(NX.done[k])continue;
     if(hav(me,x)<0.35){NX.done[k]=1;if(x.t==='dest'){toast(`You've arrived at ${x.name}.`,true);say(`You have arrived at ${x.name}`);}else{toast(`Arrived: ${stopLbl(x)} at ${x.name}`,true);say(`Arrived. ${stopLbl(x)} at ${x.name}`);}
+      if(x.t==='meet')R.meetDone=true;
       if(x.t==='fuel'||(x.t==='break'&&x.isFuel)){NX.fuelBase=S.range;NX.fuelProg=NX.prog;}}
     else if(NX.prog>x.along+1.5&&NX.off<1)NX.done[k]=1;}
   nxRender();
@@ -976,10 +1006,11 @@ function nxRender(){
   const pumps=(S.pois||[]).filter(p=>p.c==='fuel'&&p.off<0.6&&p.along>NX.prog+0.2).sort((a,b)=>a.along-b.along);
   const pump=pumps[0];const lowF=fuelLeft<25;
   if(lowF&&!NX.lowSaid){NX.lowSaid=true;say(`Low fuel. About ${Math.round(fuelLeft)} kilometres left.${pump?' Nearest pump ahead in '+Math.round(pump.along-NX.prog)+' kilometres.':''}`);}
-  const offTxt=NX.off>1.5?`<div class="nf low">You're ${NX.off.toFixed(1)} km off the planned route.</div>`:'';
+  const gathering=left[0]&&left[0].t==='meet';
+  const offTxt=NX.off>1.5&&!gathering?`<div class="nf low">You're ${NX.off.toFixed(1)} km off the planned route.</div>`:'';
   let h='';
   if(nx){
-    const raw=nx.along-NX.prog,dist=Math.max(0,raw);const mins=Math.max(1,Math.round(dist/spd*60));
+    const offR=NX.off>3&&NX.pos;const raw=offR?hav(NX.pos,nx)*1.3:nx.along-NX.prog,dist=Math.max(0,raw);const mins=Math.max(1,Math.round(dist/spd*60));
     const key=nx.t+nx.name+nx.along.toFixed(1);
     if(dist<2&&dist>0.4&&!NX.said[key]){NX.said[key]=1;say(`In ${dist<1?'under a kilometre':Math.round(dist)+' kilometres'}, ${stopLbl(nx)} at ${nx.name}`);}
     const after=left[1];
@@ -995,7 +1026,7 @@ function nxRender(){
   const sk=$('#nxSkip');if(sk&&nx)sk.onclick=()=>{NX.done[nx.t+nx.name+nx.along.toFixed(1)]=1;nxRender();};
 }
 function onPos(me){
-  try{nxPos(me);}catch(e){}
+  NX.pos=me;try{nxPos(me);}catch(e){}
   const now=Date.now();
   const moved=R.lastPos?hav(R.lastPos,me)*1000:999;
   if(now-R.lastPub>5000||moved>30){R.lastPub=now;R.lastPos=me;publishPos(me);}
@@ -1010,7 +1041,7 @@ function startGps(){
   }
   if(!navigator.geolocation){toast('This browser cannot share location.');return;}
   R.watch=navigator.geolocation.watchPosition(p=>onPos({lat:p.coords.latitude,lon:p.coords.longitude,spd:p.coords.speed,acc:p.coords.accuracy}),
-    ()=>toast('Location is off. Allow location so the group can see you.'),{enableHighAccuracy:true,maximumAge:3000,timeout:20000});
+    e=>{if(e&&e.code===1)toast('Location is off. Allow location so the group can see you.',true,8000);},{enableHighAccuracy:true,maximumAge:3000,timeout:20000});
 }
 function publishPos(me){if(!R.client)return;R.client.publish(T('pos/'+R.me),JSON.stringify({n:R.name,b:R.bike,lat:me.lat,lon:me.lon,spd:me.spd,t:Date.now(),lead:!!R.leader}),{retain:true});}
 async function keepAwake(){try{if(AWAKE){await AWAKE.keepAwake();return;}if('wakeLock' in navigator)R.wake=await navigator.wakeLock.request('screen');}catch(e){}}
@@ -1024,12 +1055,14 @@ function onMsg(topic,payload){
     let m;try{m=JSON.parse(txt);}catch(e){return;}
     if(typeof m.lat!=='number'||typeof m.lon!=='number')return;
     if(!R.riders[id]&&id!==R.me&&Date.now()-m.t<120000&&R.joinedAt&&Date.now()-R.joinedAt>4000){ping();toast(`${m.n} joined the ride.`,false,3000);}
-    R.riders[id]=m;placeRider(id,m);renderRoster();return;
+    m.rt=Date.now();R.riders[id]=m;placeRider(id,m);renderRoster();return;
   }
   if(sub==='plan'){let m;try{m=JSON.parse(txt);}catch(e){return;}if(!R.leader&&R.planSeen!==txt){if(R.planSeen)ping();R.planSeen=txt;}const el=$('#rplan');el.classList.remove('hide');el.textContent=`Ride to ${m.name} on ${m.day}. Meet at ${m.meet}, leaving ${m.dep}. Planned by ${m.by}.`;if(Array.isArray(m.stops)&&!R.leader){R.planStops=m.stops;NX.rt=null;drawRideRoute();}
     if(!S.dest||S.dest.id!==m.dest){const d=DEST.find(x=>x.id===m.dest);if(d){S.dest=d;const ro=(RES[d.id]&&RES[d.id].routes[m.ri||0])||{via:[]};getRoute(S.start,d,ro.via.map(v=>({lat:v[1],lon:v[2]}))).then(rt=>{S.rt=rt;drawRideRoute();}).catch(()=>{});}}return;}
   if(sub==='voice'){let m;try{m=JSON.parse(txt);}catch(e){return;}if(m.u===R.me)return;queueVoice(m);return;}
   if(sub==='msg'){let m;try{m=JSON.parse(txt);}catch(e){return;}if(m.u===R.me)return;ping();toast(`${m.n}: ${m.x}`,true,6000);say(`${m.n} says ${m.x}`);return;}
+  if(sub==='meet'){let m;try{m=JSON.parse(txt);}catch(e){return;}if(!m||typeof m.lat!=='number')return;const same=R.meet&&R.meet.at===m.at;R.meet=m;NX.rt=null;drawRideRoute();renderRoster();
+    if(!same&&m.by!==R.me){ping();toast(`${m.n} set the rendezvous: ${m.name}. ${m.kind}.`,true,7000);say(`Rendezvous at ${m.name}`);}return;}
   if(sub==='alert'){let m;try{m=JSON.parse(txt);}catch(e){return;}if(m.by===R.me||Date.now()-m.at>120000)return;onAlert(m);return;}
   if(sub==='sos'){let m;try{m=JSON.parse(txt);}catch(e){return;}if(m.u===R.me)return;sosAlert(m);return;}
 }
@@ -1042,7 +1075,7 @@ function placeRider(id,m){
   if(!placeRider.fitted&&Object.keys(R.markers).length){placeRider.fitted=true;rmap.setView([m.lat,m.lon],13);}
 }
 // Position along the planned route (km from start). Without a route, fall back to distance left to the destination.
-function alongOf(m){if(S.rt){const k=routeIdx(S.rt,m);return {a:S.rt.cum[k.i],off:k.d};}if(S.dest)return {a:-hav(m,S.dest),off:0};return null;}
+function alongOf(m){if(S.rt){const k=routeIdx(S.rt,m);return k.d<3?{a:S.rt.cum[k.i],off:k.d}:null;}if(S.dest)return {a:-hav(m,S.dest),off:0};return null;}
 const LAG_KM=2,FAST_KM=1.5,GAP_EVERY=180000;
 function groupGaps(act){
   const pos={};for(const id of act){const p=alongOf(R.riders[id]);if(p)pos[id]=p.a;}
@@ -1052,8 +1085,10 @@ function groupGaps(act){
 function round5(x){return Math.max(20,Math.round(x/5)*5);}
 function checkGaps(act,g){
   if(!R.leader||!R.client||act.length<2||g.pos[R.me]==null)return;
+  if(R.meet&&!R.meetDone)return; // still gathering at the rendezvous
   const me=R.riders[R.me]||{},myA=g.pos[R.me],now=Date.now();
-  for(const id of act){if(id===R.me||g.pos[id]==null)continue;const m=R.riders[id];
+  if(now-(me.rt||0)>120000)return;
+  for(const id of act){if(id===R.me||g.pos[id]==null)continue;const m=R.riders[id];if(now-(m.rt||0)>120000)continue;
     const gap=myA-g.pos[id];
     if(gap>LAG_KM){
       const vLag=m.spd!=null&&m.spd>2?m.spd*3.6:35;const target=vLag-gap*6; // close the gap in about 10 minutes
@@ -1061,10 +1096,14 @@ function checkGaps(act,g){
       sendAlert({kind:'lag',id,n:m.n,gap:+gap.toFixed(1),wait:target<25,text});
     }else if(-gap>FAST_KM){
       sendAlert({kind:'fast',id,n:m.n,gap:+(-gap).toFixed(1),text:`${m.n} is ${(-gap).toFixed(1)} km ahead of the lead. Take a short break and let the group catch up.`});
-    }else if(R.gapSaid[id]&&now-R.gapSaid[id].t>30000&&R.gapSaid[id].k!=='ok'){R.gapSaid[id]={k:'ok',t:now};sendAlert({kind:'ok',id,n:m.n,text:`${m.n} is back with the group.`});}
+    }else{if(R.gapSeen)delete R.gapSeen[id];}
+    if(Math.abs(gap)<=LAG_KM&&-gap<=FAST_KM&&R.gapSaid[id]&&now-R.gapSaid[id].t>30000&&R.gapSaid[id].k!=='ok'){R.gapSaid[id]={k:'ok',t:now};sendAlert({kind:'ok',id,n:m.n,text:`${m.n} is back with the group.`});}
   }
 }
-function sendAlert(a){const now=Date.now(),last=R.gapSaid[a.id];
+// An alert only fires if the same gap holds for 20 s on fresh positions (avoids false alarms while updates trickle in)
+function sendAlert(a){const now=Date.now();R.gapSeen=R.gapSeen||{};const sn=R.gapSeen[a.id];
+  if(a.kind!=='ok'){if(!sn||sn.k!==a.kind){R.gapSeen[a.id]={k:a.kind,t:now};return;}if(now-sn.t<20000)return;}
+  const last=R.gapSaid[a.id];
   if(last&&last.k===a.kind&&now-last.t<GAP_EVERY)return;
   R.gapSaid[a.id]={k:a.kind,t:now};a.by=R.me;a.at=now;
   try{R.client.publish(T('alert'),JSON.stringify(a));}catch(e){}
@@ -1081,6 +1120,24 @@ function onAlert(a,mine){
     if(a.id===R.me){toast(`You're ${a.gap} km ahead of the lead. Take a short break and let the group catch up.`,true,10000);say(`You are ${a.gap} kilometres ahead of the lead. Take a short break and let the group catch up.`);}
     else toast(a.text,true,6000);
   }
+}
+// ---- Live rendezvous: recomputed from everyone's real position once the group is live ----
+function setMeet(m){if(!m)return;R.meet={name:m.name,lat:+m.lat.toFixed(5),lon:+m.lon.toFixed(5),kind:m.kind||meetKind(m),by:R.me,n:R.name,at:Date.now()};
+  try{R.client&&R.client.publish(T('meet'),JSON.stringify(R.meet),{retain:true});}catch(e){}
+  NX.rt=null;setTimeout(()=>{drawRideRoute();renderRoster();},0);ping();toast(`Rendezvous set: ${R.meet.name}. ${R.meet.kind}.`,false,5000);}
+function meetBox(act){
+  const me=R.riders[R.me],m=R.meet;let h='';
+  if(m){const d=me?hav(me,m)*1.3:null;
+    h+=`<div class="info"><b>Rendezvous: ${esc(m.name)}</b> · ${esc(m.kind||'Regroup')}${d!=null?`<br>${d<0.4?'You are here':d.toFixed(1)+' km from you · about '+Math.max(2,Math.round(d/28*60))+' min'}`:''} · <a href="https://www.google.com/maps/dir/?api=1&destination=${m.lat},${m.lon}&travelmode=two-wheeler" target="_blank" rel="noopener">Directions</a></div>`;}
+  if(R.leader&&S.rt&&act.length>1&&!R.meetDone){
+    const bm=bestMeet(S.rt,act.map(id=>R.riders[id]));
+    if(bm){
+      if(!m)setTimeout(()=>setMeet(bm),0);
+      else if(hav(bm,m)>1){const cur=Math.max(...act.map(id=>hav(R.riders[id],m)*1.3));
+        if(cur-bm.mx>2){R.sugg=bm;h+=`<div class="info">Better rendezvous for where everyone is right now: <b>${esc(bm.name)}</b> · ${esc(meetKind(bm))}. Nobody rides more than ${Math.round(bm.mx)} km (now ${Math.round(cur)} km). <button class="btn" id="useMeet" style="min-height:36px">Use this</button></div>`;}}
+    }
+  }
+  return h;
 }
 function renderRoster(){
   const ids=Object.keys(R.riders);const now=Date.now();
@@ -1099,8 +1156,8 @@ function renderRoster(){
     const spd=m.spd!=null&&m.spd>=0?Math.round(m.spd*3.6)+' km/h':'';
     return `<div class="rr" id="rr-${esc(id)}"><div class="av" style="background:hsl(${hue(id)} 80% 60%)">${esc(initials(m.n))}</div><div style="flex:1"><b>${esc(m.n)}</b>${id===R.me?' <span class="mute">(you)</span>':''}${m.lead?' <span class="tag">Lead</span>':''}<div class="small mute">${esc([m.b,spd,age<20?'live':age<120?age+'s ago':'last seen '+Math.round(age/60)+' min ago'].filter(Boolean).join(' · '))}</div>${where?`<div class="small" style="font-weight:700;color:${/behind/.test(where)&&g.pos[R.me]-g.pos[id]>LAG_KM||/ahead/.test(where)&&g.pos[id]-g.pos[R.me]>FAST_KM&&R.leader?'var(--red)':'var(--ink)'}">${esc(where)}</div>`:''}</div></div><a class="small" href="${gm(m.lat,m.lon)}" target="_blank" rel="noopener">Locate</a></div>`;
   }).join('');
-  let fair='';
-  if(S.rt&&act.length>1){const bm=bestMeet(S.rt,act.map(id=>R.riders[id]));if(bm)fair=`<div class="info" style="margin:0 0 4px">Fairest meetup for everyone live right now: <b>${esc(bm.name)}</b>. Nobody rides more than ${Math.round(bm.mx)} km. <a href="${gm(bm.lat,bm.lon)}" target="_blank" rel="noopener">Maps</a></div>`;}
+  let fair=meetBox(act);
+  setTimeout(()=>{const u=$('#useMeet');if(u)u.onclick=()=>setMeet(R.sugg);},0);
   $('#roster').innerHTML=fair+`<div class="small mute">${act.length} rider${act.length===1?'':'s'} live${act.length>1?' · group spread '+spread.toFixed(1)+' km':''}</div>`+rows;
 }
 setInterval(()=>{if(R.code)renderRoster();},15000);
