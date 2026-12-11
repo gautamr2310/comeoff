@@ -498,7 +498,7 @@ async function getWeather(d){
   const u=`https://api.open-meteo.com/v1/forecast?latitude=${d.lat}&longitude=${d.lon}&hourly=precipitation_probability,temperature_2m&daily=sunrise,sunset,precipitation_probability_max,temperature_2m_min,temperature_2m_max&timezone=Asia%2FKolkata&forecast_days=7`;
   return fetchJ(u,12000);
 }
-const OVERPASS=['https://overpass-api.de/api/interpreter','https://maps.mail.ru/osm/tools/overpass/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
+const OVERPASS=['https://overpass-api.de/api/interpreter','https://maps.mail.ru/osm/tools/overpass/api/interpreter','https://overpass.private.coffee/api/interpreter'];
 async function getPois(rt,d,multi){
   const pts=sampleLine(rt,Math.min(120,Math.max(25,Math.round(rt.km/4)))).map(p=>p[0].toFixed(4)+','+p[1].toFixed(4)).join(',');
   const dl=d.lat+','+d.lon;
@@ -519,14 +519,35 @@ nwr(around:3000,${dl})[amenity~"^(restaurant|cafe)$"][name];
 nwr(around:3000,${dl})[amenity=fuel];
 ${multi?`nwr(around:8000,${dl})[tourism~"^(hotel|guest_house|hostel|motel|chalet)$"][name];`:''}
 );out center tags 900;`;
-  let lastErr;
-  for(const ep of OVERPASS){
-    try{
-      const j=await fetchJ(ep,60000,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'data='+encodeURIComponent(q)});
-      return parsePois(j.elements||[],rt,d);
-    }catch(e){lastErr=e;}
-  }
-  throw lastErr||new Error('POI lookup failed');
+  const ask=ep=>fetchJ(ep,25000,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'data='+encodeURIComponent(q)}).then(j=>{if(!j||!Array.isArray(j.elements))throw new Error('bad reply');return j;});
+  // two public servers at once, then a third; if all are busy, read the stops from this ride's own map file
+  const live=Promise.any([ask(OVERPASS[0]),ask(OVERPASS[1])]).catch(()=>ask(OVERPASS[2])).then(j=>parsePois(j.elements,rt,d));
+  // the map file gets going after 6 s, or straight away if the live servers fail sooner
+  const file=new Promise(res=>{let go=()=>{go=()=>{};res(poisFromMap(rt,d));};const t=setTimeout(()=>go(),6000);live.catch(()=>{clearTimeout(t);go();});});
+  return Promise.any([live,file]);
+}
+// Fuel, food and viewpoints from the ride's offline map file (OpenStreetMap data on our own site, or the copy saved on the phone)
+async function poisFromMap(rt,d){
+  if(!window.pmtiles||!window.protomapsL)throw new Error('map library missing');
+  const b=await OFF.blob(d.id);
+  const pm=b?new pmtiles.PMTiles({getKey:()=>'off-'+d.id,getBytes:async(o,l)=>({data:await b.slice(o,o+l).arrayBuffer()})}):new pmtiles.PMTiles(`${OFF_BASE}offline/${d.id}.pmtiles`);
+  const hd=await pm.getHeader(),z=Math.min(15,hd.maxZoom),n=2**z,src=new protomapsL.PmtilesSource(pm,false),tiles=new Set();
+  const add=(la,lo)=>tiles.add(Math.floor((lo+180)/360*n)+'/'+Math.floor((1-Math.asinh(Math.tan(la*Math.PI/180))/Math.PI)/2*n));
+  const dd=0.004;for(const q of sampleLine(rt,Math.max(40,Math.round(rt.km*2)))){add(q[0]+dd,q[1]+dd);add(q[0]-dd,q[1]-dd);add(q[0]+dd,q[1]-dd);add(q[0]-dd,q[1]+dd);}
+  for(let a=-0.03;a<=0.031;a+=0.015)for(let o=-0.03;o<=0.031;o+=0.015)add(d.lat+a,d.lon+o);
+  const list=[...tiles],els=[];let i=0;
+  const work=async()=>{while(i<list.length){const [x,y]=list[i++].split('/').map(Number);
+    try{const m=await src.get({z,x,y},1);
+      for(const f of (m.get('pois')||[])){if(f.geomType!==1)continue;const k=f.props.kind,nm=f.props.name||'',t={};
+        if(k==='fuel')t.amenity='fuel';else if(/^(cafe|restaurant|fast_food)$/.test(k)){if(!nm)continue;t.amenity=k;}
+        else if(k==='viewpoint')t.tourism='viewpoint';else if(k==='waterfall')t.waterway='waterfall';else if(k==='motorcycle')t.shop='motorcycle';else continue;
+        if(nm)t.name=nm;const g=f.geom[0][0],yy=(y+g.y)/n;
+        els.push({lat:Math.atan(Math.sinh(Math.PI*(1-2*yy)))*180/Math.PI,lon:(x+g.x)/n*360-180,tags:t});}
+    }catch(e){}}};
+  await Promise.all([work(),work(),work(),work(),work(),work()]);
+  const out=parsePois(els,rt,d).filter(p=>p.c==='view'?p.off<1.5||p.dDest<6:p.c==='fuel'?p.off<0.45||p.dDest<3:p.off<0.4||p.dDest<3);
+  if(!out.length)throw new Error('no stops in the map file');
+  return out;
 }
 function parsePois(els,rt,d){
   const seen=new Set(),out=[];
