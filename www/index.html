@@ -222,17 +222,25 @@ input,select{min-height:48px;font-size:16px;background:var(--card);border:2px so
 
 <style>
 #rmap{height:42vh;min-height:240px;background:#f3e6c4}
-.rhead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:2px solid var(--line)}
-.code{-webkit-text-stroke:4px var(--ink);paint-order:stroke fill;font:800 28.8px/1.1 'Baloo 2',system-ui,sans-serif;letter-spacing:3px;color:var(--acc)}
+.rhead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 16px;border-bottom:2px solid var(--line)}
+.code{-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;font:800 22px/1.1 'Baloo 2',system-ui,sans-serif;letter-spacing:3px;color:var(--acc)}
 .join{padding:22px 16px;display:grid;gap:12px;max-width:520px}
 .join h1{font-size:44px}
 .join .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .or{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:13px;font-weight:600}.or::before,.or::after{content:"";flex:1;height:2px;background:var(--line)}
 .dock{position:sticky;bottom:calc(68px + var(--sab));z-index:1200;background:var(--bg);border-top:2px solid var(--ink);padding-top:2px}
-.ctl{display:grid;grid-template-columns:minmax(0,1fr) 116px;gap:10px;padding:0 16px 10px}
-.ptt{min-height:86px;border-radius:20px;border:2px solid var(--ink);background:var(--card);font:800 23.4px/1.1 'Baloo 2',system-ui,sans-serif;letter-spacing:.5px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 4px 0 var(--ink)}
+.ctl{display:grid;grid-template-columns:62px minmax(0,1fr) 92px;gap:8px;padding:8px 12px}
+.mbtn{min-height:66px;border-radius:18px;border:2px solid var(--ink);background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:700 12px/1 system-ui,sans-serif;color:var(--ink);cursor:pointer;box-shadow:0 3px 0 var(--ink)}
+.mbtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round}.mbtn[aria-expanded=true]{background:var(--acc)}
+.more{border-bottom:2px solid var(--line)}
+.rid{display:flex;flex-direction:column;gap:2px}.rbtns{display:flex;gap:8px}.rbtns .btn{min-height:40px;padding:0 14px;font-size:15px}
+.net{font-size:12px;font-weight:600;color:var(--mute);display:flex;align-items:center;gap:5px}.net::before{content:"";width:8px;height:8px;border-radius:50%;background:#e0a526;flex:none}.net.ok::before{background:#5aa82c}
+body[data-v=ride] .from{display:none}
+#rplan{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:8px 12px!important;margin:8px 16px!important}
+#ptt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}#ptt .lvl{width:60%}
+.ptt{min-height:66px;border-radius:20px;border:2px solid var(--ink);background:var(--card);font:800 19px/1.1 'Baloo 2',system-ui,sans-serif;letter-spacing:.5px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 4px 0 var(--ink)}
 .ptt.on{background:var(--acc);color:var(--ink);transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
-.sos{min-height:86px;border-radius:20px;border:2px solid var(--ink);background:var(--red);color:#fff;font:800 27px/1.1 'Baloo 2',system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 0 var(--ink)}
+.sos{min-height:66px;border-radius:20px;border:2px solid var(--ink);background:var(--red);color:#fff;font:800 23px/1.1 'Baloo 2',system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 0 var(--ink)}
 .qrow{display:flex;gap:8px;padding:8px 16px}
 .qrow .btn{flex:none;min-height:42px;font-size:14px;border-width:2px;padding:0 14px}
 .opts{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:0 16px 8px;font-size:14px;font-weight:600}
@@ -280,8 +288,8 @@ input,select{min-height:48px;font-size:16px;background:var(--card);border:2px so
   </div>
   <div id="rideLive" class="hide">
     <div class="rhead">
-      <div><div class="small mute" style="font-weight:600">Ride code</div><div class="code" id="rcode">------</div></div>
-      <div style="display:flex;gap:8px"><button class="btn" id="shareBtn">Invite</button><button class="btn" id="leaveBtn">Leave</button></div>
+      <div class="rid"><span class="code" id="rcode">------</span><span id="netState" class="net">Connecting…</span></div>
+      <div class="rbtns"><button class="btn" id="shareBtn">Invite</button><button class="btn" id="leaveBtn">Leave</button></div>
     </div>
     <div id="rplan" class="info hide"></div>
     <div id="netbar" class="netbar hide" role="status"></div>
@@ -289,14 +297,14 @@ input,select{min-height:48px;font-size:16px;background:var(--card);border:2px so
     <div id="rmap"></div>
     <div class="roster" id="roster"></div>
     <div class="dock">
-      <div class="qrow scroll" id="quick"></div>
-      <div class="opts">
-        <label><input type="checkbox" id="hf"> Hands-free</label>
-        <label>Sensitivity <input type="range" id="sens" min="1" max="10" value="5"></label>
-        <span class="lvl" aria-hidden="true"><i id="lvl"></i></span>
-        <span id="netState" class="small mute">Connecting…</span>
+      <div class="more hide" id="morePanel">
+        <div class="qrow scroll" id="quick"></div>
+        <div class="opts">
+          <label><input type="checkbox" id="hf"> Hands-free talk</label>
+          <label id="sensL" class="hide">Mic sensitivity <input type="range" id="sens" min="1" max="10" value="5"></label>
+        </div>
       </div>
-      <div class="ctl"><button class="ptt" id="ptt">HOLD TO TALK</button><button class="sos" id="sosBtn">SOS</button></div>
+      <div class="ctl"><button class="mbtn" id="moreBtn" aria-expanded="false" aria-controls="morePanel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Quick</span></button><button class="ptt" id="ptt"><span id="pttT">HOLD TO TALK</span><span class="lvl hide" id="lvlw" aria-hidden="true"><i id="lvl"></i></span></button><button class="sos" id="sosBtn">SOS</button></div>
     </div>
   </div>
 </section>
@@ -1110,6 +1118,7 @@ function buildAndRender(status,retry){
 
 /* ---------- tabs ---------- */
 function go(v){
+  document.body.dataset.v=v;
   for(const s of ['discover','plan','ride'])$('#v-'+s).classList.toggle('hide',s!==v);
   document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v?'page':'false'));
   window.scrollTo(0,0);
@@ -1147,7 +1156,7 @@ function connect(){
 }
 async function startRide(code,leader){
   R.name=$('#myName').value.trim()||'Rider';R.bike=$('#myBike').value.trim();store.set('name',R.name);store.set('bike',R.bike);
-  R.code=code;R.leader=leader;R.joinedAt=Date.now();R.gapSaid={};R.meet=null;R.meetDone=false;R.sugg=null;R.hist={};R.arr={};R.st={};R.d0={};R.stopSaid={};R.allHere=false;R.fitN=0;unlockAudio();
+  {const bn=$('#banner');toast.q=(toast.q||[]).filter(x=>!/tap Join ride/.test(x.msg));if(/tap Join ride/.test(bn.textContent)){bn.className='banner hide';toast.q=[];}}R.code=code;R.leader=leader;R.joinedAt=Date.now();R.gapSaid={};R.meet=null;R.meetDone=false;R.sugg=null;R.hist={};R.arr={};R.st={};R.d0={};R.stopSaid={};R.allHere=false;R.fitN=0;unlockAudio();
   $('#rideJoin').classList.add('hide');$('#rideLive').classList.remove('hide');$('#rcode').textContent=code;
   try{history.replaceState(null,'',location.pathname+'?ride='+code);}catch(e){}
   if(!rmap){rmap=L.map('rmap',{zoomControl:false}).setView([S.start.lat,S.start.lon],12);addTiles(rmap);rLayer=L.layerGroup().addTo(rmap);}
@@ -1164,7 +1173,7 @@ async function startRide(code,leader){
   startGps();keepAwake();
   renderQuick();
 }
-function setNet(t){$('#netState').textContent=t;}
+function setNet(t){const n=$('#netState');n.textContent=t;n.classList.toggle('ok',t==='Connected');}
 function publishPlan(){if(!R.leader||!R.client||!S.dest||!S.plan)return;try{R.client.publish(T('plan'),JSON.stringify({dest:S.dest.id,name:S.dest.name,dlat:S.dest.lat,dlon:S.dest.lon,ri:S.ri,meet:R.meet?R.meet.name:(S.plan.meet||S.plan.stops[0]).name,dep:fmt(atMin(S.day,(S.plan.meet||S.plan.stops[0]).time)),day:dayDate(S.day).toDateString(),by:R.name,stops:S.plan.stops.filter(x=>x.t!=='start'&&x.lat!=null).map(x=>({t:x.t,name:x.name,lat:+x.lat.toFixed(5),lon:+x.lon.toFixed(5),refuel:!!x.refuel,must:!!x.must,lbl:x.lbl||''}))}),{retain:true});}catch(e){}}
 function wireClient(c){
   c.on('reconnect',()=>setNet('Reconnecting…'));
@@ -1280,7 +1289,7 @@ function onMsg(topic,payload){
     if(!R.riders[id]&&id!==R.me&&Date.now()-m.t<120000&&R.joinedAt&&Date.now()-R.joinedAt>4000){ping();toast(`${m.n} joined the ride.`,false,3000);}
     m.rt=Date.now();R.riders[id]=m;gTrack(id,m);placeRider(id,m);renderRoster();return;
   }
-  if(sub==='plan'){let m;try{m=JSON.parse(txt);}catch(e){return;}if(!R.leader&&R.planSeen!==txt){if(R.planSeen)ping();R.planSeen=txt;}const el=$('#rplan');el.classList.remove('hide');el.textContent=`Ride to ${m.name} on ${m.day}. Meet at ${m.meet}, leaving ${m.dep}. Planned by ${m.by}.`;if(Array.isArray(m.stops)&&!R.leader){R.planStops=m.stops;NX.rt=null;drawRideRoute();}
+  if(sub==='plan'){let m;try{m=JSON.parse(txt);}catch(e){return;}if(!R.leader&&R.planSeen!==txt){if(R.planSeen)ping();R.planSeen=txt;}const el=$('#rplan');el.classList.remove('hide');el.textContent=`${m.name} · leave ${m.dep} from ${m.meet} · planned by ${m.by}`;el.title=`Ride to ${m.name} on ${m.day}. Meet at ${m.meet}, leaving ${m.dep}. Planned by ${m.by}.`;if(Array.isArray(m.stops)&&!R.leader){R.planStops=m.stops;NX.rt=null;drawRideRoute();}
     if(!S.dest||S.dest.id!==m.dest){const d=findDest(m.dest)||(m.dlat!=null?addCustom({name:m.name,lat:m.dlat,lon:m.dlon}):null);if(d){S.dest=d;const ro=(RES[d.id]&&RES[d.id].routes[m.ri||0])||{via:[]};getRoute(S.start,d,ro.via.map(v=>({lat:v[1],lon:v[2]}))).then(rt=>{S.rt=rt;drawRideRoute();}).catch(()=>{});}}return;}
   if(sub==='voice'){let m;try{m=JSON.parse(txt);}catch(e){return;}if(m.u===R.me)return;queueVoice(m);return;}
   if(sub==='msg'){let m;try{m=JSON.parse(txt);}catch(e){return;}if(m.u===R.me)return;ping();toast(`${m.n}: ${m.x}`,true,6000);say(`${m.n} says ${m.x}`);return;}
@@ -1455,7 +1464,9 @@ setInterval(()=>{if(R.code)renderRoster();},15000);
 /* quick messages */
 const QUICK=['Fuel stop ahead','Slow down','Pull over','Police check ahead','Pothole ahead','All good','Wait for me'];
 function renderQuick(){$('#quick').innerHTML=QUICK.map(q=>`<button class="btn" data-q="${esc(q)}">${esc(q)}</button>`).join('');}
-$('#quick').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b||!R.client)return;R.client.publish(T('msg'),JSON.stringify({u:R.me,n:R.name,x:b.dataset.q}));toast('Sent: '+b.dataset.q,true,2000);});
+$('#quick').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b||!R.client)return;R.client.publish(T('msg'),JSON.stringify({u:R.me,n:R.name,x:b.dataset.q}));toast('Sent: '+b.dataset.q,true,2000);setMore(false);});
+function setMore(on){$('#morePanel').classList.toggle('hide',!on);$('#moreBtn').setAttribute('aria-expanded',on?'true':'false');}
+$('#moreBtn').addEventListener('click',()=>setMore($('#morePanel').classList.contains('hide')));
 function say(t){try{if('speechSynthesis' in window){const u=new SpeechSynthesisUtterance(t);u.lang='en-IN';speechSynthesis.speak(u);}}catch(e){}}
 
 /* SOS */
@@ -1467,8 +1478,8 @@ $('#sosBtn').addEventListener('click',()=>{
     toast('SOS sent to your group. If anyone is hurt, also call 112.',false,9000);
   });
 });
-function showConfirm(msg,ok){
-  const b=$('#banner');b.className='banner';b.innerHTML=`<div>${esc(msg)}</div><div style="display:flex;gap:8px;margin-top:10px"><button class="btn" id="cNo" style="flex:1">Cancel</button><button class="btn pri" id="cYes" style="flex:1">Send SOS</button></div>`;
+function showConfirm(msg,ok,yes='Send SOS'){
+  const b=$('#banner');b.className='banner';b.innerHTML=`<div>${esc(msg)}</div><div style="display:flex;gap:8px;margin-top:10px"><button class="btn" id="cNo" style="flex:1">Cancel</button><button class="btn pri" id="cYes" style="flex:1">${esc(yes)}</button></div>`;
   clearTimeout(toast.t);$('#cNo').onclick=()=>b.className='banner hide';$('#cYes').onclick=()=>{b.className='banner hide';ok();};
 }
 function sosAlert(m){
@@ -1487,26 +1498,41 @@ function ping(kind){try{actx=actx||new (window.AudioContext||window.webkitAudioC
 function beep(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.type='square';o.frequency.value=880;g.gain.value=0.15;o.connect(g).connect(actx.destination);o.start();o.stop(actx.currentTime+1.2);}catch(e){}}
 
 /* voice: push-to-talk and hands-free over the relay */
-let mic=null,rec=null,chunks=[],recStart=0,maxT=null,playing=false;const vq=[];
-async function ensureMic(){if(mic)return mic;mic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});return mic;}
-function pickMime(){if(!window.MediaRecorder)return null;for(const m of ['audio/webm;codecs=opus','audio/ogg;codecs=opus','audio/mp4','audio/webm'])if(MediaRecorder.isTypeSupported(m))return m;return '';}
+let mic=null,rec=null,chunks=[],recStart=0,maxT=null,playing=false,holding=false,micT=null;const vq=[];
+const MAXCLIP=12000,MAXB64=190000;
+window.__voice=()=>({mic:micLive(),rec:rec?rec.state:'none'});
+const micLive=()=>mic&&mic.getAudioTracks().some(t=>t.readyState==='live');
+async function ensureMic(){clearTimeout(micT);if(micLive())return mic;mic=null;
+  mic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});return mic;}
+/* iPhones play everything quietly through the earpiece while the mic is open, so let go of it when nobody is talking */
+function releaseMic(now){clearTimeout(micT);const go=()=>{if($('#hf').checked||(rec&&rec.state==='recording'))return;try{mic&&mic.getTracks().forEach(t=>t.stop());}catch(e){}mic=null;};if(now)go();else micT=setTimeout(go,1500);}
+function pickMime(){if(!window.MediaRecorder)return null;for(const m of ['audio/webm;codecs=opus','audio/mp4','audio/ogg;codecs=opus','audio/webm'])if(MediaRecorder.isTypeSupported(m))return m;return '';}
+function talkBeep(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;g.gain.setValueAtTime(0.12,actx.currentTime);g.gain.exponentialRampToValueAtTime(0.001,actx.currentTime+0.09);o.connect(g).connect(actx.destination);o.start();o.stop(actx.currentTime+0.1);}catch(e){}try{navigator.vibrate&&navigator.vibrate(30);}catch(e){}}
+function pttLabel(t,on){if(t==='HOLD TO TALK'&&$('#hf').checked)t='HANDS-FREE · JUST TALK';$('#pttT').textContent=t;$('#ptt').classList.toggle('on',!!on);}
 async function startTalk(){
   if(!R.client)return;
-  try{await ensureMic();}catch(e){toast('Microphone blocked. Allow mic access to talk.');return;}
   if(rec&&rec.state==='recording')return;
-  const mime=pickMime();if(mime===null){toast('Voice recording is not supported in this browser.');return;}
-  chunks=[];rec=new MediaRecorder(mic,mime?{mimeType:mime,audioBitsPerSecond:24000}:{});
+  const mime=pickMime();if(mime===null){toast('Voice messages need a newer browser. Update Safari or Chrome.');return;}
+  pttLabel('STARTING MIC…',true);const t0=Date.now();
+  try{await ensureMic();}catch(e){pttLabel('HOLD TO TALK');toast('Microphone is blocked. Allow mic access for comeoff.in in your phone settings, then try again.',true,7000);return;}
+  if(!holding&&!$('#hf').checked){pttLabel('HOLD TO TALK');if(Date.now()-t0>700)toast('Mic is ready. Hold the button while you talk.',false,3500);releaseMic();return;}
+  try{chunks=[];rec=new MediaRecorder(mic,mime?{mimeType:mime,audioBitsPerSecond:24000}:{});}catch(e){try{rec=new MediaRecorder(mic);}catch(e2){pttLabel('HOLD TO TALK');toast('Could not start recording on this phone.');return;}}
   rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data);};
-  rec.onstop=sendClip;rec.start();recStart=Date.now();
-  clearTimeout(maxT);maxT=setTimeout(stopTalk,15000);
-  $('#ptt').classList.add('on');$('#ptt').textContent='TALKING…';
+  rec.onstop=()=>{sendClip();releaseMic();};
+  rec.start(250);recStart=Date.now();talkBeep();
+  clearTimeout(maxT);maxT=setTimeout(()=>{stopTalk();toast('Clips stop at 12 seconds. Hold again to keep talking.',false,3500);},MAXCLIP);
+  pttLabel('TALKING… LET GO TO SEND',true);
 }
-function stopTalk(){clearTimeout(maxT);if(rec&&rec.state==='recording')rec.stop();$('#ptt').classList.remove('on');$('#ptt').textContent='HOLD TO TALK';}
+function stopTalk(){clearTimeout(maxT);if(rec&&rec.state==='recording')rec.stop();pttLabel('HOLD TO TALK');}
 async function sendClip(){
-  const ms=Date.now()-recStart;if(ms<450||!chunks.length)return;
-  const blob=new Blob(chunks,{type:rec.mimeType||'audio/webm'});
+  const ms=Date.now()-recStart;
+  if(ms<450||!chunks.length){if(!$('#hf').checked)toast('Too short. Hold the button the whole time you talk.',false,3000);return;}
+  const blob=new Blob(chunks,{type:(rec&&rec.mimeType)||'audio/webm'});
   const b64=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(String(fr.result).split(',')[1]);fr.readAsDataURL(blob);});
-  R.client.publish(T('voice'),JSON.stringify({u:R.me,n:R.name,m:blob.type,d:b64,ms}));
+  if(b64.length>MAXB64){toast('That clip was too big to send. Try a shorter message.',true,4000);return;}
+  if(!R.client||!R.client.connected){toast('No signal, the voice message was not sent.',true,4000);return;}
+  R.client.publish(T('voice'),JSON.stringify({u:R.me,n:R.name,m:blob.type,d:b64,ms}),{},err=>{if(err)toast('Voice message failed to send. Try again.',true,4000);});
+  if(!$('#hf').checked)toast('Sent to the group',false,1500);
 }
 function queueVoice(m){vq.push(m);if(!playing)playNext();}
 function playNext(){
@@ -1521,8 +1547,8 @@ function playNext(){
   p.play().catch(()=>{toast(`Tap anywhere to hear ${m.n}`,true);document.addEventListener('click',()=>p.play().catch(()=>{}),{once:true});});
 }
 const ptt=$('#ptt');
-ptt.addEventListener('pointerdown',e=>{e.preventDefault();ptt.setPointerCapture(e.pointerId);startTalk();});
-['pointerup','pointercancel','lostpointercapture'].forEach(ev=>ptt.addEventListener(ev,()=>{if(!$('#hf').checked)stopTalk();}));
+ptt.addEventListener('pointerdown',e=>{e.preventDefault();holding=true;try{ptt.setPointerCapture(e.pointerId);}catch(err){}unlockAudio();startTalk();});
+['pointerup','pointercancel','lostpointercapture'].forEach(ev=>ptt.addEventListener(ev,()=>{if(!holding)return;holding=false;if(!$('#hf').checked)stopTalk();}));
 ptt.addEventListener('contextmenu',e=>e.preventDefault());
 
 let vad=null;
@@ -1540,8 +1566,9 @@ $('#hf').addEventListener('change',async e=>{
       if(rms>thr&&!playing){loudAt=now;if(!(rec&&rec.state==='recording'))startTalk();}
       else if(rec&&rec.state==='recording'&&now-loudAt>1200)stopTalk();
     },100);
+    $('#sensL').classList.remove('hide');$('#lvlw').classList.remove('hide');pttLabel('HOLD TO TALK');setMore(false);
     toast('Hands-free on: just speak and the group hears you.',true,3500);
-  }else{clearInterval(vad);vad=null;stopTalk();$('#lvl').style.width='0';}
+  }else{clearInterval(vad);vad=null;$('#sensL').classList.add('hide');$('#lvlw').classList.add('hide');stopTalk();releaseMic(true);$('#lvl').style.width='0';}
 });
 
 /* create / join / share / leave */
@@ -1553,7 +1580,8 @@ $('#shareBtn').addEventListener('click',async()=>{
   try{if(SHARE){await SHARE.share({title:'Join my ComeOff ride',text});return;}if(navigator.share){await navigator.share({title:'Join my ComeOff ride',text});return;}}catch(e){}
   try{await navigator.clipboard.writeText(text);toast('Invite link copied. Paste it in your WhatsApp group.',true);}catch(e){toast(text,true,10000);}
 });
-$('#leaveBtn').addEventListener('click',()=>{
+$('#leaveBtn').addEventListener('click',()=>showConfirm(R.leader?'Leave this ride? You are the lead, so the group stops getting your position, gap alerts and the meetup start from you.':'Leave this ride? The group will stop seeing where you are.',leaveRide,'Leave ride'));
+function leaveRide(){
   try{if(R.client){R.client.publish(T('pos/'+R.me),'',{retain:true});R.client.end();}}catch(e){}
   if(R.watch!=null)navigator.geolocation.clearWatch(R.watch);
   if(BG&&R.bgId)BG.removeWatcher({id:R.bgId}).catch(()=>{});
@@ -1564,7 +1592,8 @@ $('#leaveBtn').addEventListener('click',()=>{
   clearTimeout(R.failT);R.failT=null;Object.assign(R,{code:null,client:null,riders:{},markers:{},watch:null,bgId:null,leader:false,planStops:null});placeRider.fitted=false;NX.rt=null;NX.prog=null;$('#rnext').classList.add('hide');
   $('#rideLive').classList.add('hide');$('#rideJoin').classList.remove('hide');$('#rplan').classList.add('hide');
   try{history.replaceState(null,'',location.pathname);}catch(e){}
-});
+  releaseMic(true);
+}
 
 /* ---------- boot ---------- */
 fillStart();renderBudgets();renderList();renderRecent();
