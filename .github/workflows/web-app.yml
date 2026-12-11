@@ -42,3 +42,5 @@ jobs:
           path: www
       - id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          timeout: 1800000   # 30 min: the site carries ~450 MB of offline maps, which GitHub can take a while to publish
