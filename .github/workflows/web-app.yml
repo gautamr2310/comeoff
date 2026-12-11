@@ -25,7 +25,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Point the install page at this repo's Android download
         run: |
           echo "window.COMEOFF_APK = 'https://github.com/${{ github.repository }}/releases/latest/download/ComeOff.apk';" > www/config.js
