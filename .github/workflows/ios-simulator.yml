@@ -37,7 +37,9 @@ jobs:
           xcrun simctl io "$UDID" screenshot ios-start.png
           xcrun simctl openurl "$UDID" "in.comeoff.app://auth?selftest=1"; sleep 6
           xcrun simctl io "$UDID" screenshot ios-deeplink.png
-          for f in ios-start ios-deeplink; do sips -Z 420 "$f.png" --out "$f-small.png" >/dev/null && echo "SHOT $f $(base64 -i "$f-small.png" | tr -d '\n')"; done
+          set +x
+          for f in ios-start ios-deeplink; do sips -s format jpeg -s formatOptions 45 -Z 360 "$f.png" --out "$f-small.jpg" >/dev/null 2>&1 || true; [ -f "$f-small.jpg" ] && base64 -i "$f-small.jpg" -b 3000 | sed "s/^/SHOT $f /" || true; done
+          set -x
           sleep 2; xcrun simctl terminate "$UDID" in.comeoff.app || true; sleep 2
           cat ios-out.txt ios-err.txt > ios-log.txt 2>/dev/null || true; wc -c ios-log.txt
           grep -E "COMEOFF|⚡️|error" ios-log.txt | tail -60
