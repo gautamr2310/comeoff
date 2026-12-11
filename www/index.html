@@ -1134,7 +1134,7 @@ document.querySelector('nav.tabs').addEventListener('click',e=>{const b=e.target
 /* native (Capacitor) adapters: used when running as the Android or iOS app */
 const CAP=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
 const plug=n=>{try{return CAP&&window.Capacitor.registerPlugin?window.Capacitor.registerPlugin(n):null;}catch(e){return null;}};
-const BG=plug('BackgroundGeolocation'),AWAKE=plug('KeepAwake'),SHARE=plug('Share'),LN=plug('LocalNotifications');
+const BG=plug('BackgroundGeolocation'),AWAKE=plug('KeepAwake'),SHARE=plug('Share'),LN=plug('LocalNotifications'),APPP=plug('App'),BROWSER=plug('Browser'),CONTACTS=plug('Contacts');
 const BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
 const R={code:null,client:null,me:store.get('uid',null),name:store.get('name',''),bike:store.get('bike',''),riders:{},markers:{},watch:null,lastPub:0,lastPos:null,wake:null,behindWarned:{}};
 if(!R.me){R.me=Math.random().toString(36).slice(2,10);store.set('uid',R.me);}
@@ -1649,6 +1649,7 @@ function leaveRide(){
 
 /* ---------- boot ---------- */
 fillStart();renderBudgets();renderList();renderRecent();
+if(CAP){console.log('COMEOFF-SELFTEST boot ok');try{APPP&&APPP.addListener('appUrlOpen',e=>{console.log('COMEOFF-SELFTEST deeplink '+(e&&e.url||''));try{window.onDeepLink&&window.onDeepLink(e.url);}catch(err){}});}catch(e){}}
 
 /* ---------- live ride data from Supabase (ComeOff project); built-in data is the offline fallback ---------- */
 const DB_URL='https://fttreqayejhsemphkqyj.supabase.co/rest/v1/',DB_KEY='sb_publishable_TpohBTreqijbT5C3sG_HlQ_amcuf0H_';

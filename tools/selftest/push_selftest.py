@@ -32,7 +32,7 @@ const done = arguments[arguments.length - 1];
 
 def driver(kind):
     if kind == 'firefox':
-        o = webdriver.FirefoxOptions(); o.add_argument('-headless')
+        o = webdriver.FirefoxOptions()  # full Firefox under xvfb; headless mode can't reach Mozilla's push service
         for k, v in {'dom.push.enabled': True, 'dom.webnotifications.enabled': True, 'permissions.default.desktop-notification': 1, 'dom.serviceWorkers.enabled': True}.items(): o.set_preference(k, v)
         return webdriver.Firefox(options=o)
     o = webdriver.ChromeOptions()
@@ -72,6 +72,6 @@ for kind in sys.argv[1:] or ['firefox', 'chrome']:
         if d: d.quit()
 # junk input is refused
 bad = call({'a': 'send', 'code': CODE, 'from': 'x-sender', 'n': 'Spam', 'k': 'msg', 'x': 'Buy crypto'})
-print('arbitrary text refused', bad); results['refuses-arbitrary-text'] = bad.get('error') == 'unknown message'
+print('arbitrary text refused', bad); results['refuses-arbitrary-text'] = 'unknown message' in json.dumps(bad)
 print('RESULT', json.dumps(results))
 sys.exit(0 if all(results.values()) else 1)

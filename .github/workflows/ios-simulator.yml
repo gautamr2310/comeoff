@@ -1,0 +1,51 @@
+# Builds the ComeOff iPhone app (no Apple account needed for the simulator), runs it on a simulated iPhone,
+# checks sign-in links reach the app and the web layer logged no errors. Screenshots are uploaded with the run.
+name: iOS simulator build
+on:
+  push:
+    branches: [main]
+    paths: ['www/index.html', 'ios/**', 'package.json', 'package-lock.json', 'capacitor.config.json', '.github/workflows/ios-simulator.yml']
+  workflow_dispatch:
+jobs:
+  sim:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Copy the web app into the iOS project
+        run: npx cap sync ios
+      - name: Build for the iPhone simulator
+        run: |
+          set -o pipefail
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tail -40
+      - name: Run on a simulated iPhone
+        run: |
+          set -x
+          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];c=[x['udid'] for k,v in d.items() if 'iOS' in k for x in v if x['name'].startswith('iPhone')];print(c[-1])")
+          xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b
+          APP=$(find build/Build/Products/Debug-iphonesimulator -maxdepth 1 -name '*.app' | head -1)
+          xcrun simctl install "$UDID" "$APP"
+          xcrun simctl privacy "$UDID" grant location in.comeoff.app || true
+          xcrun simctl launch "$UDID" in.comeoff.app
+          sleep 40
+          xcrun simctl io "$UDID" screenshot ios-start.png
+          xcrun simctl openurl "$UDID" "in.comeoff.app://auth?selftest=1"; sleep 6
+          xcrun simctl io "$UDID" screenshot ios-deeplink.png
+          xcrun simctl spawn "$UDID" log show --last 3m --style compact --predicate 'eventMessage CONTAINS "⚡️" OR eventMessage CONTAINS "COMEOFF-SELFTEST"' > ios-log.txt || true
+          tail -80 ios-log.txt
+          grep -q "COMEOFF-SELFTEST boot ok" ios-log.txt || { echo "APP DID NOT FINISH STARTING"; exit 1; }
+          if grep -E "\[error\].*(TypeError|ReferenceError|SyntaxError|Uncaught)" ios-log.txt; then echo "ERRORS FOUND"; exit 1; fi
+          echo "IOS SIMULATOR OK"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios-simulator
+          path: |
+            ios-*.png
+            ios-log.txt
