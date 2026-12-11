@@ -121,6 +121,7 @@ input,select{min-height:48px;font-size:16px;background:var(--card);border:2px so
   </div>
   <div class="budgets" id="budgets" role="group" aria-label="Time or distance budget"></div>
   <div class="chips scroll" id="days" role="group" aria-label="Ride day"></div>
+  <div class="chips scroll" id="slotsX" role="group" aria-label="Ride time"></div>
   <div class="lhead"><h2 id="count">Rides that fit</h2>
     <div class="seg" id="mode" role="group" aria-label="View"><button data-m="list" aria-pressed="true">List</button><button data-m="map" aria-pressed="false">Map</button></div>
   </div>
@@ -165,6 +166,8 @@ input,select{min-height:48px;font-size:16px;background:var(--card);border:2px so
 .set{display:flex;gap:10px;align-items:center;padding:4px 16px;font-size:14px;color:var(--mute);font-weight:600}
 .set input{width:100px;min-height:40px}
 .info.warn{background:#ffe9e5;border-color:#ff8a78}
+.slots{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 16px 0}.slots .chip{min-height:36px}
+.slots .lv{display:flex;gap:6px;align-items:center;font-size:14px;font-weight:600;color:var(--mute);margin-left:auto}.slots input{min-height:36px;width:auto}
 .sig{background:#ffe9e5!important;color:#a3240f!important;font-weight:700}.sig.ok{background:#e4f5dc!important;color:#2f6f22!important}
 .offc{margin:10px 16px;padding:12px 14px;border:3px solid var(--ink);border-radius:16px;background:#fff;box-shadow:4px 4px 0 var(--ink)}
 .offc.bad{background:#fff4f1}.offc h3{margin:0 0 4px;font-size:17px}.offc p{margin:4px 0;font-size:14px}
@@ -386,7 +389,7 @@ function toast(msg,yellow,ms){const b=$('#banner'),now=Date.now();ms=ms||5000;
   clearTimeout(toast.t);const end=Math.max(...toast.q.map(x=>x.until))-now;toast.t=setTimeout(()=>{b.className='banner hide';toast.q=[];},end);}
 
 /* ---------- state ---------- */
-const S={mode:'list',items:[],start:store.get('start',CENTRE),budget:store.get('budget','d1'),day:0,range:store.get('range',250),fuelNow:null,dest:null,rt:null,wx:null,pois:null,plan:null};
+const S={mode:'list',items:[],start:store.get('start',CENTRE),budget:store.get('budget','d1'),day:0,range:store.get('range',250),fuelNow:null,slot:store.get('slot','early'),leave:null,dest:null,rt:null,wx:null,pois:null,plan:null};
 
 /* ---------- start point ---------- */
 function fillStart(){
@@ -422,15 +425,17 @@ function worth(d,b){
 function renderBudgets(){
   $('#budgets').innerHTML=BUDGETS.map(b=>`<button class="tile" data-b="${b.id}" aria-pressed="${b.id===S.budget}"><b>${esc(b.big)}</b><span>${esc(b.unit)}</span><small>${esc(b.label)}</small></button>`).join('');
   const days=[];for(let i=0;i<7;i++){const d=dayDate(i);days.push(i===0?'Today':i===1?'Tomorrow':d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric'}));}
+  $('#slotsX').innerHTML=SLOTS.map(x=>`<button class="chip" data-sx="${x.id}" aria-pressed="${x.id===S.slot}">${x.t}</button>`).join('');
   $('#days').innerHTML=days.map((t,i)=>`<button class="chip" data-d="${i}" aria-pressed="${i===S.day}">${esc(t)}</button>`).join('');
 }
 $('#budgets').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;S.budget=b.dataset.b;store.set('budget',S.budget);renderBudgets();renderList();});
+$('#slotsX').addEventListener('click',e=>{const b=e.target.closest('[data-sx]');if(!b)return;S.slot=b.dataset.sx;S.leave=null;store.set('slot',S.slot);renderBudgets();renderList();if(S.dest&&S.rt)buildAndRender();});
 $('#days').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;S.day=+b.dataset.d;renderBudgets();if(S.dest&&S.rt)buildAndRender();});
 function renderList(){
   const b=BUDGETS.find(x=>x.id===S.budget)||BUDGETS[3];
   const items=DEST.map(d=>{const km=Math.round(hav(S.start,d)*1.3);return {...d,km,hrs:km/45};})
     .filter(d=>d.km>=b.min&&d.km<=b.max)
-    .map(d=>({...d,score:worth(d,b)}))
+    .map(d=>({...d,score:worth(d,b)-(S.slot==='night'&&nightShut(d.id)?3:0)}))
     .sort((x,y)=>y.score-x.score||x.km-y.km);
   S.items=items;
   $('#count').textContent=items.length?`${items.length} ride${items.length===1?'':'s'} fit`:'No rides fit';
@@ -440,10 +445,10 @@ function renderList(){
     <button class="card" data-id="${d.id}">
       <div class="dist"><b>${d.km}</b><span>km</span></div>
       <div class="cbody">
-        <div class="ctop"><h3>${esc(d.name)}</h3><span class="when">${d.arrive==='sunrise'?'Sunrise':d.stay>=8?'Stay over':'Morning'}</span></div>
+        <div class="ctop"><h3>${esc(d.name)}</h3><span class="when">${S.slot==='night'?(nightShut(d.id)?'Day only':'Night ride'):S.slot==='day'?(d.stay>=8?'Stay over':'Day ride'):(d.arrive==='sunrise'?'Sunrise':d.stay>=8?'Stay over':'Morning')}</span></div>
         <p>${esc(d.blurb)}</p>
         <div class="worth"><div class="meter"><i style="width:${(d.score*10).toFixed(0)}%"></i></div><span><b>${d.score.toFixed(1)}</b> worth it</span></div>
-        <div class="meta">${NET[d.id]?`<span class="sig">${NET[d.id].lvl==='none'?'No signal stretches':'Patchy signal'}</span>`:''}${OFF.has(d.id)?'<span class="sig ok">Offline map saved</span>':''}<span>~${dur(d.hrs*60)} each way</span>${d.tags.split(' · ').map(t=>`<span>${esc(t)}</span>`).join('')}</div>
+        <div class="meta">${S.slot==='night'&&nightShut(d.id)?`<span class="sig">${TIMES[d.id].gates?'Forest road shut at night':'Closed at night'}</span>`:''}${NET[d.id]?`<span class="sig">${NET[d.id].lvl==='none'?'No signal stretches':'Patchy signal'}</span>`:''}${OFF.has(d.id)?'<span class="sig ok">Offline map saved</span>':''}<span>~${dur(d.hrs*60)} each way</span>${d.tags.split(' · ').map(t=>`<span>${esc(t)}</span>`).join('')}</div>
       </div>
     </button>`).join('');
 }
@@ -624,8 +629,41 @@ function bestMeet(rt,people){
 const meetKind=m=>m.type==='fuel'?'Fuel up and regroup':m.type==='cafe'?'Coffee and regroup':'Regroup';
 const tAt=(dep,kmh,km,extra)=>dep+km/kmh*60+(extra||0);
 
+/* ---------- Ride time: early morning, day or night ---------- */
+const SLOTS=[{id:'early',t:'Early morning'},{id:'day',t:'Day'},{id:'night',t:'Night'}];
+const hhmm=m=>{m=((Math.round(m)%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');};
+const clock=m=>fmt(atMin(0,((m%1440)+1440)%1440));
+const inWin=(t,w)=>{t=((t%1440)+1440)%1440;return w[0]<=w[1]?t>=w[0]&&t<w[1]:t>=w[0]||t<w[1];};
+// OpenStreetMap opening_hours: true open, false closed, null unknown
+function openAt(h,t){if(!h)return null;t=((t%1440)+1440)%1440;if(/24\/7/.test(h))return true;
+  const rs=[...h.matchAll(/(\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})/g)];if(!rs.length)return null;
+  for(const r of rs){const a=+r[1]*60+ +r[2];let b=+r[3]*60+ +r[4];if(b<=a)b+=1440;if((t>=a&&t<b)||(t+1440>=a&&t+1440<b))return true;}return false;}
+const LATE=/dhaba|24|all night|highway|rasta|food court|plaza|night/i;
+// Which meal the ride passes through: breakfast, lunch or dinner, else a late-night or tea stop on longer rides
+function mealPlan(dep,len){
+  for(const [k,c] of [['Breakfast',435],['Lunch',795],['Dinner',1230]])for(const cc of [c,c+1440])if(cc>=dep+25&&cc<=dep+len-10)return {k,c:cc};
+  if(dep>=300&&dep<570)return {k:'Breakfast',c:Math.max(dep+30,435)};
+  if(len>=100){const c=dep+len*0.5,t=((c%1440)+1440)%1440;return {k:(t>=1350||t<330)?'Late-night food':'Tea and snack break',c};}
+  return null;
+}
+const MEALDUR={Breakfast:35,Lunch:45,Dinner:45,'Late-night food':20,'Tea and snack break':15};
+const isNight=t=>{t=((t%1440)+1440)%1440;return t>=1320||t<330;};
+// Researched timings that decide whether a ride works at a given hour (sources in src). The daily check can extend this.
+const TIMES={
+ nandi:{open:[360,1080],what:'Nandi Hills gates',tip:'For the classic night ride, leave around 4 AM and reach the gate when it opens at 6 AM for sunrise.',src:[['Karnataka Tourism via goplanready (Oct 2026)','https://goplanready.com/nandi-hills-entry-fee/'],['RentNHop: night rides','https://www.rentnhop.com/blogs/bangalores-5-best-bike-ride-spots-after-dark']]},
+ bheemeshwari:{open:[360,1080],what:'Bheemeshwari',src:[['Karnataka Tourism','https://karnatakatourism.org/en/experiences/bheemeshwari-bird-sanctuary']]},
+ hogenakkal:{open:[420,1110],what:'The falls, hanging bridge and coracle rides',src:[['Twins on Toes','https://twinsontoes.com/hogenakkal-waterfalls-travel-guide'],['TrekGo','https://trekgo.in/blog/hogenakkal-falls']]},
+ chikmagalur:{open:[360,1080],what:'The Mullayanagiri road (online pass, 6 AM to noon or 1 to 6 PM)',src:[['Trailope (Oct 2026)','https://trailope.com/trails/chikmagalur-sakleshpur-road-trip-winter']]},
+ kabini:{open:[360,1080],what:'The forest-edge road to the backwaters (gates lock at 6 PM)',src:[['Komyut: Bangalore to Kabini','https://www.komyut.io/bangalore-to-kabini-car-rental']]},
+ brhills:{gates:[{after:'Yelandur',extra:10,name:'BR Hills forest check post',open:[360,1080]}],src:[['BR Hills check post listing (Nov 2026)','https://www.google.com/maps/place?q=place_id:ChIJ2Yd_kRokrzsRxMg_tTuLZTs'],['Turuhi: BR Hills','https://turuhi.com/story/a-wildlife-extravaganza-in-br-hills']]},
+ ooty:{gates:[{after:'Gundlupet',extra:20,name:'Bandipur forest road (bikes barred 6 PM to 6 AM)',open:[360,1080]}],src:[['MileMarked: Bandipur timings (Oct 2026)','https://milemarked.com/blog/bandipur-mudumalai-road-timings'],['Indian Express (Dec 2026)','http://indianexpress.com/article/cities/bangalore/bandipur-night-traffic-ban-karnataka-kerala-alternative-route-10997133']]},
+ wayanad:{gates:[{after:'Gundlupet',extra:20,name:'Bandipur forest road on NH766 (bikes barred 6 PM to 6 AM)',open:[360,1080]},{after:'HD Kote',extra:30,name:'Nagarhole forest road (Udbur and Bavali check posts)',open:[360,1080]}],src:[['MileMarked: Bandipur timings (Oct 2026)','https://milemarked.com/blog/bandipur-mudumalai-road-timings'],['Tapioca: via HD Kote','https://tapioca.co.in/bangalore-to-mananthavady-via-hd-kote']]},
+ munnar:{gates:[{after:'Udumalpet',extra:30,name:'Chinnar forest check posts',open:[360,1080]}],src:[['Frame the Nature: Chinnar','https://framethenature.com/chinnar-wild-life-sanctuary-why-you-should-visit-at-least-once']]},
+ valparai:{gates:[{after:'Pollachi',extra:35,name:'Aliyar check post at the foot of the 40 hairpins',open:[360,1080]}],src:[['Kovai Yellow Pages (Sep 2026)','https://kovaiyellowpages.com/blog/coimbatore-to-valparai-trip-guide']]}
+};
+const nightShut=id=>{const T=TIMES[id];return !!(T&&((T.open&&T.open[1]<=1200)||(T.gates&&T.gates.length)));};
 function buildStops(rt,pois,d,kmh,early,dep){
-  const D=rt.km,out=[],group=S.riders.length>0;S.fuelWarn=null;
+  const D=rt.km,out=[],group=S.riders.length>0;S.fuelWarn=null;S.mealWarn=null;
   out.push({t:'start',km:0,name:S.start.label,lat:S.start.lat,lon:S.start.lon,dur:0});
   let meet=null;
   if(group){meet=bestMeet(rt,[S.start,...S.riders]);
@@ -633,13 +671,25 @@ function buildStops(rt,pois,d,kmh,early,dep){
   const base=meet?meet.along:0,mDur=meet?15:0;
   const cs=curatedStops(rt,d);S.cur=cs;
   let bk=null;
-  if(!early&&D>=35){
-    // rider-recommended stop on this route, timed for when kitchens are open (most open 6:30 to 7:00 AM)
-    const cand=cs.filter(p=>p.off<3&&p.along>8&&p.along<D-3).map(p=>{const t=tAt(dep,kmh,p.along,p.along>base?mDur:0);return {p,t,sc:Math.abs(t-435)/12+p.off*2-(p.own?3:0)+(t<385?20:0)+(t>600?10:0)};}).sort((a,b)=>a.sc-b.sc);
-    if(cand.length){bk=cand[0].p;out.push({t:'food',km:bk.along,cur:bk,dur:35,name:bk.name,alts:cand.slice(1,3).map(c=>c.p),note:bk.note,rec:true});}
+  const meal=!early&&D>=35?mealPlan(dep,D/kmh*60+40):null;
+  if(meal){
+    // the meal this ride passes through, at a place that should be open then: rider picks first, then places from the map
+    const late=meal.k==='Late-night food',bkf=meal.k==='Breakfast';
+    const cands=[...cs.filter(p=>p.off<3&&p.along>8&&p.along<D-3).map(p=>({p,cur:1})),
+      ...(pois||[]).filter(p=>p.c==='food'&&p.name&&p.off<0.6&&p.along>10&&p.along<D-3).map(p=>({p,cur:0}))];
+    const sc=c=>{const p=c.p,t=tAt(dep,kmh,p.along,p.along>base?mDur:0),o=openAt(p.hours,t);c.t=t;c.open=o;
+      return Math.abs(t-meal.c)/12+p.off*(c.cur?2:6)-(p.own?3:0)-(c.cur?(bkf?3:1):0)-(!c.cur&&BK.test(p.name)?2:0)
+        +(o===false?60:0)+(bkf&&((t%1440)<385)?20:0)+(late&&o!==true&&!LATE.test(p.name)?20:0)+(!bkf&&c.cur&&isNight(t)?12:0);};
+    const ranked=cands.map(c=>{const v=sc(c);return {...c,sc:v};}).sort((a,b)=>a.sc-b.sc);
+    if(ranked.length&&ranked[0].sc<40){const c=ranked[0];bk=c.p;
+      const ct=((c.t%1440)+1440)%1440;if(meal.k!=='Breakfast')meal.k=ct>=1110&&ct<1380?'Dinner':ct>=1380||ct<330?'Late-night food':ct>=690&&ct<930?'Lunch':meal.k;
+      const hrs=c.open===true?' Listed as open at this time.':(isNight(c.t)?' Check it is open this late before you count on it.':'');
+      out.push({t:'food',lbl:meal.k,km:bk.along,[c.cur?'cur':'poi']:bk,dur:MEALDUR[meal.k]||30,name:bk.name,alts:ranked.slice(1,3).map(x=>x.p),note:(c.cur?(bk.note||''):`${meal.k} stop from the map.`)+hrs,rec:!!c.cur});}
+    else if(late)S.mealWarn='Food is thin on this route this late. Carry water and snacks.';
   }
   if(pois){
-    const fuel=pois.filter(p=>p.c==='fuel'&&p.off<0.6&&p.along<D-2);
+    // pumps the map lists as shut at the time you'd pass are left out
+    const fuel=pois.filter(p=>p.c==='fuel'&&p.off<0.6&&p.along<D-2&&openAt(p.hours,dep+p.along/kmh*60)!==false);
     const food=pois.filter(p=>p.c==='food'&&p.off<0.6&&p.along<D-3);
     const left=S.fuelNow!=null?Math.min(S.fuelNow,S.range):S.range, low=left<S.range&&left<2*D*1.1+10, dl=Math.max(left-12,0);
     let fu=null;
@@ -651,12 +701,6 @@ function buildStops(rt,pois,d,kmh,early,dep){
     }
     const fwin=fuel.filter(p=>p.along>=base-1&&p.along<=base+30);if(!fu&&meet&&meet.type==='fuel'){fu={along:meet.along};}else if(!fu){fu=(group?fwin.sort((a,b)=>a.along-b.along):fwin.filter(p=>p.along>=base+6).sort((a,b)=>Math.abs(a.along-base-15)-Math.abs(b.along-base-15)).concat(fwin.sort((a,b)=>a.along-b.along)))[0];
     if(fu)out.push({t:'fuel',km:fu.along,poi:fu,dur:10,name:fu.name||fu.brand||'Fuel station',refuel:true,note:group?'Fill up together before the open road.':'Last easy fill-up before the open road.'});}
-    if(!bk&&D>=35&&!early){
-      const tgt=Math.min(Math.max(D*0.4,30),90,D-5);
-      const sc=p=>Math.abs(p.along-tgt)+p.off*8-(BK.test(p.name)?6:0)-(/indian|regional|vegetarian/.test(p.cuisine)?2:0);
-      const c=food.filter(p=>p.along>10).sort((a,b)=>sc(a)-sc(b));
-      if(c.length){bk=c[0];out.push({t:'food',km:bk.along,poi:bk,dur:35,name:bk.name,alts:c.slice(1,4),note:'Breakfast stop from the map.'});}
-    }
     const step=kmh*1.5;let last=base;
     for(let guard=0;guard<30;guard++){
       const nx=last+step;
@@ -668,7 +712,7 @@ function buildStops(rt,pois,d,kmh,early,dep){
       else{const j=sampleAt(rt,nx);out.push({t:'break',km:nx,lat:j[0],lon:j[1],dur:15,name:'Pull over at a safe spot',note:'No mapped fuel or food near here; find a wide shoulder.'});last=nx;}
     }
     const views=pois.filter(p=>p.c==='view'&&p.off<1.5&&p.along<D-4&&p.along>5).sort((a,b)=>(b.named-a.named)||(a.off-b.off)).slice(0,2);
-    for(const v of views)out.push({t:'photo',km:v.along,poi:v,dur:10,name:v.name||v.kind,note:v.kind+(v.off>0.3?`, ${v.off.toFixed(1)} km off the road`:' right by the road')});
+    for(const v of views.filter(v=>{const t=((tAt(dep,kmh,v.along,0)%1440)+1440)%1440;return t>=390&&t<=1110;}))out.push({t:'photo',km:v.along,poi:v,dur:10,name:v.name||v.kind,note:v.kind+(v.off>0.3?`, ${v.off.toFixed(1)} km off the road`:' right by the road')});
     out.sort((a,b)=>a.km-b.km);
     let lastFill=fu?fu.along:left-S.range;
     for(const s of out){if(s.t==='break'&&s.isFuel&&s.km-lastFill>S.range*0.45){s.t='fuel';s.refuel=true;s.note='Refuel here and take a break.';lastFill=s.km;}}
@@ -690,11 +734,12 @@ function buildPlan(){
   const d=S.dest,rt=S.rt,wx=S.wx,D=rt.km;
   const rideMin=rideMinOf(rt),kmh=D/(rideMin/60);
   const multi=['d2','d3'].includes(S.budget)||d.stay>=8;
-  const early=d.arrive==='sunrise';
+  const slot=S.slot||'early',custom=S.leave!=null;
+  const early=!custom&&slot==='early'&&d.arrive==='sunrise';
   const i=S.day;
   let sr=390,ss=1095,rain=null,tmin=null,tmax=null;
   if(wx&&wx.daily&&wx.daily.sunrise[i]){sr=hm(wx.daily.sunrise[i]);ss=hm(wx.daily.sunset[i]);rain=wx.daily.precipitation_probability_max[i];tmin=wx.daily.temperature_2m_min[i];tmax=wx.daily.temperature_2m_max[i];}
-  const depFor=toDest=>{let dep;if(early)dep=sr-20-toDest;else if(toDest<=240)dep=Math.max(330,540-toDest);else dep=330;return Math.max(dep,240);};
+  const depFor=toDest=>{if(custom)return S.leave;if(slot==='day')return toDest>360?450:510;if(slot==='night')return 1260;let dep;if(early)dep=sr-20-toDest;else if(toDest<=240)dep=Math.max(330,540-toDest);else dep=330;return Math.max(dep,240);};
   // two passes: rough departure, pick stops for that clock, then the real departure
   let stops=buildStops(rt,S.pois,d,kmh,early,depFor(rideMin+45));
   let dep=depFor(rideMin+stops.reduce((a,s)=>a+s.dur,0));
@@ -722,16 +767,39 @@ function buildPlan(){
   if(!multi){
     const ret=rideMin+15*Math.floor(rideMin/90)+(early?40:0);
     back=arrive+d.stay*60+ret;
-    if(back>ss+20){const leaveBy=ss-ret;notes.push(leaveBy>arrive+30?`You would ride back after dark (sunset ${fmt(atMin(i,ss))}). To be home by sunset, leave ${d.name} by ${fmt(atMin(i,leaveBy))}.`:`The return lands after dark. This one works better as an overnight trip.`);}
+    if(back>ss+20&&slot!=='night'&&!isNight(dep)){const leaveBy=ss-ret;notes.push(leaveBy>arrive+30?`You would ride back after dark (sunset ${fmt(atMin(i,ss))}). To be home by sunset, leave ${d.name} by ${fmt(atMin(i,leaveBy))}.`:`The return lands after dark. This one works better as an overnight trip.`);}
   }
   if(S.lastFill!=null&&(D-S.lastFill)+D>S.range*0.75)notes.push('Refuel near the destination before heading back.');
+  // ---- what the hour changes: forest roads and places that close, fuel and food at night, temperature ----
+  const timeWarn=[],T=TIMES[d.id];
+  const tAtKm=km=>{let t=dep+km/kmh*60;for(const s of stops)if(s.km<km-0.05)t+=s.dur;return t;};
+  if(T){
+    for(const g of (T.gates||[])){const v=(rt.via||[]).find(x=>x[0]===g.after);if(!v)continue;
+      const gk=nearIdx(rt,{lat:v[1],lon:v[2]}).along,tg=tAtKm(gk)+g.extra;
+      if(!inWin(tg,g.open)){const by=dep-(tg-(g.open[1]-20));
+        timeWarn.push(`${g.name}: open ${clock(g.open[0])} to ${clock(g.open[1])}. On this plan you'd get there around ${clock(tg)}.${slot==='night'||isNight(tg)&&by<300?' This ride needs a daytime start.':' Leave by '+clock(by)+' to get through.'}`);}
+      else if(!multi&&back!=null){const tb=arrive+d.stay*60+(D-gk)/kmh*60;
+        if(!inWin(tb,g.open))timeWarn.push(`Coming back you'd reach the ${g.name.split(' (')[0]} around ${clock(tb)}, after it closes at ${clock(g.open[1])}. Start back earlier or stay over.`);}
+    }
+    if(T.open&&!inWin(arrive,T.open))timeWarn.push(`${T.what}: open ${clock(T.open[0])} to ${clock(T.open[1])}. You'd arrive around ${clock(arrive)}.${T.tip&&slot==='night'?' '+T.tip:''}`);
+  }
+  for(const s of stops){if((s.t==='fuel'||(s.t==='break'&&s.isFuel))&&isNight(s.time)){const o=openAt((s.poi||{}).hours,s.time);
+    s.note=(s.note?s.note+' ':'')+(o===true?'Listed as open at this hour.':'At night highway pumps usually stay open, town pumps may not. Keep a backup.');}}
+  let tDep=null,tArr=null;
+  if(wx&&wx.hourly){const tAt2=t=>wx.hourly.temperature_2m[i*24+Math.floor(t/60)];tDep=tAt2(dep);tArr=tAt2(arrive);}
+  const darkKm=(()=>{let k=0;for(let x=0;x<D;x+=2){const t=((tAtKm(x)%1440)+1440)%1440;if(t<sr||t>ss)k+=2;}return Math.min(k,Math.round(D));})();
+  if(early&&darkKm>20)notes.push(`Most of the ride out is before sunrise (about ${darkKm} km in the dark). Lights on, ride steady, watch for animals near villages.`);
+  else if(!early&&(slot==='night'||isNight(dep)))notes.push(`Night ride: about ${darkKm} km in the dark. Expect unlit stretches, trucks and animals on the road. Ride with a lead and a sweep, wear something reflective, and keep the group tight.`);
+  if(tDep!=null&&Math.min(tDep,tArr)<=17)notes.push(`Cold on the road: about ${Math.round(Math.min(tDep,tArr))}°C. Layer up and carry gloves.`);
+  if(tDep!=null&&Math.max(tDep,tArr)>=33)notes.push(`Hot: about ${Math.round(Math.max(tDep,tArr))}°C. Carry water and take shade breaks.`);
+  if(S.mealWarn)notes.push(S.mealWarn);
   let arrRain=null;
   if(wx&&wx.hourly){const h=Math.min(23,Math.floor(arrive/60));arrRain=wx.hourly.precipitation_probability[i*24+h];}
   if(arrRain!=null&&arrRain>=50)notes.push(`Rain likely around arrival (${arrRain}% chance). Pack rain gear and plan for slower ghats.`);
   // group: when each rider should leave home to make the meetup
   const ms=stops.find(s=>s.t==='meet');let crew=null;
   if(ms){const people=[{n:'You',...S.start},...S.riders];crew=people.map((p,k)=>{const km=ms.meet.ds[k];return {n:p.n,km,leave:ms.time-km/28*60-5};});}
-  S.plan={stops,dep,arrive,back,rideMin,kmh,multi,sr,ss,rain,tmin,tmax,arrRain,notes,retBk,early,crew,meet:ms};
+  S.plan={stops,dep,arrive,back,rideMin,kmh,multi,sr,ss,rain,tmin,tmax,arrRain,notes,retBk,early,crew,meet:ms,slot,timeWarn,tDep,tArr,darkKm};
 }
 
 /* ---------- plan view ---------- */
@@ -846,7 +914,7 @@ function buildAndRender(status,retry){
   const label={start:'Start',meet:'Meet up',fuel:'Fuel',food:'Breakfast',break:'Break',photo:'Photo stop',dest:'Arrive'};
   const mlink=s=>s.cur?gq(s.cur.name+' '+s.cur.town):gm(s.lat,s.lon);
   const tl=P.stops.filter(s=>!(P.crew&&s.t==='start')).map(s=>{
-    const t=s.t==='fuel'?(s.refuel?'Refuel':'Fuel'):label[s.t];
+    const t=s.t==='fuel'?(s.refuel?'Refuel':'Fuel'):(s.lbl||label[s.t]);
     const meta=[s.km>0.5?Math.round(s.km)+' km':'',s.dur?s.dur+' min stop':''].filter(Boolean).join(' · ');
     const rec=s.rec?' <span class="rec">Riders recommend</span>':'';
     const alts=s.alts&&s.alts.length?`<div class="alts mute">Also on this route: ${s.alts.map(a=>esc(a.name)).join(' · ')}</div>`:'';
@@ -862,7 +930,7 @@ function buildAndRender(status,retry){
   const wps=wpS.map(s=>s.lat.toFixed(5)+','+s.lon.toFixed(5));
   // No origin: Google Maps starts from the rider's live location. Two-wheeler mode where Google supports it (India does).
   const nav=`https://www.google.com/maps/dir/?api=1&destination=${d.lat.toFixed(5)},${d.lon.toFixed(5)}${wps.length?'&waypoints='+encodeURIComponent(wps.join('|')):''}&travelmode=two-wheeler`;
-  const wpKey=wpS.length?`<div class="wpkey"><h3>Your stops in Google Maps</h3><p class="small mute">Navigate opens Google Maps from where you are now. It shows each stop as a lettered "Dropped pin", in this order:</p><ol>${wpS.map((s,k)=>`<li><b>${String.fromCharCode(65+k)}</b><span>${esc(s.t==='fuel'?(s.refuel?'Refuel':'Fuel'):label[s.t])}: ${esc(s.name)}${s.km>0.5?' · '+Math.round(s.km)+' km':''}</span></li>`).join('')}<li><b>&#9679;</b><span>Finish: ${esc(d.name)}</span></li></ol></div>`:'';
+  const wpKey=wpS.length?`<div class="wpkey"><h3>Your stops in Google Maps</h3><p class="small mute">Navigate opens Google Maps from where you are now. It shows each stop as a lettered "Dropped pin", in this order:</p><ol>${wpS.map((s,k)=>`<li><b>${String.fromCharCode(65+k)}</b><span>${esc(s.t==='fuel'?(s.refuel?'Refuel':'Fuel'):(s.lbl||label[s.t]))}: ${esc(s.name)}${s.km>0.5?' · '+Math.round(s.km)+' km':''}</span></li>`).join('')}<li><b>&#9679;</b><span>Finish: ${esc(d.name)}</span></li></ol></div>`:'';
   const shortK=S.routes.reduce((b,r,k)=>r.km<S.routes[b].km?k:b,0);
   const tag=(r,k)=>k===shortK&&S.routes.length>1?'Shortest':(r.kind==='shortest'?(S.routes.length>1?'Alternate':'Main route'):(KIND[r.kind]||'Route'));
   const ropts=`<div class="ropts scroll" role="group" aria-label="Route options">${S.routes.map((r,k)=>`<button class="ropt" data-ri="${k}" aria-pressed="${k===S.ri}"><b>${esc(tag(r,k))}${k===0&&S.routes.length>1?' · riders’ pick':''}</b><span>${Math.round(r.km)} km · ${dur(rideMinOf(r))}</span><small>${esc(r.label)}</small></button>`).join('')}</div>${S.rt.note?`<p class="rnote">${esc(S.rt.note)}</p>`:''}`;
@@ -878,13 +946,15 @@ function buildAndRender(status,retry){
   $('#planBody').innerHTML=`
     <div class="ticket"><div class="ptitle"><div><h2>${esc(d.name)}</h2><div class="small mute">${esc(d.tags)} · ride ${esc(dayLbl)}</div></div></div>
     ${ropts}
+    <div class="slots" role="group" aria-label="When are you riding?"><span class="small mute">When</span>${SLOTS.map(x=>`<button class="chip" data-slot="${x.id}" aria-pressed="${x.id===P.slot&&S.leave==null}">${x.t}</button>`).join('')}<label class="lv">Leave at <input type="time" id="leaveIn" value="${hhmm(P.crew?P.crew[0].leave:P.dep)}"></label></div>
+    ${P.timeWarn.map(n=>`<div class="warn">${esc(n)}</div>`).join('')}${P.timeWarn.length&&TIMES[d.id]?`<p class="small mute" style="padding:0 16px">Timings from: ${TIMES[d.id].src.map(x=>`<a href="${x[1]}" target="_blank" rel="noopener">${esc(x[0])}</a>`).join(' · ')}</p>`:''}
     <div class="sum">
       <div><b>${Math.round(S.rt.km)} km</b><span>one way</span></div>
       <div><b>${dur(P.rideMin)}</b><span>riding time</span></div>
       <div><b>${fmt(atMin(i,P.crew?P.crew[0].leave:P.dep))}</b><span>${P.crew?'you leave at':'leave at'}</span></div>
       <div><b>${P.back!=null?fmt(atMin(i,P.back)):fmt(atMin(i,P.arrive))}</b><span>${P.back!=null?'back home':'arrive'}</span></div>
     </div>
-    <div class="wx">${S.wx?`<span>Sunrise ${fmt(atMin(i,P.sr))}</span><span>Sunset ${fmt(atMin(i,P.ss))}</span><span>${Math.round(P.tmin)} to ${Math.round(P.tmax)}°C</span><span>Rain chance ${P.rain}%</span>`:'<span>Weather unavailable right now</span>'}</div></div>
+    <div class="wx">${S.wx?`<span>Sunrise ${fmt(atMin(i,P.sr))}</span><span>Sunset ${fmt(atMin(i,P.ss))}</span>${P.tmin!=null?`<span>${Math.round(P.tmin)} to ${Math.round(P.tmax)}°C</span>`:''}${P.rain!=null?`<span>Rain chance ${P.rain}%</span>`:''}${P.tDep!=null?`<span>${Math.round(P.tDep)}°C when you leave, ${Math.round(P.tArr)}°C on arrival</span>`:''}`:'<span>Weather unavailable right now</span>'}</div></div>
     ${riders}
     ${(R0.warn||[]).concat(d.note&&!(R0.warn||[]).length?[d.note]:[]).map(n=>`<div class="info">${esc(n)}</div>`).join('')}
     ${P.notes.map(n=>`<div class="warn">${esc(n)}</div>`).join('')}
@@ -911,6 +981,9 @@ function buildAndRender(status,retry){
   $('#addRider').onchange=e=>{const a=AREAS[+e.target.value];if(!a)return;S.riders.push({n:a[0],lat:a[1],lon:a[2]});store.set('riders',S.riders);buildAndRender(status,retry);};
   const r=$('#retryPois');if(r)r.onclick=()=>{r.disabled=true;selectRoute(S.ri);};
   wireOffCard(d);
+  document.querySelectorAll('[data-slot]').forEach(b=>b.onclick=()=>{S.slot=b.dataset.slot;S.leave=null;store.set('slot',S.slot);renderBudgets();renderList();buildAndRender(status,retry);});
+  $('#leaveIn').onchange=e=>{const v=e.target.value;if(!v)return;const [h,m]=v.split(':').map(Number);const t=h*60+m;
+    S.leave=P.crew?t+(P.dep-P.crew[0].leave):t;const c=((t%1440)+1440)%1440;S.slot=c>=1140||c<180?'night':c<600?'early':'day';buildAndRender(status,retry);};
   $('#fuelIn').onchange=e=>{const v=+e.target.value;S.fuelNow=v>0?Math.min(v,S.range):null;buildAndRender(status,retry);};
   $('#rangeIn').onchange=e=>{const v=Math.max(80,Math.min(900,+e.target.value||250));S.range=v;store.set('range',v);buildAndRender(status,retry);};
   $('#toRide').onclick=()=>{go('ride');if(!R.code)$('#myName').focus();};
@@ -973,7 +1046,7 @@ async function startRide(code,leader){
   renderQuick();
 }
 function setNet(t){$('#netState').textContent=t;}
-function publishPlan(){if(!R.leader||!R.client||!S.dest||!S.plan)return;try{R.client.publish(T('plan'),JSON.stringify({dest:S.dest.id,name:S.dest.name,ri:S.ri,meet:R.meet?R.meet.name:(S.plan.meet||S.plan.stops[0]).name,dep:fmt(atMin(S.day,(S.plan.meet||S.plan.stops[0]).time)),day:dayDate(S.day).toDateString(),by:R.name,stops:S.plan.stops.filter(x=>x.t!=='start'&&x.lat!=null).map(x=>({t:x.t,name:x.name,lat:+x.lat.toFixed(5),lon:+x.lon.toFixed(5),refuel:!!x.refuel,must:!!x.must}))}),{retain:true});}catch(e){}}
+function publishPlan(){if(!R.leader||!R.client||!S.dest||!S.plan)return;try{R.client.publish(T('plan'),JSON.stringify({dest:S.dest.id,name:S.dest.name,ri:S.ri,meet:R.meet?R.meet.name:(S.plan.meet||S.plan.stops[0]).name,dep:fmt(atMin(S.day,(S.plan.meet||S.plan.stops[0]).time)),day:dayDate(S.day).toDateString(),by:R.name,stops:S.plan.stops.filter(x=>x.t!=='start'&&x.lat!=null).map(x=>({t:x.t,name:x.name,lat:+x.lat.toFixed(5),lon:+x.lon.toFixed(5),refuel:!!x.refuel,must:!!x.must,lbl:x.lbl||''}))}),{retain:true});}catch(e){}}
 function wireClient(c){
   c.on('reconnect',()=>setNet('Reconnecting…'));
   c.on('connect',()=>{setNet('Connected');clearTimeout(R.failT);R.failT=null;});
@@ -997,7 +1070,7 @@ function drawRideRoute(){if(rRoute){rRoute.remove();rRoute=null;}if(S.rt&&rmap){
   if(NX.pos&&S.rt)nxPos(NX.pos);else nxRender();}
 // ---- Live "next stop" guidance: where you are on the route, what's next, fuel left ----
 const STOPLBL={meet:'Meet up',fuel:'Fuel',food:'Breakfast',break:'Break',photo:'Photo stop',dest:'Finish'};
-const stopLbl=x=>x.t==='fuel'&&x.refuel?'Refuel':(STOPLBL[x.t]||'Stop');
+const stopLbl=x=>x.t==='fuel'&&x.refuel?'Refuel':(x.lbl||STOPLBL[x.t]||'Stop');
 const NX={rt:null,stops:[],done:{},said:{},prog:null,off:null,pos:null,fuelBase:null,fuelProg:0,lowSaid:false};
 function routeIdx(rt,pt){let bi=0,bd=Infinity;const c=rt.coords;const st=c.length>3000?2:1;for(let k=0;k<c.length;k+=st){const d=hav(pt,{lat:c[k][0],lon:c[k][1]});if(d<bd){bd=d;bi=k;}}return {i:bi,d:bd};}
 function nxSetup(){
