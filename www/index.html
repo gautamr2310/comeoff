@@ -159,6 +159,7 @@ input,select{min-height:48px;font-size:16px;background:var(--card);border:2px so
 .extra h3{font-size:24px;margin:16px 0 8px}
 .extra ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 .extra li{padding:10px 14px;background:var(--card);border:2px solid var(--line);border-radius:14px;display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:14px}
+.wpkey{margin:14px 16px 0;padding:12px 14px;background:#fff;border:3px solid var(--ink,#0d0d12);border-radius:14px}.wpkey h3{margin:0 0 4px}.wpkey ol{list-style:none;margin:8px 0 0;padding:0}.wpkey li{display:flex;gap:10px;align-items:baseline;padding:4px 0}.wpkey li b{min-width:22px;height:22px;border-radius:50%;background:#ff2a0e;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:12px;flex:none}
 .actions{position:sticky;bottom:calc(76px + var(--sab));display:flex;gap:10px;padding:12px 16px;background:linear-gradient(rgba(254,245,218,0),var(--bg) 35%);z-index:1200}
 .actions .btn{flex:1}
 .set{display:flex;gap:10px;align-items:center;padding:4px 16px;font-size:14px;color:var(--mute);font-weight:600}
@@ -565,8 +566,8 @@ function buildStops(rt,pois,d,kmh,early,dep){
   if(pois){
     const fuel=pois.filter(p=>p.c==='fuel'&&p.off<0.6&&p.along<D-2);
     const food=pois.filter(p=>p.c==='food'&&p.off<0.6&&p.along<D-3);
-    const fu=fuel.filter(p=>p.along>=base-1&&p.along<=base+30).sort((a,b)=>a.along-b.along)[0];
-    if(fu)out.push({t:'fuel',km:fu.along,poi:fu,dur:10,name:fu.name||fu.brand||'Fuel station',refuel:true,note:'Fill up together before the open road.'});
+    const fwin=fuel.filter(p=>p.along>=base-1&&p.along<=base+30);const fu=(group?fwin.sort((a,b)=>a.along-b.along):fwin.filter(p=>p.along>=base+6).sort((a,b)=>Math.abs(a.along-base-15)-Math.abs(b.along-base-15)).concat(fwin.sort((a,b)=>a.along-b.along)))[0];
+    if(fu)out.push({t:'fuel',km:fu.along,poi:fu,dur:10,name:fu.name||fu.brand||'Fuel station',refuel:true,note:group?'Fill up together before the open road.':'Last easy fill-up before the open road.'});
     if(!bk&&D>=35&&!early){
       const tgt=Math.min(Math.max(D*0.4,30),90,D-5);
       const sc=p=>Math.abs(p.along-tgt)+p.off*8-(BK.test(p.name)?6:0)-(/indian|regional|vegetarian/.test(p.cuisine)?2:0);
@@ -702,8 +703,11 @@ function buildAndRender(status,retry){
   const df=destPois.filter(p=>p.c==='food'&&p.dDest<3).sort((a,b)=>a.dDest-b.dDest).slice(0,5);
   const st=S.pois?S.pois.filter(p=>p.c==='stay').sort((a,b)=>a.dDest-b.dDest).slice(0,8):[];
   const li=(p,extra)=>`<li><span>${esc(p.name||p.kind||'Unnamed')}<br><span class="small mute">${esc(extra)}</span></span><a href="${gm(p.lat,p.lon)}" target="_blank" rel="noopener">Maps</a></li>`;
-  const wps=P.stops.filter(s=>['meet','fuel','food','break','photo'].includes(s.t)).slice(0,8).map(s=>s.lat.toFixed(5)+','+s.lon.toFixed(5));
-  const nav=`https://www.google.com/maps/dir/?api=1&origin=${S.start.lat},${S.start.lon}&destination=${d.lat},${d.lon}${wps.length?'&waypoints='+encodeURIComponent(wps.join('|')):''}&travelmode=driving`;
+  const wpS=P.stops.filter(s=>['meet','fuel','food','break','photo'].includes(s.t)&&s.lat!=null).slice(0,8);
+  const wps=wpS.map(s=>s.lat.toFixed(5)+','+s.lon.toFixed(5));
+  // No origin: Google Maps starts from the rider's live location. Two-wheeler mode where Google supports it (India does).
+  const nav=`https://www.google.com/maps/dir/?api=1&destination=${d.lat.toFixed(5)},${d.lon.toFixed(5)}${wps.length?'&waypoints='+encodeURIComponent(wps.join('|')):''}&travelmode=two-wheeler`;
+  const wpKey=wpS.length?`<div class="wpkey"><h3>Your stops in Google Maps</h3><p class="small mute">Navigate opens Google Maps from where you are now. It shows each stop as a lettered "Dropped pin", in this order:</p><ol>${wpS.map((s,k)=>`<li><b>${String.fromCharCode(65+k)}</b><span>${esc(s.t==='fuel'?(s.refuel?'Refuel':'Fuel'):label[s.t])}: ${esc(s.name)}${s.km>0.5?' · '+Math.round(s.km)+' km':''}</span></li>`).join('')}<li><b>&#9679;</b><span>Finish: ${esc(d.name)}</span></li></ol></div>`:'';
   const shortK=S.routes.reduce((b,r,k)=>r.km<S.routes[b].km?k:b,0);
   const tag=(r,k)=>k===shortK&&S.routes.length>1?'Shortest':(r.kind==='shortest'?(S.routes.length>1?'Alternate':'Main route'):(KIND[r.kind]||'Route'));
   const ropts=`<div class="ropts scroll" role="group" aria-label="Route options">${S.routes.map((r,k)=>`<button class="ropt" data-ri="${k}" aria-pressed="${k===S.ri}"><b>${esc(tag(r,k))}${k===0&&S.routes.length>1?' · riders’ pick':''}</b><span>${Math.round(r.km)} km · ${dur(rideMinOf(r))}</span><small>${esc(r.label)}</small></button>`).join('')}</div>${S.rt.note?`<p class="rnote">${esc(S.rt.note)}</p>`:''}`;
@@ -742,6 +746,7 @@ function buildAndRender(status,retry){
       ${st.length?`<h3>Places to stay</h3><ul>${st.map(p=>li(p,p.kind+' · '+p.dDest.toFixed(1)+' km away')).join('')}</ul>`:''}
       <p class="small mute">Fuel, breaks and viewpoints come live from OpenStreetMap; breakfast picks and route advice come from the rider sources listed above. Tap Maps to check reviews and opening hours.</p>
     </div>
+    ${wpKey}
     <div class="actions"><a class="btn" href="${nav}" target="_blank" rel="noopener">Navigate</a><button class="btn pri" id="toRide">Start group ride</button></div>`;
   document.querySelectorAll('.ropt').forEach(b=>b.onclick=()=>{const k=+b.dataset.ri;if(k!==S.ri)selectRoute(k);});
   document.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{S.riders.splice(+b.dataset.rm,1);store.set('riders',S.riders);buildAndRender(status,retry);});
