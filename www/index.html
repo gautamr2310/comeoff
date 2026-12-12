@@ -198,7 +198,7 @@ input,select{min-height:48px;font-size:16px;background:var(--card);border:2px so
 .riders h3{font-size:22px;margin-bottom:8px}
 .rchips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
 .rchip{display:inline-flex;align-items:center;gap:4px;padding:4px 4px 4px 10px;border-radius:999px;background:#f8ebc8;font-size:13px;font-weight:600}
-.rchip.me{background:var(--ink);color:#fff;padding-right:10px}
+.rchip.mine{background:var(--ink);color:#fff;padding-right:10px}
 .rchip button{width:28px;height:28px;border-radius:50%;border:0;background:transparent;cursor:pointer;font-size:16px;line-height:1}
 .riders select{min-height:42px;font-size:15px}
 .crew p{margin:10px 0 6px;font-size:14px}
@@ -1086,7 +1086,7 @@ function buildAndRender(status,retry){
   const tag=(r,k)=>k===shortK&&S.routes.length>1?'Shortest':(r.kind==='shortest'?(S.routes.length>1?'Alternate':'Main route'):(KIND[r.kind]||'Route'));
   const ropts=`<div class="ropts scroll" role="group" aria-label="Route options">${S.routes.map((r,k)=>`<button class="ropt" data-ri="${k}" aria-pressed="${k===S.ri}"><b>${esc(tag(r,k))}${k===0&&S.routes.length>1?' · riders’ pick':''}</b><span>${Math.round(r.km)} km · ${dur(rideMinOf(r))}</span><small>${esc(r.label)}</small></button>`).join('')}</div>${S.rt.note?`<p class="rnote">${esc(S.rt.note)}</p>`:''}`;
   const crew=P.crew?`<div class="crew"><p><b>Meet at ${esc(P.meet.name)}</b> at ${fmt(atMin(i,P.meet.time))}. ${esc(meetKind(P.meet.meet))}, right where the route leaves city traffic and the fairest point for everyone: nobody rides more than ${Math.round(P.meet.meet.mx)} km to get there.</p><ul>${P.crew.map(c=>`<li><span>${esc(c.n)}</span><span class="mute">${Math.round(c.km)} km · leave by <b>${fmt(atMin(i,c.leave))}</b></span></li>`).join('')}</ul></div>`:`<p class="small mute" style="margin:6px 0 0">Riding solo. Add your friends' areas and ComeOff picks the fairest meetup on the route.</p>`;
-  const riders=`<div class="riders"><h3>Who's riding?</h3><div class="rchips"><span class="rchip me">You · ${esc(S.start.label)}</span>${S.riders.map((r,k)=>`<span class="rchip">${esc(r.n)}<button data-rm="${k}" aria-label="Remove ${esc(r.n)}">×</button></span>`).join('')}</div>
+  const riders=`<div class="riders"><h3>Who's riding?</h3><div class="rchips"><span class="rchip mine">You · ${esc(S.start.label)}</span>${S.riders.map((r,k)=>`<span class="rchip">${esc(r.n)}<button data-rm="${k}" aria-label="Remove ${esc(r.n)}">×</button></span>`).join('')}</div>
     <select id="addRider" aria-label="Add a rider's area"><option value="">+ Add a rider's area</option>${AREAS.map((a,k)=>`<option value="${k}">${esc(a[0])}</option>`).join('')}</select>${crew}</div>`;
   const rb=P.retBk?`<div class="info">Sunrise run, so breakfast comes after the sunrise: <b>${esc(P.retBk.p.name)}</b>, ${esc(P.retBk.txt)}.${P.retBk.p.note&&P.retBk.rec?' '+esc(P.retBk.p.note)+'.':''} <a href="${P.retBk.rec?gq(P.retBk.p.name+' '+(P.retBk.p.town||'')):gm(P.retBk.p.lat,P.retBk.p.lon)}" target="_blank" rel="noopener">Open in Maps</a></div>`:(P.early?'<div class="info">Sunrise run, so breakfast comes after the sunrise. Look for a tiffin place on the way down.</div>':'');
   const research=R0.routes?`<div class="extra research"><h3>From rider blogs and posts</h3>
