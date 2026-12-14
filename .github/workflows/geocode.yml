@@ -1,0 +1,10 @@
+# Looks up place coordinates in OpenStreetMap for new ride data (run by hand).
+name: Geocode places
+on: workflow_dispatch
+jobs:
+  geo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 tools/geocode/geocode.py
