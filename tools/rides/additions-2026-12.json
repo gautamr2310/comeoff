@@ -1,0 +1,1176 @@
+{
+ "checked": "2026-12-14",
+ "rides": [
+  {
+   "id": "adiyogi",
+   "name": "Adiyogi, Chikkaballapur",
+   "lat": 13.48673,
+   "lon": 77.70661,
+   "tags": "Statue · Sunset",
+   "timing": "any",
+   "stay": 2,
+   "sc": 4,
+   "rd": 3,
+   "start": "3:00 to 4:00 PM for sunset and the 7 PM light show",
+   "season": "All year; avoid Mahashivratri week unless you have registered",
+   "desc": "The 112-foot Adiyogi bust at Isha's Chikkaballapur centre, under the Nandi hills. Entry is free and the 15-minute light show starts at 7 PM.",
+   "note": "Bike parking is ₹20. Easy to pair with a Nandi Hills sunrise in the morning.",
+   "routes": [
+    {
+     "label": "NH44 via Devanahalli and Chikkaballapur",
+     "kind": "shortest",
+     "via": [
+      [
+       "Devanahalli",
+       13.24835,
+       77.71344
+      ],
+      [
+       "Chikkaballapur bypass",
+       13.39338,
+       77.74052
+      ]
+     ],
+     "note": "Airport road to Devanahalli, NH44 past Chikkaballapur, then right towards Avalagurki. The last stretch is narrow village road."
+    }
+   ],
+   "meet": [
+    [
+     "Hebbal flyover",
+     13.0358,
+     77.597
+    ]
+   ],
+   "photo": [
+    [
+     "Adiyogi at sunset",
+     "Best light from about 5 PM"
+    ],
+    [
+     "Divya Darshanam light show",
+     "7 PM, about 15 minutes"
+    ]
+   ],
+   "fuel": [
+    "Pumps all along NH44 up to Chikkaballapur."
+   ],
+   "warn": [
+    "Roads near the centre are narrow and weekend evenings bring parking queues; arrive before 5 PM.",
+    "Leaving after the 7 PM show means about 70 km of highway in the dark."
+   ],
+   "times": {
+    "open": [
+     360,
+     1200
+    ],
+    "what": "Isha Chikkaballapur (Adiyogi)",
+    "tip": "The light show runs at 7 PM for about 15 minutes."
+   },
+   "src": [
+    [
+     "Travel Twosome: Isha Chikkaballapur 2026 guide",
+     "https://traveltwosome.com/isha-foundation-chikkaballapur-a-complete-guide"
+    ],
+    [
+     "Trawell: Isha Yoga Center Chikkaballapura",
+     "https://www.trawell.in/karnataka/bangalore/isha-yoga-center-chikkaballapura"
+    ],
+    [
+     "Chikucab: Adiyogi evening guide",
+     "https://chikucab.com/blogs/?p=6778"
+    ]
+   ]
+  },
+  {
+   "id": "skandagiri",
+   "name": "Skandagiri (Kalavara Durga)",
+   "lat": 13.42407,
+   "lon": 77.69107,
+   "tags": "Fort · Sunrise trek",
+   "timing": "sunrise",
+   "stay": 4,
+   "sc": 5,
+   "rd": 3,
+   "start": "2:30 AM to reach the check post by 4 AM",
+   "season": "November to February for the sea of clouds",
+   "desc": "Night climb to fort ruins on the peak next to Nandi Hills, with clouds below you at sunrise in winter. About 8 km up and back from the Papagni temple.",
+   "note": "Every trekker needs a forest department slot booked online on Aranya Vihaara before arriving; walk-ins are turned away.",
+   "routes": [
+    {
+     "label": "NH44 via Chikkaballapur and Kalavara",
+     "kind": "shortest",
+     "via": [
+      [
+       "Devanahalli",
+       13.24835,
+       77.71344
+      ],
+      [
+       "Chikkaballapur bypass",
+       13.39338,
+       77.74052
+      ],
+      [
+       "Kalavara",
+       13.42455,
+       77.69917
+      ]
+     ],
+     "note": "NH44 to Chikkaballapur, then the Kalavara road to the Papagni Mutt parking at the foot of the hill."
+    }
+   ],
+   "meet": [
+    [
+     "Hebbal flyover",
+     13.0358,
+     77.597
+    ]
+   ],
+   "photo": [
+    [
+     "Skandagiri summit at sunrise",
+     "Clouds over the valley on winter mornings"
+    ],
+    [
+     "Fort ruins on top",
+     "Tipu-era walls along the ridge"
+    ]
+   ],
+   "fuel": [
+    "Fill up on NH44 before Chikkaballapur; nothing near the base at night."
+   ],
+   "warn": [
+    "Book the slot on aranyavihaara.karnataka.gov.in and carry the same ID; slots are capped.",
+    "Trek shoes are needed; the upper ridge is exposed rock."
+   ],
+   "times": {
+    "open": [
+     240,
+     600
+    ],
+    "what": "Skandagiri forest check post (morning slots, booked online)",
+    "tip": "Sunrise groups reach the check post by 4 AM; late arrivals are refused."
+   },
+   "src": [
+    [
+     "Karnataka Tourism: Skandagiri trek",
+     "https://www.karnatakatourism.org/skandagiri-trek/"
+    ],
+    [
+     "TrekGo: Skandagiri slot booking guide",
+     "https://trekgo.in/blog/skandagiri-trek-guide"
+    ],
+    [
+     "Treks and Trails: Skandagiri",
+     "https://www.treksandtrails.org/tours/skandagiri-trek-from-bangalore"
+    ]
+   ]
+  },
+  {
+   "id": "shivagange",
+   "name": "Shivagange",
+   "lat": 13.1718,
+   "lon": 77.2231,
+   "tags": "Hill temple · Steps",
+   "timing": "morning",
+   "stay": 3.5,
+   "sc": 4,
+   "rd": 3,
+   "start": "5:00 to 5:30 AM",
+   "season": "October to February; the rock heats up by late morning",
+   "desc": "Hill temple and summit climb off Tumkur Road: about 1,200 steps past the Gangadhareshwara cave temple to a 1,368 m top with views over the plains.",
+   "note": "Open 6 AM to 6:30 PM.",
+   "routes": [
+    {
+     "label": "Tumkur Road (NH48) via Dobbaspet",
+     "kind": "shortest",
+     "via": [
+      [
+       "Nelamangala",
+       13.0953,
+       77.39636
+      ],
+      [
+       "Dobbaspet",
+       13.22743,
+       77.24254
+      ]
+     ],
+     "note": "NH48 to Dobbaspet, then left onto the country road for about 7 km to the foothills."
+    }
+   ],
+   "meet": [
+    [
+     "Goraguntepalya signal (Tumkur Road)",
+     13.0285,
+     77.538
+    ]
+   ],
+   "photo": [
+    [
+     "Shivagange summit",
+     "View over the plains from 1,368 m"
+    ],
+    [
+     "Gangadhareshwara cave temple",
+     "Halfway up the steps"
+    ]
+   ],
+   "fuel": [
+    "Pumps along NH48 up to Dobbaspet."
+   ],
+   "warn": [
+    "The last flights of steps are steep; railings help, wear shoes with grip."
+   ],
+   "times": {
+    "open": [
+     360,
+     1110
+    ],
+    "what": "Shivagange temple and steps"
+   },
+   "src": [
+    [
+     "Tripoto: Shivagange short trek",
+     "https://www.tripoto.com/karnataka/trips/short-treks-hikes-around-bangalore-shivagange-588ae2e8c462d"
+    ],
+    [
+     "Real Bharat: Shivagange timings",
+     "https://realbharat.org/shivagange-trekking-religion-come-together/amp"
+    ],
+    [
+     "Travelling Beats: routes to Shivagange",
+     "https://travelingbeats.com/?p=31"
+    ]
+   ]
+  },
+  {
+   "id": "makalidurga",
+   "name": "Makalidurga Fort",
+   "lat": 13.40993,
+   "lon": 77.50982,
+   "tags": "Fort · Railway trek",
+   "timing": "morning",
+   "stay": 3.5,
+   "sc": 4,
+   "rd": 3,
+   "start": "5:00 AM",
+   "season": "October to February",
+   "desc": "Granite fort hill above Gundamagere lake near Ghati Subramanya. The trail starts beside the railway line at Makalidurga station; about 4 km up and back.",
+   "note": "Book a forest department slot on Aranya Vihaara; night treks are not allowed.",
+   "routes": [
+    {
+     "label": "Doddaballapur Road via Doddaballapur",
+     "kind": "shortest",
+     "via": [
+      [
+       "Doddaballapur",
+       13.29296,
+       77.54315
+      ]
+     ],
+     "note": "Doddaballapur Road from Yelahanka, through Doddaballapur town, then towards Ghati Subramanya and Makalidurga station."
+    }
+   ],
+   "meet": [
+    [
+     "Yelahanka (Doddaballapur Road)",
+     13.10261,
+     77.58588
+    ]
+   ],
+   "photo": [
+    [
+     "Gundamagere lake from the top",
+     "The view most riders come for"
+    ],
+    [
+     "Railway track stretch",
+     "The trail runs beside the line for a while"
+    ]
+   ],
+   "fuel": [
+    "Last reliable pumps are in Doddaballapur."
+   ],
+   "warn": [
+    "Slots sell out on weekends; book on aranyavihaara.karnataka.gov.in.",
+    "Watch for trains on the railway stretch."
+   ],
+   "times": {
+    "open": [
+     360,
+     1080
+    ],
+    "what": "Makalidurga trail (forest slots)"
+   },
+   "src": [
+    [
+     "Wikipedia: Makalidurga",
+     "https://en.wikipedia.org/wiki/Makalidurga"
+    ],
+    [
+     "Bengaluru Rural district: Makalidurga",
+     "https://bangalorerural.nic.in/?p=32886"
+    ],
+    [
+     "Native Planet: night treks allowed near Bengaluru",
+     "https://www.nativeplanet.com/feature/new-year-eve-2026-night-treks-allowed-near-bengaluru-018448.html"
+    ]
+   ]
+  },
+  {
+   "id": "gudibande",
+   "name": "Gudibande Fort and Vatadahosahalli Lake",
+   "lat": 13.67632,
+   "lon": 77.701,
+   "tags": "Fort · Lakes",
+   "timing": "morning",
+   "stay": 3,
+   "sc": 4,
+   "rd": 4,
+   "start": "5:30 AM",
+   "season": "October to February; the lakes are fullest after the monsoon",
+   "desc": "Byre Gowda's 17th-century boulder fort with Byrasagara lake below it and Vatadahosahalli lake five minutes further on. A 30 to 45 minute climb, easy for first-timers.",
+   "note": "Breakfast joints are small; eat on NH44 or in Gudibande village.",
+   "routes": [
+    {
+     "label": "NH44, left at Peresandra",
+     "kind": "shortest",
+     "via": [
+      [
+       "Devanahalli",
+       13.24835,
+       77.71344
+      ],
+      [
+       "Peresandra",
+       13.58601,
+       77.79205
+      ]
+     ],
+     "note": "Hyderabad highway past Chikkaballapur, left at Peresandra onto village roads to Gudibande."
+    },
+    {
+     "label": "Doddaballapur and Gauribidanur",
+     "kind": "scenic",
+     "via": [
+      [
+       "Doddaballapur",
+       13.29296,
+       77.54315
+      ],
+      [
+       "Gauribidanur",
+       13.61355,
+       77.51314
+      ]
+     ],
+     "note": "Yelahanka, Doddaballapur, Ghati Subramanya and Gauribidanur on quieter state roads."
+    }
+   ],
+   "meet": [
+    [
+     "Hebbal flyover",
+     13.0358,
+     77.597
+    ]
+   ],
+   "photo": [
+    [
+     "Byrasagara lake",
+     "Big lake below the fort, said to be shaped like a map of India"
+    ],
+    [
+     "Vatadahosahalli lake",
+     "Hills all round; five minutes past the fort"
+    ],
+    [
+     "Gudibande fort top",
+     "Small Shiva temple and views over the town"
+    ]
+   ],
+   "fuel": [
+    "Pumps on NH44; few after you leave the highway."
+   ],
+   "warn": [
+    "In heavy monsoon Byrasagara can spill over the road."
+   ],
+   "src": [
+    [
+     "Be On The Road: Gudibande Fort",
+     "https://www.beontheroad.com/2018/09/gudibande-fort-great-sunday-trip-from-bangalore.html?m=1"
+    ],
+    [
+     "Trawell: Gudibande Fort and Bhairasagar Lake",
+     "https://trawell.in/karnataka/bangalore/gudibande-fort-bhairasagar-lake"
+    ],
+    [
+     "Tripoto: Gudibande fort and Vatadahosahalli lake",
+     "https://www.tripoto.com/karnataka/trips/gudibande-fort-a-day-long-story-of-driving-trekking-and-picnic-5faa260ecb3e8"
+    ]
+   ]
+  },
+  {
+   "id": "avalabetta",
+   "name": "Avalabetta",
+   "lat": 13.57753,
+   "lon": 77.67269,
+   "tags": "Hilltop · Viewpoints",
+   "timing": "sunrise",
+   "stay": 2,
+   "sc": 4,
+   "rd": 4,
+   "start": "4:30 AM for sunrise",
+   "season": "October to March",
+   "desc": "A quieter Nandi: a road to the top, a temple, and a beak-shaped rock that juts out over the valley. Sunrise point near the temple, sunset point at the beak rock.",
+   "note": "Reported open 6 AM to 5 PM; entry is free.",
+   "routes": [
+    {
+     "label": "NH44, left at Peresandra Cross",
+     "kind": "shortest",
+     "via": [
+      [
+       "Devanahalli",
+       13.24835,
+       77.71344
+      ],
+      [
+       "Peresandra",
+       13.58601,
+       77.79205
+      ]
+     ],
+     "note": "NH44 past Chikkaballapur, left at Peresandra Cross towards Gauribidanur, then right to the Avalabetta hill road."
+    }
+   ],
+   "meet": [
+    [
+     "Hebbal flyover",
+     13.0358,
+     77.597
+    ]
+   ],
+   "photo": [
+    [
+     "Beak rock",
+     "Overhanging rock at the sunset point"
+    ],
+    [
+     "Sunrise point by the temple",
+     "East-facing edge near the temple"
+    ]
+   ],
+   "fuel": [
+    "Fill up on NH44 before the Peresandra turn."
+   ],
+   "warn": [
+    "The beak rock is a sheer drop; stay back from the edge for photos."
+   ],
+   "times": {
+    "open": [
+     360,
+     1020
+    ],
+    "what": "Avalabetta hilltop"
+   },
+   "src": [
+    [
+     "Tripoto: Avalabetta route",
+     "https://tripoto.com/bangalore/places-to-visit/avalabetta"
+    ],
+    [
+     "Trawell: Avalabetta",
+     "https://www.trawell.in/karnataka/bangalore/avalabetta"
+    ],
+    [
+     "Praveen Musafir: Avalabetta",
+     "https://praveenmusafir.com/karnataka/bangalore/avalabetta"
+    ]
+   ]
+  },
+  {
+   "id": "madhugiri",
+   "name": "Madhugiri Fort",
+   "lat": 13.66018,
+   "lon": 77.21409,
+   "tags": "Monolith · Fort",
+   "timing": "morning",
+   "stay": 4,
+   "sc": 4,
+   "rd": 3,
+   "start": "5:00 AM",
+   "season": "September to February",
+   "desc": "Fort walls on Asia's second-largest monolith, about 1,250 m up. Steep, exposed rock with carved steps; about 6 km up and back.",
+   "note": "The fort opens at 6 AM and closes at 5 PM. Carry water: there is no shade on the rock.",
+   "routes": [
+    {
+     "label": "Tumkur Road to Dobbaspet, then via Koratagere",
+     "kind": "shortest",
+     "via": [
+      [
+       "Nelamangala",
+       13.0953,
+       77.39636
+      ],
+      [
+       "Dobbaspet",
+       13.22743,
+       77.24254
+      ],
+      [
+       "Koratagere",
+       13.52154,
+       77.23589
+      ]
+     ],
+     "note": "NH48 to Dobbaspet, then the state highway north through Koratagere to Madhugiri town."
+    },
+    {
+     "label": "Via Mandaragiri and Tumkur",
+     "kind": "scenic",
+     "via": [
+      [
+       "Nelamangala",
+       13.0953,
+       77.39636
+      ],
+      [
+       "Mandaragiri",
+       13.30278,
+       77.18723
+      ],
+      [
+       "Tumakuru",
+       13.34008,
+       77.10062
+      ]
+     ],
+     "note": "Stop at the Mandaragiri Jain hill on NH48, then Tumkur and the Madhugiri road."
+    }
+   ],
+   "meet": [
+    [
+     "Goraguntepalya signal (Tumkur Road)",
+     13.0285,
+     77.538
+    ]
+   ],
+   "photo": [
+    [
+     "Summit fort walls",
+     "Three lines of walls on the way up"
+    ],
+    [
+     "Mandaragiri Jain hill",
+     "On the Tumkur route"
+    ]
+   ],
+   "fuel": [
+    "Pumps on NH48 and in Madhugiri town."
+   ],
+   "warn": [
+    "Steep, slippery rock: skip the climb in rain.",
+    "Start down by late morning; the bare rock gets very hot."
+   ],
+   "times": {
+    "open": [
+     360,
+     1020
+    ],
+    "what": "Madhugiri fort"
+   },
+   "src": [
+    [
+     "Backpackers United: Madhugiri Fort trek",
+     "https://backpackersunited.in/trek/madhugiri-fort-trek"
+    ],
+    [
+     "TravelTriangle: Madhugiri timings",
+     "https://traveltriangle.com/karnataka-tourism/bangalore/places-to-visit/madhugiri/timings"
+    ],
+    [
+     "Outlook Traveller: Madhugiri Fort trek",
+     "https://www.outlooktraveller.com/amp/story/experiences/adventure/all-you-need-to-know-about-the-madhugiri-fort-trek-near-bengaluru"
+    ]
+   ]
+  },
+  {
+   "id": "avathi",
+   "name": "Avathi Lake and Avathi Betta",
+   "lat": 13.29641,
+   "lon": 77.72586,
+   "tags": "Lake · Hillock",
+   "timing": "sunrise",
+   "stay": 1.5,
+   "sc": 3,
+   "rd": 3,
+   "start": "5:00 AM",
+   "season": "September to February, after the monsoon",
+   "desc": "Short sunrise ride past Devanahalli to a lake ringed by hillocks. About 200 steps up Avathi Betta look out over Nandi Hills and Savandurga.",
+   "note": "Good for the 3 to 4 hour slot.",
+   "routes": [
+    {
+     "label": "Ballari Road (NH44) via Devanahalli",
+     "kind": "shortest",
+     "via": [
+      [
+       "Devanahalli",
+       13.24835,
+       77.71344
+      ]
+     ],
+     "note": "Airport road to Devanahalli, then village roads east to Avathi."
+    }
+   ],
+   "meet": [
+    [
+     "Hebbal flyover",
+     13.0358,
+     77.597
+    ]
+   ],
+   "photo": [
+    [
+     "Avathi lake at sunrise",
+     "Hillocks on every side"
+    ],
+    [
+     "Avathi Betta top",
+     "Views of Nandi Hills and Savandurga"
+    ]
+   ],
+   "fuel": [
+    "Pumps on the airport road and in Devanahalli."
+   ],
+   "warn": [
+    "There is no path down to the water's edge; stay on the bund and the hill trail."
+   ],
+   "src": [
+    [
+     "Karnataka Tourism: Avathi Betta Lake",
+     "https://karnatakatourism.org/avathi-betta-lake"
+    ],
+    [
+     "Bengaluru Rural district: Avati Lake",
+     "https://bangalorerural.nic.in/en/tourist-place/avati-lake/"
+    ]
+   ]
+  },
+  {
+   "id": "huttaridurga",
+   "name": "Huttaridurga (Uttari Betta)",
+   "lat": 12.96174,
+   "lon": 77.12319,
+   "tags": "Fort · Trek",
+   "timing": "sunrise",
+   "stay": 3,
+   "sc": 4,
+   "rd": 4,
+   "start": "4:30 AM",
+   "season": "October to February",
+   "desc": "One of the nine hill forts around Bangalore, about 1,100 m up near Kunigal, reached on quiet Magadi roads. The trail is well marked and no permit is needed.",
+   "note": "Pair it with Savandurga or the Magadi temples on the way back.",
+   "routes": [
+    {
+     "label": "Magadi Road via Magadi and Agalakote",
+     "kind": "shortest",
+     "via": [
+      [
+       "Tavarekere",
+       12.948,
+       77.414
+      ],
+      [
+       "Magadi",
+       12.95674,
+       77.22423
+      ],
+      [
+       "Agalakote",
+       12.90678,
+       77.16837
+      ]
+     ],
+     "note": "Magadi Road through Tavarekere and Magadi, then Agalakote handpost and Santhepete to the base."
+    }
+   ],
+   "meet": [
+    [
+     "Tavarekere (Magadi Road)",
+     12.948,
+     77.414
+    ]
+   ],
+   "photo": [
+    [
+     "Summit sunrise",
+     "Views over the Magadi and Kunigal hills"
+    ],
+    [
+     "Fort walls on the way up",
+     "Old gateways along the trail"
+    ]
+   ],
+   "fuel": [
+    "Fill up in Magadi; village stretches after that."
+   ],
+   "warn": [
+    "Carry your own water and food; there are no shops at the base."
+   ],
+   "src": [
+    [
+     "Citizen Matters: Hutribetta guide",
+     "https://citizenmatters.in/hutribetta-trekking-guide-bangalore-weekend-getaways/"
+    ],
+    [
+     "Tripoto: sunrise trek to Huthridurga",
+     "https://www.tripoto.com/karnataka/trips/sunrise-trek-to-huthridurga-5e2494ff908ef"
+    ],
+    [
+     "Karnataka.com: treks near Bangalore",
+     "https://www.karnataka.com/bangalore/5-must-do-treks-near-bangalore-for-an-amazing-one-day-trip"
+    ]
+   ]
+  },
+  {
+   "id": "kuntibetta",
+   "name": "Kunti Betta",
+   "lat": 12.50824,
+   "lon": 76.69826,
+   "tags": "Twin hills · Night trek",
+   "timing": "sunrise",
+   "stay": 3,
+   "sc": 4,
+   "rd": 3,
+   "start": "11:30 PM to start climbing by about 3:30 AM",
+   "season": "November to February",
+   "desc": "Twin rocky hills at Pandavapura over Hirode lake and the Visvesvaraya canal. A 4 km round trip, done as a night or sunrise climb.",
+   "note": "Melkote, Srirangapatna and the KRS backwaters are close for the ride back.",
+   "routes": [
+    {
+     "label": "Mysore Road via Ramanagara, Maddur and Mandya",
+     "kind": "shortest",
+     "via": [
+      [
+       "Ramanagara",
+       12.72528,
+       77.28048
+      ],
+      [
+       "Maddur",
+       12.5849,
+       77.04487
+      ],
+      [
+       "Mandya",
+       12.52389,
+       76.8962
+      ]
+     ],
+     "note": "Mysore Road to Mandya, then the Pandavapura road to the base near Hiremarali."
+    }
+   ],
+   "meet": [
+    [
+     "Kengeri (Mysore Road)",
+     12.9085,
+     77.484
+    ]
+   ],
+   "photo": [
+    [
+     "Hirode lake from the top",
+     "Best just after sunrise"
+    ],
+    [
+     "Thonnur lake",
+     "Short ride from Pandavapura"
+    ]
+   ],
+   "fuel": [
+    "Pumps along Mysore Road and in Mandya; Pandavapura has a few."
+   ],
+   "warn": [
+    "Carry a headlamp; the climb starts in the dark."
+   ],
+   "src": [
+    [
+     "Indiahikes: Kunti Betta trek",
+     "https://indiahikes.com/documented-trek/kunti-betta-trek"
+    ],
+    [
+     "Native Planet: night trek to Kunti Betta",
+     "https://www.nativeplanet.com/travel-guide/a-memorable-night-trek-to-kunti-betta-003474.html"
+    ],
+    [
+     "Thrillophilia: Kunti Betta timings",
+     "https://www.thrillophilia.com/tours/kunti-betta-night-trek/reviews"
+    ]
+   ]
+  },
+  {
+   "id": "mmhills",
+   "name": "Male Mahadeshwara Hills",
+   "lat": 11.958,
+   "lon": 77.562,
+   "tags": "Forest · Hairpins",
+   "timing": "morning",
+   "stay": 4,
+   "sc": 5,
+   "rd": 5,
+   "start": "5:00 AM",
+   "season": "October to February",
+   "desc": "Long day out through Kanakapura and Kollegal, then forest roads with tight bends through the MM Hills sanctuary to the hill temple.",
+   "note": "About 210 km each way: start early and be off the forest roads before dark.",
+   "routes": [
+    {
+     "label": "Kanakapura, Kollegal and Hanur",
+     "kind": "shortest",
+     "via": [
+      [
+       "Kanakapura",
+       12.54503,
+       77.41991
+      ],
+      [
+       "Malavalli",
+       12.38641,
+       77.05895
+      ],
+      [
+       "Kollegal",
+       12.1561,
+       77.10717
+      ],
+      [
+       "Hanur",
+       12.08703,
+       77.3018
+      ],
+      [
+       "Kaudalli",
+       12.06606,
+       77.44335
+      ]
+     ],
+     "note": "Kanakapura Road to Malavalli and Kollegal, east to Hanur and Kaudalli, then the forest ghat up to MM Hills."
+    }
+   ],
+   "meet": [
+    [
+     "Thalaghattapura (Kanakapura Road)",
+     12.859,
+     77.544
+    ]
+   ],
+   "photo": [
+    [
+     "The forest ghat after Kaudalli",
+     "Tight bends through the sanctuary"
+    ],
+    [
+     "Temple town at the top",
+     "Busy on new-moon days and festivals"
+    ]
+   ],
+   "fuel": [
+    "Fill up in Kollegal or Hanur; nothing inside the sanctuary."
+   ],
+   "warn": [
+    "The road past Talabetta is narrow with many sharp bends and bus traffic.",
+    "During big festivals such as the Shivaratri jatre the district has banned two-wheelers on the hill road for several days; check before you go.",
+    "Wildlife sanctuary: ride in daylight and don't stop for animals."
+   ],
+   "src": [
+    [
+     "Tejas Travels: Bangalore to Kollegal and MM Hills",
+     "https://tejastravels.com/bangalore-to-kollegal-bus"
+    ],
+    [
+     "The Hindu via inkl: two-wheelers banned during the jatre",
+     "https://inkl.com/news/commuting-to-m-m-hills-on-two-wheelers-and-autos-banned-from-march-7-to-11"
+    ],
+    [
+     "The Hindu via inkl: MM Hills road restrictions",
+     "https://inkl.com/news/restrictions-on-heavy-vehicles-plying-to-tamil-nadu-via-mm-hills"
+    ]
+   ]
+  },
+  {
+   "id": "gopalaswamy",
+   "name": "Gopalaswamy Betta",
+   "lat": 11.74566,
+   "lon": 76.64835,
+   "tags": "Forest · Hill temple",
+   "timing": "morning",
+   "stay": 4,
+   "sc": 5,
+   "rd": 4,
+   "start": "4:30 AM",
+   "season": "October to February",
+   "desc": "Hill temple inside Bandipur, often wrapped in mist. Bikes stop at the forest check post near Hangala and a bus takes visitors up to the temple.",
+   "note": "Visitors are allowed up from about 8:30 AM to 4 PM, and no one can stay overnight on top.",
+   "routes": [
+    {
+     "label": "Mysore Road, Mysuru and Gundlupet",
+     "kind": "shortest",
+     "via": [
+      [
+       "Ramanagara",
+       12.72528,
+       77.28048
+      ],
+      [
+       "Maddur",
+       12.5849,
+       77.04487
+      ],
+      [
+       "Srirangapatna",
+       12.42264,
+       76.68493
+      ],
+      [
+       "Gundlupet",
+       11.8085,
+       76.69161
+      ]
+     ],
+     "note": "Mysore Road to Mysuru, then Nanjangud and Gundlupet, and the Hangala road to the forest check post."
+    }
+   ],
+   "meet": [
+    [
+     "Kengeri (Mysore Road)",
+     12.9085,
+     77.484
+    ]
+   ],
+   "photo": [
+    [
+     "Gopalaswamy temple in the mist",
+     "Morning fog is common"
+    ],
+    [
+     "Bandipur views from the top",
+     "Forest in every direction"
+    ]
+   ],
+   "fuel": [
+    "Fill up in Gundlupet."
+   ],
+   "warn": [
+    "Private vehicles, two-wheelers included, are not allowed past the forest check post; park and take the bus."
+   ],
+   "times": {
+    "open": [
+     510,
+     960
+    ],
+    "what": "Bus up Gopalaswamy Betta from the forest check post"
+   },
+   "src": [
+    [
+     "Wikipedia: Gopalaswamy Hills",
+     "https://en.wikipedia.org/wiki/Gopalaswamy_Hills"
+    ],
+    [
+     "The Hindu via WebJosh: Gopalaswamy Betta jatra arrangements",
+     "https://www.webjosh.com/article/ksrtc-buses-arranged-for-devotees-to-visit-gopalaswamy-betta-in-gundlupet-for-annual-jatra-on-march-15-1773212722-21092"
+    ]
+   ]
+  },
+  {
+   "id": "pearlvalley",
+   "name": "Muthyala Maduvu (Pearl Valley)",
+   "lat": 12.688097,
+   "lon": 77.664485,
+   "tags": "Waterfall · Short ride",
+   "timing": "morning",
+   "stay": 1.5,
+   "sc": 3,
+   "rd": 2,
+   "start": "6:00 AM",
+   "season": "June to November, while the falls are running",
+   "desc": "A 92 m seasonal waterfall and a Shiva temple 5 km past Anekal, on the edge of Bannerghatta. Half-day ride on the Hosur Road side.",
+   "note": "Open 6 AM to 6 PM; two-wheeler entry ₹10. Little water in summer.",
+   "routes": [
+    {
+     "label": "Hosur Road, right at Chandapura via Anekal",
+     "kind": "shortest",
+     "via": [
+      [
+       "Electronic City",
+       12.8452,
+       77.6602
+      ],
+      [
+       "Anekal",
+       12.7105,
+       77.6956
+      ]
+     ],
+     "note": "Hosur Road past Electronic City, right at Chandapura to Anekal, then right off the Anekal to Thally road."
+    }
+   ],
+   "meet": [
+    [
+     "Silk Board junction",
+     12.9177,
+     77.6238
+    ]
+   ],
+   "photo": [
+    [
+     "The falls",
+     "Strongest from August to November"
+    ],
+    [
+     "Shiva temple by the pool",
+     "Steps lead up beside the falls"
+    ]
+   ],
+   "fuel": [
+    "Pumps on Hosur Road and in Anekal."
+   ],
+   "warn": [
+    "Hosur Road traffic builds after 8 AM; leave early."
+   ],
+   "times": {
+    "open": [
+     360,
+     1080
+    ],
+    "what": "Muthyala Maduvu"
+   },
+   "src": [
+    [
+     "Trawell: Muthyala Maduvu",
+     "https://trawell.in/karnataka/bangalore/muthyala-maduvu"
+    ],
+    [
+     "TravelTriangle: Muthyala Maduvu",
+     "https://traveltriangle.com/blog/muthyala-maduvu/"
+    ],
+    [
+     "Karnataka.com: Pearl Valley",
+     "https://www.karnataka.com/bangalore/pearl-valley-muthyala-maduvu"
+    ]
+   ]
+  }
+ ],
+ "stops": [
+  [
+   "lepakshi",
+   "Penukonda Fort",
+   "Penukonda",
+   14.07045,
+   77.58345,
+   "Vijayanagara-era hill fort town further up NH44 from Lepakshi"
+  ],
+  [
+   "mekedatu",
+   "Bilikal Rangaswamy Betta",
+   "Kanakapura",
+   12.55493,
+   77.51184,
+   "Forest hill temple near Kanakapura"
+  ],
+  [
+   "mekedatu",
+   "Pyramid Valley",
+   "Kanakapura Road",
+   12.70008,
+   77.49393,
+   "Meditation pyramid off Kanakapura Road"
+  ],
+  [
+   "mekedatu",
+   "Achalu Betta",
+   "Achalu",
+   12.4749,
+   77.36301,
+   "Boulder hill west of Kanakapura"
+  ],
+  [
+   "mekedatu",
+   "Mavathur lake",
+   "Kanakapura",
+   null,
+   null,
+   "Quiet lake on the Kanakapura side roads"
+  ],
+  [
+   "antargange",
+   "Kolaramma Temple",
+   "Kolar",
+   13.13847,
+   78.13879,
+   "Old Chola-style temple in Kolar town"
+  ],
+  [
+   "antargange",
+   "Kotilingeshwara Temple",
+   "Kammasandra",
+   12.99473,
+   78.29533,
+   "Temple with a giant linga, east of Kolar"
+  ],
+  [
+   "antargange",
+   "Kurudumale Ganesha temple",
+   "Mulbagal",
+   13.2124,
+   78.36653,
+   "Big monolithic Ganesha near Mulbagal"
+  ],
+  [
+   "antargange",
+   "Palar weir, Bethamangala",
+   "Bethamangala",
+   13.0054,
+   78.33036,
+   "Weir on the Palar river"
+  ],
+  [
+   "hogenakkal",
+   "KRP Dam, Krishnagiri",
+   "Krishnagiri",
+   12.47573,
+   78.18524,
+   "Reservoir just off the Krishnagiri highway"
+  ],
+  [
+   "yelagiri",
+   "Jalagamparai Falls",
+   "Below Yelagiri",
+   null,
+   null,
+   "Seasonal falls at the foot of Yelagiri"
+  ],
+  [
+   "devarayanadurga",
+   "Mandaragiri Jain hill",
+   "Tumkur",
+   13.30278,
+   77.18723,
+   "Jain hill on NH48 before Tumkur"
+  ],
+  [
+   "devarayanadurga",
+   "Mydala lake",
+   "Tumkur",
+   null,
+   null,
+   "Lake below Devarayanadurga"
+  ],
+  [
+   "ramanagara",
+   "SRS Betta",
+   "Ramanagara",
+   12.64142,
+   77.32991,
+   "Revanasiddeshwara hill temple south of Ramanagara"
+  ]
+ ]
+}

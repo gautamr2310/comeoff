@@ -1,0 +1,10 @@
+# Routes new ride data through OpenStreetMap's router to check distances and that destinations sit on a road (run by hand).
+name: Ride data check
+on: workflow_dispatch
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 tools/rides/check_routes.py
