@@ -1737,7 +1737,9 @@ async function setUser(u,ev){
   if(!$('#v-me').classList.contains('hide'))renderMe();
   gateRender();
 }
+async function googleOn(){try{const r=await fetch(SB_URL+'/auth/v1/settings',{headers:{apikey:DB_KEY}});if(!r.ok)return true;const j=await r.json();return !(j.external&&j.external.google===false);}catch(e){return true;}}
 async function signInGoogle(){
+  if(!(await googleOn())){toast('Google sign-in isn\u2019t switched on yet. Use your mobile number for now.',true,6000);return;}
   try{const c=await sbc();
     if(CAP){const {data,error}=await c.auth.signInWithOAuth({provider:'google',options:{redirectTo:'in.comeoff.app://auth',skipBrowserRedirect:true}});if(error)throw error;if(BROWSER){ACC.browserOpen=true;await BROWSER.open({url:data.url,presentationStyle:'popover'});}else location.href=data.url;return;}
     const back=location.origin+location.pathname+(ACC.view&&ACC.view.slug?'?r='+ACC.view.slug:'');
