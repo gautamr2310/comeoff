@@ -1,11 +1,18 @@
 # Builds the ComeOff iPhone app (no Apple account needed for the simulator), runs it on a simulated iPhone,
 # checks sign-in links reach the app and the web layer logged no errors. Screenshots are uploaded with the run.
 name: iOS simulator build
+# Runs once a night on the latest code, when the iPhone project itself changes, or by hand.
+# Not on every web change: GitHub's Mac machines are often busy and the run then fails with "not acquired".
 on:
   push:
     branches: [main]
-    paths: ['www/index.html', 'ios/**', 'package.json', 'package-lock.json', 'capacitor.config.json', '.github/workflows/ios-simulator.yml']
+    paths: ['ios/**', 'package.json', 'package-lock.json', 'capacitor.config.json', '.github/workflows/ios-simulator.yml']
+  schedule:
+    - cron: '47 20 * * *'
   workflow_dispatch:
+concurrency:
+  group: ios-sim
+  cancel-in-progress: false
 jobs:
   sim:
     runs-on: macos-15
