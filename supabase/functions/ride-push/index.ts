@@ -61,7 +61,7 @@ Deno.serve(async (req) => {
     if (q.a === 'off') { if (typeof q.endpoint !== 'string') return json({ error: 'bad' }, 400); await db.from('ride_push_subs').delete().eq('endpoint', q.endpoint); return json({ ok: true }); }
 
     // ---- signed-in actions: verify the rider's own session token
-    if (q.a === 'usub' || q.a === 'notify_invite' || q.a === 'notify_rsvp' || q.a === 'notify_nudge') {
+    if (q.a === 'usub' || q.a === 'notify_invite' || q.a === 'notify_rsvp' || q.a === 'notify_nudge' || q.a === 'signup') {
       const tok = (req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '');
       const { data: ud } = tok ? await db.auth.getUser(tok) : { data: null };
       const me = ud?.user?.id;
@@ -111,6 +111,24 @@ Deno.serve(async (req) => {
           ? { t: `${who}: the group is getting ready`, b: `${g.title}. Open ComeOff to join the live ride.`, tag: `co-live-${g.slug}`, url: `/?r=${g.slug}` }
           : { t: `${who}: are you riding?`, b: `${g.title} · ${when(g.starts_at)}. Tap to say if you're in.`, tag: `co-nudge-${g.slug}`, url: `/?r=${g.slug}` });
         return json({ ok: true, sent: n });
+      }
+      if (q.a === 'signup') {
+        // A new rider finished signing up: tell the admins once (phone alert, plus Slack if a webhook is set).
+        const u = ud.user;
+        if (Date.now() - new Date(u.created_at).getTime() > 86400000) return json({ ok: true, new: false });
+        const method = u.app_metadata?.provider === 'google' ? 'Google' : u.phone ? 'phone' : 'email';
+        const { data: ins, error } = await db.from('signup_alerts').insert({ user_id: me, method }).select('user_id');
+        if (error || !ins?.length) return json({ ok: true, new: false });
+        const { count } = await db.from('profiles').select('id', { count: 'exact', head: true });
+        const { data: admins } = await db.from('app_admins').select('user_id');
+        const title = `New rider on ComeOff: ${who}`, body = `Signed up with ${method} · rider #${count ?? '?'}`;
+        const n = await pushUsers((admins || []).map(a => a.user_id).filter(a => a !== me), { t: title, b: body, tag: `co-signup-${me}`, url: '/' });
+        const hook = Deno.env.get('SLACK_WEBHOOK_URL');
+        let slack = false;
+        if (hook && /^https:\/\/hooks\.slack\.com\//.test(hook)) {
+          try { const r = await fetch(hook, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: `:motorcycle: *${title}*\n${body}` }) }); slack = r.ok; } catch { /* ignore */ }
+        }
+        return json({ ok: true, new: true, pushed: n, slack });
       }
       if (q.a === 'notify_rsvp') {
         const { data: g } = await db.from('group_rides').select('id,slug,title,owner').eq('slug', String(q.slug || '')).maybeSingle();

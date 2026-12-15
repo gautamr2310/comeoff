@@ -1795,6 +1795,7 @@ async function accBoot(){
   }catch(e){}
   ACC.booting=false;gateRender();
 }
+function signupPing(){const k='su_'+(ACC.user&&ACC.user.id);if(!ACC.user||store.get(k))return;store.set(k,1);authCall({a:'signup'});}
 async function setUser(u,ev){
   const was=ACC.user&&ACC.user.id;ACC.user=u;
   if(!u){ACC.profile=ACC.priv=ACC.data=null;ACC.needName=false;$('#meTab').textContent='You';if(!$('#v-me').classList.contains('hide'))renderMe();gateRender();return;}
@@ -1804,7 +1805,10 @@ async function setUser(u,ev){
   if(!p){const m=u.user_metadata||{};p={id:u.id,name:(m.full_name||m.name||(u.email||'').split('@')[0]||'Rider').slice(0,40),avatar:m.avatar_url||m.picture||null};await c.from('profiles').insert(p);
     if(!m.full_name&&!m.name&&!u.email)ACC.needName=true;
     if(u.phone){const ph=normPhone(u.phone);if(ph)await c.from('profile_private').upsert({id:u.id,phone:ph,phone_hash:await phoneHash(ph),discoverable:false,updated_at:new Date().toISOString()});}}
-  else if(p.name==='Rider'&&!u.email)ACC.needName=true;
+  else if((!p.name||p.name==='Rider')&&!u.email){ACC.needName=true;
+    if(u.phone){const ph=normPhone(u.phone);const {data:pv}=await c.from('profile_private').select('id').eq('id',u.id).maybeSingle();if(!pv&&ph)await c.from('profile_private').upsert({id:u.id,phone:ph,phone_hash:await phoneHash(ph),discoverable:false,updated_at:new Date().toISOString()});}}
+  if(!p.name)p.name=ACC.needName?'Rider':firstName((u.user_metadata||{}).full_name||'Rider');
+  if(!ACC.needName&&Date.now()-new Date(u.created_at||0).getTime()<86400000)signupPing();
   ACC.profile=p;$('#meTab').textContent=firstName(p.name);
   if(!$('#myName').value||$('#myName').value==='Rider'){$('#myName').value=firstName(p.name);}
   if(p.bike&&!$('#myBike').value)$('#myBike').value=p.bike;
@@ -1884,7 +1888,7 @@ async function saveWelcome(){const c=await sbc(),me=ACC.user.id,name=$('#wName')
   if(!name){toast('Add the name riders should see.',true);$('#wName').focus();return;}
   const r=await c.from('profiles').update({name,bike,updated_at:new Date().toISOString()}).eq('id',me);if(r.error){toast('Could not save: '+r.error.message,true);return;}
   ACC.profile={...ACC.profile,name,bike};ACC.needName=false;$('#meTab').textContent=firstName(name);$('#myName').value=firstName(name);if(bike)$('#myBike').value=bike;
-  toast(`Welcome, ${firstName(name)}!`,false,3000);gateRender();if(ACC.view)renderGRide();else renderMe();}
+  toast(`Welcome, ${firstName(name)}!`,false,3000);signupPing();gateRender();if(ACC.view)renderGRide();else renderMe();}
 async function signInEmail(email){
   if(!/^\S+@\S+\.\S+$/.test(email)){toast('Enter your email address.');return;}
   try{const c=await sbc();const {error}=await c.auth.signInWithOtp({email,options:{emailRedirectTo:CAP?'in.comeoff.app://auth':location.origin+location.pathname+(ACC.view&&ACC.view.slug?'?r='+ACC.view.slug:'')}});if(error)throw error;
@@ -1922,6 +1926,7 @@ async function renderMe(){
       <label class="fld">Phone number (optional)<input id="pfPhone" type="tel" inputmode="tel" maxlength="20" placeholder="98xxxxxxxx" value="${esc(pv.phone||'')}"></label>
       <label class="chk"><input type="checkbox" id="pfFind" ${pv.discoverable?'checked':''}> <span>Let friends who have my number find me on ComeOff, so they can invite me in the app</span></label>
       <button class="btn" id="pfSave">Save profile</button></div>
+    ${alertsCard()}
     ${inv.length?`<div class="card2"><h3>Invites</h3><ul class="list">${inv.map(rideLi).join('')}</ul></div>`:''}
     <div class="card2"><h3>Upcoming group rides</h3>${up.length?`<ul class="list">${up.map(rideLi).join('')}</ul>`:`<p class="small mute">None yet. Open a ride in Plan and tap <b>Plan a group ride</b> to set a date and invite friends.</p>`}</div>
     <div class="card2"><h3>Saved rides</h3>${D.plans.length?`<ul class="list">${D.plans.map(x=>`<li data-sp="${esc(x.id)}"><div class="grow"><b>${esc(x.title)}</b><small>${esc((x.plan&&x.plan.label)||'')}${x.plan&&x.plan.km?' · '+Math.round(x.plan.km)+' km':''}</small></div><button class="x" data-spdel="${esc(x.id)}" aria-label="Delete">×</button></li>`).join('')}</ul>`:`<p class="small mute">Tap <b>Save to my rides</b> on any plan to keep it here.</p>`}</div>
@@ -2031,6 +2036,15 @@ async function shareText(text,title){try{if(SHARE){await SHARE.share({title,text
   try{await navigator.clipboard.writeText(text);toast('Copied. Paste it in WhatsApp.',false,3000);}catch(e){location.href='https://wa.me/?text='+encodeURIComponent(text);}}
 async function authCall(body){try{const c=await sbc();const {data}=await c.auth.getSession();const tok=data.session&&data.session.access_token;if(!tok)return null;
   return await fetch(PUSH_FN,{method:'POST',headers:{'Content-Type':'application/json',apikey:DB_KEY,Authorization:'Bearer '+tok},body:JSON.stringify(body)}).then(r=>r.json());}catch(e){return null;}}
+function alertsCard(){
+  let h='';
+  if(CAP)return '';
+  if(IOS_TAB)h=`<p class="small mute" style="margin:0">To get alerts on iPhone, add ComeOff to your Home Screen first: tap Share, then <b>Add to Home Screen</b>, and open it from there.</p>`;
+  else if(!PUSHOK)h=`<p class="small mute" style="margin:0">This browser can't show alerts.</p>`;
+  else if(Notification.permission==='granted')h=`<p class="small" style="margin:0;color:var(--grn);font-weight:700">Alerts are on for this phone.</p>`;
+  else if(Notification.permission==='denied')h=`<p class="small mute" style="margin:0">Alerts are blocked for comeoff.in. Allow notifications for this site in your browser settings.</p>`;
+  else h=`<button class="btn pri" id="accAlerts">Turn on alerts</button>`;
+  return `<div class="card2"><h3>Alerts on this phone</h3><p class="small mute" style="margin:0">Ride invites, RSVPs and nudges${ACC.admin?', and new sign-ups':''}.</p>${h}</div>`;}
 async function userPushSub(){if(!ACC.user||!PUSHOK||Notification.permission!=='granted')return;try{const key=await pushKey();if(!key)return;const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();
   if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:ub64(key)});authCall({a:'usub',sub:sub.toJSON()});}catch(e){}}
 function accHistory(){if(!ACC.user||!R.code||!R.joinedAt||Date.now()-R.joinedAt<300000)return;
@@ -2109,6 +2123,7 @@ document.addEventListener('click',async e=>{const t=e.target;
   if(t.closest('#grPlan')){const g=ACC.view.ride;if(g.plan&&g.plan.link)openSavedLink(g.plan.link);return;}
   if(t.closest('#grCal')){calSheet();return;}
   if(t.closest('#grShare')){const g=ACC.view.ride;shareText(rideInviteText(g),g.title);return;}
+  if(t.closest('#accAlerts')){try{const p=await Notification.requestPermission();if(p==='granted'){await userPushSub();toast('Alerts are on for this phone.',false,3000);}else toast('Alerts stay off. You can allow them later in browser settings.',true,4000);}catch(e){}renderMe();return;}
   if(t.closest('#grInv')){inviteSheet(false);return;}
   const nb=t.closest('[data-nudge]');if(nb){nb.disabled=true;nudge([nb.dataset.nudge],nb.dataset.nn);return;}
   if(t.closest('#nudgeAll')){const g=ACC.view&&ACC.view.ride;const w=(g.members||[]).filter(m=>m.id&&(m.status==='maybe'||m.status==='invited'));t.closest('#nudgeAll').disabled=true;nudge(w.map(m=>m.id),w.length===1?w[0].name:`${w.length} riders`);return;}
