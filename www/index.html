@@ -842,7 +842,7 @@ function planText(){
   const d=S.dest,P=S.plan,r=S.routes[S.ri]||{},dt=dayDate(S.day),i=S.day;
   const L={start:'Start',meet:'Meet up',fuel:'Fuel',food:'Breakfast',break:'Break',photo:'Photo stop',dest:'Arrive'};
   const slotT={early:'Early morning',day:'Day ride',night:'Night ride'}[P.slot]||'';
-  const lines=[`*ComeOff ride plan: ${d.name}*`,`${dt.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})} · ${slotT}`,
+  const lines=['Come off machi! Here\'s the plan.','',`*Ride to ${d.name}*`,`${dt.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})} · ${slotT}`,
     `Leave ${fmt(atMin(i,P.crew?P.crew[0].leave:P.dep))} from ${S.start.label} · arrive ${fmt(atMin(i,P.arrive))}`,
     `Route: ${r.label||'Main route'} · ${Math.round(r.km)} km, ${dur(P.rideMin)} riding`];
   if(P.crew&&P.meet)lines.push('',`*Meet at ${P.meet.name}* at ${fmt(atMin(i,P.meet.time))}`,...P.crew.map(c=>`${c.n}: leave by ${fmt(atMin(i,c.leave))} (${Math.round(c.km)} km)`));
@@ -850,10 +850,14 @@ function planText(){
   for(const s of P.stops){if(s.t==='start')continue;const t=s.t==='fuel'?(s.refuel?'Refuel':'Fuel'):(s.lbl||L[s.t]);
     lines.push(`${fmt(atMin(i,s.time))}  ${t}: ${s.name}${s.t!=='dest'&&s.km>0.5?` (${Math.round(s.km)} km)`:''}`);}
   if(P.back)lines.push(`Back home around ${fmt(atMin(i,P.back))}`);
+  const res=RES[d.id]||{};
+  if(res.photo&&res.photo[0]&&!P.stops.some(x=>x.t==='photo'))lines.push('',`Don't miss: ${res.photo[0][0]}${res.photo[0][1]?` (${res.photo[0][1].replace(/\.$/,'')})`:''}`);
   const heads=[...(P.timeWarn||[]),...(P.notes||[]).filter(n=>!/^Night ride:/.test(n)).slice(0,3)];
+  for(const w of (res.warn||[]).slice(0,2))if(heads.length<4&&!heads.includes(w))heads.push(w);
+  if(!heads.length&&TIMES[d.id]&&TIMES[d.id].tip)heads.push(TIMES[d.id].tip);
   if(heads.length)lines.push('','*Heads-up*',...heads.map(n=>'• '+n));
   if(P.tmin!=null)lines.push('',`Weather: ${Math.round(P.tmin)} to ${Math.round(P.tmax)}°C${P.rain!=null?`, rain chance ${P.rain}%`:''}`);
-  lines.push('','Open this plan in ComeOff: '+planLink());
+  lines.push('',"Who's in? Open the plan in ComeOff: "+planLink());
   if(S.navUrl)lines.push('Navigate in Google Maps: '+S.navUrl);
   return lines.join('\n');
 }
@@ -2093,7 +2097,7 @@ async function addPicked(arr){
     (data||[]).forEach(m=>{const x=hs[m.phone_hash];if(x){x.uid=m.id;x.app=m.name;const pb=PB();pb[m.id]=x.ph;store.set('pb',pb);}});}catch(e){}}
   renderInvite();
 }
-function inviteCtx(){const g=ACC.view&&ACC.view.ride;if(INV.live||!g)return {text:`Come off machi! We're riding${S.dest?' to '+S.dest.name:''} right now.\n\nJoin the live ride to see everyone on the map, the next stop and each rider's ETA:\nhttps://comeoff.in/?ride=${R.code}\n\nOr open ComeOff and enter code ${R.code}.`,title:'Join my ComeOff ride',g:null};return {text:rideInviteText(g),title:g.title,g};}
+function inviteCtx(){const g=ACC.view&&ACC.view.ride;if(INV.live||!g)return {text:`Come off machi! We're riding${S.dest?' to '+S.dest.name:''} right now.\n\nJoin the live ride to see everyone on the map, the next stop and each rider's ETA:\nhttps://comeoff.in/?ride=${R.code}\n\nOr open ComeOff and enter code ${R.code}.`,title:'Come off machi!',g:null};return {text:rideInviteText(g),title:g.title,g};}
 function inviteSheet(live){INV.live=!!live;INV.list=[];
   openSheet(`<h3>Invite riders</h3><p class="small mute">${INV.live?'Send the live ride link.':'Friends get the ride card and can say if they are going.'}</p>
    ${CANPICK()?`<button class="btn pri" id="cOpen">Choose from contacts</button>`:`<p class="small mute">Picking contacts isn't available in this browser${/iPhone|iPad/.test(navigator.userAgent)?' on iPhone':''}. Share the link to your WhatsApp group instead.</p>`}
@@ -2206,7 +2210,7 @@ $('#joinBtn').addEventListener('click',()=>{const c=$('#codeIn').value.trim().to
 $('#shareBtn').addEventListener('click',async()=>{if(CANPICK()){inviteSheet(true);return;}
   const link='https://comeoff.in/?ride='+R.code; // works for everyone: opens the web app, or tells them how to install
   const text=`ComeOff? Join my ride with code ${R.code}. Open ComeOff, tap Ride and enter the code.${link?' '+link:''}`;
-  try{if(SHARE){await SHARE.share({title:'Join my ComeOff ride',text});return;}if(navigator.share){await navigator.share({title:'Join my ComeOff ride',text});return;}}catch(e){}
+  try{if(SHARE){await SHARE.share({title:'Come off machi!',text});return;}if(navigator.share){await navigator.share({title:'Come off machi!',text});return;}}catch(e){}
   try{await navigator.clipboard.writeText(text);toast('Invite link copied. Paste it in your WhatsApp group.',true);}catch(e){toast(text,true,10000);}
 });
 $('#leaveBtn').addEventListener('click',()=>showConfirm(R.leader?'Leave this ride? You are the lead, so the group stops getting your position, gap alerts and the meetup start from you.':'Leave this ride? The group will stop seeing where you are.',()=>{leaveRide();liveBar();go(ACC.view?'me':'discover');},'Leave ride'));
