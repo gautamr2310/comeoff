@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ComeOff · Plan the ride, ride together</title>
 <meta name="theme-color" content="#fef5da">
-<meta name="description" content="ComeOff plans motorcycle rides from Bangalore: pick how much time you have, see places worth riding to, get the route with fuel, breakfast, breaks and photo stops, then ride together on a live group map with push-to-talk voice.">
+<meta name="description" content="ComeOff plans motorcycle rides from Bangalore: pick how much time you have, see places worth riding to, get the route with fuel, breakfast, breaks and photo stops, then ride together on a live group map with quick messages and SOS.">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -51,14 +51,17 @@ input,select{min-height:48px;font-size:16px;background:var(--card);border:2px so
     <div id="gateCard" class="gcard"></div>
     <ul class="gfeat">
       <li><b>46 rides</b> around Bangalore, picked for the time you have</li>
-      <li><b>The whole gang</b> on one live map, with talk and SOS</li>
+      <li><b>The whole gang</b> on one live map, with quick messages and SOS</li>
       <li><b>Breakfast and fuel</b> stops on your route, before you leave</li>
     </ul>
     <p class="gfoot gfoot2">Free, no ads · <a href="privacy.html">Privacy policy</a></p>
   </div>
 </div>
 <script src="config.js"></script>
-<script>(function(){try{var q=location.search;if((window.COMEOFF_SIGNIN_REQUIRED||/[?&]gate=1/.test(q))&&!/[?&]gate=0/.test(q)&&(!localStorage.getItem('co_auth')||/[?&]code=/.test(q))){document.getElementById('gate').hidden=false;document.documentElement.classList.add('gated');}}catch(e){}})();</script>
+<script>(function(){try{var q=location.search;
+  try{if(/[?&]voice=1/.test(q))localStorage.setItem('co_voiceTest','1');if(/[?&]voice=0/.test(q))localStorage.removeItem('co_voiceTest');}catch(e){}
+  if(!window.COMEOFF_VOICE&&!localStorage.getItem('co_voiceTest'))document.documentElement.classList.add('novoice');
+  if((window.COMEOFF_SIGNIN_REQUIRED||/[?&]gate=1/.test(q))&&!/[?&]gate=0/.test(q)&&(!localStorage.getItem('co_auth')||/[?&]code=/.test(q))){document.getElementById('gate').hidden=false;document.documentElement.classList.add('gated');}}catch(e){}})();</script>
 
 <style>
 .top{position:sticky;top:0;z-index:1300;background:var(--bg);border-bottom:2px solid var(--ink);padding:calc(var(--sat) + 10px) 16px 10px}
@@ -253,6 +256,9 @@ input,select{min-height:48px;font-size:16px;background:var(--card);border:2px so
 .join .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .or{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:13px;font-weight:600}.or::before,.or::after{content:"";flex:1;height:2px;background:var(--line)}
 .dock{position:sticky;bottom:calc(68px + var(--sab));z-index:1200;background:var(--bg);border-top:2px solid var(--ink);padding-top:2px}
+html.novoice .ptt,html.novoice .vOn,html:not(.novoice) .vOff,html.novoice #sensL{display:none!important}
+html.novoice .ctl{grid-template-columns:minmax(0,1fr) 110px}
+html.novoice .ctl .mbtn{flex-direction:row;gap:10px;font-size:16px}html.novoice .ctl .mbtn span:after{content:" messages"}
 .ctl{display:grid;grid-template-columns:62px minmax(0,1fr) 92px;gap:8px;padding:8px 12px}
 .mbtn{min-height:66px;border-radius:18px;border:2px solid var(--ink);background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:700 12px/1 system-ui,sans-serif;color:var(--ink);cursor:pointer;box-shadow:0 3px 0 var(--ink)}
 .mbtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round}.mbtn[aria-expanded=true]{background:var(--acc)}
@@ -354,7 +360,7 @@ html.gated body{overflow:hidden}
 <section id="v-ride" class="hide">
   <div id="rideJoin" class="join">
     <h1>Ride together</h1>
-    <p class="mute" style="margin:0">The whole group on one live map, talking over mobile data. Phone in the mount, Bluetooth headset in the helmet.</p>
+    <p class="mute" style="margin:0"><span class="vOn">The whole group on one live map, talking over mobile data. Phone in the mount, Bluetooth headset in the helmet.</span><span class="vOff">The whole group on one live map over mobile data, with quick messages and SOS. Phone in the mount.</span></p>
     <div class="two"><input id="myName" placeholder="Your name" autocomplete="nickname"><input id="myBike" placeholder="Bike (optional)"></div>
     <button class="btn pri" id="createBtn">Start a group ride</button>
     <div class="or">or join your gang</div>
@@ -376,7 +382,7 @@ html.gated body{overflow:hidden}
       <div class="more hide" id="morePanel">
         <div class="qrow scroll" id="quick"></div>
         <div class="opts">
-          <label><input type="checkbox" id="hf"> Hands-free talk</label>
+          <label class="vOn"><input type="checkbox" id="hf"> Hands-free talk</label>
           <label id="sensL" class="hide">Mic sensitivity <input type="range" id="sens" min="1" max="10" value="5"></label>
         </div>
       </div>
