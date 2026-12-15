@@ -1965,7 +1965,7 @@ async function createGRide(){
   const d=S.dest,P=S.plan,r=S.routes[S.ri]||{};const t=$('#gTitle').value.trim()||('Ride to '+d.name);const day=$('#gDate').value,tm=$('#gTimeS').value||'06:00';
   if(!day){toast('Pick a date.');return;}const starts=new Date(`${day}T${tm}:00`);
   const m=P.meet&&P.meet.meet?{name:P.meet.meet.name,lat:P.meet.meet.lat,lon:P.meet.meet.lon,kind:meetKind(P.meet.meet)}:null;
-  const row={id:crypto.randomUUID(),slug:rid10(),title:t.slice(0,80),starts_at:starts.toISOString(),dest:{id:d.id,name:d.name,lat:d.lat,lon:d.lon},meet:m,plan:{link:planLink(),label:r.label||'',km:r.km||null,slot:P.slot},code:newCode(),notes:($('#gNotes').value||'').trim().slice(0,500)||null};
+  const row={id:crypto.randomUUID(),slug:rid10(),title:t.slice(0,80),starts_at:starts.toISOString(),dest:{id:d.id,name:d.name,lat:d.lat,lon:d.lon},meet:m,plan:{link:planLink(),label:r.label||'',km:r.km||null,slot:P.slot,stops:(P.stops||[]).filter(x=>['fuel','food','photo','break'].includes(x.t)).slice(0,6).map(x=>({t:x.t,name:String(x.name||'').slice(0,60)}))},code:newCode(),notes:($('#gNotes').value||'').trim().slice(0,500)||null};
   $('#gCreate').disabled=true;
   const c=await sbc();const {error}=await c.from('group_rides').insert(row);
   if(error){$('#gCreate').disabled=false;toast('Could not create: '+error.message,true);return;}
@@ -2019,7 +2019,22 @@ async function nudge(ids,label){const g=ACC.view&&ACC.view.ride;if(!g||!ids.leng
   if(r&&r.error==='slow down')toast('You have nudged a lot. Give them a few minutes.',true,4000);
   else if(r&&r.sent>0)toast(`Nudge sent to ${label}.`,false,3000);
   else toast(`${label} won't get an app alert (alerts are off on their phone). Try WhatsApp.`,true,5000);}
-function rideInviteText(g){return `Join my ComeOff ride: ${g.title}, ${dtLbl(g.starts_at)}${g.meet?`, meet at ${g.meet.name}`:''}. Say if you're in: https://comeoff.in/?r=${g.slug}`;}
+function rideInviteText(g){
+  const d=g.dest||{},res=RES[d.id]||{},tm=TIMES[d.id],p=g.plan||{},L=[];
+  L.push('Come off machi! Ride plan is on.','',`*${g.title}*`,dtLbl(g.starts_at),'');
+  const meet=(g.meet&&g.meet.name)||(res.meet&&res.meet[0]&&res.meet[0][0]);
+  if(meet)L.push(`Meet: ${meet}`);
+  if(p.label||p.km)L.push(`Route: ${[p.label,p.km?Math.round(p.km)+' km':''].filter(Boolean).join(', ')}`);
+  const st=p.stops||[],fuel=st.find(x=>x.t==='fuel'),food=st.find(x=>x.t==='food'),photo=st.find(x=>x.t==='photo');
+  if(fuel)L.push(`Fuel stop: ${fuel.name}`);else if(res.fuel&&res.fuel[0])L.push(`Fuel: ${res.fuel[0]}`);
+  if(food)L.push(`Breakfast: ${food.name}`);else if(res.bk&&res.bk[0])L.push(`Breakfast: ${res.bk[0][0]}${res.bk[0][4]?` (${res.bk[0][4].replace(/\.$/,'')})`:''}`);
+  if(photo)L.push(`Photo stop: ${photo.name}`);else if(res.photo&&res.photo[0])L.push(`Don't miss: ${res.photo[0][0]}${res.photo[0][1]?` (${res.photo[0][1].replace(/\.$/,'')})`:''}`);
+  const warn=(res.warn&&res.warn[0])||(tm&&tm.tip);if(warn)L.push(`Heads-up: ${warn}`);
+  if(g.notes)L.push(`Note from ${g.owner_name||'the host'}: ${g.notes}`);
+  const going=[`${g.owner_name||'Host'} (host)`].concat((g.members||[]).filter(m=>m.status==='going').map(m=>m.name)),mb=(g.members||[]).filter(m=>m.status==='maybe').length;
+  L.push(`Riding: ${going.join(', ')}${mb?`, ${mb} maybe`:''}`);
+  L.push('',"Tap to say you're in. Full plan, stops and the live map on the day:",`https://comeoff.in/?r=${g.slug}`);
+  return L.join('\n');}
 async function rsvp(st){
   const v=ACC.view;if(!v||!ACC.user)return;try{const c=await sbc();const {data,error}=await c.rpc('join_ride',{s:v.slug,st});if(error)throw error;v.ride=data;ACC.data=null;renderGRide();
     toast(st==='going'?"You're in. The host has been told.":st==='maybe'?'Marked as maybe.':"Got it, you can't make it.",false,3000);
@@ -2078,7 +2093,7 @@ async function addPicked(arr){
     (data||[]).forEach(m=>{const x=hs[m.phone_hash];if(x){x.uid=m.id;x.app=m.name;const pb=PB();pb[m.id]=x.ph;store.set('pb',pb);}});}catch(e){}}
   renderInvite();
 }
-function inviteCtx(){const g=ACC.view&&ACC.view.ride;if(INV.live||!g)return {text:`Join our ComeOff ride. Open https://comeoff.in/?ride=${R.code} and tap Join ride (code ${R.code}).`,title:'Join my ComeOff ride',g:null};return {text:rideInviteText(g),title:g.title,g};}
+function inviteCtx(){const g=ACC.view&&ACC.view.ride;if(INV.live||!g)return {text:`Come off machi! We're riding${S.dest?' to '+S.dest.name:''} right now.\n\nJoin the live ride to see everyone on the map, the next stop and each rider's ETA:\nhttps://comeoff.in/?ride=${R.code}\n\nOr open ComeOff and enter code ${R.code}.`,title:'Join my ComeOff ride',g:null};return {text:rideInviteText(g),title:g.title,g};}
 function inviteSheet(live){INV.live=!!live;INV.list=[];
   openSheet(`<h3>Invite riders</h3><p class="small mute">${INV.live?'Send the live ride link.':'Friends get the ride card and can say if they are going.'}</p>
    ${CANPICK()?`<button class="btn pri" id="cOpen">Choose from contacts</button>`:`<p class="small mute">Picking contacts isn't available in this browser${/iPhone|iPad/.test(navigator.userAgent)?' on iPhone':''}. Share the link to your WhatsApp group instead.</p>`}
