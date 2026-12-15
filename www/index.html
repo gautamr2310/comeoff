@@ -301,6 +301,17 @@ html.gated body{overflow:hidden}
   .gcard .card2{border:2px solid var(--ink);background:var(--card);padding:18px 20px;box-shadow:0 6px 0 var(--ink)}
   .gfeat{display:grid}.gfoot2{display:block}
 }
+.rstat{display:grid;gap:10px}.rshead{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.rshead b{font-size:18px}
+.rbar{height:8px;border-radius:5px;background:var(--line);overflow:hidden}.rbar i{display:block;height:100%;background:var(--grn);border-radius:5px;transition:width .4s}
+.rslist{list-style:none;margin:0;padding:0;display:grid;gap:8px}.rslist li{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 10px;border:2px solid var(--line);border-radius:14px;background:#fff}
+.rslist .av{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 13px Inter,sans-serif;border:2px solid var(--ink);flex:none}
+.rslist .grow{flex:1;min-width:90px}.rs{font:800 12px Inter,sans-serif;padding:5px 10px;border-radius:20px;border:2px solid var(--ink);white-space:nowrap}
+.rs.ok{background:#d8f2cf;color:#1f5e14}.rs.mb{background:#fff1c7;color:#7a5600}.rs.nr{background:#eee8dc;color:#5b5446}.rs.no{background:#f9d6cf;color:#8a1f0b}
+.rsb{display:flex;gap:6px;flex-basis:100%;justify-content:flex-end}.btn.sm{min-height:34px;padding:0 12px;font-size:13px;border-radius:10px}
+.btn.wa{background:#25d366;color:#0b2e17;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.rstat.live{background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:12px;margin-bottom:10px}
+.rlead{display:grid;gap:8px;border-top:2px dashed var(--line);padding-top:10px}.rlead select{min-height:44px;font-size:15px}
+.tgtpin{width:38px;height:38px}.tgtpin svg{width:38px;height:38px;fill:var(--red);stroke:var(--ink);stroke-width:1.6;filter:drop-shadow(0 2px 0 rgba(0,0,0,.3))}
 .orl{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:13px}.orl:before,.orl:after{content:"";flex:1;border-top:1px solid var(--line)}
 .welcome{border-color:var(--acc)}
 .gbtn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;font-weight:700;font-size:16px}.gbtn svg{width:22px;height:22px}
@@ -1281,7 +1292,7 @@ function connect(){
 }
 async function startRide(code,leader){
   R.name=$('#myName').value.trim()||'Rider';R.bike=$('#myBike').value.trim();store.set('name',R.name);store.set('bike',R.bike);
-  {const bn=$('#banner');toast.q=(toast.q||[]).filter(x=>!/tap Join ride/.test(x.msg));if(/tap Join ride/.test(bn.textContent)){bn.className='banner hide';toast.q=[];}}R.code=code;R.leader=leader;R.joinedAt=Date.now();setTimeout(notifyStart,1500);R.gapSaid={};R.meet=null;R.meetDone=false;R.sugg=null;R.hist={};R.arr={};R.st={};R.d0={};R.stopSaid={};R.allHere=false;R.fitN=0;unlockAudio();
+  {const bn=$('#banner');toast.q=(toast.q||[]).filter(x=>!/tap Join ride/.test(x.msg));if(/tap Join ride/.test(bn.textContent)){bn.className='banner hide';toast.q=[];}}R.code=code;R.leader=leader;R.joinedAt=Date.now();R.tgt=null;R.allReady=false;if(tgtMk){tgtMk.remove();tgtMk=null;}setTimeout(notifyStart,1500);R.gapSaid={};R.meet=null;R.meetDone=false;R.sugg=null;R.hist={};R.arr={};R.st={};R.d0={};R.stopSaid={};R.allHere=false;R.fitN=0;unlockAudio();
   $('#rideJoin').classList.add('hide');$('#rideLive').classList.remove('hide');$('#rcode').textContent=code;
   try{history.replaceState(null,'',location.pathname+'?ride='+code);}catch(e){}
   if(!rmap){rmap=L.map('rmap',{zoomControl:false}).setView([S.start.lat,S.start.lon],12);addTiles(rmap);rLayer=L.layerGroup().addTo(rmap);}
@@ -1400,7 +1411,7 @@ function startGps(){
   R.watch=navigator.geolocation.watchPosition(p=>onPos({lat:p.coords.latitude,lon:p.coords.longitude,spd:p.coords.speed,acc:p.coords.accuracy}),
     e=>{if(e&&e.code===1)toast('Location is off. Allow location so the group can see you.',true,8000);},{enableHighAccuracy:true,maximumAge:3000,timeout:20000});
 }
-function publishPos(me){if(!R.client)return;R.client.publish(T('pos/'+R.me),JSON.stringify({n:R.name,b:R.bike,lat:me.lat,lon:me.lon,spd:me.spd,t:Date.now(),lead:!!R.leader}),{retain:true});}
+function publishPos(me){if(!R.client)return;R.client.publish(T('pos/'+R.me),JSON.stringify({n:R.name,b:R.bike,lat:me.lat,lon:me.lon,spd:me.spd,t:Date.now(),lead:!!R.leader,a:ACC.user?ACC.user.id:undefined}),{retain:true});}
 async function keepAwake(){try{if(AWAKE){await AWAKE.keepAwake();return;}if('wakeLock' in navigator)R.wake=await navigator.wakeLock.request('screen');}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&R.code){keepAwake();kickRelay();}});
 
@@ -1422,6 +1433,9 @@ function onMsg(topic,payload){
     if(!same&&m.by!==R.me){ping();toast(`${m.n} set the rendezvous: ${m.name}. ${m.kind}.`,true,7000);say(`Rendezvous at ${m.name}`);}return;}
   if(sub==='st'){let m;try{m=JSON.parse(txt);}catch(e){return;}if(!m||!GSTAT[m.s]||Date.now()-m.at>1800000)return;const fresh=!R.st[m.u]||R.st[m.u].at!==m.at;R.st[m.u]=m;
     if(fresh&&m.u!==R.me){bgNote(`${m.n}: ${GSTAT[m.s]}`);ping();toast(`${m.n}: ${GSTAT[m.s]}`,true,6000);say(`${m.n}: ${GSTAT[m.s]}`);}renderRoster();return;}
+  if(sub==='tgt'){let m;try{m=JSON.parse(txt);}catch(e){return;}if(!m||typeof m.lat!=='number')return;const fresh=!R.tgt||R.tgt.at!==m.at;R.tgt=m;drawTarget();
+    if(fresh&&m.by!==R.me){ping();toast(`Next stop for everyone: ${m.name}`,true,7000);say(`Next stop, ${m.name}`);bgNote('Next stop: '+m.name,'Set by '+(m.n||'the lead'));}renderRoster();return;}
+  if(sub==='nudge'){let m;try{m=JSON.parse(txt);}catch(e){return;}if(!m||m.to!==R.me||Date.now()-m.at>300000)return;ping('alert');toast(`${m.n} asks: are you ready? Tap "I'm ready" when you are.`,true,9000);say(`${m.n} asks if you are ready`);bgNote(`${m.n}: are you ready?`,'Open ComeOff and tap I\'m ready.');return;}
   if(sub==='go'){let m;try{m=JSON.parse(txt);}catch(e){return;}if(R.meetDone||Date.now()-m.at>3600000)return;if(m.by!==R.me)bgNote(`${m.n||'The lead'} started the ride`,'Ride out. Ride safe.');rideOut(m.by===R.me);return;}
   if(sub==='alert'){let m;try{m=JSON.parse(txt);}catch(e){return;}if(m.by===R.me||Date.now()-m.at>120000)return;onAlert(m);return;}
   if(sub==='sos'){let m;try{m=JSON.parse(txt);}catch(e){return;}if(m.u===R.me)return;sosAlert(m);bgNote(`SOS from ${m.n}`,'They need help. Open ComeOff to see where they are.');return;}
@@ -1500,7 +1514,7 @@ function meetBox(act){
   return h;
 }
 /* ---------- Meetup board: everyone's distance, speed and ETA to the rendezvous, so nobody has to call ---------- */
-const GSTAT={leaving:'Leaving now',late:'Running 10 min late',fuel:'At a fuel stop',traffic:'Stuck in traffic',here:"I'm at the meetup"};
+const GSTAT={leaving:'Leaving now',late:'Running 10 min late',fuel:'At a fuel stop',traffic:'Stuck in traffic',here:"I'm at the meetup",ready:'Ready to ride'};
 const gathering=()=>!!(R.meet&&!R.meetDone);
 function gTrack(id,m){
   const h=(R.hist[id]=R.hist[id]||[]),now=Date.now();h.push({t:now,lat:m.lat,lon:m.lon});while(h.length>2&&now-h[0].t>900000)h.shift();
@@ -1545,11 +1559,60 @@ function gatherBoard(ids){
   const lead=R.leader?`<div class="glead"><label>Meet at <input type="time" id="gTime" value="${mt?hhmm(new Date(mt).getHours()*60+new Date(mt).getMinutes()):''}"></label><button class="btn pri" id="gGo">${hereN===ids.length&&ids.length>1?'Everyone here: start the ride':'Start the ride now'}</button></div>`:'';
   return `<div class="gather"><div class="gsum">${sum}${mt?` · meet at ${fmt(new Date(mt))}`:''}</div><ul class="glist">${rows}</ul>${mine}${lead}</div>`;
 }
+/* ---------- Ready check before the ride, and one next stop for everyone after it ---------- */
+const isReady=id=>{const st=R.st[id];return !!(st&&(st.s==='ready'||st.s==='here')&&Date.now()-st.at<3*3600000)||!!(R.meet&&R.arr&&R.arr[id]);};
+function etaTo(id,pt){const m=R.riders[id],now=Date.now(),h=R.hist[id]||[],d=hav(m,pt),road=d*1.3;
+  let v=null;const old=h.find(p=>now-p.t<=180000),last=h[h.length-1];if(old&&last&&last.t-old.t>60000)v=hav(old,last)*1.3/((last.t-old.t)/3600000);
+  if((v==null||v<5)&&m.spd!=null&&m.spd>1.5)v=m.spd*3.6;const vUse=v&&v>8?Math.min(v,70):35;
+  return {road,eta:now+road/vUse*3600000,here:d<0.35,offline:now-(m.rt||m.t||0)>120000};}
+function targetOptions(){const src=(R.leader||!R.planStops)&&S.plan?(S.plan.stops||[]):(R.planStops||[]);
+  const o=src.filter(x=>x.t!=='start'&&x.t!=='meet'&&x.lat!=null).map(x=>({name:x.name,lat:x.lat,lon:x.lon,kind:x.t,label:`${stopLbl(x)} · ${x.name}`}));
+  if(S.dest&&!o.some(x=>hav(x,S.dest)<0.3))o.push({name:S.dest.name,lat:S.dest.lat,lon:S.dest.lon,kind:'dest',label:'Destination · '+S.dest.name});
+  return o;}
+function pickTarget(){const o=targetOptions();if(!o.length)return null;const sel=$('#tgtSel');const i=sel?+sel.value:0;return o[i]||o[0];}
+function setTarget(t,mine){R.tgt={name:t.name,lat:t.lat,lon:t.lon,kind:t.kind,by:R.me,n:R.name,at:Date.now()};drawTarget();
+  if(mine){try{R.client.publish(T('tgt'),JSON.stringify(R.tgt),{retain:true});}catch(e){}}renderRoster();}
+let tgtMk=null;
+function drawTarget(){if(!rmap)return;if(tgtMk){tgtMk.remove();tgtMk=null;}if(!R.tgt)return;
+  tgtMk=L.marker([R.tgt.lat,R.tgt.lon],{zIndexOffset:900,icon:L.divIcon({className:'',iconSize:[38,38],iconAnchor:[8,36],html:'<div class="tgtpin"><svg viewBox="0 0 24 24"><path d="M5 22V3h11l-1.5 4L16 11H7v11z"/></svg></div>'})}).bindTooltip('Next stop: '+R.tgt.name,{direction:'top',offset:[10,-30]}).addTo(rmap);}
+const avHTML=(id,n)=>`<span class="av" style="background:hsl(${hue(id)} 80% 60%)">${esc(initials(n))}</span>`;
+function liveIds(ids){const now=Date.now(),best={};
+  for(const id of ids){const m=R.riders[id];if(!m||now-(m.t||0)>900000)continue;const k=m.a||id;if(id===R.me){best[k]=id;continue;}if(!best[k]||(best[k]!==R.me&&(R.riders[best[k]].t||0)<(m.t||0)))best[k]=id;}
+  return Object.values(best);}
+function readyPanel(ids){ids=liveIds(ids);
+  const byAcc={};for(const id of ids){const a=R.riders[id].a;if(a)byAcc[a]=id;}
+  const missing=((R.expect&&R.expect.list)||[]).filter(e=>e.id&&!byAcc[e.id]&&!(ACC.user&&e.id===ACC.user.id));
+  const readyN=ids.filter(isReady).length,total=ids.length+missing.length,all=total>1&&readyN===total;
+  if(all&&!R.allReady){R.allReady=true;if(R.leader){ping('alert');toast("Everyone's online and ready. Pick the first stop and start the ride.",true,8000);say('Everyone is ready');}}
+  if(!all)R.allReady=false;
+  const rows=ids.map(id=>{const m=R.riders[id],r=isReady(id),me=id===R.me;
+      const btn=me?(r?'':`<button class="btn sm pri" data-gs="ready">I'm ready</button>`):(r?'':`<button class="btn sm" data-rnudge="${esc(id)}" data-nn="${esc(m.n)}">Ping</button>`);
+      return `<li>${avHTML(id,m.n)}<div class="grow"><b>${esc(m.n)}</b>${me?' <span class="mute">(you)</span>':''}${m.lead?' <span class="tag">Lead</span>':''}</div><span class="rs ${r?'ok':'nr'}">${r?'Ready':'Not ready'}</span>${btn}</li>`;}).join('')
+    +missing.map(e=>`<li>${avHTML(e.id,e.name)}<div class="grow"><b>${esc(e.name)}</b><small class="mute" style="display:block">Hasn't opened the live ride</small></div><span class="rs no">Offline</span><span class="rsb"><button class="btn sm" data-lnudge="${esc(e.id)}" data-nn="${esc(e.name)}">Nudge</button><a class="btn sm wa" href="${esc(waLink(e.id,`${e.name}, we're starting the ride. Open ComeOff and join: https://comeoff.in/?ride=${R.code}`))}" target="_blank" rel="noopener">WhatsApp</a></span></li>`).join('');
+  let lead='';
+  if(R.leader){const o=targetOptions();
+    lead=`<div class="rlead">${o.length?`<label class="fld">First stop for everyone<select id="tgtSel">${o.map((x,i)=>`<option value="${i}">${esc(x.label)}</option>`).join('')}</select></label>`:''}${gathering()?'':`<button class="btn pri" id="rGo">${all?"Everyone's ready: start the ride":'Start the ride now'}</button>`}</div>`;}
+  return `<div class="rstat live"><div class="rshead"><b>Ready check</b><span class="small mute">${readyN} of ${total} ready</span></div><div class="rbar"><i style="width:${total?Math.round(readyN/total*100):0}%"></i></div><ul class="rslist">${rows}</ul>${all?'<p class="small" style="margin:0;color:var(--grn);font-weight:700">Everyone is online and ready.</p>':R.leader?'':'<p class="small mute" style="margin:0">The lead starts the ride and picks the first stop.</p>'}${lead}</div>`;
+}
+function targetBoard(ids){if(!R.tgt)return '';ids=liveIds(ids);
+  const inf=ids.map(id=>({id,...etaTo(id,R.tgt)})).sort((a,b)=>(b.here-a.here)||a.eta-b.eta);
+  const rows=inf.map(x=>{const m=R.riders[x.id];return `<li class="${x.here?'ok':x.offline?'off':''}">${avHTML(x.id,m.n)}<div class="gm"><b>${esc(m.n)}</b>${x.id===R.me?' <span class="mute">(you)</span>':''}${m.lead?' <span class="tag">Lead</span>':''}<small>${x.here?'Arrived':x.road.toFixed(1)+' km away'}${x.offline?' · no signal':''}</small></div>${x.here?'<span class="gt ok">Here</span>':`<span class="gt"><small>ETA</small> ${fmt(new Date(x.eta))}</span>`}</li>`;}).join('');
+  const o=R.leader?targetOptions():[];
+  const lead=o.length?`<div class="rlead"><label class="fld">Change the next stop for everyone<select id="tgtSel2"><option value="">Keep: ${esc(R.tgt.name)}</option>${o.map((x,i)=>`<option value="${i}">${esc(x.label)}</option>`).join('')}</select></label></div>`:'';
+  return `<div class="gather"><div class="gsum"><b>Next stop: ${esc(R.tgt.name)}</b> · ${inf.filter(x=>x.here).length} of ${inf.length} there${R.tgt.n&&R.tgt.by!==R.me?` · set by ${esc(R.tgt.n)}`:''}</div><ul class="glist">${rows}</ul>${lead}</div>`;
+}
+document.addEventListener('change',e=>{if(e.target.id!=='tgtSel2'||e.target.value==='')return;const o=targetOptions()[+e.target.value];if(o){setTarget(o,true);toast('Next stop sent to everyone: '+o.name,false,3000);}});
+document.addEventListener('click',e=>{
+  if(e.target.closest('#rGo')){rideOut(true);return;}
+  const rn=e.target.closest('[data-rnudge]');if(rn&&R.client){try{R.client.publish(T('nudge'),JSON.stringify({to:rn.dataset.rnudge,n:R.name,at:Date.now()}));}catch(err){}rn.disabled=true;toast(`Asked ${rn.dataset.nn} if they're ready.`,false,3000);return;}
+  const ln=e.target.closest('[data-lnudge]');if(ln){ln.disabled=true;(async()=>{const r=await authCall({a:'notify_nudge',ride:R.expect&&R.expect.ride,users:[ln.dataset.lnudge],live:true});
+    toast(r&&r.sent>0?`Nudge sent to ${ln.dataset.nn}.`:`${ln.dataset.nn} won't get an app alert. Try WhatsApp.`,!(r&&r.sent>0),4000);})();return;}
+});
 function rideOut(mine){
   R.meetDone=true;NX.rt=null;if(NX.pos&&S.rt)nxPos(NX.pos);else drawRideRoute();
-  ping('alert');const nx=NX.stops&&NX.stops.find(x=>x.t!=='meet');
-  toast(`Ride out!${nx?' Next: '+stopLbl(nx)+' at '+nx.name+'.':''}`,true,7000);say('Ride out. Ride safe.');
-  if(mine){try{R.client.publish(T('go'),JSON.stringify({by:R.me,n:R.name,at:Date.now()}),{retain:true});}catch(e){}notifyGroup('go');}
+  ping('alert');const nx=NX.stops&&NX.stops.find(x=>x.t!=='meet');const tg=mine?pickTarget():R.tgt;
+  toast(`Ride out!${tg?' Next stop for everyone: '+tg.name+'.':nx?' Next: '+stopLbl(nx)+' at '+nx.name+'.':''}`,true,7000);say('Ride out. Ride safe.');
+  if(mine){const tg=pickTarget();if(tg)setTarget(tg,true);try{R.client.publish(T('go'),JSON.stringify({by:R.me,n:R.name,at:Date.now()}),{retain:true});}catch(e){}notifyGroup('go');}
   renderRoster();
 }
 document.addEventListener('click',e=>{
@@ -1575,14 +1638,15 @@ function renderRoster(){try{liveBar();}catch(e){}
     const spd=m.spd!=null&&m.spd>=0?Math.round(m.spd*3.6)+' km/h':'';
     return `<div class="rr" id="rr-${esc(id)}"><div class="av" style="background:hsl(${hue(id)} 80% 60%)">${esc(initials(m.n))}</div><div style="flex:1"><b>${esc(m.n)}</b>${id===R.me?' <span class="mute">(you)</span>':''}${m.lead?' <span class="tag">Lead</span>':''}<div class="small mute">${esc([m.b,spd,age<20?'live':age<120?age+'s ago':'last seen '+Math.round(age/60)+' min ago'].filter(Boolean).join(' · '))}</div>${where?`<div class="small" style="font-weight:700;color:${/behind/.test(where)&&g.pos[R.me]-g.pos[id]>LAG_KM||/ahead/.test(where)&&g.pos[id]-g.pos[R.me]>FAST_KM&&R.leader?'var(--red)':'var(--ink)'}">${esc(where)}</div>`:''}</div></div><a class="small" href="${gm(m.lat,m.lon)}" target="_blank" rel="noopener">Locate</a></div>`;
   }).join('');
-  let fair=meetBox(act);
+  let fair=R.meetDone&&R.tgt?'':meetBox(act);
   setTimeout(()=>{const u=$('#useMeet');if(u)u.onclick=()=>setMeet(R.sugg);},0);
   if(gathering()){
     const gid=ids.filter(id=>act.includes(id)||now-(R.riders[id].rt||0)<900000);
-    $('#roster').innerHTML=fair+gatherBoard(gid);
+    $('#roster').innerHTML=fair+readyPanel(gid)+gatherBoard(gid);
     if(rmap&&gid.length>R.fitN){R.fitN=gid.length;try{const pts=gid.map(id=>[R.riders[id].lat,R.riders[id].lon]).concat([[R.meet.lat,R.meet.lon]]);if(pts.length>1)rmap.fitBounds(pts,{padding:[40,40],maxZoom:14});}catch(e){}}
     return;}
-  $('#roster').innerHTML=fair+`<div class="small mute">${act.length} rider${act.length===1?'':'s'} live${act.length>1?' · group spread '+spread.toFixed(1)+' km':''}</div>`+rows;
+  const top=!R.meetDone?readyPanel(ids.filter(id=>act.includes(id)||now-(R.riders[id].rt||0)<900000)):targetBoard(act);
+  $('#roster').innerHTML=fair+top+`<div class="small mute">${act.length} rider${act.length===1?'':'s'} live${act.length>1?' · group spread '+spread.toFixed(1)+' km':''}</div>`+rows;
 }
 setInterval(()=>{if(R.code)renderRoster();},15000);
 
@@ -1915,8 +1979,7 @@ async function renderGRide(){
     <div class="small">To <b>${esc(g.dest&&g.dest.name||'')}</b>${g.meet?` · meet at <b>${esc(g.meet.name)}</b>`:''}</div>
     <div class="small mute">Hosted by ${esc(g.owner_name||'a rider')}</div>
     ${g.notes?`<p class="small" style="white-space:pre-wrap">${esc(g.notes)}</p>`:''}
-    <div><div class="small mute" style="margin-bottom:6px">${going} going${grp.maybe.length?` · ${grp.maybe.length} maybe`:''}${grp.invited.length?` · ${grp.invited.length} invited`:''}</div>
-     <div class="mem"><span class="going">${esc(g.owner_name||'Host')} (host)</span>${grp.going.map(n=>`<span class="going">${esc(n)}</span>`).join('')}${grp.maybe.map(n=>`<span class="maybe">${esc(n)} · maybe</span>`).join('')}${grp.invited.map(n=>`<span class="invited">${esc(n)} · invited</span>`).join('')}</div></div>
+    ${riderStatusHTML(g)}
     ${g.mine?'':ACC.user?`<div class="row3 rsvp"><button class="btn" data-rsvp="going" aria-pressed="${my==='going'}">Going</button><button class="btn" data-rsvp="maybe" aria-pressed="${my==='maybe'}">Maybe</button><button class="btn" data-rsvp="no" aria-pressed="${my==='no'}">Can't</button></div>`:`<button class="btn pri" id="signSheet">Sign in to say you're going</button>`}
    </div>
    <div class="card2"><div class="row2"><button class="btn" id="grPlan">Open the plan</button><button class="btn" id="grCal">Add to calendar</button></div>
@@ -1924,6 +1987,33 @@ async function renderGRide(){
     ${g.code?`<button class="btn pri" id="grLive">${g.mine?'Start the live ride':'Join the live ride'}</button><p class="small mute" style="text-align:center">Live ride code ${esc(g.code)}</p>`:''}
     ${g.mine?`<button class="linkb" id="grDel" style="justify-self:center">Delete this ride</button>`:''}</div>`;
 }
+/* Rider status on the ride card: who's ready, who isn't, and a way to ping them */
+const PB=()=>store.get('pb',{});
+function waLink(id,text){const ph=id&&PB()[id];return 'https://wa.me/'+(ph?'91'+ph:'')+'?text='+encodeURIComponent(text);}
+function rideLink(g){return `https://comeoff.in/?r=${g.slug}`;}
+function riderStatusHTML(g){
+  const me=ACC.user&&ACC.user.id;
+  const rows=[{id:g.owner_id||null,name:g.owner_name||'Host',status:'going',host:true}].concat((g.members||[]).map(m=>({...m})));
+  const counted=rows.filter(r=>r.status!=='no'),ready=rows.filter(r=>r.status==='going').length;
+  const canPing=!!(g.mine||g.my_status==='going');
+  const lbl={going:['Ready','ok'],maybe:['Maybe','mb'],invited:['Not replied','nr'],no:["Can't make it",'no']};
+  const waiting=rows.filter(r=>r.status==='maybe'||r.status==='invited');
+  const order={going:0,maybe:1,invited:2,no:3};rows.sort((a,b)=>(b.host?1:0)-(a.host?1:0)||order[a.status]-order[b.status]);
+  const li=rows.map(r=>{const [t,c]=lbl[r.status]||lbl.invited;const you=!!(r.id&&r.id===me);
+    const ask=`Hey ${r.name}, are you in for ${g.title} on ${dtLbl(g.starts_at)}? Tap to confirm: ${rideLink(g)}`;
+    const acts=canPing&&!you&&(r.status==='maybe'||r.status==='invited')?`<span class="rsb">${r.id?`<button class="btn sm" data-nudge="${esc(r.id)}" data-nn="${esc(r.name)}">Nudge</button>`:''}<a class="btn sm wa" href="${esc(waLink(r.id,ask))}" target="_blank" rel="noopener">WhatsApp</a></span>`:'';
+    return `<li class="rs-${c}"><span class="av" style="background:hsl(${hue(r.id||r.name)} 80% 60%)">${esc(initials(r.name))}</span><div class="grow"><b>${esc(r.name)}</b>${r.host?' <span class="tag">Host</span>':''}${you?' <span class="mute">(you)</span>':''}</div><span class="rs ${c}">${t}</span>${acts}</li>`;}).join('');
+  const all=waiting.length?`Still waiting on ${waiting.map(r=>r.name).join(', ')}: are you in for ${g.title} on ${dtLbl(g.starts_at)}? Tap to confirm: ${rideLink(g)}`:'';
+  return `<div class="rstat"><div class="rshead"><b>Rider status</b><span class="small mute">${ready} of ${counted.length} ready</span></div>
+    <div class="rbar"><i style="width:${counted.length?Math.round(ready/counted.length*100):0}%"></i></div><ul class="rslist">${li}</ul>
+    ${canPing&&waiting.length?`<div class="row2"><button class="btn" id="nudgeAll">Nudge all not ready</button><a class="btn wa" href="${esc('https://wa.me/?text='+encodeURIComponent(all))}" target="_blank" rel="noopener">WhatsApp the group</a></div>`:''}
+    ${!waiting.length&&ready>1?'<p class="small" style="margin:0;color:var(--grn);font-weight:700">Everyone has replied. See you on the road.</p>':''}</div>`;
+}
+async function nudge(ids,label){const g=ACC.view&&ACC.view.ride;if(!g||!ids.length)return;
+  const r=await authCall({a:'notify_nudge',ride:g.id,users:ids});
+  if(r&&r.error==='slow down')toast('You have nudged a lot. Give them a few minutes.',true,4000);
+  else if(r&&r.sent>0)toast(`Nudge sent to ${label}.`,false,3000);
+  else toast(`${label} won't get an app alert (alerts are off on their phone). Try WhatsApp.`,true,5000);}
 function rideInviteText(g){return `Join my ComeOff ride: ${g.title}, ${dtLbl(g.starts_at)}${g.meet?`, meet at ${g.meet.name}`:''}. Say if you're in: https://comeoff.in/?r=${g.slug}`;}
 async function rsvp(st){
   const v=ACC.view;if(!v||!ACC.user)return;try{const c=await sbc();const {data,error}=await c.rpc('join_ride',{s:v.slug,st});if(error)throw error;v.ride=data;ACC.data=null;renderGRide();
@@ -1971,7 +2061,7 @@ async function addPicked(arr){
   for(const x of arr){const ph=[...new Set(x.phones.map(normPhone).filter(Boolean))];if(!ph.length)continue;if(INV.list.some(y=>y.ph===ph[0]))continue;INV.list.push({name:x.name||ph[0],ph:ph[0],all:ph});}
   $('#cPick')&&($('#cPick').innerHTML='');
   if(ACC.user&&INV.list.length){try{const hs={};for(const x of INV.list)for(const p of x.all)hs[await phoneHash(p)]=x;const c=await sbc();const {data}=await c.rpc('match_contacts',{hashes:Object.keys(hs)});
-    (data||[]).forEach(m=>{const x=hs[m.phone_hash];if(x){x.uid=m.id;x.app=m.name;}});}catch(e){}}
+    (data||[]).forEach(m=>{const x=hs[m.phone_hash];if(x){x.uid=m.id;x.app=m.name;const pb=PB();pb[m.id]=x.ph;store.set('pb',pb);}});}catch(e){}}
   renderInvite();
 }
 function inviteCtx(){const g=ACC.view&&ACC.view.ride;if(INV.live||!g)return {text:`Join our ComeOff ride. Open https://comeoff.in/?ride=${R.code} and tap Join ride (code ${R.code}).`,title:'Join my ComeOff ride',g:null};return {text:rideInviteText(g),title:g.title,g};}
@@ -2020,7 +2110,9 @@ document.addEventListener('click',async e=>{const t=e.target;
   if(t.closest('#grCal')){calSheet();return;}
   if(t.closest('#grShare')){const g=ACC.view.ride;shareText(rideInviteText(g),g.title);return;}
   if(t.closest('#grInv')){inviteSheet(false);return;}
-  if(t.closest('#grLive')){const g=ACC.view.ride;if(g.plan&&g.plan.link&&(!S.dest||!S.plan))openSavedLink(g.plan.link);go('ride');if(R.code!==g.code){if(R.code)leaveRide();startRide(g.code,!!g.mine);}return;}
+  const nb=t.closest('[data-nudge]');if(nb){nb.disabled=true;nudge([nb.dataset.nudge],nb.dataset.nn);return;}
+  if(t.closest('#nudgeAll')){const g=ACC.view&&ACC.view.ride;const w=(g.members||[]).filter(m=>m.id&&(m.status==='maybe'||m.status==='invited'));t.closest('#nudgeAll').disabled=true;nudge(w.map(m=>m.id),w.length===1?w[0].name:`${w.length} riders`);return;}
+  if(t.closest('#grLive')){const g=ACC.view.ride;const EXP={ride:g.id,list:[{id:g.owner_id,name:g.owner_name||'Host',status:'going'}].concat((g.members||[]).filter(m=>m.status==='going'||m.status==='maybe'))};if(g.plan&&g.plan.link&&(!S.dest||!S.plan))openSavedLink(g.plan.link);go('ride');if(R.code!==g.code){if(R.code)leaveRide();R.expect=EXP;startRide(g.code,!!g.mine);}else{R.expect=EXP;renderRoster();}return;}
   if(t.closest('#grDel')){showConfirm('Delete this group ride for everyone?',async()=>{const c=await sbc();await c.from('group_rides').delete().eq('id',ACC.view.ride.id);ACC.view=null;ACC.data=null;renderMe();toast('Ride deleted',false,2500);},'Delete ride');return;}
   if(t.closest('#cOpen')){pickContacts();return;}
   if(t.closest('#cDone')){addPicked(INV.all.filter(x=>x.chk));return;}
@@ -2097,7 +2189,7 @@ function leaveRide(){
   try{R.wake&&R.wake.release();}catch(e){}
   $('#hf').checked=false;clearInterval(vad);stopTalk();
   Object.values(R.markers).forEach(m=>m.remove());
-  clearTimeout(R.failT);R.failT=null;Object.assign(R,{code:null,client:null,riders:{},markers:{},watch:null,bgId:null,leader:false,planStops:null});placeRider.fitted=false;NX.rt=null;NX.prog=null;$('#rnext').classList.add('hide');
+  clearTimeout(R.failT);R.failT=null;Object.assign(R,{code:null,client:null,riders:{},markers:{},watch:null,bgId:null,leader:false,planStops:null,tgt:null,expect:null});placeRider.fitted=false;NX.rt=null;NX.prog=null;$('#rnext').classList.add('hide');
   $('#rideLive').classList.add('hide');$('#rideJoin').classList.remove('hide');$('#rplan').classList.add('hide');
   try{history.replaceState(null,'',location.pathname);}catch(e){}
   releaseMic(true);notifyStop();try{liveBar();}catch(e){}

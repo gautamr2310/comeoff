@@ -11,7 +11,7 @@ const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers
 const json = (b: unknown, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { ...CORS, 'Content-Type': 'application/json' } });
 
 const QUICK = ['Fuel stop ahead', 'Slow down', 'Pull over', 'Police check ahead', 'Pothole ahead', 'All good', 'Wait for me'];
-const GSTAT: Record<string, string> = { leaving: 'Leaving now', late: 'Running 10 min late', fuel: 'At a fuel stop', traffic: 'Stuck in traffic', here: "I'm at the meetup" };
+const GSTAT: Record<string, string> = { leaving: 'Leaving now', late: 'Running 10 min late', fuel: 'At a fuel stop', traffic: 'Stuck in traffic', here: "I'm at the meetup", ready: 'Ready to ride' };
 const PUSH_HOSTS = /(^|\.)(googleapis\.com|push\.apple\.com|mozilla\.com|mozaws\.net|notify\.windows\.com)$/;
 const okCode = (c: unknown) => typeof c === 'string' && /^[A-Z0-9]{4,8}$/.test(c);
 const okId = (c: unknown) => typeof c === 'string' && /^[\w-]{3,40}$/.test(c);
@@ -38,6 +38,7 @@ function message(k: string, n: string, x: unknown, code: string) {
 }
 
 const recent = new Map<string, number[]>();
+function nudgeLimited(k: string) { const now = Date.now(), a = (recent.get(k) || []).filter(t => now - t < 600000); a.push(now); recent.set(k, a); return a.length > 6; }
 function limited(code: string) { const now = Date.now(), a = (recent.get(code) || []).filter(t => now - t < 60000); a.push(now); recent.set(code, a); return a.length > 40; }
 
 Deno.serve(async (req) => {
@@ -60,7 +61,7 @@ Deno.serve(async (req) => {
     if (q.a === 'off') { if (typeof q.endpoint !== 'string') return json({ error: 'bad' }, 400); await db.from('ride_push_subs').delete().eq('endpoint', q.endpoint); return json({ ok: true }); }
 
     // ---- signed-in actions: verify the rider's own session token
-    if (q.a === 'usub' || q.a === 'notify_invite' || q.a === 'notify_rsvp') {
+    if (q.a === 'usub' || q.a === 'notify_invite' || q.a === 'notify_rsvp' || q.a === 'notify_nudge') {
       const tok = (req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '');
       const { data: ud } = tok ? await db.auth.getUser(tok) : { data: null };
       const me = ud?.user?.id;
@@ -92,6 +93,23 @@ Deno.serve(async (req) => {
         // only people the inviter actually invited to this ride
         const { data: inv } = await db.from('group_ride_members').select('user_id').eq('ride_id', g.id).eq('status', 'invited').eq('invited_by', me).in('user_id', q.users.slice(0, 50));
         const n = await pushUsers((inv || []).map(r => r.user_id), { t: `${who} invited you to a ride`, b: `${g.title} · ${when(g.starts_at)}`, tag: `co-inv-${g.slug}`, url: `/?r=${g.slug}` });
+        return json({ ok: true, sent: n });
+      }
+      if (q.a === 'notify_nudge') {
+        // "Are you riding?" to riders on this ride who haven't said they're going. Only the ride's own people can send it.
+        if (typeof q.ride !== 'string' || !Array.isArray(q.users)) return json({ error: 'bad' }, 400);
+        const { data: g } = await db.from('group_rides').select('id,slug,title,starts_at,owner').eq('id', q.ride).maybeSingle();
+        if (!g) return json({ error: 'not found' }, 404);
+        const { data: mem } = await db.from('group_ride_members').select('status').eq('ride_id', g.id).eq('user_id', me).maybeSingle();
+        if (g.owner !== me && !(mem && mem.status === 'going')) return json({ error: 'not your ride' }, 403);
+        if (nudgeLimited('nudge:' + g.id + ':' + me)) return json({ error: 'slow down' }, 429);
+        // live: the group has started gathering, so nudge anyone on the ride who hasn't opened it yet
+        const sts = q.live ? ['going', 'maybe', 'invited'] : ['invited', 'maybe'];
+        const { data: who2 } = await db.from('group_ride_members').select('user_id').eq('ride_id', g.id).in('status', sts).in('user_id', q.users.slice(0, 50));
+        const ids = (who2 || []).map(r => r.user_id).concat(q.live && q.users.includes(g.owner) ? [g.owner] : []).filter(u => u !== me);
+        const n = await pushUsers(ids, q.live
+          ? { t: `${who}: the group is getting ready`, b: `${g.title}. Open ComeOff to join the live ride.`, tag: `co-live-${g.slug}`, url: `/?r=${g.slug}` }
+          : { t: `${who}: are you riding?`, b: `${g.title} · ${when(g.starts_at)}. Tap to say if you're in.`, tag: `co-nudge-${g.slug}`, url: `/?r=${g.slug}` });
         return json({ ok: true, sent: n });
       }
       if (q.a === 'notify_rsvp') {
