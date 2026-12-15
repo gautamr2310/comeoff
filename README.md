@@ -86,6 +86,16 @@ Google sign-in needs two dashboard steps only you can do, signed in as your pers
 Email sign-in links work too, but Supabase's built-in mailer only sends to members of your Supabase team.
 For friends to use email links, add a mail sender under *Authentication > Emails > SMTP settings* (for example Resend or Brevo).
 
+## Turn on SMS-code sign-in
+
+The You tab signs riders in (or up) with a 6-digit SMS code. Supabase needs an SMS provider to send the codes:
+
+1. Create a Twilio account, upgrade it from trial, and create a Verify service (Twilio console > Verify > Services). Copy the Account SID, Auth Token and Verify Service SID.
+2. Supabase dashboard > Authentication > Sign In / Providers > Phone: enable it, choose Twilio Verify, paste the three values, save.
+3. Supabase > Authentication > Rate Limits: keep SMS sends low (for example 30 an hour) so nobody can run up the bill.
+
+Twilio Verify sends to Indian numbers over its international route, so no DLT registration is needed. Until step 2 is done the app says SMS sign-in isn't switched on yet and offers Google or the email link.
+
 ## Automated checks (GitHub Actions)
 
 - **Android test build**: builds the APK, then installs and runs it on an Android 14 emulator, checks it keeps running in the

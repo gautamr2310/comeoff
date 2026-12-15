@@ -245,6 +245,11 @@ body[data-v=ride] .from,body[data-v=me] .from{display:none}#cInApp{width:100%}
 .card2{background:var(--card);border:2px solid var(--ink);border-radius:18px;box-shadow:0 4px 0 var(--ink);padding:14px 16px;display:grid;gap:10px}
 .card2 h2{margin:0;font-size:24px}.card2 h3{margin:0;font-size:17px}.card2 p{margin:0}
 .meh{display:flex;gap:12px;align-items:center}.meh img,.meh .av{width:56px;height:56px;border-radius:50%;border:2px solid var(--ink);object-fit:cover;flex:none;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px;background:var(--acc)}
+.phw{display:flex;align-items:stretch;border:2px solid var(--ink);border-radius:12px;background:#fff;overflow:hidden}.phw span{display:flex;align-items:center;padding:0 12px;font-weight:700;color:var(--ink);background:var(--line);border-right:2px solid var(--ink)}.phw input{border:0!important;border-radius:0!important;flex:1;min-width:0;font-size:18px;letter-spacing:.5px;box-shadow:none!important;outline:none}
+.otpin{font-size:28px!important;letter-spacing:10px;text-align:center;font-weight:700;padding:10px!important}
+.otpst{display:grid;gap:10px}.otprow{display:flex;justify-content:space-between}.linkb{background:none;border:0;padding:4px 0;font:inherit;font-size:14px;font-weight:700;color:var(--ink);text-decoration:underline;cursor:pointer}.linkb:disabled{color:var(--mute);text-decoration:none;cursor:default}
+.orl{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:13px}.orl:before,.orl:after{content:"";flex:1;border-top:1px solid var(--line)}
+.welcome{border-color:var(--acc)}
 .gbtn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;font-weight:700;font-size:16px}.gbtn svg{width:22px;height:22px}
 .list{display:grid;gap:8px;margin:0;padding:0;list-style:none}.list li{display:flex;gap:10px;align-items:center;padding:10px 12px;border:2px solid var(--line);border-radius:14px;background:#fff;cursor:pointer}
 .list li .grow{flex:1;min-width:0}.list li small{display:block;color:var(--mute)}.list li.inv{border-color:var(--acc);background:#e6f9fa}
@@ -1646,10 +1651,11 @@ function sbc(){if(SBP)return SBP;SBP=new Promise((res,rej)=>{const mk=()=>{try{r
 const firstName=n=>String(n||'Rider').trim().split(/\s+/)[0];
 const dtLbl=t=>new Date(t).toLocaleString('en-IN',{weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
 function untilLbl(t){const m=Math.round((new Date(t)-Date.now())/60000);if(m<-90)return 'done';if(m<0)return 'started';if(m<90)return `in ${m} min`;if(m<36*60)return `in ${Math.round(m/60)} h`;return `in ${Math.round(m/1440)} days`;}
+async function accListen(){if(ACC.listening)return;ACC.listening=true;const c=await sbc();c.auth.onAuthStateChange((ev,ses)=>{setTimeout(()=>setUser(ses&&ses.user||null,ev),0);});}
 async function accBoot(){
   const want=!!localStorage.getItem('co_auth')||/[?&]code=/.test(location.search)||qs.get('r');
   if(!want)return;
-  try{const c=await sbc();c.auth.onAuthStateChange((ev,ses)=>{setTimeout(()=>setUser(ses&&ses.user||null,ev),0);});
+  try{const c=await sbc();accListen();
     const {data}=await c.auth.getSession();await setUser(data.session&&data.session.user||null,'BOOT');
     if(/[?&]code=/.test(location.search)){const k=new URLSearchParams(location.search);k.delete('code');k.delete('state');history.replaceState(null,'',location.pathname+(k.toString()?'?'+k:''));}
   }catch(e){}
@@ -1660,11 +1666,14 @@ async function setUser(u,ev){
   if(was===u.id&&ACC.profile&&ev!=='USER_UPDATED'){return;}
   const c=await sbc();
   let {data:p}=await c.from('profiles').select('*').eq('id',u.id).maybeSingle();
-  if(!p){const m=u.user_metadata||{};p={id:u.id,name:(m.full_name||m.name||(u.email||'').split('@')[0]||'Rider').slice(0,40),avatar:m.avatar_url||m.picture||null};await c.from('profiles').insert(p);}
+  if(!p){const m=u.user_metadata||{};p={id:u.id,name:(m.full_name||m.name||(u.email||'').split('@')[0]||'Rider').slice(0,40),avatar:m.avatar_url||m.picture||null};await c.from('profiles').insert(p);
+    if(!m.full_name&&!m.name&&!u.email)ACC.needName=true;
+    if(u.phone){const ph=normPhone(u.phone);if(ph)await c.from('profile_private').upsert({id:u.id,phone:ph,phone_hash:await phoneHash(ph),discoverable:false,updated_at:new Date().toISOString()});}}
+  else if(p.name==='Rider'&&!u.email)ACC.needName=true;
   ACC.profile=p;$('#meTab').textContent=firstName(p.name);
   if(!$('#myName').value||$('#myName').value==='Rider'){$('#myName').value=firstName(p.name);}
   if(p.bike&&!$('#myBike').value)$('#myBike').value=p.bike;
-  if(ev==='SIGNED_IN'&&!was)toast(`Signed in as ${p.name}.`,false,3000);
+  if(ev==='SIGNED_IN'&&!was&&!ACC.needName)toast(`Signed in as ${p.name}.`,false,3000);
   userPushSub();
   if(!$('#v-me').classList.contains('hide'))renderMe();
 }
@@ -1675,6 +1684,67 @@ async function signInGoogle(){
     const {error}=await c.auth.signInWithOAuth({provider:'google',options:{redirectTo:back}});if(error)throw error;
   }catch(e){toast(/provider is not enabled|Unsupported provider/i.test(e.message||'')?'Google sign-in is not switched on yet. Use the email link for now.':'Sign-in failed: '+(e.message||e),true,6000);}
 }
+/* ---------- Sign in / sign up with an SMS code ---------- */
+function fmtPhone(p){const d=String(p||'').replace(/\D/g,'');if(!d)return '';const m=d.match(/^91(\d{5})(\d{5})$/);return m?`+91 ${m[1]} ${m[2]}`:'+'+d;}
+function e164(x){let v=String(x||'').trim().replace(/[\s()-]/g,'');if(/^\+\d{8,15}$/.test(v))return v;let d=v.replace(/\D/g,'').replace(/^00/,'');
+  if(d.length===11&&d[0]==='0')d=d.slice(1);if(d.length===10&&/^[6-9]/.test(d))return '+91'+d;if(d.length===12&&d.startsWith('91'))return '+'+d;return null;}
+function signInHTML(){const o=ACC.otp;
+  const top=o?`<div class="otpst"><p>We sent a 6-digit code to <b>${esc(fmtPhone(o.phone))}</b>.</p>
+      <input id="otpIn" class="otpin" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••" aria-label="6-digit code">
+      <button class="btn pri" id="otpGo">Verify and continue</button>
+      <div class="otprow"><button class="linkb" id="otpBack">Change number</button><button class="linkb" id="otpRe" disabled>Resend code</button></div></div>`
+   :`<label class="fld">Mobile number<div class="phw"><span>+91</span><input id="phIn" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="16" placeholder="98765 43210" value="${esc(ACC.phDraft||'')}"></div></label>
+      <button class="btn pri" id="phGo">Send code</button>`;
+  return `<div class="card2 signin"><h2>Sign in or sign up</h2><p class="mute">New to ComeOff? The same steps create your account. Save rides, plan group rides with RSVPs, invite friends and keep a ride log.</p>
+    ${top}
+    <div class="orl"><span>or</span></div>
+    <button class="btn gbtn" id="gIn"><svg viewBox="0 0 24 24"><path fill="#4285F4" d="M23 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.2a5.3 5.3 0 0 1-2.3 3.5v2.9h3.7c2.2-2 3.4-5 3.4-8.5z"/><path fill="#34A853" d="M12 23.5c3.1 0 5.7-1 7.6-2.8l-3.7-2.9c-1 .7-2.3 1.1-3.9 1.1-3 0-5.5-2-6.4-4.7H1.8v3A11.5 11.5 0 0 0 12 23.5z"/><path fill="#FBBC05" d="M5.6 14.2a6.9 6.9 0 0 1 0-4.4v-3H1.8a11.5 11.5 0 0 0 0 10.4z"/><path fill="#EA4335" d="M12 5.1c1.7 0 3.2.6 4.4 1.7l3.3-3.3A11.5 11.5 0 0 0 1.8 6.8l3.8 3c.9-2.8 3.4-4.7 6.4-4.7z"/></svg>Continue with Google</button>
+    <details><summary class="small mute">Get a sign-in link by email</summary><div style="margin-top:8px;display:grid;grid-template-columns:1fr auto;gap:8px"><input id="emIn" type="email" placeholder="you@example.com" autocomplete="email"><button class="btn" id="emGo">Send link</button></div></details>
+    <p class="small mute" style="margin:0">By signing in you agree to our <a href="privacy.html" target="_blank" rel="noopener">privacy policy</a>. Standard SMS rates may apply.</p></div>`;}
+function redrawSignIn(){document.querySelectorAll('.signin').forEach(el=>{el.outerHTML=signInHTML();});otpTick();
+  setTimeout(()=>{const f=$('#otpIn')||null;if(f)f.focus();},50);}
+let otpTimer=null;
+function otpTick(){clearInterval(otpTimer);if(!ACC.otp)return;webOtp();
+  const run=()=>{const b=$('#otpRe');if(!b){clearInterval(otpTimer);return;}const left=Math.ceil((ACC.otp.at+60000-Date.now())/1000);
+    if(left>0){b.disabled=true;b.textContent=`Resend in ${left}s`;}else{b.disabled=false;b.textContent='Resend code';clearInterval(otpTimer);}};
+  run();otpTimer=setInterval(run,1000);}
+function webOtp(){/* Android Chrome can fill the code straight from the SMS when the text ends with "@comeoff.in #123456" */
+  if(!('OTPCredential' in window)||ACC.otpAbort)return;const ac=new AbortController();ACC.otpAbort=ac;
+  navigator.credentials.get({otp:{transport:['sms']},signal:ac.signal}).then(c=>{ACC.otpAbort=null;if(c&&c.code&&$('#otpIn')){$('#otpIn').value=c.code;verifyPhoneCode();}}).catch(()=>{ACC.otpAbort=null;});}
+function otpErr(e){const m=(e&&(e.message||e.msg))||String(e||'');
+  if(/provider|sms_send_failed|phone.*(disabled|not enabled)|Unsupported phone/i.test(m))return 'SMS sign-in isn’t switched on yet. Use Google or the email link for now.';
+  if(/after (\d+) seconds?/i.test(m))return `Please wait ${m.match(/after (\d+) seconds?/i)[1]} seconds before asking for another code.`;
+  if(/rate limit|too many/i.test(m))return 'Too many codes asked for. Try again in a few minutes.';
+  if(/expired|invalid|token/i.test(m))return 'That code is wrong or has expired. Check it, or tap Resend code.';
+  if(/invalid.*phone|phone.*invalid/i.test(m))return 'That number doesn’t look right. Check it and try again.';
+  return 'Could not sign in: '+m;}
+async function sendPhoneCode(again){
+  const raw=again?ACC.otp.phone:($('#phIn')||{}).value;if(!again)ACC.phDraft=raw;const phone=e164(raw);
+  if(!phone){toast('Enter your 10-digit mobile number.',true);return;}
+  const b=$(again?'#otpRe':'#phGo');if(b){b.disabled=true;b.textContent='Sending…';}
+  try{const c=await sbc();const {error}=await c.auth.signInWithOtp({phone});if(error)throw error;
+    ACC.otp={phone,at:Date.now()};redrawSignIn();toast(again?'New code sent.':'Code sent. It can take up to a minute.',false,3500);
+  }catch(e){toast(otpErr(e),true,6000);if(b){b.disabled=false;b.textContent=again?'Resend code':'Send code';}}}
+async function verifyPhoneCode(){
+  const o=ACC.otp,inp=$('#otpIn');if(!o||!inp)return;const token=inp.value.replace(/\D/g,'');
+  if(token.length!==6){toast('Enter the 6-digit code from the SMS.',true);return;}
+  if(ACC.verifying)return;ACC.verifying=true;const b=$('#otpGo');if(b){b.disabled=true;b.textContent='Checking…';}
+  try{const c=await sbc();const {data,error}=await c.auth.verifyOtp({phone:o.phone,token,type:'sms'});if(error)throw error;
+    if(ACC.otpAbort){try{ACC.otpAbort.abort();}catch(e){}ACC.otpAbort=null;}
+    ACC.otp=null;ACC.phDraft='';clearInterval(otpTimer);accListen();clearTimeout(toast.t);toast.q=[];$('#banner').className='banner hide';
+    if(!$('#sheet').classList.contains('hide')&&$('#sheetIn .signin'))closeSheet();
+    await setUser(data.user||(data.session&&data.session.user),'SIGNED_IN');
+  }catch(e){toast(otpErr(e),true,6000);if(b){b.disabled=false;b.textContent='Verify and continue';}inp.select();}
+  finally{ACC.verifying=false;}}
+function signInSheet(){openSheet(signInHTML()+`<button class="btn" data-close>Not now</button>`);otpTick();}
+function welcomeHTML(){return ACC.needName?`<div class="card2 welcome"><h2>Welcome to ComeOff</h2><p>What should other riders call you?</p>
+      <div class="row2"><label class="fld">Your name<input id="wName" maxlength="40" autocomplete="given-name" placeholder="e.g. Arjun"></label><label class="fld">Bike (optional)<input id="wBike" maxlength="60" placeholder="e.g. Himalayan 450"></label></div>
+      <button class="btn pri" id="wSave">Let's ride</button></div>`:'';}
+async function saveWelcome(){const c=await sbc(),me=ACC.user.id,name=$('#wName').value.trim().slice(0,40),bike=$('#wBike').value.trim().slice(0,60);
+  if(!name){toast('Add the name riders should see.',true);$('#wName').focus();return;}
+  const r=await c.from('profiles').update({name,bike,updated_at:new Date().toISOString()}).eq('id',me);if(r.error){toast('Could not save: '+r.error.message,true);return;}
+  ACC.profile={...ACC.profile,name,bike};ACC.needName=false;$('#meTab').textContent=firstName(name);$('#myName').value=firstName(name);if(bike)$('#myBike').value=bike;
+  toast(`Welcome, ${firstName(name)}!`,false,3000);if(ACC.view)renderGRide();else renderMe();}
 async function signInEmail(email){
   if(!/^\S+@\S+\.\S+$/.test(email)){toast('Enter your email address.');return;}
   try{const c=await sbc();const {error}=await c.auth.signInWithOtp({email,options:{emailRedirectTo:CAP?'in.comeoff.app://auth':location.origin+location.pathname+(ACC.view&&ACC.view.slug?'?r='+ACC.view.slug:'')}});if(error)throw error;
@@ -1701,16 +1771,13 @@ async function loadMine(){
 }
 async function renderMe(){
   const b=$('#meBody');if(ACC.view){return renderGRide();}
-  if(!ACC.user){
-    b.innerHTML=`<div class="card2"><h2>Your ComeOff</h2><p>Sign in to save rides, plan group rides with a date and RSVPs, invite friends from your contacts and keep a ride history.</p>
-      <button class="btn pri gbtn" id="gIn"><svg viewBox="0 0 24 24"><path fill="#4285F4" d="M23 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.2a5.3 5.3 0 0 1-2.3 3.5v2.9h3.7c2.2-2 3.4-5 3.4-8.5z"/><path fill="#34A853" d="M12 23.5c3.1 0 5.7-1 7.6-2.8l-3.7-2.9c-1 .7-2.3 1.1-3.9 1.1-3 0-5.5-2-6.4-4.7H1.8v3A11.5 11.5 0 0 0 12 23.5z"/><path fill="#FBBC05" d="M5.6 14.2a6.9 6.9 0 0 1 0-4.4v-3H1.8a11.5 11.5 0 0 0 0 10.4z"/><path fill="#EA4335" d="M12 5.1c1.7 0 3.2.6 4.4 1.7l3.3-3.3A11.5 11.5 0 0 0 1.8 6.8l3.8 3c.9-2.8 3.4-4.7 6.4-4.7z"/></svg>Continue with Google</button>
-      <details><summary class="small mute">Or get a sign-in link by email</summary><div class="two" style="margin-top:8px;display:grid;grid-template-columns:1fr auto;gap:8px"><input id="emIn" type="email" placeholder="you@example.com" autocomplete="email"><button class="btn" id="emGo">Send link</button></div></details><p class="small mute" style="margin:10px 0 0">By signing in you agree to our <a href="privacy.html" target="_blank" rel="noopener">privacy policy</a>.</p></div>`;
-    return;}
+  if(!ACC.user){b.innerHTML=signInHTML();otpTick();return;}
   if(!ACC.data&&!ACC.loading){ACC.loading=true;b.innerHTML=`<div class="card2"><p class="mute">Loading your rides…</p></div>`;try{await loadMine();}catch(e){}ACC.loading=false;}
   const p=ACC.profile||{},D=ACC.data||{plans:[],rides:[],hist:[]},pv=ACC.priv||{};
   const inv=D.rides.filter(r=>r.st==='invited'),up=D.rides.filter(r=>r.st!=='invited'&&r.st!=='no');
   const rideLi=r=>`<li data-gr="${esc(r.slug)}" class="${r.st==='invited'?'inv':''}"><div class="grow"><b>${esc(r.title)}</b><small>${esc(dtLbl(r.starts_at))} · ${esc(untilLbl(r.starts_at))} · ${r.mine?'you are hosting':r.st==='invited'?'you are invited':esc(r.st||'')}</small></div><span aria-hidden="true">›</span></li>`;
-  b.innerHTML=`<div class="card2"><div class="meh">${p.avatar?`<img src="${esc(p.avatar)}" alt="" referrerpolicy="no-referrer">`:`<span class="av">${esc(initials(p.name))}</span>`}<div><h2>${esc(p.name||'Rider')}</h2><div class="small mute">${esc(ACC.user.email||'')}</div></div></div>
+  const welcome=welcomeHTML();
+  b.innerHTML=welcome+`<div class="card2"><div class="meh">${p.avatar?`<img src="${esc(p.avatar)}" alt="" referrerpolicy="no-referrer">`:`<span class="av">${esc(initials(p.name))}</span>`}<div><h2>${esc(p.name||'Rider')}</h2><div class="small mute">${esc(ACC.user.email||fmtPhone(ACC.user.phone))}</div></div></div>
       <div class="row2"><label class="fld">Name<input id="pfName" maxlength="40" value="${esc(p.name||'')}"></label><label class="fld">Bike<input id="pfBike" maxlength="60" placeholder="e.g. Himalayan 450" value="${esc(p.bike||'')}"></label></div>
       <label class="fld">Phone number (optional)<input id="pfPhone" type="tel" inputmode="tel" maxlength="20" placeholder="98xxxxxxxx" value="${esc(pv.phone||'')}"></label>
       <label class="chk"><input type="checkbox" id="pfFind" ${pv.discoverable?'checked':''}> <span>Let friends who have my number find me on ComeOff, so they can invite me in the app</span></label>
@@ -1766,7 +1833,7 @@ async function renderGRide(){
   const g=v.ride;if(!g){b.innerHTML=`<div class="card2"><h3>Ride not found</h3><p>The link may be old or the host deleted the ride.</p><button class="btn" id="grBack">Back</button></div>`;return;}
   const grp={going:[],maybe:[],invited:[],no:[]};(g.members||[]).forEach(m=>(grp[m.status]||grp.no).push(m.name));
   const going=grp.going.length+1,my=g.my_status;
-  b.innerHTML=`<button class="btn" id="grBack" style="justify-self:start">‹ Your rides</button>
+  b.innerHTML=welcomeHTML()+`<button class="btn" id="grBack" style="justify-self:start">‹ Your rides</button>
    <div class="card2"><h2>${esc(g.title)}</h2>
     <div><b>${esc(dtLbl(g.starts_at))}</b> <span class="small mute">· ${esc(untilLbl(g.starts_at))}</span></div>
     <div class="small">To <b>${esc(g.dest&&g.dest.name||'')}</b>${g.meet?` · meet at <b>${esc(g.meet.name)}</b>`:''}</div>
@@ -1774,7 +1841,7 @@ async function renderGRide(){
     ${g.notes?`<p class="small" style="white-space:pre-wrap">${esc(g.notes)}</p>`:''}
     <div><div class="small mute" style="margin-bottom:6px">${going} going${grp.maybe.length?` · ${grp.maybe.length} maybe`:''}${grp.invited.length?` · ${grp.invited.length} invited`:''}</div>
      <div class="mem"><span class="going">${esc(g.owner_name||'Host')} (host)</span>${grp.going.map(n=>`<span class="going">${esc(n)}</span>`).join('')}${grp.maybe.map(n=>`<span class="maybe">${esc(n)} · maybe</span>`).join('')}${grp.invited.map(n=>`<span class="invited">${esc(n)} · invited</span>`).join('')}</div></div>
-    ${g.mine?'':ACC.user?`<div class="row3 rsvp"><button class="btn" data-rsvp="going" aria-pressed="${my==='going'}">Going</button><button class="btn" data-rsvp="maybe" aria-pressed="${my==='maybe'}">Maybe</button><button class="btn" data-rsvp="no" aria-pressed="${my==='no'}">Can't</button></div>`:`<button class="btn pri" id="gIn">Sign in with Google to say you're going</button>`}
+    ${g.mine?'':ACC.user?`<div class="row3 rsvp"><button class="btn" data-rsvp="going" aria-pressed="${my==='going'}">Going</button><button class="btn" data-rsvp="maybe" aria-pressed="${my==='maybe'}">Maybe</button><button class="btn" data-rsvp="no" aria-pressed="${my==='no'}">Can't</button></div>`:`<button class="btn pri" id="signSheet">Sign in to say you're going</button>`}
    </div>
    <div class="card2"><div class="row2"><button class="btn" id="grPlan">Open the plan</button><button class="btn" id="grCal">Add to calendar</button></div>
     <div class="row2"><button class="btn" id="grShare">Share invite link</button><button class="btn" id="grInv">Invite from contacts</button></div>
@@ -1849,9 +1916,17 @@ async function inviteInApp(){const g=ACC.view&&ACC.view.ride;const ids=INV.list.
   try{const c=await sbc();const {data,error}=await c.rpc('invite_to_ride',{r:g.id,users:ids});if(error)throw error;authCall({a:'notify_invite',ride:g.id,users:ids});
     toast(`Invited ${ids.length} on ComeOff. They'll see it in the app.`,false,4000);ACC.view.ride=null;renderGRide();$('#cInApp')&&($('#cInApp').disabled=true);}catch(e){toast('Could not invite: '+(e.message||e),true);}}
 
+document.addEventListener('input',e=>{if(e.target.id==='otpIn'){const v=e.target.value.replace(/\D/g,'').slice(0,6);e.target.value=v;if(v.length===6)verifyPhoneCode();}});
+document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='phIn'){e.preventDefault();sendPhoneCode(false);}else if(e.target.id==='otpIn'){e.preventDefault();verifyPhoneCode();}else if(e.target.id==='emIn'){e.preventDefault();signInEmail(e.target.value.trim());}});
 document.addEventListener('click',async e=>{const t=e.target;
   if(t.closest('[data-close]')||t===$('#sheet')){closeSheet();return;}
   if(t.closest('#gIn')){signInGoogle();return;}
+  if(t.closest('#phGo')){sendPhoneCode(false);return;}
+  if(t.closest('#otpGo')){verifyPhoneCode();return;}
+  if(t.closest('#otpRe')){sendPhoneCode(true);return;}
+  if(t.closest('#otpBack')){ACC.otp=null;if(ACC.otpAbort){try{ACC.otpAbort.abort();}catch(x){}ACC.otpAbort=null;}redrawSignIn();setTimeout(()=>$('#phIn')&&$('#phIn').focus(),60);return;}
+  if(t.closest('#signSheet')){signInSheet();return;}
+  if(t.closest('#wSave')){saveWelcome();return;}
   if(t.closest('#emGo')){signInEmail($('#emIn').value.trim());return;}
   if(t.closest('#signOut')){const c=await sbc();await c.auth.signOut();ACC.view=null;renderMe();return;}
   if(t.closest('#pfSave')){saveProfile();return;}
