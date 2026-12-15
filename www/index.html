@@ -2099,7 +2099,11 @@ function openFromQuery(qs){ // a shared ride plan: same ride, route, day and tim
 if(qs.get('go'))openFromQuery(qs);
 if(qs.get('r')&&/^[a-z0-9]{6,16}$/.test(qs.get('r')))openGRide(qs.get('r'));
 accBoot();
-if(qp){$('#codeIn').value=qp.toUpperCase();go('ride');toast('Enter your name and tap Join ride.',true);}
+if(qp){const code=qp.toUpperCase().slice(0,12),seen=store.get('rideLinks',[]);
+  /* an invite link opens the Ride tab once; after that the code is just filled in, so a refresh or an old home-screen link doesn't keep pulling you there */
+  if(!(R&&R.code))$('#codeIn').value=code;
+  if(!seen.includes(code)&&!(R&&R.code)){go('ride');toast('Enter your name and tap Join ride.',true);store.set('rideLinks',[code,...seen].slice(0,20));}
+  const k=new URLSearchParams(location.search);k.delete('ride');history.replaceState(history.state,'',location.pathname+(k.toString()?'?'+k:''));}
 if(CAP)document.documentElement.classList.add('native');
 if(!window.L)toast('Map library did not load. Check your connection and reload.');
 }
