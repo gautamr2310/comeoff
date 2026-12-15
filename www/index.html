@@ -40,6 +40,25 @@ input,select{min-height:48px;font-size:16px;background:var(--card);border:2px so
 </style>
 </head>
 <body>
+<div id="gate" class="gate" hidden>
+  <div class="gart"><img src="icons/splash.webp" srcset="icons/splash-640.webp 640w, icons/splash.webp 852w" sizes="(min-width:860px) 45vw, 100vw" alt="ComeOff. Plan. Ride. Explore." fetchpriority="high"></div>
+  <div class="gcta">
+    <button class="btn pri gbig" id="gStart">Get started</button>
+    <p class="gfoot">Free, no ads · <a href="privacy.html">Privacy policy</a></p>
+  </div>
+  <div class="gsheet" id="gSheet" role="dialog" aria-label="Sign in">
+    <button class="ghandle" id="gClose" aria-label="Close"><span></span></button>
+    <div id="gateCard" class="gcard"></div>
+    <ul class="gfeat">
+      <li><b>46 rides</b> around Bangalore, picked for the time you have</li>
+      <li><b>The whole gang</b> on one live map, with talk and SOS</li>
+      <li><b>Breakfast and fuel</b> stops on your route, before you leave</li>
+    </ul>
+    <p class="gfoot gfoot2">Free, no ads · <a href="privacy.html">Privacy policy</a></p>
+  </div>
+</div>
+<script src="config.js"></script>
+<script>(function(){try{var q=location.search;if((window.COMEOFF_SIGNIN_REQUIRED||/[?&]gate=1/.test(q))&&!/[?&]gate=0/.test(q)&&(!localStorage.getItem('co_auth')||/[?&]code=/.test(q))){document.getElementById('gate').hidden=false;document.documentElement.classList.add('gated');}}catch(e){}})();</script>
 
 <style>
 .top{position:sticky;top:0;z-index:1300;background:var(--bg);border-bottom:2px solid var(--ink);padding:calc(var(--sat) + 10px) 16px 10px}
@@ -250,6 +269,29 @@ body[data-v=ride] .from,body[data-v=me] .from{display:none}#cInApp{width:100%}
 .otpin{font-size:28px!important;letter-spacing:10px;text-align:center;font-weight:700;padding:10px!important}
 .otpst{display:grid;gap:10px}.otprow{display:flex;justify-content:space-between}.linkb{background:none;border:0;padding:4px 0;font:inherit;font-size:14px;font-weight:700;color:var(--ink);text-decoration:underline;cursor:pointer}.linkb:disabled{color:var(--mute);text-decoration:none;cursor:default}
 .sitef{margin:28px 0 8px;text-align:center;font-size:13px;color:var(--mute)}.sitef a{color:var(--ink);font-weight:600}
+.gate{position:fixed;inset:0;z-index:5000;background:#1b78e6;overflow:hidden;transition:opacity .3s}
+.gate[hidden]{display:none}.gate.out{opacity:0}
+html.gated body{overflow:hidden}
+.gart{position:absolute;inset:0}.gart img{width:100%;height:100%;object-fit:cover;object-position:50% 32%;display:block}
+.gcta{position:absolute;left:0;right:0;bottom:0;padding:60px 20px calc(var(--sab) + 18px);display:grid;gap:10px;justify-items:center;background:linear-gradient(180deg,rgba(13,13,18,0),rgba(13,13,18,.55) 45%,rgba(13,13,18,.8));transition:opacity .25s}
+.gbig{width:100%;max-width:420px;min-height:58px;font-size:19px;font-weight:800;border-radius:16px;box-shadow:0 5px 0 var(--ink)}
+.gcta .gfoot{color:#fff;margin:0;font-size:13px}.gcta .gfoot a{color:#fff;font-weight:700}
+.gsheet{position:absolute;left:0;right:0;bottom:0;max-height:92%;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--bg);border-top:2px solid var(--ink);border-radius:24px 24px 0 0;padding:6px 16px calc(var(--sab) + 18px);box-shadow:0 -10px 40px rgba(0,0,0,.35);transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.8,.2,1);display:grid;gap:14px}
+.gate.open .gsheet{transform:none}.gate.open .gcta{opacity:0;pointer-events:none}
+.ghandle{justify-self:center;background:none;border:0;padding:8px 30px;cursor:pointer}.ghandle span{display:block;width:44px;height:5px;border-radius:3px;background:var(--line)}
+.gcard{width:100%;max-width:460px;justify-self:center}.gcard .card2{border:0;box-shadow:none;background:none;padding:0}
+.gfeat{list-style:none;margin:0 auto;padding:0;display:none;gap:8px;max-width:460px;width:100%}
+.gfeat li{position:relative;padding-left:24px;font-size:15px;color:var(--mute);line-height:1.35}.gfeat li b{color:var(--ink)}
+.gfeat li:before{content:"";position:absolute;left:2px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--acc);border:2px solid var(--ink)}
+.gfoot{text-align:center;font-size:13px;color:var(--mute)}.gfoot a{color:var(--ink);font-weight:600}.gfoot2{display:none;margin:0}
+@media (min-width:860px){
+  .gate{background:var(--bg);display:grid;grid-template-columns:minmax(0,46vh) minmax(360px,480px);justify-content:center;align-items:center;gap:56px;padding:24px}
+  .gart{position:relative;inset:auto;height:calc(100vh - 48px);max-height:1000px;border-radius:28px;overflow:hidden;border:2px solid var(--ink);box-shadow:0 8px 0 var(--ink)}
+  .gcta,.ghandle{display:none}
+  .gsheet{position:static;transform:none;max-height:none;overflow:visible;background:none;border:0;box-shadow:none;padding:0;gap:22px}
+  .gcard .card2{border:2px solid var(--ink);background:var(--card);padding:18px 20px;box-shadow:0 6px 0 var(--ink)}
+  .gfeat{display:grid}.gfoot2{display:block}
+}
 .orl{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:13px}.orl:before,.orl:after{content:"";flex:1;border-top:1px solid var(--line)}
 .welcome{border-color:var(--acc)}
 .gbtn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;font-weight:700;font-size:16px}.gbtn svg{width:22px;height:22px}
@@ -363,7 +405,6 @@ nav.tabs button[aria-current=page] svg{stroke:var(--acc)}
 <div id="banner" class="banner hide" role="alert"></div>
 <audio id="player" playsinline></audio>
 
-<script src="config.js"></script>
 <script src="vendor/leaflet.js"></script>
 <script src="vendor/mqtt.min.js"></script>
 <script src="vendor/pmtiles.js"></script>
@@ -1653,18 +1694,34 @@ function sbc(){if(SBP)return SBP;SBP=new Promise((res,rej)=>{const mk=()=>{try{r
 const firstName=n=>String(n||'Rider').trim().split(/\s+/)[0];
 const dtLbl=t=>new Date(t).toLocaleString('en-IN',{weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
 function untilLbl(t){const m=Math.round((new Date(t)-Date.now())/60000);if(m<-90)return 'done';if(m<0)return 'started';if(m<90)return `in ${m} min`;if(m<36*60)return `in ${Math.round(m/60)} h`;return `in ${Math.round(m/1440)} days`;}
+/* ---------- Sign-in gate (on when config.js sets COMEOFF_SIGNIN_REQUIRED, or preview with ?gate=1) ---------- */
+var GATE=(!!window.COMEOFF_SIGNIN_REQUIRED||/[?&]gate=1/.test(location.search))&&!/[?&]gate=0/.test(location.search);
+function gateRender(){const g=$('#gate');if(!g)return;
+  if(!GATE){g.hidden=true;document.documentElement.classList.remove('gated');return;}
+  const cachedOffline=!ACC.user&&!navigator.onLine&&!!localStorage.getItem('co_auth');
+  if((ACC.user&&!ACC.needName)||cachedOffline){if(!g.hidden){g.classList.add('out');setTimeout(()=>{g.hidden=true;g.classList.remove('out');},320);}document.documentElement.classList.remove('gated');return;}
+  if(ACC.booting&&g.hidden)return; /* still checking a saved sign-in: don't flash the splash */
+  g.hidden=false;document.documentElement.classList.add('gated');
+  if(ACC.user||ACC.otp||ACC.booting)g.classList.add('open');
+  const card=$('#gateCard');
+  if(ACC.user){if(!card.querySelector('#wName'))card.innerHTML=welcomeHTML();}
+  else if(ACC.booting)card.innerHTML=`<div class="card2"><p class="mute">Signing you in…</p></div>`;
+  else if(!card.querySelector('.signin')){card.innerHTML=signInHTML();otpTick();}
+}
 async function accListen(){if(ACC.listening)return;ACC.listening=true;const c=await sbc();c.auth.onAuthStateChange((ev,ses)=>{setTimeout(()=>setUser(ses&&ses.user||null,ev),0);});}
 async function accBoot(){
   const want=!!localStorage.getItem('co_auth')||/[?&]code=/.test(location.search)||qs.get('r');
-  if(!want)return;
+  if(!want){gateRender();return;}
+  ACC.booting=true;gateRender();
   try{const c=await sbc();accListen();
     const {data}=await c.auth.getSession();await setUser(data.session&&data.session.user||null,'BOOT');
     if(/[?&]code=/.test(location.search)){const k=new URLSearchParams(location.search);k.delete('code');k.delete('state');history.replaceState(null,'',location.pathname+(k.toString()?'?'+k:''));}
   }catch(e){}
+  ACC.booting=false;gateRender();
 }
 async function setUser(u,ev){
   const was=ACC.user&&ACC.user.id;ACC.user=u;
-  if(!u){ACC.profile=ACC.priv=ACC.data=null;$('#meTab').textContent='You';if(!$('#v-me').classList.contains('hide'))renderMe();return;}
+  if(!u){ACC.profile=ACC.priv=ACC.data=null;ACC.needName=false;$('#meTab').textContent='You';if(!$('#v-me').classList.contains('hide'))renderMe();gateRender();return;}
   if(was===u.id&&ACC.profile&&ev!=='USER_UPDATED'){return;}
   const c=await sbc();
   let {data:p}=await c.from('profiles').select('*').eq('id',u.id).maybeSingle();
@@ -1678,6 +1735,7 @@ async function setUser(u,ev){
   if(ev==='SIGNED_IN'&&!was&&!ACC.needName)toast(`Signed in as ${p.name}.`,false,3000);
   userPushSub();
   if(!$('#v-me').classList.contains('hide'))renderMe();
+  gateRender();
 }
 async function signInGoogle(){
   try{const c=await sbc();
@@ -1697,7 +1755,8 @@ function signInHTML(){const o=ACC.otp;
       <div class="otprow"><button class="linkb" id="otpBack">Change number</button><button class="linkb" id="otpRe" disabled>Resend code</button></div></div>`
    :`<label class="fld">Mobile number<div class="phw"><span>+91</span><input id="phIn" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="16" placeholder="98765 43210" value="${esc(ACC.phDraft||'')}"></div></label>
       <button class="btn pri" id="phGo">Send code</button>`;
-  return `<div class="card2 signin"><h2>Sign in or sign up</h2><p class="mute">New to ComeOff? The same steps create your account. Save rides, plan group rides with RSVPs, invite friends and keep a ride log.</p>
+  const inGate=GATE&&!ACC.user;
+  return `<div class="card2 signin"><h2>Sign in or sign up</h2><p class="mute">${inGate?'New here? The same steps create your account.':'New to ComeOff? The same steps create your account. Save rides, plan group rides with RSVPs, invite friends and keep a ride log.'}</p>
     ${top}
     <div class="orl"><span>or</span></div>
     <button class="btn gbtn" id="gIn"><svg viewBox="0 0 24 24"><path fill="#4285F4" d="M23 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.2a5.3 5.3 0 0 1-2.3 3.5v2.9h3.7c2.2-2 3.4-5 3.4-8.5z"/><path fill="#34A853" d="M12 23.5c3.1 0 5.7-1 7.6-2.8l-3.7-2.9c-1 .7-2.3 1.1-3.9 1.1-3 0-5.5-2-6.4-4.7H1.8v3A11.5 11.5 0 0 0 12 23.5z"/><path fill="#FBBC05" d="M5.6 14.2a6.9 6.9 0 0 1 0-4.4v-3H1.8a11.5 11.5 0 0 0 0 10.4z"/><path fill="#EA4335" d="M12 5.1c1.7 0 3.2.6 4.4 1.7l3.3-3.3A11.5 11.5 0 0 0 1.8 6.8l3.8 3c.9-2.8 3.4-4.7 6.4-4.7z"/></svg>Continue with Google</button>
@@ -1747,7 +1806,7 @@ async function saveWelcome(){const c=await sbc(),me=ACC.user.id,name=$('#wName')
   if(!name){toast('Add the name riders should see.',true);$('#wName').focus();return;}
   const r=await c.from('profiles').update({name,bike,updated_at:new Date().toISOString()}).eq('id',me);if(r.error){toast('Could not save: '+r.error.message,true);return;}
   ACC.profile={...ACC.profile,name,bike};ACC.needName=false;$('#meTab').textContent=firstName(name);$('#myName').value=firstName(name);if(bike)$('#myBike').value=bike;
-  toast(`Welcome, ${firstName(name)}!`,false,3000);if(ACC.view)renderGRide();else renderMe();}
+  toast(`Welcome, ${firstName(name)}!`,false,3000);gateRender();if(ACC.view)renderGRide();else renderMe();}
 async function signInEmail(email){
   if(!/^\S+@\S+\.\S+$/.test(email)){toast('Enter your email address.');return;}
   try{const c=await sbc();const {error}=await c.auth.signInWithOtp({email,options:{emailRedirectTo:CAP?'in.comeoff.app://auth':location.origin+location.pathname+(ACC.view&&ACC.view.slug?'?r='+ACC.view.slug:'')}});if(error)throw error;
@@ -1924,6 +1983,8 @@ document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id
 document.addEventListener('click',async e=>{const t=e.target;
   if(t.closest('[data-close]')||t===$('#sheet')){closeSheet();return;}
   if(t.closest('#gIn')){signInGoogle();return;}
+  if(t.closest('#gStart')){$('#gate').classList.add('open');setTimeout(()=>{const f=$('#gate #phIn');if(f)f.focus();},330);return;}
+  if(t.closest('#gClose')){if(!(ACC.user&&ACC.needName))$('#gate').classList.remove('open');return;}
   if(t.closest('#phGo')){sendPhoneCode(false);return;}
   if(t.closest('#otpGo')){verifyPhoneCode();return;}
   if(t.closest('#otpRe')){sendPhoneCode(true);return;}

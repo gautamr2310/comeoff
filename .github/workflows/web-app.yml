@@ -28,7 +28,7 @@ jobs:
       - uses: actions/checkout@v5
       - name: Point the install page at this repo's Android download
         run: |
-          echo "window.COMEOFF_APK = 'https://github.com/${{ github.repository }}/releases/latest/download/ComeOff.apk';" > www/config.js
+          echo "window.COMEOFF_APK = 'https://github.com/${{ github.repository }}/releases/latest/download/ComeOff.apk';" >> www/config.js
       - name: Add the offline ride maps
         env:
           GH_TOKEN: ${{ github.token }}
