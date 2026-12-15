@@ -1714,7 +1714,8 @@ function webOtp(){/* Android Chrome can fill the code straight from the SMS when
   if(!('OTPCredential' in window)||ACC.otpAbort)return;const ac=new AbortController();ACC.otpAbort=ac;
   navigator.credentials.get({otp:{transport:['sms']},signal:ac.signal}).then(c=>{ACC.otpAbort=null;if(c&&c.code&&$('#otpIn')){$('#otpIn').value=c.code;verifyPhoneCode();}}).catch(()=>{ACC.otpAbort=null;});}
 function otpErr(e){const m=(e&&(e.message||e.msg))||String(e||'');
-  if(/provider|sms_send_failed|phone.*(disabled|not enabled)|Unsupported phone/i.test(m))return 'SMS sign-in isn’t switched on yet. Use Google or the email link for now.';
+  if(/phone_provider_disabled|Unsupported phone provider|phone.*(disabled|not enabled)/i.test(m))return 'SMS sign-in isn’t switched on yet. Use Google or the email link for now.';
+  if(/sms_send_failed|sending confirmation OTP|OTP to provider|provider/i.test(m))return 'We couldn’t send a text to that number just now. Check the number and try again, or use Google or the email link.';
   if(/after (\d+) seconds?/i.test(m))return `Please wait ${m.match(/after (\d+) seconds?/i)[1]} seconds before asking for another code.`;
   if(/rate limit|too many/i.test(m))return 'Too many codes asked for. Try again in a few minutes.';
   if(/expired|invalid|token/i.test(m))return 'That code is wrong or has expired. Check it, or tap Resend code.';
