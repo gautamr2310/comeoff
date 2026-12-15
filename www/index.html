@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>if(location.protocol==='http:'&&/(^|\.)comeoff\.in$/.test(location.hostname))location.replace('https://comeoff.in'+location.pathname+location.search+location.hash);</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>ComeOff · Plan the ride, ride together</title>
@@ -1804,6 +1805,10 @@ async function accBoot(){
 }
 function signupPing(){const k='su_'+(ACC.user&&ACC.user.id);if(!ACC.user||store.get(k))return;store.set(k,1);authCall({a:'signup'});}
 async function setUser(u,ev){
+  if(u&&ACC.loading&&ACC.loading.id===u.id)return ACC.loading.p;
+  const p=setUser1(u,ev);if(u)ACC.loading={id:u.id,p};try{return await p;}finally{if(ACC.loading&&ACC.loading.p===p)ACC.loading=null;}
+}
+async function setUser1(u,ev){
   const was=ACC.user&&ACC.user.id;ACC.user=u;
   if(!u){ACC.profile=ACC.priv=ACC.data=null;ACC.needName=false;$('#meTab').textContent='You';if(!$('#v-me').classList.contains('hide'))renderMe();gateRender();return;}
   if(was===u.id&&ACC.profile&&ev!=='USER_UPDATED'){return;}
@@ -1811,9 +1816,9 @@ async function setUser(u,ev){
   let {data:p}=await c.from('profiles').select('*').eq('id',u.id).maybeSingle();
   if(!p){const m=u.user_metadata||{};p={id:u.id,name:(m.full_name||m.name||(u.email||'').split('@')[0]||'Rider').slice(0,40),avatar:m.avatar_url||m.picture||null};await c.from('profiles').insert(p);
     if(!m.full_name&&!m.name&&!u.email)ACC.needName=true;
-    if(u.phone){const ph=normPhone(u.phone);if(ph)await c.from('profile_private').upsert({id:u.id,phone:ph,phone_hash:await phoneHash(ph),discoverable:false,updated_at:new Date().toISOString()});}}
+    if(u.phone){try{const ph=normPhone(u.phone);if(ph)await c.from('profile_private').upsert({id:u.id,phone:ph,phone_hash:await phoneHash(ph),discoverable:false,updated_at:new Date().toISOString()});}catch(e){}}}
   else if((!p.name||p.name==='Rider')&&!u.email){ACC.needName=true;
-    if(u.phone){const ph=normPhone(u.phone);const {data:pv}=await c.from('profile_private').select('id').eq('id',u.id).maybeSingle();if(!pv&&ph)await c.from('profile_private').upsert({id:u.id,phone:ph,phone_hash:await phoneHash(ph),discoverable:false,updated_at:new Date().toISOString()});}}
+    if(u.phone){try{const ph=normPhone(u.phone);const {data:pv}=await c.from('profile_private').select('id').eq('id',u.id).maybeSingle();if(!pv&&ph)await c.from('profile_private').upsert({id:u.id,phone:ph,phone_hash:await phoneHash(ph),discoverable:false,updated_at:new Date().toISOString()});}catch(e){}}}
   if(!p.name)p.name=ACC.needName?'Rider':firstName((u.user_metadata||{}).full_name||'Rider');
   if(!ACC.needName&&Date.now()-new Date(u.created_at||0).getTime()<86400000)signupPing();
   ACC.profile=p;$('#meTab').textContent=firstName(p.name);
@@ -2077,7 +2082,17 @@ function closeSheet(){$('#sheet').classList.add('hide');$('#sheetIn').innerHTML=
 
 /* ---------- Invite from contacts ---------- */
 function normPhone(x){let d=String(x||'').replace(/\D/g,'');if(!d)return '';d=d.replace(/^00/,'');if(d.length===11&&d[0]==='0')d=d.slice(1);if(d.length===12&&d.startsWith('91'))d=d.slice(2);return d.length>=8?d:'';}
-async function phoneHash(n){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('comeoff:'+n));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}
+function sha256hex(str){/* plain SHA-256 for browsers without crypto.subtle (http pages, some in-app browsers) */
+  const m=new TextEncoder().encode(str),K=[],H=[1779033703,3144134277,1013904242,2773480762,1359893119,2600822924,528734635,1541459225];
+  let n=2,c=0;while(c<64){let p=true;for(let f=2;f*f<=n;f++)if(n%f===0){p=false;break;}if(p)K[c++]=(Math.pow(n,1/3)%1)*4294967296|0;n++;}
+  const l=m.length,w=((l+9+63)>>6)<<4,W=new Array(w).fill(0);for(let i=0;i<l;i++)W[i>>2]|=m[i]<<(24-(i%4)*8);W[l>>2]|=0x80<<(24-(l%4)*8);W[w-1]=l*8;
+  const r=(x,k)=>(x>>>k)|(x<<(32-k));
+  for(let j=0;j<w;j+=16){const a=W.slice(j,j+16);let [A,B,C,D,E,F,G,Hh]=H;
+    for(let i=0;i<64;i++){if(i>=16){const s0=r(a[i-15],7)^r(a[i-15],18)^(a[i-15]>>>3),s1=r(a[i-2],17)^r(a[i-2],19)^(a[i-2]>>>10);a[i]=(a[i-16]+s0+a[i-7]+s1)|0;}
+      const t1=(Hh+(r(E,6)^r(E,11)^r(E,25))+((E&F)^(~E&G))+K[i]+a[i])|0,t2=((r(A,2)^r(A,13)^r(A,22))+((A&B)^(A&C)^(B&C)))|0;Hh=G;G=F;F=E;E=(D+t1)|0;D=C;C=B;B=A;A=(t1+t2)|0;}
+    H[0]=H[0]+A|0;H[1]=H[1]+B|0;H[2]=H[2]+C|0;H[3]=H[3]+D|0;H[4]=H[4]+E|0;H[5]=H[5]+F|0;H[6]=H[6]+G|0;H[7]=H[7]+Hh|0;}
+  return H.map(x=>(x>>>0).toString(16).padStart(8,'0')).join('');}
+async function phoneHash(n){const s='comeoff:'+n;try{if(window.crypto&&crypto.subtle){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}}catch(e){}return sha256hex(s);}
 const CANPICK=()=>(CAP&&CONTACTS)||('contacts' in navigator&&'ContactsManager' in window);
 const INV={list:[],sel:new Set(),matches:{}};
 async function pickContacts(){
