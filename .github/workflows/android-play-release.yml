@@ -1,0 +1,77 @@
+# Builds the signed Android App Bundle (ComeOff.aab) to upload to Google Play.
+# Run it from GitHub: Actions > "Play release" > Run workflow. Download ComeOff-aab from the finished run
+# and upload it in Play Console (Testing > Closed testing, or Production once that is open).
+# Needs the repository secrets PLAY_UPLOAD_KEYSTORE_B64 and PLAY_UPLOAD_KEYSTORE_PASSWORD.
+name: Play release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version_name:
+        description: 'Version shown in the store, e.g. 1.0.0'
+        required: true
+        default: '1.0.0'
+
+permissions:
+  contents: read
+
+jobs:
+  aab:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+
+      - name: Accept Android SDK licences
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+
+      - name: Install
+        run: npm ci
+
+      - name: Copy the web app into the Android project
+        run: npx cap sync android
+
+      - name: Upload key
+        env:
+          KS: ${{ secrets.PLAY_UPLOAD_KEYSTORE_B64 }}
+          PW: ${{ secrets.PLAY_UPLOAD_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$KS" ] || [ -z "$PW" ]; then
+            echo "::error::Add the repository secrets PLAY_UPLOAD_KEYSTORE_B64 and PLAY_UPLOAD_KEYSTORE_PASSWORD first."
+            exit 1
+          fi
+          echo "$KS" | base64 -d > "$RUNNER_TEMP/upload.jks"
+          echo "PLAY_KEYSTORE_PATH=$RUNNER_TEMP/upload.jks" >> "$GITHUB_ENV"
+
+      - name: Build the signed bundle
+        working-directory: android
+        env:
+          PLAY_KEYSTORE_PASSWORD: ${{ secrets.PLAY_UPLOAD_KEYSTORE_PASSWORD }}
+        run: |
+          chmod +x gradlew
+          # Play needs a higher version code on every upload; keep them well above the friends' test builds
+          sed -i "s/versionCode [0-9]*/versionCode $((10000 + ${{ github.run_number }}))/" app/build.gradle
+          sed -i "s/versionName \"[^\"]*\"/versionName \"${{ inputs.version_name }}\"/" app/build.gradle
+          ./gradlew bundleRelease --no-daemon || { echo "Retrying once"; sleep 60; ./gradlew bundleRelease --no-daemon; }
+          cp app/build/outputs/bundle/release/app-release.aab ../ComeOff.aab
+
+      - name: Check the bundle is signed with the upload key
+        run: |
+          jarsigner -verify -verbose:summary ComeOff.aab | tail -3
+          keytool -printcert -jarfile ComeOff.aab | grep -E "Owner|SHA256" | head -3
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ComeOff-aab
+          path: ComeOff.aab
+          retention-days: 30

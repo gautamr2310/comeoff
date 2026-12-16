@@ -24,7 +24,7 @@ android {
     }
     signingConfigs {
         // Test-only key so every test build can update the previous one on friends' phones.
-        // Never use this key for the Play Store: store releases use the upload key in Codemagic.
+        // Never use this key for the Play Store: store releases use the Play upload key (see "release" below).
         testbuild {
             storeFile file("comeoff-test.keystore")
             storePassword "comeofftest"
@@ -41,12 +41,14 @@ android {
                 keyPassword System.getenv("CO_KEYSTORE_PASSWORD")
             }
         }
+        // Google Play upload key. The "Play release" workflow fills these from the repository secrets
+        // PLAY_UPLOAD_KEYSTORE_B64 and PLAY_UPLOAD_KEYSTORE_PASSWORD (alias "upload"). Google re-signs the app for users.
         release {
-            if (System.getenv("CM_KEYSTORE_PATH")) {
-                storeFile file(System.getenv("CM_KEYSTORE_PATH"))
-                storePassword System.getenv("CM_KEYSTORE_PASSWORD")
-                keyAlias System.getenv("CM_KEY_ALIAS")
-                keyPassword System.getenv("CM_KEY_PASSWORD")
+            if (System.getenv("PLAY_KEYSTORE_PATH")) {
+                storeFile file(System.getenv("PLAY_KEYSTORE_PATH"))
+                storePassword System.getenv("PLAY_KEYSTORE_PASSWORD")
+                keyAlias System.getenv("PLAY_KEY_ALIAS") ?: "upload"
+                keyPassword System.getenv("PLAY_KEYSTORE_PASSWORD")
             }
         }
     }
@@ -55,8 +57,9 @@ android {
             signingConfig System.getenv("CO_KEYSTORE_PATH") ? signingConfigs.friends : signingConfigs.testbuild
         }
         release {
-            if (System.getenv("CM_KEYSTORE_PATH")) { signingConfig signingConfigs.release }
-            minifyEnabled true
+            if (System.getenv("PLAY_KEYSTORE_PATH")) { signingConfig signingConfigs.release }
+            // no shrinking: Capacitor plugins are found by reflection, and the app is mostly web files anyway
+            minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
