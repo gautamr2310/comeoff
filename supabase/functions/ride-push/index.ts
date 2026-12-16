@@ -41,6 +41,20 @@ const recent = new Map<string, number[]>();
 function nudgeLimited(k: string) { const now = Date.now(), a = (recent.get(k) || []).filter(t => now - t < 600000); a.push(now); recent.set(k, a); return a.length > 6; }
 function limited(code: string) { const now = Date.now(), a = (recent.get(code) || []).filter(t => now - t < 60000); a.push(now); recent.set(code, a); return a.length > 40; }
 
+// Ride-code actions need a signed-in rider who is on the ride; only the automated self-test codes (SELF + 4 digits) skip that.
+const isSelftest = (c: unknown) => typeof c === 'string' && /^SELF\d{4}$/.test(c);
+async function rideUser(req: Request, code: string) {
+  const tok = (req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '');
+  if (!tok || tok.split('.').length !== 3) return { error: 'sign in first', status: 401 };
+  const { data } = await db.auth.getUser(tok);
+  const me = data?.user?.id;
+  if (!me) return { error: 'sign in first', status: 401 };
+  const { data: acc } = await db.rpc('code_access', { p_code: code, p_user: me });
+  if (acc === 'denied') return { error: 'not on this ride', status: 403 };
+  const { data: prof } = await db.from('profiles').select('name').eq('id', me).maybeSingle();
+  return { me, name: prof?.name as string | undefined };
+}
+
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS });
   if (req.method !== 'POST') return json({ error: 'POST only' }, 405);
@@ -53,6 +67,7 @@ Deno.serve(async (req) => {
       if (!okCode(q.code) || !okId(q.rider) || !s || typeof s.endpoint !== 'string' || !s.keys?.p256dh || !s.keys?.auth) return json({ error: 'bad subscription' }, 400);
       let host = ''; try { const u = new URL(s.endpoint); if (u.protocol !== 'https:') throw 0; host = u.hostname; } catch { return json({ error: 'bad endpoint' }, 400); }
       if (!PUSH_HOSTS.test(host)) return json({ error: 'unknown push service' }, 400);
+      if (!isSelftest(q.code)) { const u = await rideUser(req, q.code); if ('error' in u) return json({ error: u.error }, u.status); }
       await db.from('ride_push_subs').upsert({ endpoint: s.endpoint, code: q.code, rider: q.rider, sub: { endpoint: s.endpoint, keys: { p256dh: s.keys.p256dh, auth: s.keys.auth } }, fg: !!q.fg, updated_at: new Date().toISOString() });
       await db.from('ride_push_subs').delete().lt('updated_at', new Date(Date.now() - 3 * 86400000).toISOString());
       return json({ ok: true });
@@ -143,7 +158,9 @@ Deno.serve(async (req) => {
 
     if (q.a === 'send') {
       if (!okCode(q.code) || !okId(q.from)) return json({ error: 'bad' }, 400);
-      const n = name(q.n), m = message(String(q.k), n, q.x, q.code);
+      let who = q.n;
+      if (!isSelftest(q.code)) { const u = await rideUser(req, q.code); if ('error' in u) return json({ error: u.error }, u.status); who = u.name || q.n; }
+      const n = name(who), m = message(String(q.k), n, q.x, q.code);
       if (!m) return json({ error: 'unknown message' }, 400);
       if (limited(q.code)) return json({ error: 'slow down' }, 429);
       // phones that reported being on screen in the last 3 minutes already show it in the app
@@ -162,5 +179,5 @@ Deno.serve(async (req) => {
       return json({ ok: true, sent: res.filter(s => typeof s === 'number' && s < 300).length, skipped: (subs || []).length - targets.length, status: res });
     }
     return json({ error: 'unknown action' }, 400);
-  } catch (e) { return json({ error: String(e?.message || e) }, 500); }
+  } catch (e) { console.error(e); return json({ error: 'server error' }, 500); }
 });
