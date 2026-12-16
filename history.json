@@ -1,6 +1,7 @@
 {
  "rides": {
-  "nandi": "2026-12-16"
+  "nandi": "2026-12-16",
+  "savandurga": "2026-12-16"
  },
  "posts": [
   {
@@ -8,6 +9,12 @@
    "kind": "feature",
    "topic": "Ride rewards: check-ins, titles, XP, real gear",
    "ride": "nandi"
+  },
+  {
+   "date": "2026-12-16",
+   "kind": "showcase",
+   "topic": "Group rides: crew status, nudge on WhatsApp, live ETAs, SOS",
+   "ride": "savandurga"
   }
  ],
  "last_feature_commit": "dfbf7443771a0928f3841fb7b3eb2775f9ea7e00"

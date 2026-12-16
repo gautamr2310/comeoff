@@ -85,5 +85,86 @@
     }
    ]
   }
+ },
+ {
+  "file": "2026-12-16-3-ride",
+  "kind": "ride_map",
+  "dest_id": "savandurga",
+  "route": 0,
+  "kicker": "RIDE GUIDE · SAVANDURGA",
+  "title": "One of Asia's|biggest monoliths.",
+  "sub": "Quiet rural roads past the Big Banyan Tree.",
+  "hud": {
+   "dest": "Savandurga",
+   "big": "About 50 km",
+   "corner": "SCENIC ROUTE",
+   "tiles": [
+    [
+     "LEAVE",
+     "5:30 to 6:30 AM"
+    ],
+    [
+     "VIA",
+     "Manchanabele"
+    ],
+    [
+     "BEST",
+     "Oct to Feb"
+    ]
+   ]
+  }
+ },
+ {
+  "file": "2026-12-16-4-showcase",
+  "kind": "showcase",
+  "pill": "COMEOFF · GROUP RIDES",
+  "title": "Who's in.|Who's where.",
+  "sub": "See who's ready before you leave, then follow every rider's ETA on one live map.",
+  "screens": [
+   "card_status",
+   "live_eta"
+  ],
+  "tags": [
+   {
+    "k": "BEFORE",
+    "t": "Ready, maybe or|no reply",
+    "pos": "bl"
+   },
+   {
+    "k": "NUDGE",
+    "t": "One tap to ping|on WhatsApp",
+    "pos": "br"
+   },
+   {
+    "k": "ON THE ROAD",
+    "t": "Next stop and|each rider's ETA",
+    "pos": "tr"
+   }
+  ],
+  "strip": {
+   "title": "ONE APP FOR THE WHOLE RIDE",
+   "steps": [
+    {
+     "icon": "route",
+     "name": "Plan",
+     "val": "ROUTE, STOPS"
+    },
+    {
+     "icon": "users",
+     "name": "Invite",
+     "val": "YOUR CREW"
+    },
+    {
+     "icon": "pin",
+     "name": "Ride",
+     "val": "LIVE MAP"
+    },
+    {
+     "icon": "sos",
+     "name": "SOS",
+     "val": "ONE TAP"
+    }
+   ]
+  }
  }
 ]

@@ -226,7 +226,7 @@ def build(p, app):
         dots = ''
         for x, y, nm in others:
             X, Y = tox(x), toy(y)
-            if 40 < X < 1040 and 60 < Y < 800 and nm.upper() != pts[-1][0]:
+            if 40 < X < 1040 and 60 < Y < 800 and not any(nm.upper()[:8] == q[0][:8] or q[0][:8] in nm.upper() for q in pts):
                 dots += f'<circle cx="{X:.0f}" cy="{Y:.0f}" r="7" fill="rgba(255,255,255,.3)"/><text x="{X + 16:.0f}" y="{Y + 8:.0f}" font-family="Mono" font-size="24" fill="rgba(255,255,255,.32)">{e(nm)}</text>'
         labels = ''
         for i, ((X, Y), (nm, _, _)) in enumerate(zip(P, pts)):
