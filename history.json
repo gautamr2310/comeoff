@@ -1,0 +1,14 @@
+{
+ "rides": {
+  "nandi": "2026-12-16"
+ },
+ "posts": [
+  {
+   "date": "2026-12-16",
+   "kind": "feature",
+   "topic": "Ride rewards: check-ins, titles, XP, real gear",
+   "ride": "nandi"
+  }
+ ],
+ "last_feature_commit": "dfbf7443771a0928f3841fb7b3eb2775f9ea7e00"
+}
