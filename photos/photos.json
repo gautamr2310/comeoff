@@ -1,0 +1,13 @@
+{
+ "bikes-three": {
+  "about": "Gautam's own photo: three adventure bikes parked on dirt, hills and trees behind, plates blurred, no people",
+  "offset_y": -45,
+  "grade": "brightness(.7) contrast(1.15) saturate(.66) sepia(.12)",
+  "near": {"d": "M200 1092 C 330 1078, 480 1092, 590 1064 S 712 1000, 700 955 S 696 908, 708 880", "w0": 24, "w1": 7, "y0": 1092, "y1": 880, "fade": true},
+  "far": {"d": "M646 440 C 626 434, 604 428, 588 422 S 571 414, 566 410", "w0": 5, "w1": 3, "y0": 440, "y1": 410},
+  "start": [200, 1092],
+  "pin": [566, 410],
+  "labels": [[262, 1036], [728, 918]],
+  "shield": [556, 990]
+ }
+}

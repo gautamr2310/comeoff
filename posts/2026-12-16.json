@@ -1,4 +1,89 @@
-[{"file":"2026-12-16-1-ride","kind":"spotlight","title":"Above the *clouds*","sub":"Nandi Hills · the classic dawn run","scene":"sunset",
-  "chips":["Summit at about 1,480 m","Leave by 4:00 to 4:30 AM","Gates open around 6 AM","Winter for the sea of clouds"]},
- {"file":"2026-12-16-2-feature","kind":"steps","title":"Ride. *Earn gear.*","sub":"New in ComeOff: ride rewards","theme":"sky",
-  "steps":[{"title":"Ride with your crew","note":"check-ins happen on their own on live rides"},{"title":"Earn titles and XP","note":"Dawn Patrol, Double Century, Pack Leader"},{"title":"Unlock real gear","note":"gloves, pants, jacket and helmet"}]}]
+[
+ {
+  "file": "2026-12-16-1-ride",
+  "kind": "ride_photo",
+  "photo": "bikes-three",
+  "dest_id": "nandi",
+  "kicker": "RIDE GUIDE · NANDI HILLS",
+  "title": "Sunrise above|the clouds.",
+  "sub": "The classic Bangalore dawn run, planned.",
+  "labels": [
+   "HEBBAL",
+   "DEVANAHALLI"
+  ],
+  "shield": "NH44",
+  "pin": "NANDI HILLS",
+  "hud": {
+   "dest": "Nandi Hills",
+   "big": "62 km · 1h 25m",
+   "corner": "FROM MG ROAD",
+   "tiles": [
+    [
+     "LEAVE",
+     "4:00 to 4:30 AM"
+    ],
+    [
+     "ROUTE",
+     "NH44 via Devanahalli"
+    ],
+    [
+     "GATES",
+     "Around 6 AM"
+    ]
+   ]
+  }
+ },
+ {
+  "file": "2026-12-16-2-feature",
+  "kind": "showcase",
+  "pill": "NEW IN COMEOFF · RIDE REWARDS",
+  "title": "Ride more.|Earn real gear.",
+  "sub": "Group rides now count. Check-ins happen on their own, and every verified ride moves you closer to your next piece of kit.",
+  "screens": [
+   "ride_complete",
+   "garage"
+  ],
+  "tags": [
+   {
+    "k": "AUTOMATIC",
+    "t": "Checked in at start|and destination",
+    "pos": "bl"
+   },
+   {
+    "k": "TITLES",
+    "t": "Dawn Patrol,|Double Century",
+    "pos": "tr"
+   },
+   {
+    "k": "RANKS",
+    "t": "Kickstart to|Road Legend",
+    "pos": "br"
+   }
+  ],
+  "strip": {
+   "title": "THE GEAR LADDER · VERIFIED RIDES NEEDED",
+   "steps": [
+    {
+     "icon": "gloves",
+     "name": "Gloves",
+     "val": "10 RIDES"
+    },
+    {
+     "icon": "pants",
+     "name": "Pants",
+     "val": "20 RIDES"
+    },
+    {
+     "icon": "jacket",
+     "name": "Jacket",
+     "val": "35 RIDES"
+    },
+    {
+     "icon": "helmet",
+     "name": "Helmet",
+     "val": "60 RIDES"
+    }
+   ]
+  }
+ }
+]
