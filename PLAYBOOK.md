@@ -3,8 +3,8 @@
 Two posts a day for ComeOff (the ride-planning app for Bangalore bikers, https://comeoff.in), scheduled in Buffer.
 Look: dark and cinematic, real photos and real app screens, one accent colour (ComeOff yellow #ffb81c) used as a glow,
 bold Inter Tight headlines in two tones (white line, grey line), JetBrains Mono for small labels. Gautam approved this
-look on 16 Dec 2026 (`posts/2026-12-16.json`, `images/2026-12-16-*.png` are the reference). Never go back to the v1
-cartoon style (`render.py`): no script fonts, no drawn hills or clouds, no cartoon cards.
+look on 16 Dec 2026 and asked to keep it exactly this way (`posts/2026-12-16.json`, `images/2026-12-16-*.png`, four posts, are the reference). Never go back to the v1
+cartoon style (the old renderer has been removed): no script fonts, no drawn hills or clouds, no cartoon cards.
 
 - **Post 1, 7:30 AM IST: ride spotlight** of the destination `pick.py brief` returns.
   - `ride_photo` when a photo in `photos/photos.json` has not been used in the last 14 days (check `posts/*.json`). Otherwise `ride_map`.
