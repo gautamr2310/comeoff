@@ -1456,8 +1456,26 @@ function onPos(me){
   const moved=R.lastPos?hav(R.lastPos,me)*1000:999;
   if(now-R.lastPub>5000||moved>30){R.lastPub=now;R.lastPos=me;publishPos(me);}
 }
+/* Google Play asks for a clear notice before an app uses location in the background (a foreground service with the screen off).
+   Shown once, before the first live ride on the phone app; "Not now" keeps sharing while the app is open only. */
+function bgNotice(go,fg){
+  openSheet(`<h3 style="margin:0 0 6px">Share your location during live rides</h3>
+    <p class="small">ComeOff uses your location <b>while a live group ride is on, even when the app is closed or the screen is off</b>, so the riders in your ride can see where you are.</p>
+    <ul class="small" style="margin:6px 0 8px 18px;padding:0"><li>Your position on the group's live map and your ETA to the next stop</li><li>Automatic check-ins at the meet point and destination, which count your ride for titles and gear</li><li>Where you are if you send SOS</li></ul>
+    <p class="small mute">A notification shows the whole time it's on, and it stops when you leave the ride. ComeOff never uses your location for ads. <a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a></p>
+    <div style="display:flex;gap:8px;margin-top:12px"><button class="btn" id="bgNo" style="flex:1">Not now</button><button class="btn pri" id="bgYes" style="flex:1">Continue</button></div>`);
+  $('#bgYes').onclick=()=>{try{localStorage.setItem('co_bgok','1');}catch(e){}closeSheet();go();};
+  $('#bgNo').onclick=()=>{closeSheet();toast('Location shared only while ComeOff is open. Check-ins may be missed with the screen off.',false,7000);fg();};
+}
+function fgGps(){
+  if(!navigator.geolocation){toast('This phone cannot share location.');return;}
+  R.watch=navigator.geolocation.watchPosition(p=>onPos({lat:p.coords.latitude,lon:p.coords.longitude,spd:p.coords.speed,acc:p.coords.accuracy}),
+    e=>{if(e&&e.code===1)toast('Location is off. Allow location so the group can see you.',true,8000);},{enableHighAccuracy:true,maximumAge:3000,timeout:20000});
+}
 function startGps(){
   if(BG){
+    let ok=false;try{ok=localStorage.getItem('co_bgok')==='1';}catch(e){}
+    if(!ok){bgNotice(()=>startGps(),fgGps);return;}
     BG.addWatcher({backgroundTitle:'ComeOff ride is live',backgroundMessage:'Sharing your location with your group until the ride ends.',requestPermissions:true,stale:false,distanceFilter:15},
       (loc,err)=>{if(err){if(err.code==='NOT_AUTHORIZED')toast('Location is off. Allow location so the group can see you.');return;}
         onPos({lat:loc.latitude,lon:loc.longitude,spd:loc.speed,acc:loc.accuracy});})
@@ -1998,7 +2016,26 @@ async function renderMe(){
     <div class="card2"><h3>Upcoming group rides</h3>${up.length?`<ul class="list">${up.map(rideLi).join('')}</ul>`:`<p class="small mute">None yet. Open a ride in Plan and tap <b>Plan a group ride</b> to set a date and invite friends.</p>`}</div>
     <div class="card2"><h3>Saved rides</h3>${D.plans.length?`<ul class="list">${D.plans.map(x=>`<li data-sp="${esc(x.id)}"><div class="grow"><b>${esc(x.title)}</b><small>${esc((x.plan&&x.plan.label)||'')}${x.plan&&x.plan.km?' · '+Math.round(x.plan.km)+' km':''}</small></div><button class="x" data-spdel="${esc(x.id)}" aria-label="Delete">×</button></li>`).join('')}</ul>`:`<p class="small mute">Tap <b>Save to my rides</b> on any plan to keep it here.</p>`}</div>
     <div class="card2"><h3>Ride history</h3>${D.hist.length?`<ul class="list">${D.hist.map(h=>`<li style="cursor:default"><div class="grow"><b>${esc(h.title||'Group ride')}</b><small>${esc(dtLbl(h.started_at))}${h.km?' · '+Math.round(h.km)+' km':''}${h.riders>1?' · '+h.riders+' riders':''}</small></div></li>`).join('')}</ul>`:`<p class="small mute">Group rides you join are added here when you leave the ride.</p>`}</div>
-    <button class="btn" id="signOut">Sign out</button>`;
+    <button class="btn" id="signOut">Sign out</button>
+    <p class="small" style="text-align:center;margin:18px 0 4px"><button class="linkb" id="delAcct">Delete my account</button> · <a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a></p>`;
+}
+function delAcctSheet(){
+  if(R.client){toast('Leave the live ride first, then delete your account.',true,6000);return;}
+  openSheet(`<h3 style="margin:0 0 6px">Delete your ComeOff account?</h3>
+    <p class="small">This removes your account and everything tied to it: your profile and phone number, saved rides, group rides you host, your RSVPs, check-ins, ride results, titles, XP and gear progress, and your ride log. It can't be undone.</p>
+    <p class="small mute">If gear was already ordered for you, we keep the item, size and cost for our records, without your name, phone or address.</p>
+    <label class="fld">Type DELETE to confirm<input id="delTxt" autocomplete="off" autocapitalize="characters" maxlength="10"></label>
+    <div style="display:flex;gap:8px;margin-top:12px"><button class="btn" data-close style="flex:1">Cancel</button><button class="btn pri" id="delGo" style="flex:1;background:#e8240a;color:#fff">Delete account</button></div>`);
+}
+async function delAcct(btn){
+  if(($('#delTxt').value||'').trim().toUpperCase()!=='DELETE'){toast('Type DELETE to confirm.',true);return;}
+  btn.disabled=true;btn.textContent='Deleting…';
+  try{const c=await sbc();const {error}=await c.rpc('delete_my_account');if(error)throw error;
+    try{await c.auth.signOut({scope:'local'});}catch(e){}
+    try{Object.keys(localStorage).filter(k=>/^co_(auth|trk_|rw)/.test(k)).forEach(k=>localStorage.removeItem(k));}catch(e){}
+    ACC.user=null;ACC.data=null;ACC.profile=null;ACC.priv=null;ACC.rw=null;ACC.view=null;closeSheet();renderMe();
+    toast('Your account has been deleted.',false,6000);
+  }catch(e){btn.disabled=false;btn.textContent='Delete account';toast('Could not delete your account. Check your connection and try again.',true,7000);}
 }
 async function saveProfile(){
   const c=await sbc(),me=ACC.user.id,name=$('#pfName').value.trim().slice(0,40)||'Rider',bike=$('#pfBike').value.trim().slice(0,60);
@@ -2329,6 +2366,8 @@ document.addEventListener('click',async e=>{const t=e.target;
   if(t.closest('#wSave')){saveWelcome();return;}
   if(t.closest('#emGo')){signInEmail($('#emIn').value.trim());return;}
   if(t.closest('#signOut')){const c=await sbc();await c.auth.signOut();ACC.view=null;renderMe();return;}
+  if(t.closest('#delAcct')){delAcctSheet();return;}
+  if(t.closest('#delGo')){delAcct(t.closest('#delGo'));return;}
   if(t.closest('#pfSave')){saveProfile();return;}
   const cgi=t.closest('[data-claim-item]');if(cgi){claimSheet(cgi.dataset.claimItem);return;}
   const sz=t.closest('#sheetIn [data-size]');if(sz){document.querySelectorAll('#sheetIn [data-size]').forEach(b=>b.setAttribute('aria-pressed',b===sz?'true':'false'));return;}

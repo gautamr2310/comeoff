@@ -11,68 +11,89 @@ h1{font:400 40px/1.05 'Baloo 2',system-ui,sans-serif;margin:0 0 6px}
 h2{font-size:19px;margin:28px 0 6px}
 p,li{color:#3d3830}
 .mute{color:#6b645a;font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+td,th{border:1px solid #e2d6b8;padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#f6ebcc}
 </style>
 </head>
 <body><main>
 <h1>ComeOff privacy policy</h1>
-<p class="mute"><a href="./">Back to ComeOff</a></p>
-<p class="mute">Last updated: 15 December 2026. Contact: <a href="mailto:gautamr2310@gmail.com">gautamr2310@gmail.com</a></p>
+<p class="mute"><a href="./">Back to ComeOff</a> · <a href="delete-account.html">Delete your account</a></p>
+<p class="mute">Last updated: 16 December 2026. Contact: <a href="mailto:gautamr2310@gmail.com">gautamr2310@gmail.com</a></p>
 
-<p>ComeOff helps motorcycle riders plan rides and ride together as a group. This page explains what the app uses, why, and what happens to it.</p>
+<p>ComeOff (comeoff.in, and the ComeOff app for Android and iPhone) helps motorcycle riders plan rides and ride together as a group. This page explains what the app collects, why, who else handles it, and how to delete it.</p>
+
+<h2>Signing in</h2>
+<p>You need an account to use ComeOff. You can sign in in one of these ways:</p>
+<ul>
+<li><b>Phone number:</b> we send a one-time code by SMS. Sign-in is handled by Supabase (our database and login provider) and the SMS is delivered by Twilio. Your number is stored as your login.</li>
+<li><b>Google:</b> ComeOff asks Google for your basic profile only: name, email address and profile photo (the openid, email and profile permissions). It does not ask for your Gmail, contacts, Drive, calendar or any other Google data.</li>
+<li><b>Email link:</b> we email you a sign-in link. Your email address is stored as your login.</li>
+</ul>
+<p>When a new rider signs up, the ComeOff team gets a short notice with your name and how you signed in.</p>
+
+<h2>Your profile</h2>
+<ul>
+<li>Your name, your bike if you add it, and your Google profile photo if you signed in with Google. Riders in group rides you join or host can see these.</li>
+<li>Your phone number, only if you add it to your profile. If you switch on "Let friends find me" (allowed only for the number you signed in with by SMS), a one-way scrambled version of the number (a hash) lets friends who have your number saved find you. Your number is never shown to other riders.</li>
+</ul>
 
 <h2>Location</h2>
 <ul>
-<li>When you choose "My location" as your start point, ComeOff reads your position to plan the route from where you are. This stays on your phone.</li>
-<li>During a group ride, ComeOff shares your live position, name and bike (if you entered one) with the riders who joined the same ride code. On Android and iOS this continues while your phone is locked, and a notification shows while sharing is on.</li>
-<li>Sharing stops when you tap Leave. Your last position is cleared from the ride when you leave.</li>
-<li>Ride data (positions, quick messages, voice clips, SOS alerts) passes through a messaging relay (EMQX, with HiveMQ as a backup) that forwards it to the riders in your ride. ComeOff does not keep a record of where you rode.</li>
+<li><b>Planning a ride:</b> when you pick "My location" as your start point, ComeOff reads your position to plan the route from where you are. This is not saved to your account.</li>
+<li><b>During a live group ride:</b> ComeOff shares your live position, name and bike with the riders who joined the same ride, so they can see you on the map and see your ETA. In the Android and iPhone apps this continues <b>while the app is closed or the screen is off</b>, for as long as the live ride is on. A notification shows the whole time, and sharing stops when you leave the ride. The app explains this and asks before it starts.</li>
+<li>Live positions, quick messages, voice clips and SOS alerts travel through a messaging relay (EMQX, with HiveMQ as a backup). They are encrypted on your phone with a key made from the ride code, so the relay can't read them, and they aren't stored.</li>
+<li><b>Ride rewards:</b> during a live group ride, the app checks you in when you reach the meeting point and the destination. Each check-in saves that one location, its accuracy and the time. When you leave the ride, the app sends the route you rode (a list of points) so the server can check the ride is real; it keeps only the result (distance, number of points, whether it adds up) and the ride summary, not the route itself.</li>
+<li>Location is never used for ads and never sold.</li>
 </ul>
 
-<h2>Microphone</h2>
-<p>ComeOff uses the microphone only while you hold Talk or have hands-free switched on during a ride. Short voice clips are sent to the riders in your ride and are not stored by ComeOff.</p>
-
-<h2>Ride planning data</h2>
-<p>To build a plan, ComeOff sends the start point and destination coordinates to map services: OpenStreetMap (routes, fuel, food and photo stops via OSRM and Overpass), Open-Meteo (weather, sunrise and sunset) and CARTO (map images). These services receive coordinates only, not your name.</p>
-
-<h2>What is saved on your phone</h2>
-<p>Your chosen start point, time budget, tank range and the name you ride under are saved on your device so you don't retype them. Uninstalling the app removes them.</p>
-
-<h2>Account (optional)</h2>
-<p>You can use ComeOff without an account. If you sign in with Google (or with an email link), ComeOff receives your name, email address and profile photo from Google. These, plus anything you add yourself, are stored in our database (hosted by Supabase):</p>
+<h2>Rides and group rides</h2>
 <ul>
-<li>Your profile: name, profile photo, and bike if you enter one. Riders in a group ride with you can see your name, photo and bike.</li>
-<li>Rides you save, group rides you create (destination, date, meeting point) and who said they're going.</li>
-<li>A short ride log when you leave a group ride that lasted more than 5 minutes: the destination, date, distance and number of riders. No GPS track is saved.</li>
-<li>Your phone number, only if you type it in. If you also switch on "Let friends find me", a one-way scrambled version (a hash) of the number is used so friends who have your number saved can find you. Your number is never shown to other riders.</li>
+<li>Rides you save, group rides you host (destination, date, meeting point, plan, ride code), your RSVPs and who invited you.</li>
+<li>Ride results and rewards: verified rides, titles, XP, rank, gear progress and the places you've ridden to.</li>
+<li>A short ride log when you leave a group ride: destination, date, distance and number of riders.</li>
 </ul>
 
-<h2>Google user data</h2>
-<p>When you choose "Continue with Google", ComeOff asks Google for your basic profile only: your name, email address and profile photo (the openid, email and profile permissions). ComeOff does not ask for access to your Gmail, contacts, Drive, calendar or any other Google data.</p>
-<ul>
-<li><b>How it is used:</b> to create and sign in to your ComeOff account, and to show your name and photo to riders in group rides you join. Your email address is used to sign you in and to reply if you contact us. It is not shown to other riders.</li>
-<li><b>Storage:</b> it is stored in our database (Supabase) for as long as you keep your account.</li>
-<li><b>Sharing:</b> it is not sold, rented or shared with anyone else, and not used for advertising or to train AI models. The only people who see your name and photo are riders in group rides you join.</li>
-<li><b>Deletion:</b> see "Deleting your data" below. Deleting your account removes this data within 30 days. You can also remove ComeOff's access at any time from your Google Account (Security, then Third-party apps with account access).</li>
-</ul>
-<p>ComeOff's use of information received from Google APIs follows the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+<h2>Gear claims</h2>
+<p>If you claim riding gear you've earned, we collect the size, and the name, phone number and delivery address to ship it. The ComeOff team uses these to order and send the gear, and shares them only with the shop and courier that deliver it.</p>
 
 <h2>Contacts</h2>
-<p>When you tap "Invite from contacts", ComeOff asks for permission and shows only the contacts you pick. To check which of them already use ComeOff, the app turns each picked phone number into a hash on your phone and sends only the hashes. Your address book is not uploaded or stored. Invites by SMS or WhatsApp open your own messaging app, and you choose whether to send.</p>
+<p>When you tap "Invite from contacts", the app asks for permission and shows the contacts you pick. To check which of them already use ComeOff, each picked phone number is turned into a hash on your phone and only the hashes are sent. Your address book is not uploaded or stored; we keep only a daily count of lookups to stop misuse. Invites by SMS or WhatsApp open your own messaging app, and you decide whether to send.</p>
 
 <h2>Notifications</h2>
-<p>If you turn on alerts, your browser or phone gives ComeOff a push address. We store it with your ride code (or your account) so we can send ride alerts such as SOS, "I'm here" and quick messages from your group, and invites or RSVPs for group rides. The alert travels through your phone maker's push service (Google, Apple or Mozilla). Turning alerts off, or leaving the ride, removes it.</p>
+<p>If you turn on alerts, your phone or browser gives ComeOff a push address. We store it with your ride code or your account to send ride alerts (SOS, "I'm here", quick messages from your group) and group ride invites and RSVPs. Alerts go through your phone maker's push service (Google, Apple or Mozilla). Turning alerts off, or leaving the ride, removes it.</p>
 
-<h2>Deleting your data</h2>
-<p>Email <a href="mailto:gautamr2310@gmail.com">gautamr2310@gmail.com</a> from the address you signed in with and ask us to delete your account. We delete your profile, phone number, saved rides, group rides you created and ride log within 30 days. Data saved only on your phone is removed when you uninstall the app or clear site data.</p>
+<h2>Microphone</h2>
+<p>Push-to-talk voice is switched off for now. When it's on, the microphone is used only while you hold Talk or have hands-free switched on during a ride; short clips go to the riders in your ride, encrypted like other ride messages, and are not stored.</p>
 
-<h2>What we don't do</h2>
-<ul>
-<li>No ads, no ad trackers, and no selling or renting of your data.</li>
-<li>No account is needed to plan or join a ride. Signing in is only for saving rides and group plans.</li>
-</ul>
+<h2>Map and planning services</h2>
+<p>To plan a ride, ComeOff sends coordinates (not your name) to: OpenStreetMap services (map tiles, search via Nominatim and Photon, routes via OSRM, fuel and food stops via Overpass), Esri (street map images) and Open-Meteo (weather, sunrise and sunset). Offline ride maps are downloaded from comeoff.in. Fonts come from Google Fonts.</p>
+
+<h2>Who handles your data</h2>
+<table>
+<tr><th>Service</th><th>What for</th></tr>
+<tr><td>Supabase</td><td>Database, login and server functions</td></tr>
+<tr><td>Twilio</td><td>Sending sign-in codes by SMS</td></tr>
+<tr><td>Google</td><td>Google sign-in (if you choose it), Android push alerts, fonts</td></tr>
+<tr><td>Apple</td><td>iPhone push alerts</td></tr>
+<tr><td>EMQX and HiveMQ</td><td>Relaying encrypted live-ride messages</td></tr>
+<tr><td>GitHub Pages</td><td>Hosting comeoff.in and offline maps</td></tr>
+<tr><td>Map services listed above</td><td>Maps, search, routes, stops and weather (coordinates only)</td></tr>
+</table>
+<p>We don't sell or rent your data, there are no ads or ad trackers, and your data is not used to train AI models. ComeOff's use of information received from Google APIs follows the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+
+<h2>What is saved on your phone</h2>
+<p>Your chosen start point, time budget, tank range, sign-in session and downloaded offline maps are saved on your device so you don't redo them. Uninstalling the app, or clearing site data in a browser, removes them.</p>
+
+<h2>Deleting your account</h2>
+<p>In the app: open the <b>You</b> tab, scroll to the bottom and tap <b>Delete my account</b>, then type DELETE to confirm. This deletes your account straight away with your profile, phone number, saved rides, group rides you host, RSVPs, check-ins, ride results, rewards progress, ride log, push addresses and contact-lookup counts. If gear was already ordered for you, we keep the item, size, cost and dates for our accounts, without your name, phone or address. More on the <a href="delete-account.html">account deletion page</a>, including how to ask by email if you can't open the app.</p>
+<p>If you signed in with Google, you can also remove ComeOff's access from your Google Account (Security, then Third-party apps with account access).</p>
+
+<h2>Security</h2>
+<p>Data is sent over encrypted connections (HTTPS and secure WebSockets). Database access is limited per rider, and live-ride messages are end-to-end encrypted between the riders in a ride.</p>
 
 <h2>Children</h2>
-<p>ComeOff is meant for riders who are old enough to ride legally and is not directed at children.</p>
+<p>ComeOff is for riders old enough to ride legally and is not directed at children.</p>
 
 <h2>Changes</h2>
 <p>If this policy changes, the new version will be posted on this page with a new date.</p>
