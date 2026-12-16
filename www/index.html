@@ -1876,6 +1876,9 @@ async function setUser(u,ev){
   if(u&&ACC.loading&&ACC.loading.id===u.id)return ACC.loading.p;
   const p=setUser1(u,ev);if(u)ACC.loading={id:u.id,p};try{return await p;}finally{if(ACC.loading&&ACC.loading.p===p)ACC.loading=null;}
 }
+/* the verified number, kept privately (the server hashes it); runs in the background so sign-in isn't held up */
+function savePhonePrivate(c,u){(async()=>{try{const ph=normPhone(u.phone);if(!ph)return;const {data:pv}=await c.from('profile_private').select('id').eq('id',u.id).maybeSingle();
+  if(!pv)await c.from('profile_private').upsert({id:u.id,phone:ph,phone_hash:await phoneHash(ph),discoverable:false,updated_at:new Date().toISOString()});}catch(e){}})();}
 async function setUser1(u,ev){
   const was=ACC.user&&ACC.user.id;ACC.user=u;
   if(!u){ACC.profile=ACC.priv=ACC.data=null;ACC.needName=false;$('#meTab').textContent='You';if(!$('#v-me').classList.contains('hide'))renderMe();gateRender();return;}
@@ -1884,9 +1887,11 @@ async function setUser1(u,ev){
   let {data:p}=await c.from('profiles').select('*').eq('id',u.id).maybeSingle();
   if(!p){const m=u.user_metadata||{};p={id:u.id,name:(m.full_name||m.name||(u.email||'').split('@')[0]||'Rider').slice(0,40),avatar:m.avatar_url||m.picture||null};await c.from('profiles').insert(p);
     if(!m.full_name&&!m.name&&!u.email)ACC.needName=true;
-    if(u.phone){try{const ph=normPhone(u.phone);if(ph)await c.from('profile_private').upsert({id:u.id,phone:ph,phone_hash:await phoneHash(ph),discoverable:false,updated_at:new Date().toISOString()});}catch(e){}}}
-  else if((!p.name||p.name==='Rider')&&!u.email){ACC.needName=true;
-    if(u.phone){try{const ph=normPhone(u.phone);const {data:pv}=await c.from('profile_private').select('id').eq('id',u.id).maybeSingle();if(!pv&&ph)await c.from('profile_private').upsert({id:u.id,phone:ph,phone_hash:await phoneHash(ph),discoverable:false,updated_at:new Date().toISOString()});}catch(e){}}}
+}
+  else if((!p.name||p.name==='Rider')&&!u.email){
+    if(ACC.nameSaved&&ACC.profile&&ACC.profile.name){p.name=ACC.profile.name;p.bike=ACC.profile.bike;} /* saved on the welcome step while this was loading */
+    else ACC.needName=true;}
+  if(u.phone&&p.id&&ev==='SIGNED_IN')savePhonePrivate(c,u);
   if(!p.name)p.name=ACC.needName?'Rider':firstName((u.user_metadata||{}).full_name||'Rider');
   if(!ACC.needName&&Date.now()-new Date(u.created_at||0).getTime()<86400000)signupPing();
   if(!rwFlush.done){rwFlush.done=1;setTimeout(()=>sbc().then(c=>rwFlush(c)).catch(()=>{}),1500);}
@@ -1958,17 +1963,25 @@ async function verifyPhoneCode(){
     if(ACC.otpAbort){try{ACC.otpAbort.abort();}catch(e){}ACC.otpAbort=null;}
     ACC.otp=null;ACC.phDraft='';clearInterval(otpTimer);accListen();clearTimeout(toast.t);toast.q=[];$('#banner').className='banner hide';
     if(!$('#sheet').classList.contains('hide')&&$('#sheetIn .signin'))closeSheet();
-    await setUser(data.user||(data.session&&data.session.user),'SIGNED_IN');
+    const nu=data.user||(data.session&&data.session.user);
+    /* a brand-new phone account has no name yet: open the name step straight away while the profile loads */
+    if(nu&&!nu.email&&Date.now()-new Date(nu.created_at||0).getTime()<20*60000&&!ACC.user){ACC.user=nu;ACC.profile=null;ACC.needName=true;ACC.nameSaved=false;gateRender();if(!$('#v-me').classList.contains('hide'))renderMe();}
+    else{const cd=$('#gateCard');if(GATE&&cd&&cd.querySelector('.signin'))cd.innerHTML=`<div class="card2"><p class="mute">Signing you in…</p></div>`;}
+    setTimeout(()=>{const w=$('#wName');if(w&&!w.value)w.focus();},60);
+    await setUser(nu,'SIGNED_IN');
   }catch(e){toast(otpErr(e),true,6000);if(b){b.disabled=false;b.textContent='Verify and continue';}inp.select();}
   finally{ACC.verifying=false;}}
 function signInSheet(){openSheet(signInHTML()+`<button class="btn" data-close>Not now</button>`);otpTick();}
 function welcomeHTML(){return ACC.needName?`<div class="card2 welcome"><h2>Welcome to ComeOff</h2><p>What should other riders call you?</p>
       <div class="row2"><label class="fld">Your name<input id="wName" maxlength="40" autocomplete="given-name" placeholder="e.g. Arjun"></label><label class="fld">Bike (optional)<input id="wBike" maxlength="60" placeholder="e.g. Himalayan 450"></label></div>
       <button class="btn pri" id="wSave">Let's ride</button></div>`:'';}
-async function saveWelcome(){const c=await sbc(),me=ACC.user.id,name=$('#wName').value.trim().slice(0,40),bike=$('#wBike').value.trim().slice(0,60);
+async function saveWelcome(){const name=$('#wName').value.trim().slice(0,40),bike=$('#wBike').value.trim().slice(0,60);
   if(!name){toast('Add the name riders should see.',true);$('#wName').focus();return;}
-  const r=await c.from('profiles').update({name,bike,updated_at:new Date().toISOString()}).eq('id',me);if(r.error){toast('Could not save: '+r.error.message,true);return;}
-  ACC.profile={...ACC.profile,name,bike};ACC.needName=false;$('#meTab').textContent=firstName(name);$('#myName').value=firstName(name);if(bike)$('#myBike').value=bike;
+  const btn=$('#wSave');if(btn){if(btn.disabled)return;btn.disabled=true;btn.textContent='Saving…';}
+  const c=await sbc(),me=ACC.user.id;
+  const r=await c.from('profiles').update({name,bike,updated_at:new Date().toISOString()}).eq('id',me);
+  if(r.error){if(btn){btn.disabled=false;btn.textContent="Let's ride";}toast(/fetch|network/i.test(r.error.message||'')?'No connection. Check your data and tap Let\u2019s ride again.':'Could not save: '+r.error.message,true,6000);return;}
+  ACC.profile={...(ACC.profile||{id:me}),name,bike};ACC.needName=false;ACC.nameSaved=true;$('#meTab').textContent=firstName(name);$('#myName').value=firstName(name);if(bike)$('#myBike').value=bike;
   toast(`Welcome, ${firstName(name)}!`,false,3000);signupPing();gateRender();if(ACC.view)renderGRide();else renderMe();}
 async function signInEmail(email){
   if(!/^\S+@\S+\.\S+$/.test(email)){toast('Enter your email address.');return;}
@@ -2352,7 +2365,7 @@ async function inviteInApp(){const g=ACC.view&&ACC.view.ride;const ids=INV.list.
     toast(`Invited ${ids.length} on ComeOff. They'll see it in the app.`,false,4000);ACC.view.ride=null;renderGRide();$('#cInApp')&&($('#cInApp').disabled=true);}catch(e){toast('Could not invite: '+(e.message||e),true);}}
 
 document.addEventListener('input',e=>{if(e.target.id==='otpIn'){const v=e.target.value.replace(/\D/g,'').slice(0,6);e.target.value=v;if(v.length===6)verifyPhoneCode();}});
-document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='phIn'){e.preventDefault();sendPhoneCode(false);}else if(e.target.id==='otpIn'){e.preventDefault();verifyPhoneCode();}else if(e.target.id==='emIn'){e.preventDefault();signInEmail(e.target.value.trim());}});
+document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='wName'||e.target.id==='wBike'){e.preventDefault();saveWelcome();return;}if(e.target.id==='phIn'){e.preventDefault();sendPhoneCode(false);}else if(e.target.id==='otpIn'){e.preventDefault();verifyPhoneCode();}else if(e.target.id==='emIn'){e.preventDefault();signInEmail(e.target.value.trim());}});
 document.addEventListener('click',async e=>{const t=e.target;
   if(t.closest('[data-close]')||t===$('#sheet')){closeSheet();return;}
   if(t.closest('#gIn')){signInGoogle();return;}
