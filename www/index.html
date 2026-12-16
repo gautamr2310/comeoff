@@ -277,6 +277,25 @@ body[data-v=ride] .from,body[data-v=me] .from{display:none}#cInApp{width:100%}
 .me{padding:16px 16px 120px;display:grid;gap:14px;max-width:640px;margin:0 auto}
 .card2{background:var(--card);border:2px solid var(--ink);border-radius:18px;box-shadow:0 4px 0 var(--ink);padding:14px 16px;display:grid;gap:10px}
 .card2 h2{margin:0;font-size:24px}.card2 h3{margin:0;font-size:17px}.card2 p{margin:0}
+.rwp{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:800;border:1.5px solid;white-space:nowrap;vertical-align:middle}
+.rwp.ok{color:#2a6420;background:#d9efcf;border-color:#3f8f2f}.rwp.solo{color:var(--mute);background:var(--bg);border-color:#b8a67c;border-style:dashed}.rwp.xp{color:var(--ink);background:var(--acc);border-color:var(--ink)}
+.rwbar{display:block;height:8px;border-radius:99px;background:var(--line);margin-top:6px;overflow:hidden}.rwbar i{display:block;height:100%;border-radius:99px;background:var(--ink)}
+.rwstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.rwstats div{border:2px solid var(--ink);border-radius:14px;padding:8px 10px;background:#fff}
+.rwstats b{display:block;font-family:'Baloo 2',sans-serif;font-size:26px;line-height:1}.rwstats small{color:var(--mute);font-size:12px}
+.rwrank{display:flex;gap:12px;align-items:center;background:var(--ink);color:var(--bg);border-radius:16px;padding:14px}.rwrank h2{color:var(--bg);font-size:28px;line-height:1}.rwrank .mute{color:#c9bf9f}.rwrank .rwbar{background:#3a3a44}.rwrank .rwbar i{background:var(--acc)}
+.rwbadge{flex:none;width:52px;height:52px;border-radius:50%;background:var(--acc);color:var(--ink);display:flex;align-items:center;justify-content:center}.rwbadge svg{width:28px;height:28px}
+.rwgear{border:2px solid var(--ink);border-radius:16px;background:#fff;padding:10px 12px}.rwgear.un{background:#f2fffd}
+.rwgear summary{display:flex;gap:12px;align-items:center;cursor:pointer;list-style:none}.rwgear summary::-webkit-details-marker{display:none}.rwgear summary small{display:block;color:var(--mute);font-size:12px}
+.rwgi{flex:none;width:46px;height:46px;border-radius:12px;border:2px solid var(--ink);background:var(--bg);display:flex;align-items:center;justify-content:center}.rwgi svg{width:30px;height:30px}.rwgear.un .rwgi{background:var(--acc)}
+.rwgoals{list-style:none;margin:10px 0 8px;padding:0;display:grid;gap:4px;font-size:13px}.rwgoals li{display:flex;justify-content:space-between;gap:8px;padding:4px 8px;border-radius:8px;background:var(--bg)}.rwgoals li.ok{background:#d9efcf;color:#2a6420}
+.rwchips{display:flex;flex-wrap:wrap;gap:6px}.rwchips span{padding:6px 10px;border-radius:999px;font-size:13px;font-weight:700;border:2px dashed #b8a67c;color:var(--mute)}.rwchips span.on{background:var(--ink);color:var(--bg);border:2px solid var(--ink)}
+.rwhow summary{cursor:pointer;font-weight:700;font-size:14px}.rwhow p{margin-top:6px}
+.rwdone{display:grid;gap:12px}.rwhd{background:var(--acc);border:2px solid var(--ink);border-radius:16px;padding:14px}.rwhd h2{margin:4px 0 8px;font-size:34px;line-height:1}
+.rwdone h3{margin:4px 0 0;font-size:18px}.rwck{list-style:none;margin:0;padding:0;display:grid;gap:6px}.rwck li{display:flex;gap:10px;align-items:flex-start;font-size:14px}
+.rwck li>span:first-child{flex:none;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}.rwck li.ok>span:first-child{background:#3f8f2f;color:#fff}.rwck li.no>span:first-child{background:var(--line);color:var(--mute)}
+.rwck small{display:block;color:var(--mute);font-size:12px}
+.rwtl{display:grid;gap:6px}.rwtl div{background:var(--ink);color:var(--bg);border-radius:12px;padding:8px 12px;display:grid;grid-template-columns:1fr auto;column-gap:8px}.rwtl small{color:#c9bf9f;font-size:12px;grid-column:1}.rwtl span{grid-row:1/3;grid-column:2;align-self:center;color:var(--acc);font-weight:800}
+.rwgp{border:2px solid var(--ink);border-radius:14px;padding:10px 12px;background:#fff}.rwsizes{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.rwsizes .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .meh{display:flex;gap:12px;align-items:center}.meh img,.meh .av{width:56px;height:56px;border-radius:50%;border:2px solid var(--ink);object-fit:cover;flex:none;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px;background:var(--acc)}
 .phw{display:flex;align-items:stretch;border:2px solid var(--ink);border-radius:12px;background:#fff;overflow:hidden}.phw span{display:flex;align-items:center;padding:0 12px;font-weight:700;color:var(--ink);background:var(--line);border-right:2px solid var(--ink)}.phw input{border:0!important;border-radius:0!important;flex:1;min-width:0;font-size:18px;letter-spacing:.5px;box-shadow:none!important;outline:none}
 .otpin{font-size:28px!important;letter-spacing:10px;text-align:center;font-weight:700;padding:10px!important}
@@ -1308,7 +1327,7 @@ async function startRide(code,leader){
   setNet('Connecting to ride relay…');
   try{R.client=await connect();}catch(e){setNet('Could not reach the relay. Check mobile data.');toast('Could not connect. Check your internet and try again.');return;}
   setNet('Connected');
-  wireClient(R.client);
+  wireClient(R.client);rwLookup(code);
   if(leader)publishPlan();
 
   if(leader&&S.plan&&S.plan.meet&&S.plan.meet.meet)setMeet({...S.plan.meet.meet,time:atMin(S.day,S.plan.meet.time).getTime()});
@@ -1402,7 +1421,7 @@ function nxRender(){
   const sk=$('#nxSkip');if(sk&&nx)sk.onclick=()=>{NX.done[nx.t+nx.name+nx.along.toFixed(1)]=1;nxRender();};
 }
 function onPos(me){
-  NX.pos=me;try{nxPos(me);}catch(e){}
+  NX.pos=me;try{nxPos(me);}catch(e){}try{rwPos(me);}catch(e){}
   const now=Date.now();
   const moved=R.lastPos?hav(R.lastPos,me)*1000:999;
   if(now-R.lastPub>5000||moved>30){R.lastPub=now;R.lastPos=me;publishPos(me);}
@@ -1821,6 +1840,7 @@ async function setUser1(u,ev){
     if(u.phone){try{const ph=normPhone(u.phone);const {data:pv}=await c.from('profile_private').select('id').eq('id',u.id).maybeSingle();if(!pv&&ph)await c.from('profile_private').upsert({id:u.id,phone:ph,phone_hash:await phoneHash(ph),discoverable:false,updated_at:new Date().toISOString()});}catch(e){}}}
   if(!p.name)p.name=ACC.needName?'Rider':firstName((u.user_metadata||{}).full_name||'Rider');
   if(!ACC.needName&&Date.now()-new Date(u.created_at||0).getTime()<86400000)signupPing();
+  if(!rwFlush.done){rwFlush.done=1;setTimeout(()=>sbc().then(c=>rwFlush(c)).catch(()=>{}),1500);}
   ACC.profile=p;$('#meTab').textContent=firstName(p.name);
   if(!$('#myName').value||$('#myName').value==='Rider'){$('#myName').value=firstName(p.name);}
   if(p.bike&&!$('#myBike').value)$('#myBike').value=p.bike;
@@ -1916,12 +1936,15 @@ window.onDeepLink=async url=>{
 function needSignIn(why){if(ACC.user)return false;go('me');toast(`Sign in to ${why}.`,true,4000);return true;}
 async function loadMine(){
   if(!ACC.user)return;const c=await sbc(),me=ACC.user.id,since=new Date(Date.now()-36e5*12).toISOString();
-  const [pl,gr,mm,hi,pv]=await Promise.all([
+  if(!rwFlush.ran||Date.now()-rwFlush.ran>60000)await rwFlush(c);
+  const [pl,gr,mm,hi,pv,rw]=await Promise.all([
     c.from('saved_plans').select('id,title,dest,plan,updated_at').order('updated_at',{ascending:false}).limit(50),
     c.from('group_rides').select('id,slug,title,starts_at,dest,owner,code').gte('starts_at',since).order('starts_at').limit(50),
     c.from('group_ride_members').select('ride_id,status').eq('user_id',me),
     c.from('ride_history').select('id,title,km,riders,started_at').order('started_at',{ascending:false}).limit(20),
-    c.from('profile_private').select('*').eq('id',me).maybeSingle()]);
+    c.from('profile_private').select('*').eq('id',me).maybeSingle(),
+    c.rpc('my_rewards')]);
+  ACC.rw=(rw&&rw.data)||null;
   const st={};(mm.data||[]).forEach(r=>st[r.ride_id]=r.status);
   ACC.data={plans:pl.data||[],rides:(gr.data||[]).map(r=>({...r,mine:r.owner===me,st:st[r.id]})),hist:hi.data||[]};ACC.priv=pv.data||null;
 }
@@ -1938,6 +1961,7 @@ async function renderMe(){
       <label class="fld">Phone number (optional)<input id="pfPhone" type="tel" inputmode="tel" maxlength="20" placeholder="98xxxxxxxx" value="${esc(pv.phone||'')}"></label>
       <label class="chk"><input type="checkbox" id="pfFind" ${pv.discoverable?'checked':''}> <span>Let friends who have my number find me on ComeOff, so they can invite me in the app</span></label>
       <button class="btn" id="pfSave">Save profile</button></div>
+    ${garageHTML()}
     ${alertsCard()}
     ${inv.length?`<div class="card2"><h3>Invites</h3><ul class="list">${inv.map(rideLi).join('')}</ul></div>`:''}
     <div class="card2"><h3>Upcoming group rides</h3>${up.length?`<ul class="list">${up.map(rideLi).join('')}</ul>`:`<p class="small mute">None yet. Open a ride in Plan and tap <b>Plan a group ride</b> to set a date and invite friends.</p>`}</div>
@@ -2080,6 +2104,130 @@ function accHistory(){if(!ACC.user||!R.code||!R.joinedAt||Date.now()-R.joinedAt<
 function openSheet(h){$('#sheetIn').innerHTML=h;$('#sheet').classList.remove('hide');}
 function closeSheet(){$('#sheet').classList.add('hide');$('#sheetIn').innerHTML='';}
 
+/* ---------- rewards: check-ins and trail during a live group ride, ride results, garage, claims ---------- */
+const RW={busy:false,last:0,ck:{}};
+const TITLE_INFO={'Dawn Patrol':['Rolled out before 6 am',60],'Night Owl':['Finished after 9 pm',40],'Century':['100 km or more in one ride',25],'Double Century':['200 km or more in one ride',50],
+  'First Ascent':['First time at this destination',30],'Regular':['5th ride to the same place',30],'Pack Leader':['Hosted a ride where 5+ riders finished',80],'Full House':['Every rider who said yes finished',40]};
+const GEAR_SIZES={gloves:['S','M','L','XL','XXL'],pants:['28','30','32','34','36','38','40'],jacket:['S','M','L','XL','XXL'],helmet:['S (55-56)','M (57-58)','L (59-60)','XL (61-62)']};
+function rwG(g){return g&&g.id&&g.dest?{id:g.id,title:g.title,dest:g.dest,meet:g.meet||null,starts:g.starts_at,km:(g.plan&&g.plan.km)||null}:null;}
+async function rwInit(G){if(!G||!ACC.user)return;R.trk=store.get('trk_'+G.id,[])||[];
+  try{const c=await sbc();const {data}=await c.from('ride_checkins').select('kind').eq('ride_id',G.id);const ck=RW.ck[G.id]=RW.ck[G.id]||{};(data||[]).forEach(x=>ck[x.kind]=true);}catch(e){}}
+async function rwLookup(code){if(R.gride||!ACC.user)return;try{const c=await sbc();const since=new Date(Date.now()-72*36e5).toISOString();
+  const {data}=await c.from('group_rides').select('id,title,dest,meet,starts_at,plan').eq('code',code).gte('starts_at',since).order('starts_at',{ascending:false}).limit(1);
+  if(data&&data[0]&&R.code===code&&!R.gride){R.gride=rwG(data[0]);rwInit(R.gride);}}catch(e){}}
+function trkKm(t){let k=0;for(let i=1;i<(t||[]).length;i++)k+=hav({lat:t[i-1][0],lon:t[i-1][1]},{lat:t[i][0],lon:t[i][1]});return k;}
+function rwPos(me){
+  const G=R.gride;if(!G||!ACC.user||!(me.lat>-91)||(me.acc&&me.acc>150))return;
+  const now=Date.now(),t=R.trk||(R.trk=[]),lp=t[t.length-1];
+  if(!lp||now-lp[2]>30000||hav({lat:lp[0],lon:lp[1]},me)>0.3){t.push([+me.lat.toFixed(5),+me.lon.toFixed(5),now]);if(t.length>4000)t.splice(0,t.length-4000);store.set('trk_'+G.id,t);}
+  const ck=RW.ck[G.id]||(RW.ck[G.id]={});if(ck.dest)return;
+  const st=new Date(G.starts).getTime();if(now<st-45*60000||now>st+72*36e5)return;
+  const dD=G.dest&&G.dest.lat!=null?hav(me,{lat:G.dest.lat,lon:G.dest.lon}):null;let want=false;
+  if(!ck.start&&now<=st+3*36e5)want=G.meet&&G.meet.lat!=null?hav(me,{lat:G.meet.lat,lon:G.meet.lon})<=1:(dD!=null&&dD>=Math.max(5,(G.km||20)*0.5));
+  if(ck.start&&dD!=null&&dD<=0.5)want=true;
+  if(!want||RW.busy||now-RW.last<45000)return;
+  RW.busy=true;RW.last=now;
+  sbc().then(c=>c.rpc('ride_checkin',{p_ride:G.id,p_lat:me.lat,p_lon:me.lon,p_acc:me.acc||null})).then(r=>{const d=r&&r.data;if(!d)return;ck.start=!!d.start;ck.dest=!!d.dest;
+    if(d.new==='start')toast('Checked in at the start. This ride now counts toward rewards.',false,4500);
+    if(d.new==='dest')toast(`Checked in at ${G.dest.name}. Nice one.`,false,4500);}).catch(()=>{}).finally(()=>{RW.busy=false;});
+}
+async function rwFinish(G,trk,show){
+  if(!G||!ACC.user)return;const ck=RW.ck[G.id]||{};
+  if(!ck.start&&trkKm(trk)<2){store.set('trk_'+G.id,null);return;}
+  try{const c=await sbc();const {data,error}=await c.rpc('finish_ride',{p_ride:G.id,p_track:trk||[]});if(error)throw error;
+    store.set('trk_'+G.id,null);ACC.data=null;const rw=await c.rpc('my_rewards');ACC.rw=rw.data||ACC.rw;if(show&&data)showRideDone(data);}catch(e){}
+}
+// trails left behind when the app was closed mid-ride, then rides checked in to but never finished
+async function rwFlush(c){rwFlush.ran=Date.now();try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!/^co_trk_/.test(k))continue;const id=k.slice(7);if(R.gride&&R.gride.id===id)continue;
+    const t=store.get('trk_'+id,null);if(!t||!t.length){localStorage.removeItem(k);i--;continue;}
+    const r=await c.rpc('finish_ride',{p_ride:id,p_track:t});if(!r.error||/not on this ride/i.test(r.error.message||'')){localStorage.removeItem(k);i--;}}
+  await c.rpc('finish_pending');}catch(e){}}
+function rwStatusPill(s){return s==='verified'?'<span class="rwp ok">Verified ride</span>':'<span class="rwp solo">Solo ride</span>';}
+function rwNext(rw){return ((rw&&rw.items)||[]).find(i=>!i.claim)||null;}
+function showRideDone(r){
+  const c=r.checks||{},rw=ACC.rw,nx=rwNext(rw),d=r.dest||{};
+  const mins=r.started_at&&r.finished_at?Math.max(0,(new Date(r.finished_at)-new Date(r.started_at))/60000):null;
+  const ck=(ok,txt,why)=>`<li class="${ok?'ok':'no'}"><span aria-hidden="true">${ok?'✓':'–'}</span><span>${txt}${!ok&&why?`<small>${why}</small>`:''}</span></li>`;
+  const tm=x=>x?new Date(x).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'}):'';
+  const s=c.sanity||{};
+  openSheet(`<div class="rwdone"><div class="rwhd"><div class="small" style="font-weight:800;letter-spacing:.05em">RIDE COMPLETE${r.started_at?' · '+esc(new Date(r.started_at).toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})).toUpperCase():''}</div>
+      <h2>${esc(r.headline||d.name||'Ride')}</h2>${rwStatusPill(r.status)} <span class="rwp xp">+${r.xp||0} XP</span></div>
+    <div class="rwstats"><div><b>${Math.round(r.km||0)}</b><small>km</small></div><div><b>${mins!=null?Math.floor(mins/60)+':'+String(Math.round(mins%60)).padStart(2,'0'):'–'}</b><small>hours</small></div><div><b>${r.finishers||1}</b><small>reached ${esc(d.name||'it')}</small></div></div>
+    <h3>${r.status==='verified'?'Why it counts':'What it needs to count for gear'}</h3>
+    <ul class="rwck">${ck(c.start&&c.start.ok,`Checked in at the start${c.start&&c.start.at?', '+tm(c.start.at):''}`,'Open the live ride at the meet point next time.')}
+      ${ck(c.dest&&c.dest.ok,`Reached ${esc(d.name||'the destination')}${c.dest&&c.dest.at?', '+tm(c.dest.at):''}`,'Keep ComeOff open on the live ride when you arrive.')}
+      ${ck(c.buddy&&c.buddy.ok,c.buddy&&c.buddy.n?`${c.buddy.n} other rider${c.buddy.n>1?'s':''} checked in with you`:'Another rider checked in with you','Another rider on the ride needs to check in there within 30 minutes of you.')}
+      ${ck(s.ok,'The route adds up',s.jumps?'The trail jumped further than a bike can go.':s.coverage===false?'The live map ran for too little of the way.':'Start and arrival times were too close for the distance.')}</ul>
+    ${r.status!=='verified'?`<p class="small mute">Solo rides still earn titles, XP and passport stamps. Gear counts verified rides.</p>`:''}
+    ${(r.titles||[]).length?`<h3>Titles earned</h3><div class="rwtl">${r.titles.map(t=>`<div><b>${esc(t)}</b><small>${esc((TITLE_INFO[t]||[''])[0])}</small><span>+${(TITLE_INFO[t]||[0,0])[1]}</span></div>`).join('')}</div>`:''}
+    ${nx?`<div class="rwgp"><div class="small" style="font-weight:800;color:var(--acc-d)">GEAR PROGRESS</div><div style="display:flex;justify-content:space-between"><b>${esc(nx.name)}</b><b>${nx.pct}%</b></div><div class="rwbar"><i style="width:${nx.pct}%"></i></div></div>`:''}
+    <button class="btn pri" id="rwShare" data-res="${esc(r.id||'')}">Share your title</button>
+    <div class="row2"><button class="btn" id="rwGarage">See your garage</button><button class="btn" data-close>Close</button></div></div>`);
+  RW.shown=r;
+}
+function garageHTML(){
+  const rw=ACC.rw;if(!rw)return '';
+  const rk=rw.rank||{name:'Kickstart',min:0},st=rw.stats||{},pct=rk.next_min?Math.min(100,Math.round(100*(rw.xp-rk.min)/(rk.next_min-rk.min))):100;
+  const items=(rw.items||[]).map(i=>{const cl=i.claim;let tag='',act='';
+    if(cl)tag=`<span class="rwp ok">${esc({requested:'Claim sent',approved:'Approved',ordered:'Ordered',shipped:'On the way',delivered:'Delivered'}[cl.status]||cl.status)}</span>`;
+    else if(i.unlocked){tag='<span class="rwp ok">Unlocked</span>';act=rw.month_claim?`<p class="small mute">One claim a month. Claim this next month.</p>`:`<button class="btn pri" data-claim-item="${esc(i.id)}">Claim your ${esc(i.name.replace(/^Riding /,'').toLowerCase())}</button>`;}
+    return `<details class="rwgear${i.unlocked?' un':''}"><summary><span class="rwgi">${GEAR_ICON[i.id]||''}</span><span class="grow"><b>${esc(i.name)}</b> ${tag}<small>${cl&&cl.tracking_no?`${esc(cl.courier||'')} ${esc(cl.tracking_no)}`:i.pct+'% there'}</small><span class="rwbar"><i style="width:${i.pct}%"></i></span></span></summary>
+      <ul class="rwgoals">${i.goals.map(g=>`<li class="${g.v>=g.g?'ok':''}"><span>${esc(g.label)}</span><b>${Math.min(g.v,g.g).toLocaleString('en-IN')} / ${g.g.toLocaleString('en-IN')}</b></li>`).join('')}</ul>${act}</details>`;}).join('');
+  const tt=rw.titles||{},allT=Object.keys(TITLE_INFO);
+  const stamps=rw.stamps||[],got=new Set(stamps.map(s=>s.id));
+  const pass=DEST.filter(d=>got.has(d.id)).concat(stamps.filter(s=>!DEST.some(d=>d.id===s.id)));
+  const rec=(rw.recent||[]).slice(0,6);
+  return `<div class="card2 garage"><div class="rwrank"><span class="rwbadge" aria-hidden="true">${GEAR_ICON.rank}</span><div class="grow"><div class="small mute" style="font-weight:700">YOUR RANK</div><h2>${esc(rk.name)}</h2>
+      <div class="small" style="display:flex;justify-content:space-between"><b>${(rw.xp||0).toLocaleString('en-IN')} XP</b><span class="mute">${rk.next?`${rk.next_min.toLocaleString('en-IN')} XP for ${esc(rk.next)}`:'Top rank'}</span></div><div class="rwbar"><i style="width:${pct}%"></i></div></div></div>
+    <div class="rwstats"><div><b>${st.rides||0}</b><small>verified rides</small></div><div><b>${(st.km||0).toLocaleString('en-IN')}</b><small>verified km</small></div><div><b>${st.places||0}</b><small>places</small></div></div>
+    <h3>Gear you can earn</h3><p class="small mute" style="margin-top:-6px">Real riding gear, shipped to you. Gear counts verified rides. One claim a month.</p>${items}
+    <h3>Titles</h3><div class="rwchips">${allT.map(t=>tt[t]?`<span class="on">${esc(t)} ×${tt[t]}</span>`:`<span>${esc(t)}</span>`).join('')}</div>
+    <h3>Ride passport <small class="mute">${pass.length} of ${DEST.length} places</small></h3>${pass.length?`<div class="rwchips">${pass.map(d=>`<span class="on">${esc(d.name)}</span>`).join('')}</div>`:`<p class="small mute">Reach a destination on a live ride to get its stamp.</p>`}
+    <h3>Rewarded rides</h3>${rec.length?`<ul class="list">${rec.map(r=>`<li data-rwres="${esc(r.id)}"><div class="grow"><b>${esc(r.headline||r.title||'Ride')}</b><small>${r.started_at?esc(dtLbl(r.started_at))+' · ':''}${Math.round(r.km||0)} km · +${r.xp||0} XP</small></div>${rwStatusPill(r.status)}</li>`).join('')}</ul>`:''}
+    <details class="rwhow"><summary>How a ride counts</summary><p class="small">Start the live ride from your group ride card and keep ComeOff open. You're checked in automatically at the meet point and again at the destination. A ride is <b>verified</b> when you check in at both, another rider on the ride checks in at the destination within 30 minutes of you, and the route adds up (times and trail fit real road speeds). Rides that miss a step are <b>solo</b>: they still earn titles, XP and stamps.</p></details></div>`;
+}
+const GEAR_ICON={
+  gloves:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M15 38V21c0-2.4 3.6-2.4 3.6 0V11c0-2.4 3.6-2.4 3.6 0v-2c0-2.4 3.6-2.4 3.6 0v2c0-2.4 3.6-2.4 3.6 0v12l3.4-3.4c1.8-1.8 4.4.4 3 2.6L31 34v4z"/><path d="M14 38h18v5H14z"/></svg>',
+  pants:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M13 6h22l3 37h-9l-5-23-5 23h-9z"/><path d="M13 11h22"/></svg>',
+  jacket:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M18 6l6 4 6-4 8 4 4 15-5 2-3-8v23H16V19l-3 8-5-2 4-15z"/><path d="M24 10v30"/></svg>',
+  helmet:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M7 31a17 17 0 0 1 34-5v9a4 4 0 0 1-4 4H11a4 4 0 0 1-4-4z"/><path d="M22 22h19v9H22a4.5 4.5 0 0 1 0-9z"/></svg>',
+  rank:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 12l5-5"/></svg>'};
+function claimSheet(id){const it=((ACC.rw||{}).items||[]).find(i=>i.id===id);if(!it)return;const p=ACC.profile||{},pv=ACC.priv||{};
+  openSheet(`<h3>Claim your ${esc(it.name.toLowerCase())}</h3><p class="small mute">One claim a month. Claims are checked and ship together once a month.</p>
+    <div class="fld">Size<div class="rwsizes" role="group" aria-label="Size">${(GEAR_SIZES[id]||['S','M','L','XL']).map(s=>`<button type="button" class="chip" data-size="${esc(s)}" aria-pressed="false">${esc(s)}</button>`).join('')}</div></div>
+    <label class="fld">Name<input id="clName" maxlength="80" value="${esc(p.name||'')}"></label>
+    <label class="fld">Phone<input id="clPhone" type="tel" inputmode="tel" maxlength="20" value="${esc(pv.phone||(ACC.user&&ACC.user.phone?fmtPhone(ACC.user.phone):''))}"></label>
+    <label class="fld">Delivery address<textarea id="clAddr" rows="3" maxlength="400" placeholder="House, street, area, city"></textarea></label>
+    <label class="fld">Pincode<input id="clPin" inputmode="numeric" maxlength="6" placeholder="560001"></label>
+    <button class="btn pri" id="clGo" data-item="${esc(id)}">Send claim</button><button class="btn" data-close>Cancel</button>`);}
+async function sendClaim(b){const size=($('#sheetIn [data-size][aria-pressed="true"]')||{}).dataset;const p={size:size&&size.size,ship_name:$('#clName').value.trim(),ship_phone:$('#clPhone').value.trim(),ship_address:$('#clAddr').value.trim(),ship_pincode:$('#clPin').value.trim()};
+  if(!p.size){toast('Pick a size.',true);return;}if(!/^[1-9]\d{5}$/.test(p.ship_pincode)){toast('Enter a 6-digit pincode.',true);return;}if(!p.ship_address||!p.ship_name){toast('Add your name and address.',true);return;}
+  b.disabled=true;try{const c=await sbc();const {error}=await c.rpc('claim_gear',{p_item:b.dataset.item,p});if(error)throw error;
+    closeSheet();toast('Claim sent. We check it and ship with this month\'s batch; you\'ll get a WhatsApp message when it\'s on the way.',false,7000);
+    const rw=await c.rpc('my_rewards');ACC.rw=rw.data||ACC.rw;renderMe();}catch(e){b.disabled=false;toast('Could not send: '+(e.message||e),true);}}
+async function shareTitle(r){
+  if(!r)return;const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');if(!x.roundRect)x.roundRect=function(a,b,w,h){this.rect(a,b,w,h);};
+  try{await Promise.all([document.fonts.load('800 150px "Baloo 2"'),document.fonts.load('700 40px Inter')]);}catch(e){}
+  x.fillStyle='#0d0d12';x.fillRect(0,0,W,H);
+  const logo=await new Promise(res=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);i.src='icons/logo-wide.png';});
+  x.fillStyle='#fef5da';x.beginPath();x.roundRect(70,80,300,200,28);x.fill();if(logo)x.drawImage(logo,90,100,260,171);
+  x.strokeStyle='#00e4e6';x.lineWidth=5;x.beginPath();x.roundRect(W-430,130,360,90,45);x.stroke();
+  x.fillStyle='#00e4e6';x.font='800 38px Inter,sans-serif';x.textAlign='center';x.fillText(r.status==='verified'?'VERIFIED RIDE':'SOLO RIDE',W-250,190);x.textAlign='left';
+  x.fillStyle='#c9bf9f';x.font='700 44px Inter,sans-serif';x.fillText(((ACC.profile&&firstName(ACC.profile.name))||'Rider').toUpperCase()+' EARNED',80,420);
+  x.fillStyle='#00e4e6';x.font='800 170px "Baloo 2",sans-serif';const words=String(r.headline||'Ride').split(/\s+/);let line='',y=600;const lines=[];
+  words.forEach(w=>{const t=line?line+' '+w:w;if(x.measureText(t).width>W-160&&line){lines.push(line);line=w;}else line=t;});lines.push(line);
+  lines.slice(0,4).forEach(l=>{x.fillText(l,80,y);y+=165;});
+  const sy=Math.max(y+80,1300);x.strokeStyle='#3a3a44';x.lineWidth=4;x.beginPath();x.moveTo(80,sy);x.lineTo(W-80,sy);x.stroke();
+  const stat=(v,l,cx)=>{x.fillStyle='#fef5da';x.font='800 110px "Baloo 2",sans-serif';x.fillText(v,cx,sy+150);x.fillStyle='#c9bf9f';x.font='600 40px Inter,sans-serif';x.fillText(l,cx,sy+205);};
+  stat(String(Math.round(r.km||0)),'km',80);stat(String(r.finishers||1),'riders made it',420);stat('+'+(r.xp||0),'XP',800);
+  x.fillStyle='#fef5da';x.font='700 44px Inter,sans-serif';x.fillText('Rank: '+(((ACC.rw||{}).rank||{}).name||'Kickstart'),80,H-120);x.fillStyle='#00e4e6';x.textAlign='right';x.fillText('comeoff.in',W-80,H-120);
+  const blob=await new Promise(res=>cv.toBlob(res,'image/png'));if(!blob){toast('Could not make the image.',true);return;}
+  const file=new File([blob],'comeoff-'+String(r.headline||'ride').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.png',{type:'image/png'});
+  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:r.headline,text:`${r.headline} on ComeOff. comeoff.in`});return;}}catch(e){if(e&&e.name==='AbortError')return;}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('Image saved. Post it to your story.',false,3500);
+}
+
+
 /* ---------- Invite from contacts ---------- */
 function normPhone(x){let d=String(x||'').replace(/\D/g,'');if(!d)return '';d=d.replace(/^00/,'');if(d.length===11&&d[0]==='0')d=d.slice(1);if(d.length===12&&d.startsWith('91'))d=d.slice(2);return d.length>=8?d:'';}
 function sha256hex(str){/* plain SHA-256 for browsers without crypto.subtle (http pages, some in-app browsers) */
@@ -2149,6 +2297,12 @@ document.addEventListener('click',async e=>{const t=e.target;
   if(t.closest('#emGo')){signInEmail($('#emIn').value.trim());return;}
   if(t.closest('#signOut')){const c=await sbc();await c.auth.signOut();ACC.view=null;renderMe();return;}
   if(t.closest('#pfSave')){saveProfile();return;}
+  const cgi=t.closest('[data-claim-item]');if(cgi){claimSheet(cgi.dataset.claimItem);return;}
+  const sz=t.closest('#sheetIn [data-size]');if(sz){document.querySelectorAll('#sheetIn [data-size]').forEach(b=>b.setAttribute('aria-pressed',b===sz?'true':'false'));return;}
+  if(t.closest('#clGo')){sendClaim(t.closest('#clGo'));return;}
+  const rr=t.closest('[data-rwres]');if(rr){const r=((ACC.rw||{}).recent||[]).find(x=>x.id===rr.dataset.rwres);if(r)showRideDone(r);return;}
+  if(t.closest('#rwShare')){shareTitle(RW.shown);return;}
+  if(t.closest('#rwGarage')){closeSheet();ACC.view=null;go('me');setTimeout(()=>{const g=$('.garage');if(g)g.scrollIntoView({behavior:'smooth',block:'start'});},300);return;}
   if(t.closest('#savePlan')){savePlanToAcc();return;}
   if(t.closest('#schedPlan')){scheduleSheet();return;}
   if(t.closest('#gCreate')){createGRide();return;}
@@ -2164,7 +2318,7 @@ document.addEventListener('click',async e=>{const t=e.target;
   if(t.closest('#grInv')){inviteSheet(false);return;}
   const nb=t.closest('[data-nudge]');if(nb){nb.disabled=true;nudge([nb.dataset.nudge],nb.dataset.nn);return;}
   if(t.closest('#nudgeAll')){const g=ACC.view&&ACC.view.ride;const w=(g.members||[]).filter(m=>m.id&&(m.status==='maybe'||m.status==='invited'));t.closest('#nudgeAll').disabled=true;nudge(w.map(m=>m.id),w.length===1?w[0].name:`${w.length} riders`);return;}
-  if(t.closest('#grLive')){const g=ACC.view.ride;const EXP={ride:g.id,list:[{id:g.owner_id,name:g.owner_name||'Host',status:'going'}].concat((g.members||[]).filter(m=>m.status==='going'||m.status==='maybe'))};if(g.plan&&g.plan.link&&(!S.dest||!S.plan))openSavedLink(g.plan.link);go('ride');if(R.code!==g.code){if(R.code)leaveRide();R.expect=EXP;startRide(g.code,!!g.mine);}else{R.expect=EXP;renderRoster();}return;}
+  if(t.closest('#grLive')){const g=ACC.view.ride;const EXP={ride:g.id,list:[{id:g.owner_id,name:g.owner_name||'Host',status:'going'}].concat((g.members||[]).filter(m=>m.status==='going'||m.status==='maybe'))};if(g.plan&&g.plan.link&&(!S.dest||!S.plan))openSavedLink(g.plan.link);go('ride');if(R.code!==g.code){if(R.code)leaveRide();R.expect=EXP;R.gride=rwG(g);rwInit(R.gride);startRide(g.code,!!g.mine);}else{R.expect=EXP;if(!R.gride){R.gride=rwG(g);rwInit(R.gride);}renderRoster();}return;}
   if(t.closest('#grDel')){showConfirm('Delete this group ride for everyone?',async()=>{const c=await sbc();await c.from('group_rides').delete().eq('id',ACC.view.ride.id);ACC.view=null;ACC.data=null;renderMe();toast('Ride deleted',false,2500);},'Delete ride');return;}
   if(t.closest('#cOpen')){pickContacts();return;}
   if(t.closest('#cDone')){addPicked(INV.all.filter(x=>x.chk));return;}
@@ -2172,7 +2326,7 @@ document.addEventListener('click',async e=>{const t=e.target;
   if(t.closest('#cShare')){const {text,title}=inviteCtx();shareText(text,title);return;}
   if(t.closest('#cInApp')){inviteInApp();return;}
 });
-window.__co={goRide:()=>{go('ride');$('#createBtn').classList.remove('hide');},sbc,ACC,openGRide,phoneHash,normPhone,addPicked,accHistory,ageRide:ms=>{if(R.joinedAt)R.joinedAt-=ms;},showPicker:list=>{INV.all=list;renderPicker();},inviteSheet};
+window.__co={shareTitle,rwState:()=>({g:R.gride&&R.gride.id,n:(R.trk||[]).length}),rwReset:()=>{RW.last=0;},goRide:()=>{go('ride');$('#createBtn').classList.remove('hide');},sbc,ACC,openGRide,phoneHash,normPhone,addPicked,accHistory,ageRide:ms=>{if(R.joinedAt)R.joinedAt-=ms;},showPicker:list=>{INV.all=list;renderPicker();},inviteSheet};
 
 /* ---------- Notifications: reach riders whose phone is locked or the app is in the background ---------- */
 const PUSH_FN='https://fttreqayejhsemphkqyj.supabase.co/functions/v1/ride-push';
@@ -2233,7 +2387,7 @@ $('#shareBtn').addEventListener('click',async()=>{if(CANPICK()){inviteSheet(true
 });
 $('#leaveBtn').addEventListener('click',()=>showConfirm(R.leader?'Leave this ride? You are the lead, so the group stops getting your position, gap alerts and the meetup start from you.':'Leave this ride? The group will stop seeing where you are.',()=>{leaveRide();liveBar();go(ACC.view?'me':'discover');},'Leave ride'));
 function leaveRide(){
-  accHistory();
+  accHistory();const RWG=R.gride,RWT=R.trk;
   try{if(R.client){R.client.publish(T('pos/'+R.me),'',{retain:true});R.client.end();}}catch(e){}
   if(R.watch!=null)navigator.geolocation.clearWatch(R.watch);
   if(BG&&R.bgId)BG.removeWatcher({id:R.bgId}).catch(()=>{});
@@ -2241,10 +2395,11 @@ function leaveRide(){
   try{R.wake&&R.wake.release();}catch(e){}
   $('#hf').checked=false;clearInterval(vad);stopTalk();
   Object.values(R.markers).forEach(m=>m.remove());
-  clearTimeout(R.failT);R.failT=null;Object.assign(R,{code:null,client:null,riders:{},markers:{},watch:null,bgId:null,leader:false,planStops:null,tgt:null,expect:null});placeRider.fitted=false;NX.rt=null;NX.prog=null;$('#rnext').classList.add('hide');
+  clearTimeout(R.failT);R.failT=null;Object.assign(R,{code:null,client:null,riders:{},markers:{},watch:null,bgId:null,leader:false,planStops:null,tgt:null,expect:null,gride:null,trk:null});placeRider.fitted=false;NX.rt=null;NX.prog=null;$('#rnext').classList.add('hide');
   $('#rideLive').classList.add('hide');$('#rideJoin').classList.remove('hide');$('#rplan').classList.add('hide');
   try{history.replaceState(null,'',location.pathname);}catch(e){}
   releaseMic(true);notifyStop();try{liveBar();}catch(e){}
+  if(RWG)rwFinish(RWG,RWT,true);
 }
 
 /* ---------- boot ---------- */

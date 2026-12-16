@@ -117,6 +117,8 @@ function monthKey(s){return new Date(s).toLocaleDateString('en-CA',{timeZone:TZ}
 function monthLabel(k){const [y,m]=k.split('-');return new Date(+y,+m-1,1).toLocaleDateString('en-IN',{month:'long',year:'numeric'});}
 
 function progress(r){
+  if(r.progress&&r.progress.items){const it=r.progress.items.find(i=>!i.claim);if(!it)return {item:null,pct:100,parts:[]};
+    return {item:it,pct:it.pct,parts:it.goals.map(g=>({l:g.label,v:g.v,g:g.g})),unlocked:it.unlocked};}
   const claimed=new Set(S.claims.filter(c=>c.user_id===r.id&&!['rejected','cancelled'].includes(c.status)).map(c=>c.item_id));
   const item=S.items.slice().sort((a,b)=>a.rank-b.rank).find(i=>!claimed.has(i.id)&&GOALS[i.id]);
   if(!item)return {item:null,pct:100,parts:[]};
@@ -190,13 +192,13 @@ riders(){
   return `<div class="sec"><h2>Riders</h2><span class="mute">${list.length} of ${S.riders.length}</span><span class="sp"></span>
     <div style="width:min(320px,100%)"><input type="search" id="q" placeholder="Search name, phone, email, bike" aria-label="Search riders" value="${esc(S.q)}"></div>
     <button class="btn" id="csvR" type="button">Download CSV</button></div>
-  <p class="note">Gear progress counts finished live rides for now. Gear will need verified rides once ride check-ins are built.</p>
-  <div class="wrap" style="margin-top:10px"><table class="tbl"><thead><tr><th>Rider</th><th>Contact</th><th>Joined</th><th>Last seen</th><th class="num">Rides</th><th class="num">km</th><th class="num">Places</th><th class="num">Group</th><th class="num">Hosted</th><th>Next gear</th></tr></thead><tbody>
+  <p class="note">Rides, km and places count verified rides only (check-in at start and destination, another rider there, route adds up). Solo rides earn titles and XP but not gear.</p>
+  <div class="wrap" style="margin-top:10px"><table class="tbl"><thead><tr><th>Rider</th><th>Contact</th><th>Joined</th><th>Last seen</th><th class="num">Verified</th><th class="num">Solo</th><th class="num">km</th><th class="num">Places</th><th class="num">XP</th><th class="num">Hosted</th><th>Next gear</th></tr></thead><tbody>
   ${list.map(r=>{const p=progress(r);return `<tr class="click" data-rider="${esc(r.id)}"><td><b>${esc(r.name||'No name yet')}</b>${r.is_admin?' <span class="pill st-approved">admin</span>':''}<div class="small mute">${esc(r.bike||'')}</div></td>
     <td class="small">${esc(r.phone||'')}${r.phone&&r.email?'<br>':''}${esc(r.email||'')}<div class="mute">${esc(r.method==='google'?'Google':r.method==='phone'?'Phone':r.method)}</div></td>
     <td class="small">${esc(day(r.created_at))}</td><td class="small mute">${esc(ago(r.last_sign_in_at))}</td>
-    <td class="num">${num(r.rides)}</td><td class="num">${num(r.km)}</td><td class="num">${num(r.places)}</td><td class="num">${num(r.group_rides)}</td><td class="num">${num(r.hosted)}</td>
-    <td>${p.item?`<div class="small"><b>${esc(p.item.name)}</b> · ${p.pct}%</div><div class="bar"><i style="width:${p.pct}%"></i></div>`:'<span class="small mute">All gear claimed</span>'}</td></tr>`;}).join('')||`<tr><td colspan="10" class="empty">No riders match</td></tr>`}
+    <td class="num">${num(r.rides)}</td><td class="num">${num(r.solo)}</td><td class="num">${num(r.km)}</td><td class="num">${num(r.places)}</td><td class="num">${num(r.progress&&r.progress.xp)}</td><td class="num">${num(r.hosted)}</td>
+    <td>${p.item?`<div class="small"><b>${esc(p.item.name)}</b> · ${p.pct}%${p.unlocked?' <span class="pill st-delivered">unlocked</span>':''}</div><div class="bar"><i style="width:${p.pct}%"></i></div>`:'<span class="small mute">All gear claimed</span>'}</td></tr>`;}).join('')||`<tr><td colspan="11" class="empty">No riders match</td></tr>`}
   </tbody></table></div>`;
 },
 claims(){
@@ -262,6 +264,7 @@ function claimCard(c){
     <div class="row"><span class="pill st-${c.status}">${esc(STATUS_LABEL[c.status])}</span><b style="font-size:17px">${esc(c.item_name)}${c.size?` · ${esc(c.size)}`:''}</b><span class="mute">for</span><button type="button" class="btn sm" data-rider="${esc(c.user_id)}">${esc(c.rider_name||'Rider')}</button></div>
     <div class="small" style="margin-top:6px">${addr}</div>
     <div class="small mute" style="margin-top:4px">Claimed ${esc(dt(c.claimed_at))}${c.cost!=null?` · cost ${inr(c.cost)}`:''}${c.vendor?` · ${esc(c.vendor)}`:''}${c.order_ref?` #${esc(c.order_ref)}`:''}${c.courier?` · ${esc(c.courier)}`:''}${c.tracking_no?` ${esc(c.tracking_no)}`:''}</div>
+    ${c.snapshot&&c.snapshot.goals?`<div class="small" style="margin-top:6px"><b>At claim:</b> ${c.snapshot.goals.map(g=>`${esc(g.label)} ${num(g.v)}/${num(g.g)}`).join(' · ')}</div>`:''}
     ${form||editAddr?`<div class="form">${form}${editAddr}</div>`:''}
     ${tl?`<div class="tl">${tl}</div>`:''}</div>
     <div class="row" style="align-items:flex-start;justify-content:flex-end;gap:6px">${acts}${editAddr?`<button class="btn sm" type="button" data-act="">Save details</button>`:''}</div></div>`;
@@ -270,7 +273,7 @@ function claimCard(c){
 const BIND={
 overview(){bindRiders();},
 riders(){const q=$('#q');q.oninput=()=>{S.q=q.value;const pos=q.selectionStart;render();const n=$('#q');n.focus();n.setSelectionRange(pos,pos);};
-  $('#csvR').onclick=()=>csv('comeoff-riders.csv',['name','phone','email','method','bike','created_at','last_sign_in_at','rides','km','places','group_rides','hosted','claims'],S.riders);bindRiders();},
+  $('#csvR').onclick=()=>csv('comeoff-riders.csv',['name','phone','email','method','bike','created_at','last_sign_in_at','rides','solo','km','places','xp','rank','group_rides','hosted','claims'],S.riders.map(r=>({...r,xp:r.progress&&r.progress.xp,rank:r.progress&&r.progress.rank&&r.progress.rank.name})));bindRiders();},
 claims(){document.querySelectorAll('[data-cf]').forEach(b=>b.onclick=()=>{S.cf=b.dataset.cf;render();});
   $('#csvC').onclick=()=>csv('comeoff-claims.csv',['rider_name','item_name','size','status','claim_month','claimed_at','ship_name','ship_phone','ship_address','ship_pincode','cost','vendor','order_ref','courier','tracking_no','ordered_at','shipped_at','delivered_at'],S.claims);
   document.querySelectorAll('[data-claim]').forEach(card=>card.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>act(card,b.dataset.act)));bindRiders();},
@@ -305,11 +308,15 @@ function openRider(id){
   $('#drawerBody').innerHTML=`<div class="row"><h2 style="font-size:28px">${esc(r.name||'No name yet')}</h2><span class="sp"></span><button class="btn sm" type="button" id="dClose">Close</button></div>
   <p class="mute" style="margin:4px 0 14px">${esc(r.bike||'No bike added')} · joined ${esc(day(r.created_at))} by ${esc(r.method==='google'?'Google':r.method==='phone'?'phone':r.method)} · last seen ${esc(ago(r.last_sign_in_at))}</p>
   <div class="card small">${r.phone?`Phone: <b>${esc(r.phone)}</b> · <a href="https://wa.me/${esc(String(r.phone).replace(/\D/g,'').replace(/^(\d{10})$/,'91$1'))}" target="_blank" rel="noopener">WhatsApp</a><br>`:''}${r.email?`Email: <b>${esc(r.email)}</b><br>`:''}<span class="mute">User id ${esc(r.id)}</span></div>
-  <div class="grid" style="grid-template-columns:repeat(3,1fr);margin-top:10px">${kpi(r.rides,'rides')}${kpi(num(r.km),'km')}${kpi(r.places,'places')}${kpi(r.group_rides,'group rides')}${kpi(r.hosted,'hosted')}${kpi(r.claims,'claims')}</div>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr);margin-top:10px">${kpi(r.rides,'verified rides')}${kpi(num(r.km),'verified km')}${kpi(r.places,'places')}${kpi(r.solo||0,'solo rides')}${kpi(num(r.progress&&r.progress.xp),'XP'+(r.progress&&r.progress.rank?' · '+r.progress.rank.name:''))}${kpi(r.hosted,'hosted')}</div>
   <h3 style="font-size:20px;margin:18px 0 8px">Next gear</h3>
   ${p.item?`<div class="card"><div class="row"><b>${esc(p.item.name)}</b><span class="sp"></span><b>${p.pct}%</b></div><div class="bar" style="margin:8px 0"><i style="width:${p.pct}%"></i></div>
     ${p.parts.map(x=>`<div class="row small"><span>${esc(x.l)}</span><span class="sp"></span><span>${num(x.v)} / ${num(x.g)}</span></div>`).join('')}
     ${p.untracked?`<div class="small mute" style="margin-top:6px">Not tracked yet: ${esc(p.untracked)}</div>`:''}</div>`:'<p class="mute">All gear claimed.</p>'}
+  <h3 style="font-size:20px;margin:18px 0 8px">Rides</h3>
+  ${(r.progress&&r.progress.recent||[]).length?r.progress.recent.map(x=>{const c=x.checks||{};const ok=k=>c[k]&&c[k].ok?'✓':'✗';
+    return `<div class="small" style="padding:6px 0;border-bottom:1px solid var(--line)"><div class="row"><span class="pill ${x.status==='verified'?'st-delivered':'st-cancelled'}">${x.status==='verified'?'Verified':'Solo'}</span><b>${esc(x.headline||x.title||'Ride')}</b><span class="sp"></span><span class="mute">${esc(day(x.started_at))}</span></div>
+      <div class="mute">${num(x.km)} km · ${x.finishers||0} reached · start ${ok('start')} destination ${ok('dest')} other rider ${ok('buddy')} route ${ok('sanity')}${c.sanity&&c.sanity.jumps?` · ${c.sanity.jumps} jump(s)`:''}</div></div>`;}).join(''):'<p class="mute small">No rides with check-ins yet.</p>'}
   <h3 style="font-size:20px;margin:18px 0 8px">Claims</h3>
   ${cs.length?cs.map(c=>`<div class="row small" style="padding:6px 0;border-bottom:1px solid var(--line)"><span class="pill st-${c.status}">${esc(STATUS_LABEL[c.status])}</span><b>${esc(c.item_name)}</b><span class="sp"></span><span class="mute">${esc(day(c.claimed_at))}</span></div>`).join(''):'<p class="mute small">No claims yet.</p>'}
   <h3 style="font-size:20px;margin:18px 0 8px">Log a claim by hand</h3>
