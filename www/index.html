@@ -1841,7 +1841,12 @@ $('#hf').addEventListener('change',async e=>{
 const SB_URL='https://fttreqayejhsemphkqyj.supabase.co';
 const ACC={user:null,profile:null,priv:null,data:null,view:null,loading:false};
 let SBP=null;
-function sbc(){if(SBP)return SBP;SBP=new Promise((res,rej)=>{const mk=()=>{try{res(window.supabase.createClient(SB_URL,DB_KEY,{auth:{flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:!CAP,storageKey:'co_auth'}}));}catch(e){rej(e);}};
+/* Every server call gets a time limit: on phones a request can hang on a dead connection (seen on iPhone after switching to Messages
+   for the SMS code), which left sign-in on "Checking…" for good. Timing out lets the button reset so a second tap goes through. */
+function timedFetch(u,o={}){const s=String(u&&u.url||u),ms=/\/auth\/v1\//.test(s)?15000:30000,ac=new AbortController(),t=setTimeout(()=>ac.abort(),ms);
+  if(o.signal){if(o.signal.aborted)ac.abort();else o.signal.addEventListener('abort',()=>ac.abort(),{once:true});}
+  return fetch(u,{...o,signal:ac.signal}).finally(()=>clearTimeout(t));}
+function sbc(){if(SBP)return SBP;SBP=new Promise((res,rej)=>{const mk=()=>{try{res(window.supabase.createClient(SB_URL,DB_KEY,{global:{fetch:timedFetch},auth:{flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:!CAP,storageKey:'co_auth'}}));}catch(e){rej(e);}};
   if(window.supabase&&window.supabase.createClient)return mk();const sc=document.createElement('script');sc.src='vendor/supabase.js';sc.onload=mk;sc.onerror=()=>{SBP=null;rej(new Error('Could not load sign-in. Check your connection.'));};document.head.appendChild(sc);});return SBP;}
 const firstName=n=>String(n||'Rider').trim().split(/\s+/)[0];
 const dtLbl=t=>new Date(t).toLocaleString('en-IN',{weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
@@ -1941,6 +1946,7 @@ function webOtp(){/* Android Chrome can fill the code straight from the SMS when
   if(!('OTPCredential' in window)||ACC.otpAbort)return;const ac=new AbortController();ACC.otpAbort=ac;
   navigator.credentials.get({otp:{transport:['sms']},signal:ac.signal}).then(c=>{ACC.otpAbort=null;if(c&&c.code&&$('#otpIn')){$('#otpIn').value=c.code;verifyPhoneCode();}}).catch(()=>{ACC.otpAbort=null;});}
 function otpErr(e){const m=(e&&(e.message||e.msg))||String(e||'');
+  if(/abort|Failed to fetch|NetworkError|Load failed|network connection|timed? ?out/i.test(m)||(e&&(e.name==='AuthRetryableFetchError'||e.status===0)))return 'The connection dropped. Check your signal and tap again.';
   if(/phone_provider_disabled|Unsupported phone provider|phone.*(disabled|not enabled)/i.test(m))return 'SMS sign-in isn’t switched on yet. Use Google or the email link for now.';
   if(/sms_send_failed|sending confirmation OTP|OTP to provider|provider/i.test(m))return 'We couldn’t send a text to that number just now. Check the number and try again, or use Google or the email link.';
   if(/after (\d+) seconds?/i.test(m))return `Please wait ${m.match(/after (\d+) seconds?/i)[1]} seconds before asking for another code.`;
@@ -1959,6 +1965,7 @@ async function verifyPhoneCode(){
   const o=ACC.otp,inp=$('#otpIn');if(!o||!inp)return;const token=inp.value.replace(/\D/g,'');
   if(token.length!==6){toast('Enter the 6-digit code from the SMS.',true);return;}
   if(ACC.verifying)return;ACC.verifying=true;const b=$('#otpGo');if(b){b.disabled=true;b.textContent='Checking…';}
+  const slowT=setTimeout(()=>{const x=$('#otpGo');if(x&&x.disabled)x.textContent='Still checking… slow connection';},5000);
   try{const c=await sbc();const {data,error}=await c.auth.verifyOtp({phone:o.phone,token,type:'sms'});if(error)throw error;
     if(ACC.otpAbort){try{ACC.otpAbort.abort();}catch(e){}ACC.otpAbort=null;}
     ACC.otp=null;ACC.phDraft='';clearInterval(otpTimer);accListen();clearTimeout(toast.t);toast.q=[];$('#banner').className='banner hide';
@@ -1970,7 +1977,7 @@ async function verifyPhoneCode(){
     setTimeout(()=>{const w=$('#wName');if(w&&!w.value)w.focus();},60);
     await setUser(nu,'SIGNED_IN');
   }catch(e){toast(otpErr(e),true,6000);if(b){b.disabled=false;b.textContent='Verify and continue';}inp.select();}
-  finally{ACC.verifying=false;}}
+  finally{ACC.verifying=false;clearTimeout(slowT);}}
 function signInSheet(){openSheet(signInHTML()+`<button class="btn" data-close>Not now</button>`);otpTick();}
 function welcomeHTML(){return ACC.needName?`<div class="card2 welcome"><h2>Welcome to ComeOff</h2><p>What should other riders call you?</p>
       <div class="row2"><label class="fld">Your name<input id="wName" maxlength="40" autocomplete="given-name" placeholder="e.g. Arjun"></label><label class="fld">Bike (optional)<input id="wBike" maxlength="60" placeholder="e.g. Himalayan 450"></label></div>
@@ -2378,7 +2385,10 @@ document.addEventListener('click',async e=>{const t=e.target;
   if(t.closest('#signSheet')){signInSheet();return;}
   if(t.closest('#wSave')){saveWelcome();return;}
   if(t.closest('#emGo')){signInEmail($('#emIn').value.trim());return;}
-  if(t.closest('#signOut')){const c=await sbc();await c.auth.signOut();ACC.view=null;renderMe();return;}
+  if(t.closest('#signOut')){const b=t.closest('#signOut');b.disabled=true;b.textContent='Signing out…';
+    try{const c=await sbc();await Promise.race([c.auth.signOut(),new Promise(r=>setTimeout(r,4000))]);}catch(e){}
+    try{localStorage.removeItem('co_auth');}catch(e){}
+    location.replace(location.pathname);return;} /* a fresh start, so nothing from the old session can hold up the next sign-in */
   if(t.closest('#delAcct')){delAcctSheet();return;}
   if(t.closest('#delGo')){delAcct(t.closest('#delGo'));return;}
   if(t.closest('#pfSave')){saveProfile();return;}
