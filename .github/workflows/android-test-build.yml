@@ -37,8 +37,22 @@ jobs:
       - name: Copy the web app into the Android project
         run: npx cap sync android
 
+      - name: Use the private signing key, if it has been set up
+        env:
+          KS: ${{ secrets.CO_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KS" ]; then
+            echo "$KS" | base64 -d > "$RUNNER_TEMP/comeoff.keystore"
+            echo "CO_KEYSTORE_PATH=$RUNNER_TEMP/comeoff.keystore" >> "$GITHUB_ENV"
+            echo "Signing with the private key."
+          else
+            echo "::warning::No private signing key set (CO_KEYSTORE_B64). Signing with the public test key."
+          fi
+
       - name: Build the APK
         working-directory: android
+        env:
+          CO_KEYSTORE_PASSWORD: ${{ secrets.CO_KEYSTORE_PASSWORD }}
         run: |
           chmod +x gradlew
           sed -i "s/versionCode [0-9]*/versionCode ${{ github.run_number }}/" app/build.gradle

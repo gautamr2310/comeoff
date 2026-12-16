@@ -31,6 +31,16 @@ android {
             keyAlias "comeofftest"
             keyPassword "comeofftest"
         }
+        // Private key for the friends' APK. Set it up once with the repository secrets CO_KEYSTORE_B64 and
+        // CO_KEYSTORE_PASSWORD; until then builds fall back to the test key above (which is public, so not safe).
+        friends {
+            if (System.getenv("CO_KEYSTORE_PATH")) {
+                storeFile file(System.getenv("CO_KEYSTORE_PATH"))
+                storePassword System.getenv("CO_KEYSTORE_PASSWORD")
+                keyAlias System.getenv("CO_KEY_ALIAS") ?: "comeoff"
+                keyPassword System.getenv("CO_KEYSTORE_PASSWORD")
+            }
+        }
         release {
             if (System.getenv("CM_KEYSTORE_PATH")) {
                 storeFile file(System.getenv("CM_KEYSTORE_PATH"))
@@ -42,7 +52,7 @@ android {
     }
     buildTypes {
         debug {
-            signingConfig signingConfigs.testbuild
+            signingConfig System.getenv("CO_KEYSTORE_PATH") ? signingConfigs.friends : signingConfigs.testbuild
         }
         release {
             if (System.getenv("CM_KEYSTORE_PATH")) { signingConfig signingConfigs.release }

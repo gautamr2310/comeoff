@@ -3,6 +3,8 @@
 <head>
 <script>if(location.protocol==='http:'&&/(^|\.)comeoff\.in$/.test(location.hostname))location.replace('https://comeoff.in'+location.pathname+location.search+location.hash);</script>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>ComeOff · Plan the ride, ride together</title>
 <meta name="theme-color" content="#fef5da">
@@ -671,7 +673,7 @@ function renderDmap(){
     const icon=k<4?L.divIcon({className:'',iconSize:null,iconAnchor:[0,0],html:`<div class="mpin"><b>${esc(d.name)}</b><span>${d.km} km · ${d.score.toFixed(1)}</span></div>`})
       :L.divIcon({className:'',iconSize:[18,18],iconAnchor:[9,9],html:'<div class="mdot"></div>'});
     const m=L.marker([d.lat,d.lon],{icon,zIndexOffset:k<4?1000-k:0}).on('click',()=>openPlan(d.id)).addTo(dLayer);
-    if(k>=4)m.bindTooltip(`${d.name} · ${d.km} km`,{className:'rl'});
+    if(k>=4)m.bindTooltip(esc(`${d.name} · ${d.km} km`),{className:'rl'});
     pts.push([d.lat,d.lon]);
   });
   setTimeout(()=>{dmap.invalidateSize();if(pts.length>1)dmap.fitBounds(pts,{padding:[50,50]});else dmap.setView(pts[0],9);},60);
@@ -1179,8 +1181,8 @@ function buildAndRender(status,retry){
   pLayer.clearLayers();
   S.routes.forEach((r,k)=>{if(k!==S.ri)L.polyline(r.coords,{color:'#0d0d12',weight:4,opacity:.55,dashArray:'6 8'}).on('click',()=>selectRoute(k)).addTo(pLayer);});
   L.polyline(S.rt.coords,{color:'#0d0d12',weight:9,opacity:.9}).addTo(pLayer);const line=L.polyline(S.rt.coords,{color:'#00e4e6',weight:5,opacity:1}).addTo(pLayer);
-  for(const s of P.stops)L.marker([s.lat,s.lon],{icon:pin(s.t,s.t==='dest'||s.t==='start'?26:22)}).bindTooltip(s.name||'',{className:'rl'}).addTo(pLayer);
-  if(P.crew)S.riders.forEach(r=>L.marker([r.lat,r.lon],{icon:pin('start',18)}).bindTooltip(r.n,{className:'rl'}).addTo(pLayer));
+  for(const s of P.stops)L.marker([s.lat,s.lon],{icon:pin(s.t,s.t==='dest'||s.t==='start'?26:22)}).bindTooltip(esc(s.name||''),{className:'rl'}).addTo(pLayer);
+  if(P.crew)S.riders.forEach(r=>L.marker([r.lat,r.lon],{icon:pin('start',18)}).bindTooltip(esc(r.n),{className:'rl'}).addTo(pLayer));
   pmap.fitBounds(line.getBounds(),{padding:[24,24]});setTimeout(()=>pmap.invalidateSize(),60);
   const dayLbl=i===0?'today':i===1?'tomorrow':dayDate(i).toLocaleDateString('en-IN',{weekday:'long'});
   const label={start:'Start',meet:'Meet up',fuel:'Fuel',food:'Breakfast',break:'Break',photo:'Photo stop',dest:'Arrive'};
@@ -1300,10 +1302,36 @@ const BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mq
 const R={code:null,client:null,me:store.get('uid',null),name:store.get('name',''),bike:store.get('bike',''),riders:{},markers:{},watch:null,lastPub:0,lastPos:null,wake:null,behindWarned:{}};
 if(!R.me){R.me=Math.random().toString(36).slice(2,10);store.set('uid',R.me);}
 $('#myName').value=R.name;$('#myBike').value=R.bike;
-const T=s=>`comeoff/v1/${R.code}/${s}`;
+const T=s=>`comeoff/v2/${R.room}/${s}`;
+/* Ride relay privacy: the relay is a public server, so nobody there should be able to read where riders are.
+   The topic is a hash of the ride code and every message is encrypted with a key made from the code;
+   only people who have the code can find or read the ride. */
+const RK={},TE=new TextEncoder(),TD=new TextDecoder();
+async function rideKeys(code){code=String(code).toUpperCase();if(RK[code])return RK[code];
+  if(!(window.crypto&&crypto.subtle))throw new Error('nocrypto');
+  const base=await crypto.subtle.importKey('raw',TE.encode(code),'PBKDF2',false,['deriveBits']);
+  const bits=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:TE.encode('comeoff-ride-relay-v2'),iterations:150000},base,384));
+  const room=[...bits.slice(0,16)].map(b=>b.toString(16).padStart(2,'0')).join('');
+  const key=await crypto.subtle.importKey('raw',bits.slice(16,48),{name:'AES-GCM'},false,['encrypt','decrypt']);
+  return RK[code]={room,key};}
+function b64e(u){let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s);}
+function b64d(t){const s=atob(t),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u;}
+async function encMsg(key,sub,txt){const iv=crypto.getRandomValues(new Uint8Array(12));
+  const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:TE.encode(sub)},key,TE.encode(txt)));return 'e1.'+b64e(iv)+'.'+b64e(ct);}
+async function decMsg(key,sub,p){if(!key||!p.startsWith('e1.'))return null;const q=p.split('.');if(q.length!==3)return null;
+  try{return TD.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(q[1]),additionalData:TE.encode(sub)},key,b64d(q[2])));}catch(e){return null;}}
+function secureClient(c){
+  const raw=c.publish.bind(c),on=c.on.bind(c),pre=()=>T('').length;let qo=Promise.resolve(),qi=Promise.resolve();
+  c.publish=(topic,msg,opts,cb)=>{if(typeof opts==='function'){cb=opts;opts={};}opts=opts||{};
+    if(msg===''||msg==null){raw(topic,'',opts,cb);return c;}
+    const key=R.key,sub=topic.slice(pre());qo=qo.then(()=>encMsg(key,sub,String(msg))).then(p=>raw(topic,p,opts,cb)).catch(e=>{if(cb)cb(e);});return c;};
+  c.on=(ev,fn)=>{if(ev!=='message')return on(ev,fn);
+    return on('message',(topic,payload)=>{const key=R.key,sub=topic.slice(pre()),txt=payload.toString();
+      qi=qi.then(()=>txt?decMsg(key,sub,txt):'').then(p=>{if(p!=null)fn(topic,p);}).catch(()=>{});});};
+  return c;}
 const hue=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%360;return h;};
 const initials=n=>(n||'?').split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
-function newCode(){const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<6;i++)s+=a[Math.floor(Math.random()*a.length)];return s;}
+function newCode(){const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s;do{const r=crypto.getRandomValues(new Uint8Array(8));s=[...r].map(x=>a[x%32]).join('');}while(/^SELF/.test(s));return s;}
 function unlockAudio(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume();}catch(e){} try{const p=$('#player');p.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';p.play().catch(()=>{});}catch(e){} try{if('speechSynthesis' in window)speechSynthesis.speak(new SpeechSynthesisUtterance(''));}catch(e){}}
 
 function connect(){
@@ -1313,7 +1341,7 @@ function connect(){
       if(i>=BROKERS.length){rej(new Error('No relay reachable'));return;}
       const c=mqtt.connect(BROKERS[i],{clientId:'co_'+R.me+'_'+Math.random().toString(16).slice(2,6),clean:true,connectTimeout:8000,reconnectPeriod:3000,keepalive:30});
       const t=setTimeout(()=>{if(!done){c.end(true);i++;tryOne();}},9000);
-      c.once('connect',()=>{if(done)return;done=true;clearTimeout(t);res(c);});
+      c.once('connect',()=>{if(done)return;done=true;clearTimeout(t);res(secureClient(c));});
     };
     tryOne();
   });
@@ -1326,6 +1354,7 @@ async function startRide(code,leader){
   if(!rmap){rmap=L.map('rmap',{zoomControl:false}).setView([S.start.lat,S.start.lon],12);addTiles(rmap);rLayer=L.layerGroup().addTo(rmap);}
   setTimeout(()=>rmap.invalidateSize(),80);
   setNet('Connecting to ride relay…');
+  try{const k=await rideKeys(code);if(R.code!==code)return;R.room=k.room;R.key=k.key;}catch(e){setNet('This browser can\'t join live rides securely.');toast('This browser can\'t join live rides securely. Open comeoff.in in Chrome or Safari.',true,8000);return;}
   try{R.client=await connect();}catch(e){setNet('Could not reach the relay. Check mobile data.');toast('Could not connect. Check your internet and try again.');return;}
   setNet('Connected');
   wireClient(R.client);rwLookup(code);
@@ -1357,7 +1386,7 @@ function netBar(){const el=$('#netbar');if(!el)return;if(navigator.onLine||!R.co
 window.addEventListener('online',netBar);window.addEventListener('offline',()=>{netBar();if(R.code)ping('alert');});
 function drawRideRoute(){if(rRoute){rRoute.remove();rRoute=null;}if(S.rt&&rmap){
   rRoute=L.layerGroup([L.polyline(S.rt.coords,{color:'#0d0d12',weight:4,opacity:.75,dashArray:'2 9',lineCap:'round'})]).addTo(rmap);
-  nxSetup();for(const x of NX.stops)L.marker([x.lat,x.lon],{icon:L.divIcon({className:'',iconSize:[22,22],iconAnchor:[11,11],html:`<div class="smk" style="background:${COLORS[x.t]||'#fff'}">${LETTER[x.t]||'•'}</div>`})}).bindTooltip(stopLbl(x)+': '+x.name,{direction:'top',offset:[0,-10]}).addTo(rRoute);}
+  nxSetup();for(const x of NX.stops)L.marker([x.lat,x.lon],{icon:L.divIcon({className:'',iconSize:[22,22],iconAnchor:[11,11],html:`<div class="smk" style="background:${COLORS[x.t]||'#fff'}">${LETTER[x.t]||'•'}</div>`})}).bindTooltip(esc(stopLbl(x)+': '+x.name),{direction:'top',offset:[0,-10]}).addTo(rRoute);}
   if(S.dest&&rmap)showOffline(rmap,S.dest.id);
   if(NX.pos&&S.rt)nxPos(NX.pos);else nxRender();}
 // ---- Live "next stop" guidance: where you are on the route, what's next, fuel left ----
@@ -1472,7 +1501,7 @@ function placeRider(id,m){
   const col=`hsl(${hue(id)} 80% 60%)`;const stale=Date.now()-m.t>120000;
   const html=`<div class="av" style="background:${stale?'#666':col}">${esc(initials(m.n))}</div>`;
   const icon=L.divIcon({className:'',iconSize:[30,30],iconAnchor:[15,15],html});
-  if(!R.markers[id])R.markers[id]=L.marker([m.lat,m.lon],{icon}).bindTooltip(m.n+(id===R.me?' (you)':''),{permanent:true,direction:'top',offset:[0,-14],className:'rl'}).addTo(rLayer);
+  if(!R.markers[id])R.markers[id]=L.marker([m.lat,m.lon],{icon}).bindTooltip(esc(m.n+(id===R.me?' (you)':'')),{permanent:true,direction:'top',offset:[0,-14],className:'rl'}).addTo(rLayer);
   else{R.markers[id].setLatLng([m.lat,m.lon]);R.markers[id].setIcon(icon);}
   if(!placeRider.fitted&&Object.keys(R.markers).length){placeRider.fitted=true;rmap.setView([m.lat,m.lon],13);}
 }
@@ -1581,7 +1610,7 @@ function gatherBoard(ids){
       line=`${I.road.toFixed(1)} km away · ${I.stopped?'not moving for 5+ min':I.v&&I.v>5?Math.round(I.v)+' km/h':'just started'}`;
       tag=`<span class="gt${lb?' late':''}"><small>ETA</small> ${fmt(new Date(I.eta))}${lb?` · +${lb}m`:''}</span>`;cls=I.stopped?'warn':lb?'late':'';
       if(I.stopped&&(!R.stopSaid[id]||now-R.stopSaid[id]>600000)&&now-R.joinedAt>60000){R.stopSaid[id]=now;if(id!==R.me){ping();toast(`${m.n} hasn't moved for 5 minutes, ${I.road.toFixed(1)} km from the meetup.`,true,7000);}}}
-    try{if(R.markers[id])R.markers[id].setTooltipContent(`${m.n}${id===R.me?' (you)':''} · ${I.here?'here':I.offline?'no signal':fmt(new Date(I.eta))}`);}catch(e){}
+    try{if(R.markers[id])R.markers[id].setTooltipContent(esc(`${m.n}${id===R.me?' (you)':''} · ${I.here?'here':I.offline?'no signal':fmt(new Date(I.eta))}`));}catch(e){}
     return `<li class="${cls}"><span class="av" style="background:hsl(${hue(id)} 80% 60%)">${esc(initials(m.n))}</span><div class="gm"><b>${esc(m.n)}</b>${id===R.me?' <span class="mute">(you)</span>':''}${m.lead?' <span class="tag">Lead</span>':''}<small>${esc(line)}</small>${st?`<small class="gs">“${esc(st)}”</small>`:''}<div class="gbar"><i style="width:${Math.round(I.prog*100)}%"></i></div></div>${tag}</li>`;}).join('');
   const mine=`<div class="gq"><span class="small mute">Tell the group, no call needed:</span>${Object.entries(GSTAT).map(([k,v])=>`<button class="btn" data-gs="${k}">${esc(v)}</button>`).join('')}</div>`;
   const lead=R.leader?`<div class="glead"><label>Meet at <input type="time" id="gTime" value="${mt?hhmm(new Date(mt).getHours()*60+new Date(mt).getMinutes()):''}"></label><button class="btn pri" id="gGo">${hereN===ids.length&&ids.length>1?'Everyone here: start the ride':'Start the ride now'}</button></div>`:'';
@@ -1602,7 +1631,7 @@ function setTarget(t,mine){R.tgt={name:t.name,lat:t.lat,lon:t.lon,kind:t.kind,by
   if(mine){try{R.client.publish(T('tgt'),JSON.stringify(R.tgt),{retain:true});}catch(e){}}renderRoster();}
 let tgtMk=null;
 function drawTarget(){if(!rmap)return;if(tgtMk){tgtMk.remove();tgtMk=null;}if(!R.tgt)return;
-  tgtMk=L.marker([R.tgt.lat,R.tgt.lon],{zIndexOffset:900,icon:L.divIcon({className:'',iconSize:[38,38],iconAnchor:[8,36],html:'<div class="tgtpin"><svg viewBox="0 0 24 24"><path d="M5 22V3h11l-1.5 4L16 11H7v11z"/></svg></div>'})}).bindTooltip('Next stop: '+R.tgt.name,{direction:'top',offset:[10,-30]}).addTo(rmap);}
+  tgtMk=L.marker([R.tgt.lat,R.tgt.lon],{zIndexOffset:900,icon:L.divIcon({className:'',iconSize:[38,38],iconAnchor:[8,36],html:'<div class="tgtpin"><svg viewBox="0 0 24 24"><path d="M5 22V3h11l-1.5 4L16 11H7v11z"/></svg></div>'})}).bindTooltip(esc('Next stop: '+R.tgt.name),{direction:'top',offset:[10,-30]}).addTo(rmap);}
 const avHTML=(id,n)=>`<span class="av" style="background:hsl(${hue(id)} 80% 60%)">${esc(initials(n))}</span>`;
 function liveIds(ids){const now=Date.now(),best={};
   for(const id of ids){const m=R.riders[id];if(!m||now-(m.t||0)>900000)continue;const k=m.a||id;if(id===R.me){best[k]=id;continue;}if(!best[k]||(best[k]!==R.me&&(R.riders[best[k]].t||0)<(m.t||0)))best[k]=id;}
@@ -1701,7 +1730,8 @@ function showConfirm(msg,ok,yes='Send SOS'){
 }
 function sosAlert(m){
   const b=$('#banner');b.className='banner';
-  b.innerHTML=`<div style="font:700 26px/1 'Barlow Condensed',sans-serif">SOS from ${esc(m.n)}</div><div style="margin-top:6px">They need help.${m.lat!=null?` <a style="color:#fff;text-decoration:underline" href="${gm(m.lat,m.lon)}" target="_blank" rel="noopener">Open their location</a>`:''} Emergency number in India: 112.</div><button class="btn" id="sosOk" style="margin-top:10px;width:100%">OK</button>`;
+  const okLL=typeof m.lat==='number'&&typeof m.lon==='number'&&isFinite(m.lat)&&isFinite(m.lon);
+  b.innerHTML=`<div style="font:700 26px/1 'Barlow Condensed',sans-serif">SOS from ${esc(m.n)}</div><div style="margin-top:6px">They need help.${okLL?` <a style="color:#fff;text-decoration:underline" href="${gm(m.lat,m.lon)}" target="_blank" rel="noopener">Open their location</a>`:''} Emergency number in India: 112.</div><button class="btn" id="sosOk" style="margin-top:10px;width:100%">OK</button>`;
   clearTimeout(toast.t);$('#sosOk').onclick=()=>b.className='banner hide';
   try{navigator.vibrate&&navigator.vibrate([400,200,400,200,800]);}catch(e){}
   beep();say(`S O S from ${m.n}`);
@@ -1976,8 +2006,10 @@ async function saveProfile(){
   const r1=await c.from('profiles').update({name,bike,updated_at:new Date().toISOString()}).eq('id',me);
   const r2=await c.from('profile_private').upsert({id:me,phone:ph||null,phone_hash:ph?await phoneHash(ph):null,discoverable:!!(ph&&find),updated_at:new Date().toISOString()});
   if(r1.error||r2.error){toast('Could not save: '+((r1.error||r2.error).message),true);return;}
-  ACC.profile={...ACC.profile,name,bike};ACC.priv={phone:ph,discoverable:!!(ph&&find)};$('#meTab').textContent=firstName(name);toast('Profile saved',false,2000);
+  const {data:pv2}=await c.from('profile_private').select('phone,discoverable').eq('id',me).maybeSingle();
+  ACC.profile={...ACC.profile,name,bike};ACC.priv=pv2||{phone:ph,discoverable:false};$('#meTab').textContent=firstName(name);toast('Profile saved',false,2000);
   if(find&&!ph)toast('Add your number so friends can find you.',true,4000);
+  else if(find&&!(pv2&&pv2.discoverable)){toast('Friends can find you only by the number you signed in with by SMS. Sign in with this number to turn this on.',true,7000);renderMe();}
 }
 async function savePlanToAcc(){
   if(!S.plan||needSignIn('save rides'))return;
@@ -2334,7 +2366,8 @@ const PUSH_FN='https://fttreqayejhsemphkqyj.supabase.co/functions/v1/ride-push';
 const PUSH={key:null,ep:null,hb:null,voiceAt:0,hidden:store.get('nbarX')||0};
 const PUSHOK=!CAP&&'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&location.protocol==='https:';
 const IOS_TAB=/iPhone|iPad|iPod/.test(navigator.userAgent)&&!navigator.standalone&&!(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
-function pushCall(body,keep){return fetch(PUSH_FN,{method:'POST',keepalive:!!keep,headers:{'Content-Type':'application/json',apikey:DB_KEY},body:JSON.stringify(body)}).then(r=>r.json()).catch(()=>null);}
+async function pushCall(body,keep){let auth={};try{if(ACC.user){const c=await sbc();const {data}=await c.auth.getSession();if(data.session)auth={Authorization:'Bearer '+data.session.access_token};}}catch(e){}
+  return fetch(PUSH_FN,{method:'POST',keepalive:!!keep,headers:{'Content-Type':'application/json',apikey:DB_KEY,...auth},body:JSON.stringify(body)}).then(r=>r.json()).catch(()=>null);}
 const ub64=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return Uint8Array.from(atob(s),c=>c.charCodeAt(0));};
 async function pushKey(){if(PUSH.key)return PUSH.key;const r=await pushCall({a:'key'});if(r&&r.key)PUSH.key=r.key;return PUSH.key;}
 function notifBar(){
@@ -2396,7 +2429,7 @@ function leaveRide(){
   try{R.wake&&R.wake.release();}catch(e){}
   $('#hf').checked=false;clearInterval(vad);stopTalk();
   Object.values(R.markers).forEach(m=>m.remove());
-  clearTimeout(R.failT);R.failT=null;Object.assign(R,{code:null,client:null,riders:{},markers:{},watch:null,bgId:null,leader:false,planStops:null,tgt:null,expect:null,gride:null,trk:null});placeRider.fitted=false;NX.rt=null;NX.prog=null;$('#rnext').classList.add('hide');
+  clearTimeout(R.failT);R.failT=null;Object.assign(R,{code:null,client:null,riders:{},markers:{},watch:null,bgId:null,leader:false,planStops:null,tgt:null,expect:null,gride:null,trk:null,room:null,key:null});placeRider.fitted=false;NX.rt=null;NX.prog=null;$('#rnext').classList.add('hide');
   $('#rideLive').classList.add('hide');$('#rideJoin').classList.remove('hide');$('#rplan').classList.add('hide');
   try{history.replaceState(null,'',location.pathname);}catch(e){}
   releaseMic(true);notifyStop();try{liveBar();}catch(e){}
