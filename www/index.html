@@ -144,13 +144,60 @@ input,select{min-height:48px;font-size:16px;background:var(--card);border:2px so
 .anyres button:last-child{border-bottom:0}.anyres b{display:block}.anyres span{font-size:13px;color:var(--mute)}
 #anyRecent{padding:8px 0 0}#anyRecent .chip{display:inline-flex;align-items:center;gap:6px}#anyRecent .chip i{font-style:normal;color:var(--mute);padding-left:4px}
 </style>
+<style>
+/* micro-interactions */
+.gpill{position:absolute;pointer-events:none;z-index:1;left:0;top:0;width:0;height:0}
+#budgets{position:relative}.gp-tile{background:var(--acc);border-radius:18px;mix-blend-mode:multiply}
+.tile[aria-pressed=true]{background:var(--card)}
+nav.tabs button{position:relative;z-index:1}.gp-tab{z-index:0;background:#24242c;clip-path:inset(6px 8px round 16px)}
+.ropts{position:relative}.gp-ropt{background:#d6fafa;border:2px solid var(--ink);border-radius:14px;box-shadow:0 3px 0 var(--ink);mix-blend-mode:multiply;box-sizing:border-box}
+.ropt[aria-pressed=true]{background:var(--card);border-color:var(--line);box-shadow:none}
+.srch{position:relative;height:48px;width:308px;max-width:100%;box-sizing:border-box;border:3px solid var(--ink);border-radius:24px;background:#fff;overflow:hidden;box-shadow:0 3px 0 var(--ink);transition:width .45s cubic-bezier(.5,0,.1,1),border-radius .35s}
+.srch.open{width:100%;border-radius:16px}
+#anyOpen{position:absolute;inset:0;display:flex;align-items:center;gap:8px;padding:0 13px;border:0;background:none;font:700 15px Inter,sans-serif;color:var(--ink);cursor:pointer;white-space:nowrap}
+#anyOpen svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;transition:transform .45s cubic-bezier(.5,0,.1,1)}
+#anyOpen span{transition:opacity .2s}.srch.open #anyOpen{pointer-events:none}.srch.open #anyOpen span{opacity:0}.srch.open #anyOpen svg{transform:rotate(-90deg)}
+.anywhere .srch input{position:absolute;inset:0;width:100%;height:100%;min-height:0;border:0;border-radius:0;padding:0 12px 0 42px;background:transparent;opacity:0;visibility:hidden;transition:opacity .15s,visibility 0s .15s}
+.srch.open input{opacity:1;visibility:visible;transition:opacity .25s .2s,visibility 0s}
+.card.hand{position:relative}
+.card.hand::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+ background:linear-gradient(#ead7a9,#ead7a9) 96px 22px/42% 14px no-repeat,linear-gradient(#ead7a9,#ead7a9) 96px 48px/28% 10px no-repeat,linear-gradient(#ead7a9,#ead7a9) 96px 68px/58% 10px no-repeat,linear-gradient(#f1e0b6,#f1e0b6) 0 0/78px 100% no-repeat,linear-gradient(100deg,#f7ebcb 30%,#fff9e6 50%,#f7ebcb 70%) 0 0/250% 100%;
+ animation:shim .9s linear infinite,wipeOut .5s cubic-bezier(.4,0,.2,1) forwards;animation-delay:0s,calc(.26s + var(--i,0)*.07s)}
+@keyframes shim{from{background-position:96px 22px,96px 48px,96px 68px,0 0,120% 0}to{background-position:96px 22px,96px 48px,96px 68px,0 0,-20% 0}}
+@keyframes wipeOut{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 0 0 100%)}}
+#savePlan{gap:6px;white-space:nowrap;padding:0 8px}.lheart{width:19px;height:19px;flex:none;overflow:visible}.lout{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round}.lwave{fill:var(--pin)}
+.lfill{transform:translateY(17px);transition:transform .5s ease}.saved .lfill{transform:none;transition:transform .9s cubic-bezier(.35,1.25,.5,1)}
+.lsl{transform-origin:12px 14px}.go .lsl{animation:slosh 1s cubic-bezier(.3,.6,.3,1)}.go .lwave{animation:wave .9s linear 2}.go .lheart{animation:hpop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes slosh{20%{transform:rotate(-14deg)}45%{transform:rotate(9deg)}70%{transform:rotate(-4deg)}}@keyframes wave{to{transform:translateX(-12px)}}@keyframes hpop{40%{transform:scale(1.22)}}
+#offCard .row:has(#offGet){min-height:48px}
+#offGet{position:relative;overflow:hidden;transition:min-height .35s cubic-bezier(.5,0,.1,1),height .35s cubic-bezier(.5,0,.1,1),border-radius .35s,flex-basis .35s}
+#offGet.prog{min-height:14px;height:14px;padding:0;border-radius:8px;flex:1 1 100%;opacity:1;background:var(--card)}
+#offGet .pfill{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--acc);transition:width .15s linear}
+.offtxt{flex-basis:100%;font-size:13px;font-weight:600;color:#3d3830}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.more.min{animation:min .36s cubic-bezier(.3,1.25,.5,1)}.more.mout{animation:mout .16s ease-in forwards}
+@keyframes min{from{transform:scale(.3);opacity:0}}@keyframes mout{to{transform:scale(.3);opacity:0}}
+.more.min .qrow .btn{animation:chipIn .3s cubic-bezier(.3,1.3,.5,1) both;animation-delay:calc(.07s + var(--k,0)*.03s)}@keyframes chipIn{from{transform:translateY(8px);opacity:0}}
+.hold{position:relative;overflow:hidden;isolation:isolate;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.hold::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--holdc,rgba(255,255,255,.38));transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.hold.holding::before{transform:scaleX(1);transition:transform var(--hold,1200ms) linear}.hold.held::before{transform:scaleX(1)}
+.sos.holding{transform:translateY(2px);box-shadow:0 2px 0 var(--ink)}
+input.sw,.chk input.sw,.opts input.sw[type=checkbox]{-webkit-appearance:none;appearance:none;flex:none;position:relative;width:52px;height:32px;min-height:32px;margin:0;border:2px solid var(--ink);border-radius:16px;background:#ecd9ae;cursor:pointer;transition:background .25s}
+input.sw::before{content:"";position:absolute;top:2px;left:2px;width:24px;height:24px;border-radius:12px;background:#fffaee;border:2px solid var(--ink);box-sizing:border-box;transition:transform .3s cubic-bezier(.4,1.4,.5,1)}
+input.sw:checked{background:var(--acc)}input.sw:checked::before{transform:translateX(20px)}
+input.sw.t:checked::before{animation:sqOn .38s cubic-bezier(.4,1.4,.5,1)}input.sw.t:not(:checked)::before{animation:sqOff .38s cubic-bezier(.4,1.4,.5,1)}
+@keyframes sqOn{0%{transform:none;width:24px}45%{transform:none;width:36px}100%{transform:translateX(20px);width:24px}}
+@keyframes sqOff{0%{transform:translateX(20px);width:24px}45%{transform:translateX(8px);width:36px}100%{transform:none;width:24px}}
+.chk:has(.sw),.opts label:has(.sw){flex-direction:row-reverse;justify-content:space-between;align-items:center;gap:12px}
+</style>
 <section id="v-discover">
   <div class="hero">
     <h1>ComeOff, <i>where to?</i></h1>
     <p>How much time have you got?</p>
   </div>
   <div class="anywhere" role="search">
-    <input id="anyIn" type="search" placeholder="Or ride anywhere: search a place" autocomplete="off" enterkeyhint="search" aria-label="Search any destination">
+    <div class="srch" id="srch"><button id="anyOpen" aria-expanded="false" aria-controls="anyIn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Ride anywhere: search a place</span></button>
+    <input id="anyIn" type="search" placeholder="Search a place" autocomplete="off" enterkeyhint="search" aria-label="Search any destination" tabindex="-1"></div>
     <div id="anyRes" class="anyres hide" role="listbox"></div>
     <div id="anyRecent" class="chips scroll"></div>
     <p class="small mute" style="margin:4px 2px 0">Tip: in Map view, tap anywhere to plan a ride there.</p>
@@ -421,7 +468,7 @@ html.gated body{overflow:hidden}
       <div class="more hide" id="morePanel">
         <div class="qrow scroll" id="quick"></div>
         <div class="opts">
-          <label class="vOn"><input type="checkbox" id="hf"> Hands-free talk</label>
+          <label class="vOn"><input type="checkbox" class="sw" role="switch" id="hf"> Hands-free talk</label>
           <label id="sensL" class="hide">Mic sensitivity <input type="range" id="sens" min="1" max="10" value="5"></label>
         </div>
       </div>
@@ -548,6 +595,42 @@ const BUDGETS=[
 
 /* ---------- helpers ---------- */
 const $=s=>document.querySelector(s);
+const RM=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){return false;}};
+/* pill glide: the highlight slides to the chosen item, its front edge first */
+const GL={};
+function glide(box,key,sel,cls){
+  if(!box)return;let p=box.querySelector(':scope>.gpill');if(!p){p=document.createElement('span');p.className='gpill '+cls;p.setAttribute('aria-hidden','true');box.prepend(p);
+    if(window.ResizeObserver&&!box._ro){box._ro=new ResizeObserver(()=>{const q=box.querySelector(':scope>.gpill');if(q&&q._a){delete GL[q._a[0]];glide(box,...q._a);}});box._ro.observe(box);}}
+  p._a=[key,sel,cls];
+  const el=box.querySelector(sel);if(!el){p.style.opacity='0';delete GL[key];return;}
+  if(!el.offsetWidth)return;
+  const to={l:el.offsetLeft,t:el.offsetTop,w:el.offsetWidth,h:el.offsetHeight},from=GL[key];GL[key]=to;p.style.opacity='1';
+  const set=r=>{p.style.left=r.l+'px';p.style.top=r.t+'px';p.style.width=r.w+'px';p.style.height=r.h+'px';};
+  cancelAnimationFrame(p._raf);
+  if(!from||RM()||(from.l===to.l&&from.t===to.t&&from.w===to.w&&from.h===to.h)){set(to);return;}
+  const a={l:from.l,r:from.l+from.w,t:from.t,b:from.t+from.h},z={l:to.l,r:to.l+to.w,t:to.t,b:to.t+to.h},fwd=z.l>a.l,dn=z.t>a.t,SL=420,FA=220,t0=performance.now();
+  const e=(k,d)=>1-Math.pow(1-Math.min(1,k/d),3);
+  const step=now=>{const k=now-t0,L=a.l+(z.l-a.l)*e(k,fwd?SL:FA),R2=a.r+(z.r-a.r)*e(k,fwd?FA:SL),T2=a.t+(z.t-a.t)*e(k,dn?SL:FA),B=a.b+(z.b-a.b)*e(k,dn?FA:SL);
+    set({l:L,t:T2,w:R2-L,h:B-T2});if(k<SL)p._raf=requestAnimationFrame(step);else set(to);};
+  set(from);p._raf=requestAnimationFrame(step);
+}
+function reglide(){for(const k of Object.keys(GL))if(k!=='_r')delete GL[k];document.querySelectorAll('.gpill').forEach(q=>{if(q._a)glide(q.parentElement,...q._a);});}
+try{document.fonts&&document.fonts.ready.then(reglide);}catch(e){}
+window.addEventListener('resize',()=>{clearTimeout(GL._r);GL._r=setTimeout(()=>{for(const k of Object.keys(GL))if(k!=='_r')delete GL[k];
+  glide(document.querySelector('nav.tabs'),'tabs','button[aria-current=page]','gp-tab');glide($('#budgets'),'bud','.tile[aria-pressed=true]','gp-tile');
+  const ro=$('.ropts');if(ro&&S.dest)glide(ro,'ro:'+S.dest.id,'.ropt[aria-pressed=true]','gp-ropt');},150);});
+/* press and hold to confirm: a tap only hints; keyboard and screen-reader clicks get a fallback */
+function holdable(el,ms,done,o){o=o||{};const ok=o.ok||(()=>true);let t=null,held=false;
+  el.classList.add('hold');el.style.setProperty('--hold',ms+'ms');
+  const fire=()=>{t=null;held=true;el.classList.remove('holding');el.classList.add('held');setTimeout(()=>el.classList.remove('held'),900);try{navigator.vibrate&&navigator.vibrate(60);}catch(e){}done();};
+  const start=ev=>{if(t||!ok())return;if(ev.pointerId!=null){if(ev.button>0)return;try{el.setPointerCapture(ev.pointerId);}catch(e){}}
+    held=false;el.classList.add('holding');t=setTimeout(fire,ms);try{navigator.vibrate&&navigator.vibrate(15);}catch(e){}};
+  const end=()=>{if(!t)return;clearTimeout(t);t=null;el.classList.remove('holding');};
+  el.addEventListener('pointerdown',start);['pointerup','pointercancel','lostpointercapture'].forEach(n=>el.addEventListener(n,end));
+  el.addEventListener('contextmenu',ev=>ev.preventDefault());
+  el.addEventListener('click',ev=>{if(held){held=false;return;}if(t)return;if(o.tap)o.tap(ev.detail===0);});
+}
+document.addEventListener('change',e=>{const x=e.target;if(x&&x.classList&&x.classList.contains('sw'))x.classList.add('t');},true);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rad=x=>x*Math.PI/180;
 function hav(a,b){const dLa=rad(b.lat-a.lat),dLo=rad(b.lon-a.lon);const h=Math.sin(dLa/2)**2+Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(dLo/2)**2;return 12742*Math.asin(Math.sqrt(h));}
@@ -605,8 +688,10 @@ function renderBudgets(){
   const days=[];for(let i=0;i<7;i++){const d=dayDate(i);days.push(i===0?'Today':i===1?'Tomorrow':d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric'}));}
   $('#slotsX').innerHTML=SLOTS.map(x=>`<button class="chip" data-sx="${x.id}" aria-pressed="${x.id===S.slot}">${x.t}</button>`).join('');
   $('#days').innerHTML=days.map((t,i)=>`<button class="chip" data-d="${i}" aria-pressed="${i===S.day}">${esc(t)}</button>`).join('');
+  glide($('#budgets'),'bud','.tile[aria-pressed=true]','gp-tile');
 }
-$('#budgets').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;S.budget=b.dataset.b;store.set('budget',S.budget);renderBudgets();renderList();});
+$('#budgets').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;const ch=S.budget!==b.dataset.b;S.budget=b.dataset.b;store.set('budget',S.budget);renderBudgets();renderList();
+  if(ch&&S.mode!=='map'&&!RM())document.querySelectorAll('#list .card').forEach((c,i)=>{c.style.setProperty('--i',Math.min(i,5));c.classList.add('hand');c.addEventListener('animationend',ev=>{if(ev.animationName==='wipeOut')c.classList.remove('hand');});});});
 $('#slotsX').addEventListener('click',e=>{const b=e.target.closest('[data-sx]');if(!b)return;S.slot=b.dataset.sx;S.leave=null;store.set('slot',S.slot);renderBudgets();renderList();if(S.dest&&S.rt)buildAndRender();});
 $('#days').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;S.day=+b.dataset.d;renderBudgets();if(S.dest&&S.rt)buildAndRender();});
 function renderList(){
@@ -652,7 +737,10 @@ $('#anyIn').addEventListener('input',e=>{const q=e.target.value.trim();clearTime
   anyT=setTimeout(async()=>{anyQ=q;let r=[];try{r=await searchPlaces(q);}catch(err){}if(anyQ!==q)return;
     const el=$('#anyRes');S.anyRes=r;el.innerHTML=r.length?r.map((x,k)=>`<button data-ai="${k}"><b>${esc(x.name)}</b><span>${esc([x.kind,x.area].filter(Boolean).join(' · '))} · ${kmFrom(x)} km away</span></button>`).join(''):'<button disabled><span>No places found. Try another spelling, or tap the map.</span></button>';
     el.classList.remove('hide');},350);});
-$('#anyIn').addEventListener('keydown',e=>{if(e.key==='Enter'){const f=$('#anyRes [data-ai]');if(f)f.click();}});
+$('#anyIn').addEventListener('keydown',e=>{if(e.key==='Enter'){const f=$('#anyRes [data-ai]');if(f)f.click();}if(e.key==='Escape'){e.target.value='';$('#anyRes').classList.add('hide');e.target.blur();}});
+function setSrch(on){const w=$('#srch'),i=$('#anyIn');w.classList.toggle('open',on);$('#anyOpen').setAttribute('aria-expanded',String(on));i.tabIndex=on?0:-1;if(on)i.focus();}
+$('#anyOpen').addEventListener('click',()=>setSrch(true));
+$('#anyIn').addEventListener('blur',()=>setTimeout(()=>{const i=$('#anyIn');if(document.activeElement!==i&&!i.value.trim()&&$('#anyRes').classList.contains('hide'))setSrch(false);},200));
 $('#anyRes').addEventListener('click',e=>{const b=e.target.closest('[data-ai]');if(!b)return;const pl=S.anyRes[+b.dataset.ai];
   $('#anyRes').classList.add('hide');$('#anyIn').value='';const d=addCustom(pl);renderRecent();openPlan(d.id);});
 $('#anyRecent').addEventListener('click',e=>{const x=e.target.closest('[data-cx]');if(x){e.stopPropagation();CUSTOM=CUSTOM.filter(d=>d.id!==x.dataset.cx);try{localStorage.setItem('co_custom',JSON.stringify(CUSTOM));}catch(err){}renderRecent();return;}
@@ -1137,8 +1225,9 @@ function offCard(d){
 function wireOffCard(d){
   if(d.custom)return;const g=$('#offGet'),x=$('#offDel');
   if(g){OFF.info().then(l=>{const m=l.maps&&l.maps[d.id];const el=$('#offSz');if(el)el.textContent=m?' · '+mb(m.bytes):'';});
-    g.onclick=async()=>{g.disabled=true;g.textContent='Downloading…';const bar=$('#offBar');bar.classList.remove('hide');
-      try{await OFF.download(d.id,(a,t)=>{bar.firstElementChild.style.width=(t?Math.round(a/t*100):30)+'%';g.textContent=`Downloading… ${mb(a)}`;});
+    g.onclick=async()=>{g.disabled=true;g.classList.add('prog');g.innerHTML='<i class="pfill"></i><span class="vh">Downloading offline map</span>';
+      const fill=g.firstElementChild,tx=document.createElement('div');tx.className='offtxt';tx.setAttribute('aria-live','polite');tx.textContent='Downloading offline map…';g.after(tx);
+      try{await OFF.download(d.id,(a,t)=>{fill.style.width=(t?Math.round(a/t*100):30)+'%';tx.textContent=`Downloading offline map… ${mb(a)}`;});
         toast(`Offline map saved for ${d.name}.`,false,4000);showOffline(pmap,d.id);
       }catch(e){toast(e.message==='not built yet'?'Offline maps are still being prepared. Try again in a little while.':'Download failed. Check your connection and try again.',true);}
       $('#offCard').outerHTML=offCard(d);wireOffCard(d);};}
@@ -1219,7 +1308,7 @@ function buildAndRender(status,retry){
     <h4>Sources</h4><ul class="plain src">${R0.src.map(s=>`<li><a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join('')}${(S.cur||[]).filter(p=>P.stops.some(s=>s.cur===p)&&p.src).map(p=>`<li><a href="${esc(p.src)}" target="_blank" rel="noopener">${esc(p.name)}: rider breakfast guide</a></li>`).join('')}</ul></div>`:'';
   $('#planBody').innerHTML=`
     <div class="ticket"><div class="ptitle"><div><h2>${esc(d.name)}</h2><div class="small mute">${esc(d.tags)} · ride ${esc(dayLbl)}</div></div><button class="btn sharep" id="sharePlan" aria-label="Share this ride plan">Share plan</button></div>
-    <div class="pacts"><button class="btn" id="savePlan">Save to my rides</button><button class="btn pri" id="schedPlan">Plan a group ride</button></div>
+    <div class="pacts"><button class="btn${S.savedFor===saveKey()?' saved':''}" id="savePlan"><svg class="lheart" viewBox="0 0 24 24" aria-hidden="true"><defs><clipPath id="lhc"><path d="M12 21s-8-5.2-8-11.2A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8C20 15.8 12 21 12 21z"/></clipPath></defs><g clip-path="url(#lhc)"><g class="lfill"><g class="lsl"><path class="lwave" d="M-6 6q3-2.4 6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0V30H-6Z"/></g></g></g><path class="lout" d="M12 21s-8-5.2-8-11.2A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8C20 15.8 12 21 12 21z"/></svg><span>${S.savedFor===saveKey()?'Saved':'Save to my rides'}</span></button><button class="btn pri" id="schedPlan">Plan a group ride</button></div>
     ${ropts}
     <div class="slots" role="group" aria-label="When are you riding?"><span class="small mute">When</span>${SLOTS.map(x=>`<button class="chip" data-slot="${x.id}" aria-pressed="${x.id===P.slot&&S.leave==null}">${x.t}</button>`).join('')}<label class="lv">Leave at <input type="time" id="leaveIn" value="${hhmm(P.crew?P.crew[0].leave:P.dep)}"></label></div>
     ${P.timeWarn.map(n=>`<div class="warn">${esc(n)}</div>`).join('')}${P.timeWarn.length&&TIMES[d.id]?`<p class="small mute" style="padding:0 16px">Timings from: ${TIMES[d.id].src.map(x=>`<a href="${x[1]}" target="_blank" rel="noopener">${esc(x[0])}</a>`).join(' · ')}</p>`:''}
@@ -1251,7 +1340,8 @@ function buildAndRender(status,retry){
     </div>
     ${wpKey}
     <div class="actions"><a class="btn" href="${nav}" target="_blank" rel="noopener" style="grid-column:1/-1">Navigate</a></div>`;
-  document.querySelectorAll('.ropt').forEach(b=>b.onclick=()=>{const k=+b.dataset.ri;if(k!==S.ri)selectRoute(k);});
+  glide($('.ropts'),'ro:'+d.id,'.ropt[aria-pressed=true]','gp-ropt');
+  document.querySelectorAll('.ropt').forEach(b=>b.onclick=()=>{const k=+b.dataset.ri;if(k===S.ri)return;document.querySelectorAll('.ropt').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));glide($('.ropts'),'ro:'+d.id,'.ropt[aria-pressed=true]','gp-ropt');selectRoute(k);});
   document.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{S.riders.splice(+b.dataset.rm,1);store.set('riders',S.riders);buildAndRender(status,retry);});
   $('#addRider').onchange=e=>{const a=AREAS[+e.target.value];if(!a)return;S.riders.push({n:a[0],lat:a[1],lon:a[2]});store.set('riders',S.riders);buildAndRender(status,retry);};
   const r=$('#retryPois');if(r)r.onclick=()=>{r.disabled=true;selectRoute(S.ri);};
@@ -1275,6 +1365,8 @@ function go(v,o){o=o||{};
   for(const s of ['discover','plan','ride','me'])$('#v-'+s).classList.toggle('hide',s!==v);
   if(v==='me')renderMe();
   document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v?'page':'false'));
+  glide(document.querySelector('nav.tabs'),'tabs','button[aria-current=page]','gp-tab');
+  if(v==='discover'&&GL.bud)requestAnimationFrame(()=>{delete GL.bud;glide($('#budgets'),'bud','.tile[aria-pressed=true]','gp-tile');});
   if(v==='discover'&&o.restore)setTimeout(()=>window.scrollTo(0,VIEW.dscY),0);else window.scrollTo(0,0);
   if(v==='plan'){ensurePmap();setTimeout(()=>pmap.invalidateSize(),60);}
   if(v==='ride'&&rmap)setTimeout(()=>rmap.invalidateSize(),60);
@@ -1727,21 +1819,20 @@ setInterval(()=>{if(R.code)renderRoster();},15000);
 
 /* quick messages */
 const QUICK=['Fuel stop ahead','Slow down','Pull over','Police check ahead','Pothole ahead','All good','Wait for me'];
-function renderQuick(){$('#quick').innerHTML=QUICK.map(q=>`<button class="btn" data-q="${esc(q)}">${esc(q)}</button>`).join('');}
+function renderQuick(){$('#quick').innerHTML=QUICK.map((q,k)=>`<button class="btn" data-q="${esc(q)}" style="--k:${k}">${esc(q)}</button>`).join('');}
 $('#quick').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b||!R.client)return;R.client.publish(T('msg'),JSON.stringify({u:R.me,n:R.name,x:b.dataset.q}));toast('Sent: '+b.dataset.q,true,2000);setMore(false);notifyGroup('msg',b.dataset.q);});
-function setMore(on){$('#morePanel').classList.toggle('hide',!on);$('#moreBtn').setAttribute('aria-expanded',on?'true':'false');}
-$('#moreBtn').addEventListener('click',()=>setMore($('#morePanel').classList.contains('hide')));
+function setMore(on){const p=$('#morePanel'),b=$('#moreBtn');b.setAttribute('aria-expanded',on?'true':'false');clearTimeout(p._t);
+  if(on){p.classList.remove('hide','mout','min');const pr=p.getBoundingClientRect(),br=b.getBoundingClientRect();
+    p.style.transformOrigin=`${Math.round(br.left+br.width/2-pr.left)}px ${Math.round(br.top+br.height/2-pr.top)}px`;void p.offsetWidth;p.classList.add('min');}
+  else if(!p.classList.contains('hide')){p.classList.remove('min');if(RM()){p.classList.add('hide');return;}p.classList.add('mout');p._t=setTimeout(()=>{p.classList.add('hide');p.classList.remove('mout');},160);}}
+$('#moreBtn').addEventListener('click',()=>setMore($('#moreBtn').getAttribute('aria-expanded')!=='true'));
 function say(t){try{if('speechSynthesis' in window){const u=new SpeechSynthesisUtterance(t);u.lang='en-IN';speechSynthesis.speak(u);}}catch(e){}}
 
 /* SOS */
-$('#sosBtn').addEventListener('click',()=>{
-  if(!R.client)return;
-  const p=R.lastPos;
-  showConfirm('Send SOS to everyone on this ride with your location?',()=>{
-    R.client.publish(T('sos'),JSON.stringify({u:R.me,n:R.name,lat:p?p.lat:null,lon:p?p.lon:null,t:Date.now()}));
-    toast('SOS sent to your group. If anyone is hurt, also call 112.',false,9000);notifyGroup('sos');
-  });
-});
+function sendSos(){if(!R.client)return;const p=R.lastPos;
+  R.client.publish(T('sos'),JSON.stringify({u:R.me,n:R.name,lat:p?p.lat:null,lon:p?p.lon:null,t:Date.now()}));
+  toast('SOS sent to your group. If anyone is hurt, also call 112.',false,9000);notifyGroup('sos');}
+holdable($('#sosBtn'),1200,sendSos,{ok:()=>!!R.client,tap:at=>{if(!R.client)return;if(at)showConfirm('Send SOS to everyone on this ride with your location?',sendSos);else toast('Hold SOS for a second to send it.',true,2500);}});
 function showConfirm(msg,ok,yes='Send SOS'){
   const b=$('#banner');b.className='banner';b.innerHTML=`<div>${esc(msg)}</div><div style="display:flex;gap:8px;margin-top:10px"><button class="btn" id="cNo" style="flex:1">Cancel</button><button class="btn pri" id="cYes" style="flex:1">${esc(yes)}</button></div>`;
   clearTimeout(toast.t);$('#cNo').onclick=()=>b.className='banner hide';$('#cYes').onclick=()=>{b.className='banner hide';ok();};
@@ -2028,7 +2119,7 @@ async function renderMe(){
   b.innerHTML=welcome+`<div class="card2"><div class="meh">${p.avatar?`<img src="${esc(p.avatar)}" alt="" referrerpolicy="no-referrer">`:`<span class="av">${esc(initials(p.name))}</span>`}<div><h2>${esc(p.name||'Rider')}</h2><div class="small mute">${esc(ACC.user.email||fmtPhone(ACC.user.phone))}</div></div></div>
       <div class="row2"><label class="fld">Name<input id="pfName" maxlength="40" value="${esc(p.name||'')}"></label><label class="fld">Bike<input id="pfBike" maxlength="60" placeholder="e.g. Himalayan 450" value="${esc(p.bike||'')}"></label></div>
       <label class="fld">Phone number (optional)<input id="pfPhone" type="tel" inputmode="tel" maxlength="20" placeholder="98xxxxxxxx" value="${esc(pv.phone||'')}"></label>
-      <label class="chk"><input type="checkbox" id="pfFind" ${pv.discoverable?'checked':''}> <span>Let friends who have my number find me on ComeOff, so they can invite me in the app</span></label>
+      <label class="chk"><input type="checkbox" class="sw" role="switch" id="pfFind" ${pv.discoverable?'checked':''}> <span>Let friends who have my number find me on ComeOff, so they can invite me in the app</span></label>
       <button class="btn" id="pfSave">Save profile</button></div>
     ${garageHTML()}
     ${alertsCard()}
@@ -2044,18 +2135,20 @@ function delAcctSheet(){
   openSheet(`<h3 style="margin:0 0 6px">Delete your ComeOff account?</h3>
     <p class="small">This removes your account and everything tied to it: your profile and phone number, saved rides, group rides you host, your RSVPs, check-ins, ride results, titles, XP and gear progress, and your ride log. It can't be undone.</p>
     <p class="small mute">If gear was already ordered for you, we keep the item, size and cost for our records, without your name, phone or address.</p>
-    <label class="fld">Type DELETE to confirm<input id="delTxt" autocomplete="off" autocapitalize="characters" maxlength="10"></label>
-    <div style="display:flex;gap:8px;margin-top:12px"><button class="btn" data-close style="flex:1">Cancel</button><button class="btn pri" id="delGo" style="flex:1;background:#e8240a;color:#fff">Delete account</button></div>`);
+    <div style="display:flex;gap:8px;margin-top:12px"><button class="btn" data-close style="flex:1">Cancel</button><button class="btn pri hold" id="delGo" aria-describedby="delHint" style="flex:1;background:#e8240a;color:#fff;--holdc:rgba(0,0,0,.3);--hold:2000ms">Hold to delete</button></div>
+    <p class="small mute" id="delHint" style="text-align:center;margin:8px 0 0">Press and hold for 2 seconds. Let go to cancel.</p>`);
+  const g=$('#delGo');holdable(g,2000,()=>delAcct(g),{ok:()=>!g.disabled,tap:at=>{if(g.disabled)return;
+    if(at){if(g.dataset.armed){delete g.dataset.armed;delAcct(g);}else{g.dataset.armed='1';g.textContent='Tap again to delete';setTimeout(()=>{if(g.dataset.armed&&!g.disabled){delete g.dataset.armed;g.textContent='Hold to delete';}},4000);}}
+    else toast('Keep holding to delete your account.',true,2500);}});
 }
 async function delAcct(btn){
-  if(($('#delTxt').value||'').trim().toUpperCase()!=='DELETE'){toast('Type DELETE to confirm.',true);return;}
   btn.disabled=true;btn.textContent='Deleting…';
   try{const c=await sbc();const {error}=await c.rpc('delete_my_account');if(error)throw error;
     try{await c.auth.signOut({scope:'local'});}catch(e){}
     try{Object.keys(localStorage).filter(k=>/^co_(auth|trk_|rw)/.test(k)).forEach(k=>localStorage.removeItem(k));}catch(e){}
     ACC.user=null;ACC.data=null;ACC.profile=null;ACC.priv=null;ACC.rw=null;ACC.view=null;closeSheet();renderMe();
     toast('Your account has been deleted.',false,6000);
-  }catch(e){btn.disabled=false;btn.textContent='Delete account';toast('Could not delete your account. Check your connection and try again.',true,7000);}
+  }catch(e){btn.disabled=false;btn.textContent='Hold to delete';toast('Could not delete your account. Check your connection and try again.',true,7000);}
 }
 async function saveProfile(){
   const c=await sbc(),me=ACC.user.id,name=$('#pfName').value.trim().slice(0,40)||'Rider',bike=$('#pfBike').value.trim().slice(0,60);
@@ -2068,12 +2161,16 @@ async function saveProfile(){
   if(find&&!ph)toast('Add your number so friends can find you.',true,4000);
   else if(find&&!(pv2&&pv2.discoverable)){toast('Friends can find you only by the number you signed in with by SMS. Sign in with this number to turn this on.',true,7000);renderMe();}
 }
+function saveKey(){return S.dest&&S.plan?`${S.dest.id}|${S.ri}|${S.plan.slot}`:'';}
 async function savePlanToAcc(){
   if(!S.plan||needSignIn('save rides'))return;
+  if(S.savedFor===saveKey()){toast('Already in your rides (You tab).',false,2500);return;}
   const d=S.dest,P=S.plan,r=S.routes[S.ri]||{},c=await sbc();
   const title=`${d.name} · ${{early:'early morning',day:'day ride',night:'night ride'}[P.slot]||'ride'}`;
   const {error}=await c.from('saved_plans').insert({title:title.slice(0,80),dest:{id:d.id,name:d.name,lat:d.lat,lon:d.lon,custom:!!d.custom},plan:{link:planLink(),label:r.label||'',km:r.km||null,slot:P.slot}});
-  if(error){toast('Could not save: '+error.message,true);return;}ACC.data=null;toast('Saved to your rides (You tab).',false,3000);
+  if(error){toast('Could not save: '+error.message,true);return;}ACC.data=null;S.savedFor=saveKey();
+  const sb=$('#savePlan');if(sb){sb.classList.add('saved','go');sb.querySelector('span').textContent='Saved';setTimeout(()=>sb.classList.remove('go'),1100);}
+  toast('Saved to your rides (You tab).',false,3000);
 }
 function openSavedLink(link){try{const u=new URL(link);history.replaceState(null,'',location.pathname+u.search);openFromQuery(new URLSearchParams(u.search));}catch(e){}}
 function scheduleSheet(){
@@ -2390,7 +2487,6 @@ document.addEventListener('click',async e=>{const t=e.target;
     try{localStorage.removeItem('co_auth');}catch(e){}
     location.replace(location.pathname);return;} /* a fresh start, so nothing from the old session can hold up the next sign-in */
   if(t.closest('#delAcct')){delAcctSheet();return;}
-  if(t.closest('#delGo')){delAcct(t.closest('#delGo'));return;}
   if(t.closest('#pfSave')){saveProfile();return;}
   const cgi=t.closest('[data-claim-item]');if(cgi){claimSheet(cgi.dataset.claimItem);return;}
   const sz=t.closest('#sheetIn [data-size]');if(sz){document.querySelectorAll('#sheetIn [data-size]').forEach(b=>b.setAttribute('aria-pressed',b===sz?'true':'false'));return;}
