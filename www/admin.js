@@ -39,13 +39,17 @@ function progress(r){
 }
 
 async function rpc(fn,args){const {data,error}=await sb.rpc(fn,args||{});if(error)throw error;return data;}
-async function load(){
-  S.loading=true;
+const hhmm=d=>d.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+async function load(manual){
+  if(S.loading)return;
+  S.loading=true;const b=$('#refresh');if(b){b.disabled=true;b.textContent='Loading…';}
+  let ok=false;
   try{
     const [ov,riders,claims,items]=await Promise.all([rpc('admin_overview'),rpc('admin_riders'),rpc('admin_claims'),rpc('admin_items')]);
-    Object.assign(S,{ov,riders,claims,items});
+    Object.assign(S,{ov,riders,claims,items});S.updated=new Date();ok=true;
   }catch(e){toast('Could not load: '+(e.message||e));}
   S.loading=false;render();
+  if(manual===true&&ok)toast('Up to date as of '+hhmm(S.updated));
 }
 
 async function boot(){
@@ -72,10 +76,10 @@ function render(){
   const open=S.claims.filter(c=>c.status==='requested').length;
   $('#app').innerHTML=`<header><img src="icons/logo-wide.png" alt="ComeOff"><h1 style="font-size:24px">Admin</h1>
     <nav aria-label="Sections">${TABS.map(([k,l])=>`<button type="button" data-tab="${k}" ${S.tab===k?'aria-current="page"':''}>${l}${k==='claims'&&open?` (${open})`:''}</button>`).join('')}</nav>
-    <div class="who"><span>${esc(S.user.email||S.user.phone||'')}</span><button class="btn sm" id="refresh" type="button">${S.loading?'Loading…':'Refresh'}</button></div></header>
+    <div class="who"><span>${esc(S.user.email||S.user.phone||'')}</span>${S.updated?`<span class="small mute" id="updAt">Updated ${hhmm(S.updated)}</span>`:''}<button class="btn sm" id="refresh" type="button" ${S.loading?'disabled':''}>${S.loading?'Loading…':'Refresh'}</button></div></header>
     <main id="main">${S.ov?VIEWS[S.tab]():'<p class="mute">Loading…</p>'}</main>`;
   document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{S.tab=b.dataset.tab;render();window.scrollTo(0,0);});
-  $('#refresh').onclick=load;
+  $('#refresh').onclick=()=>load(true);
   (BIND[S.tab]||(()=>{}))();
 }
 
