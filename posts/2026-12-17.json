@@ -1,0 +1,25 @@
+[
+ {
+  "file": "2026-12-17-1-ride",
+  "kind": "ride_map",
+  "dest_id": "ramanagara",
+  "route": 0,
+  "kicker": "RIDE GUIDE · RAMANAGARA",
+  "title": "Ride out to|Sholay country.",
+  "sub": "Granite boulder hills off the old Mysore Road.",
+  "hud": {
+   "dest": "Ramanagara hills",
+   "big": "Morning ride",
+   "corner": "FROM BANGALORE",
+   "tiles": [["LEAVE", "6:00 AM"], ["ROUTE", "Old Mysore Road"], ["GATES", "9 AM to 5 PM"]]
+  }
+ },
+ {
+  "file": "2026-12-17-2-fact",
+  "kind": "fact",
+  "kicker": "NEW IN COMEOFF · CHINTAMANI",
+  "title": "New on the map:|Ambaji Durga.",
+  "text": "Maratha-era fort ruins and a hilltop temple on a boulder hill west of Chintamani. Park at the Durga Temple and hike 1 to 1.5 hours to the top. No permit or entry fee.",
+  "source": "INDIAHIKES, SMITA SHAN, TREKUP INDIA"
+ }
+]

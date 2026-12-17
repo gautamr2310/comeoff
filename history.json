@@ -1,7 +1,8 @@
 {
  "rides": {
   "nandi": "2026-12-16",
-  "savandurga": "2026-12-16"
+  "savandurga": "2026-12-16",
+  "ramanagara": "2026-12-17"
  },
  "posts": [
   {
@@ -15,7 +16,13 @@
    "kind": "showcase",
    "topic": "Group rides: crew status, nudge on WhatsApp, live ETAs, SOS",
    "ride": "savandurga"
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "fact",
+   "topic": "New destination: Ambaji Durga, Chintamani",
+   "ride": "ramanagara"
   }
  ],
- "last_feature_commit": "dfbf7443771a0928f3841fb7b3eb2775f9ea7e00"
+ "last_feature_commit": "0d9fce6e7c62ef7cebf0f89076cccf9f4bf52da3"
 }
