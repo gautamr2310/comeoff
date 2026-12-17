@@ -146,7 +146,7 @@ input,select{min-height:48px;font-size:16px;background:var(--card);border:2px so
 </style>
 <style>
 /* ride reminders */
-.remc{gap:10px}.remh{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.remh h3{margin:0 0 2px}
+.remc{gap:10px}.ticket .remc{margin:2px 16px 12px;padding:12px 14px;border:2px solid var(--line);border-radius:16px;box-shadow:none;background:var(--bg)}.ticket .remc .reml label{background:var(--card)}.remh{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.remh h3{margin:0 0 2px}
 .remgr{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700}.remgr .step{display:flex;align-items:center;gap:8px}.remgr .step .btn{min-width:40px;padding:4px 0}
 .reml{list-style:none;margin:0;padding:0;display:grid;gap:6px}.reml label{display:flex;align-items:center;gap:10px;padding:8px 10px;border:2px solid var(--line);border-radius:12px;background:var(--bg);cursor:pointer}
 .reml label>span{display:grid}.reml input{width:20px;height:20px;accent-color:var(--acc-d);flex:none}.reml li.past label{opacity:.55;cursor:default}
@@ -252,7 +252,7 @@ input.sw.t:checked::before{animation:sqOn .38s cubic-bezier(.4,1.4,.5,1)}input.s
 .backb{position:absolute;top:40px;left:12px;z-index:500;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 16px 0 12px;border:2px solid var(--ink);border-radius:999px;background:var(--card);box-shadow:0 3px 0 var(--ink);font:700 15px/1 system-ui,sans-serif;color:var(--ink);cursor:pointer}
 .backb span{font-size:24px;line-height:0;margin-top:-2px}.backb.hide{display:none}
 .ticket{margin:-28px 16px 8px;position:relative;z-index:800;background:var(--card);border:2px solid var(--ink);border-radius:20px;box-shadow:0 4px 0 var(--ink);overflow:hidden}
-.ptitle{padding:14px 16px 10px;border-bottom:2px dashed var(--line);display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.ptitle{padding:14px 16px 4px;display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
 .ptitle .sharep{flex:none;min-height:40px;padding:0 14px;font-size:14px}
 .ptitle h2{font-size:34px}
 .sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -348,7 +348,7 @@ html.novoice .ctl .mbtn{flex-direction:row;gap:10px;font-size:16px}html.novoice 
 .rid{display:flex;flex-direction:column;gap:2px}.rbtns{display:flex;gap:8px}.rbtns .btn{min-height:40px;padding:0 14px;font-size:15px}
 .net{font-size:12px;font-weight:600;color:var(--mute);display:flex;align-items:center;gap:5px}.net::before{content:"";width:8px;height:8px;border-radius:50%;background:#e0a526;flex:none}.net.ok::before{background:#5aa82c}
 body[data-v=ride] .from,body[data-v=me] .from{display:none}#cInApp{width:100%}
-.pacts{display:flex;gap:8px;padding:10px 16px;border-bottom:2px dashed var(--line)}.pacts .btn{flex:1;min-height:42px;font-size:14px;padding:0 10px}
+.pacts{display:flex;gap:8px;padding:10px 16px}.pacts .btn{flex:1;min-height:42px;font-size:14px;padding:0 10px}
 .me{padding:16px 16px 120px;display:grid;gap:14px;max-width:640px;margin:0 auto}
 .card2{background:var(--card);border:2px solid var(--ink);border-radius:18px;box-shadow:0 4px 0 var(--ink);padding:14px 16px;display:grid;gap:10px}
 .card2 h2{margin:0;font-size:24px}.card2 h3{margin:0;font-size:17px}.card2 p{margin:0}
@@ -2312,8 +2312,7 @@ function remSolo(){
   return {ref:'solo:'+String(d.id).replace(/[^A-Za-z0-9_-]/g,'-').slice(0,40)+'-'+ymd,group:false,title:d.name,start:dep,
     kinds:{night:i>0?{at:night,t:`Ride to ${d.name} tomorrow`,b:`Leave at ${fmt(dep)}. Fuel up and charge your phone tonight.`}:null,
       wake:{ready:true,at:null,t:'Wake up, ride day',b:`Leave for ${d.name} at ${fmt(dep)}.`},
-      leave:{at:dep,t:`Time to leave for ${d.name}`,b:'Ride safe. Open ComeOff for the route and stops.'},
-      home:P.back!=null?{at:new Date(atMin(i,P.back).getTime()+30*6e4),t:'Home safe?',b:`You planned to be back from ${d.name} by ${fmt(atMin(i,P.back))}.`}:null},url};
+      leave:{at:dep,t:`Time to leave for ${d.name}`,b:'Ride safe. Open ComeOff for the route and stops.'}},url};
 }
 function remGroup(g){
   if(!g||!g.starts_at)return null;const s=new Date(g.starts_at);if(s<=Date.now())return null;
@@ -2321,11 +2320,17 @@ function remGroup(g){
   const from=S.start&&S.start.lat!=null?S.start:null,mt=g.meet&&g.meet.lat!=null?g.meet:null;
   const km=from&&mt?hav(from,mt)*1.3:null,travel=km!=null?Math.max(10,Math.round(km/25*60)):30;
   const leave=new Date(s.getTime()-(travel+5)*6e4),where=g.meet?g.meet.name:(g.dest&&g.dest.name)||'the meetup';
+  // back home: ride out and back from the meetup, the time at the place, short breaks, then the ride home from the meetup
+  const dd=g.dest&&g.dest.id?DEST.find(x=>x.id===g.dest.id):null,stay=dd?dd.stay:2,dn=(g.dest&&g.dest.name)||'the ride';
+  const okm=(g.plan&&g.plan.km)||(mt&&g.dest&&g.dest.lat!=null?hav(mt,g.dest)*1.35:null);
+  const oneWay=okm?Math.max(okm/45*60,20)+15*Math.floor(okm/45*60/90):null;
+  const back=oneWay&&stay<8?new Date(s.getTime()+(2*oneWay+stay*60+travel)*6e4):null;
   return {ref:'group:'+g.id,group:true,title:g.title,start:s,travel,km,
     kinds:{night:tomorrow?{at:new Date(dt.getTime()-3*36e5),t:`${g.title} tomorrow`,b:`Meet at ${where}, ${fmt(s)}.`}:null,
       wake:{ready:true,at:null,t:'Wake up, ride day',b:`Leave for ${where} at ${fmt(leave)}.`},
       leave:{at:leave,t:`Leave now for ${where}`,b:`The group meets at ${fmt(s)}.`},
-      roll:{at:new Date(s.getTime()-10*6e4),t:'Roll call in 10 minutes',b:`Tap "I'm at the meetup" when you reach ${where}.`}},url:'/?r='+g.slug};
+      roll:{at:new Date(s.getTime()-10*6e4),t:'Roll call in 10 minutes',b:`Tap "I'm at the meetup" when you reach ${where}.`},
+      home:back?{at:new Date(back.getTime()+30*6e4),t:'Home safe?',b:`The group planned to be back from ${dn} by about ${fmt(back)}. Drop them a message once you're home.`}:null},url:'/?r='+g.slug};
 }
 function remState(ref){return store.get('rem_'+ref,null);}
 function remItems(R0,st){
@@ -2344,7 +2349,7 @@ function remCardHTML(R0){
     ${on?`<div class="remgr"><span>Time to get ready</span><div class="step"><button class="btn sm" data-rgr="-5" aria-label="Less">−</button><b>${st.ready||45} min</b><button class="btn sm" data-rgr="5" aria-label="More">+</button></div></div>
     <ul class="reml">${items.map(x=>`<li class="${x.past?'past':''}"><label><input type="checkbox" data-rk="${x.kind}"${x.on&&!x.past?' checked':''}${x.past?' disabled':''}><span><b>${remLbl[x.kind]}</b><span class="small mute">${x.past?'Time has passed':esc(remWhen(x.at))}</span></span></label></li>`).join('')}</ul>
     ${R0.group&&R0.km==null?`<p class="small mute" style="margin:0">Pick your start point on Explore to time the wake-up from your place. Until then it allows 30 min to reach the meetup.</p>`:''}
-    <button class="btn" id="remCal">Add wake-up alarm to calendar</button>
+    <button class="btn" id="remCal">Add wake-up to calendar</button>
     <p class="small" id="remMsg" style="margin:0">${esc(st.msg||'')}</p>`:''}
   </div>`;
 }
@@ -2388,8 +2393,14 @@ function remIcs(){const R0=remCurrent();if(!R0)return;const st=remState(R0.ref)|
   const f=d=>d.toISOString().replace(/[-:]/g,'').replace(/\.\d+/,''),e=new Date(w.at.getTime()+15*6e4);
   const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ComeOff//EN','BEGIN:VEVENT',`UID:wake-${R0.ref.replace(/[^\w-]/g,'')}@comeoff.in`,`DTSTAMP:${f(new Date())}`,`DTSTART:${f(w.at)}`,`DTEND:${f(e)}`,
     `SUMMARY:Wake up: ${R0.title.replace(/[,;\n]/g,' ')}`,`DESCRIPTION:${w.body.replace(/[,;\n]/g,' ')}`,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Wake up for the ride','TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='comeoff-wake-up.ics';document.body.appendChild(a);a.click();a.remove();
-  toast('Open the file to add the wake-up alert to your calendar.',false,3500);}
+  const url=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));
+  const gc=`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('Wake up: '+R0.title)}&dates=${f(w.at)}/${f(e)}&details=${encodeURIComponent(w.body)}`;
+  openSheet(`<h3>Wake-up alarm in your calendar</h3><p class="small mute" style="margin:0">${esc(fmt(w.at))} ${esc(remDay(w.at))}. Add it on the phone you'll have by your bed.</p>
+    <a class="btn pri" id="remGc" href="${gc}" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center">Google Calendar</a>
+    <p class="small mute" style="margin:-4px 0 0">Opens the event filled in. Set its notification to "At time of event" before saving.</p>
+    <a class="btn" id="remIcsDl" href="${url}" download="comeoff-wake-up.ics" style="display:flex;align-items:center;justify-content:center">Apple Calendar or Outlook</a>
+    <p class="small mute" style="margin:-4px 0 0">Saves a small calendar file with the alert already set. On iPhone it opens straight in Calendar; on a Mac or Android, open the downloaded file and it goes into your calendar.</p>
+    <button class="btn" data-close>Close</button>`);}
 document.addEventListener('change',e=>{const t=e.target;
   if(t.id==='remOn'){remApply({on:t.checked});return;}
   if(t.dataset&&t.dataset.rk){const R0=remCurrent();if(!R0)return;const st=remState(R0.ref)||{};remApply({k:{...(st.k||REM_DEF),[t.dataset.rk]:t.checked}});}});
