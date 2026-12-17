@@ -1,6 +1,7 @@
 """Fetch up to 3 freely licensed Wikimedia Commons photos per ComeOff place (landscape, CC0/PD/CC BY/CC BY-SA),
 with photographer, licence and source page, into photos-out/<id>-<n>.jpg and photos-out/candidates.json."""
-import json, re, time, urllib.parse, urllib.request, html
+import json, os, re, time, urllib.parse, urllib.request, html
+os.makedirs("photos-out", exist_ok=True)
 UA = 'ComeOffPlacePhotos/1.0 (https://comeoff.in/support.html)'
 API = 'https://commons.wikimedia.org/w/api.php'
 places = json.load(open('www/rides/data.json'))['places']
