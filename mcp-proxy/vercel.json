@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": false,
+  "trailingSlash": false,
+  "headers": [
+    { "source": "/.well-known/muse-challenge/(.*)", "headers": [ { "key": "Content-Type", "value": "text/plain; charset=utf-8" }, { "key": "Cache-Control", "value": "no-store" } ] }
+  ],
+  "rewrites": [
+    { "source": "/.well-known/oauth-protected-resource", "destination": "https://fttreqayejhsemphkqyj.supabase.co/functions/v1/comeoff-mcp/p/.well-known/oauth-protected-resource" },
+    { "source": "/.well-known/oauth-protected-resource/:path*", "destination": "https://fttreqayejhsemphkqyj.supabase.co/functions/v1/comeoff-mcp/p/.well-known/oauth-protected-resource" },
+    { "source": "/", "destination": "https://fttreqayejhsemphkqyj.supabase.co/functions/v1/comeoff-mcp/p" },
+    { "source": "/mcp", "destination": "https://fttreqayejhsemphkqyj.supabase.co/functions/v1/comeoff-mcp/p" }
+  ]
+}

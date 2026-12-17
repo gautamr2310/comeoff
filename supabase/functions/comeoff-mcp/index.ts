@@ -5,8 +5,10 @@
 import { createClient } from 'jsr:@supabase/supabase-js@2';
 
 const SB = Deno.env.get('SUPABASE_URL')!, ANON = Deno.env.get('SUPABASE_ANON_KEY')!;
-const SELF = 'https://fttreqayejhsemphkqyj.supabase.co/functions/v1/comeoff-mcp';
-const META = SELF + '/.well-known/oauth-protected-resource';
+// Public address: https://mcp.comeoff.in (a Vercel pass-through that forwards to .../comeoff-mcp/p); the Supabase address still works directly.
+const DIRECT = 'https://fttreqayejhsemphkqyj.supabase.co/functions/v1/comeoff-mcp', PUBLIC = 'https://mcp.comeoff.in';
+const selfOf = (u: URL) => /\/comeoff-mcp\/p(\/|$)/.test(u.pathname) ? PUBLIC : DIRECT;
+const metaOf = (self: string) => self + '/.well-known/oauth-protected-resource';
 const SITE = 'https://comeoff.in';
 const VERSIONS = ['2025-06-18', '2025-03-26', '2024-11-05'];
 const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'authorization, content-type, mcp-session-id, mcp-protocol-version, last-event-id',
@@ -195,8 +197,8 @@ async function call(name: string, a: any, db: any, me: string) {
 // ---------- MCP over HTTP ----------
 const ok = (id: unknown, result: unknown) => ({ jsonrpc: '2.0', id, result });
 const fail = (id: unknown, code: number, message: string) => ({ jsonrpc: '2.0', id: id ?? null, error: { code, message } });
-const unauth = (why = 'Sign in to ComeOff to use this connector.') => send({ error: 'invalid_token', error_description: why }, 401,
-  { 'WWW-Authenticate': `Bearer realm="ComeOff", resource_metadata="${META}", error="invalid_token", error_description="${why}"` });
+const unauth = (self: string, why = 'Sign in to ComeOff to use this connector.') => send({ error: 'invalid_token', error_description: why }, 401,
+  { 'WWW-Authenticate': `Bearer realm="ComeOff", resource_metadata="${metaOf(self)}", error="invalid_token", error_description="${why}"` });
 
 async function handle(msg: any, ctx: any) {
   const { id, method, params } = msg || {};
@@ -224,18 +226,18 @@ async function handle(msg: any, ctx: any) {
 }
 
 Deno.serve(async (req) => {
-  const u = new URL(req.url);
+  const u = new URL(req.url), self = selfOf(u);
   if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS });
   if (u.pathname.endsWith('/.well-known/oauth-protected-resource') || u.pathname.includes('/.well-known/oauth-protected-resource/')) {
-    return send({ resource: SELF, authorization_servers: [SB + '/auth/v1'], scopes_supported: ['openid', 'email', 'profile'], bearer_methods_supported: ['header'],
+    return send({ resource: self, authorization_servers: [SB + '/auth/v1'], scopes_supported: ['openid', 'email', 'profile'], bearer_methods_supported: ['header'],
       resource_name: 'ComeOff', resource_documentation: SITE + '/rides/', logo_uri: SITE + '/brand/comeoff-connector-icon-512.png' }, 200, { 'Cache-Control': 'public, max-age=3600' });
   }
   if (req.method === 'GET' || req.method === 'DELETE') return send({ error: 'Use POST for MCP messages.' }, 405, { Allow: 'POST, OPTIONS' });
   if (req.method !== 'POST') return send({ error: 'POST only' }, 405);
   const tok = (req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '').trim();
-  if (!tok || tok.split('.').length !== 3) return unauth();
+  if (!tok || tok.split('.').length !== 3) return unauth(self);
   const { data: ud, error: ue } = await anon.auth.getUser(tok);
-  if (ue || !ud?.user) return unauth('Your ComeOff sign-in expired or was revoked.');
+  if (ue || !ud?.user) return unauth(self, 'Your ComeOff sign-in expired or was revoked.');
   const ctx = { me: ud.user.id, db: createClient(SB, ANON, { auth: { persistSession: false }, global: { headers: { Authorization: `Bearer ${tok}` } } }) };
   let body: any; try { body = await req.json(); } catch { return send(fail(null, -32700, 'Parse error'), 400); }
   try {
