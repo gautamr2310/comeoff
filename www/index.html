@@ -153,8 +153,8 @@ input,select{min-height:48px;font-size:16px;background:var(--card);border:2px so
 #anyRecent{padding:8px 0 0}#anyRecent .chip{display:inline-flex;align-items:center;gap:6px}#anyRecent .chip i{font-style:normal;color:var(--mute);padding-left:4px}
 </style>
 <style>
-.inapp{display:grid;gap:8px;padding:12px;border:2px solid var(--ink);border-radius:14px;background:#fffaee}.inapp p{margin:0;font-size:14px}.inapp .btn{text-decoration:none;color:var(--ink)}
-.inapp.flash{animation:iaf .9s}@keyframes iaf{30%{background:#00e4e6}}
+.inapp a{font-weight:700}.inapp .iahelp{display:none}.inapp.flash .iahelp,.inapp.tried .iahelp{display:inline}
+.inapp.flash{animation:iaf .9s}@keyframes iaf{30%{color:var(--ink)}}
 /* ride reminders */
 .remc{gap:10px}.ticket .remc{margin:2px 16px 12px;padding:12px 14px;border:2px solid var(--line);border-radius:16px;box-shadow:none;background:var(--bg)}.ticket .remc .reml label{background:var(--card)}.remh{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.remh h3{margin:0 0 2px}
 .remgr{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700}.remgr .step{display:flex;align-items:center;gap:8px}.remgr .step .btn{min-width:40px;padding:4px 0}
@@ -2045,7 +2045,7 @@ async function setUser1(u,ev){
 }
 async function googleOn(){try{const r=await fetch(SB_URL+'/auth/v1/settings',{headers:{apikey:DB_KEY}});if(!r.ok)return true;const j=await r.json();return !(j.external&&j.external.google===false);}catch(e){return true;}}
 async function signInGoogle(){
-  if(INAPP){const b=$('#inApp');if(b){b.scrollIntoView({block:'center'});b.classList.add('flash');setTimeout(()=>b.classList.remove('flash'),900);}toast(`Google sign-in doesn't work inside ${INAPP_APP}. Use your mobile number, or open ComeOff in ${INAPP_IOS?'Safari':'Chrome'}.`,true,6000);return;}
+  if(INAPP){const b=$('#inApp');if(b){b.scrollIntoView({block:'center'});b.classList.add('flash');setTimeout(()=>b.classList.remove('flash'),900);}toast(`To use Google, open ComeOff in ${INAPP_IOS?'Safari':'Chrome'}.`,false,5000);return;}
   if(!(await googleOn())){toast('Google sign-in isn\u2019t switched on yet. Use your mobile number for now.',true,6000);return;}
   try{const c=await sbc();
     if(CAP){const {data,error}=await c.auth.signInWithOAuth({provider:'google',options:{redirectTo:'in.comeoff.app://auth',skipBrowserRedirect:true}});if(error)throw error;if(BROWSER){ACC.browserOpen=true;await BROWSER.open({url:data.url,presentationStyle:'popover'});}else location.href=data.url;return;}
@@ -2063,10 +2063,7 @@ const INAPP_IOS=/iPhone|iPad|iPod/.test(navigator.userAgent||'');
 const INAPP_APP=(()=>{const u=navigator.userAgent||'';return /Instagram/i.test(u)?'Instagram':/FBAN|FBAV|FB_IAB|FBIOS|FB4A/i.test(u)?'Facebook':/Messenger/i.test(u)?'Messenger':/WhatsApp/i.test(u)?'WhatsApp':/Snapchat/i.test(u)?'Snapchat':/LinkedInApp/i.test(u)?'LinkedIn':'this app';})();
 function outLink(){const here=location.href;const rest=here.replace(/^https?:\/\//,'');
   return INAPP_IOS?'x-safari-https://'+rest:'intent://'+rest+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(here)+';end';}
-function inAppHTML(){return `<div class="inapp" id="inApp"><p><b>Google sign-in doesn't work inside ${esc(INAPP_APP)}.</b> Use your mobile number above, or open ComeOff in ${INAPP_IOS?'Safari':'Chrome'} to continue with Google.</p>
-  <a class="btn" id="inAppOut" href="${esc(outLink())}">Open in ${INAPP_IOS?'Safari':'Chrome'}</a>
-  <p class="small mute" style="margin:0">${INAPP_IOS?'If nothing happens, tap <b>•••</b> at the top right and choose <b>Open in external browser</b>.':'If nothing happens, tap <b>⋮</b> at the top right and choose <b>Open in Chrome</b>.'}</p>
-  <button class="linkb" id="inAppCopy">Copy link</button></div>`;}
+function inAppHTML(){return `<p class="small mute inapp" id="inApp" style="margin:0">Prefer Google? <a id="inAppOut" href="${esc(outLink())}">Open ComeOff in ${INAPP_IOS?'Safari':'Chrome'}</a> to use it.<span class="iahelp"> If that doesn't open, tap <b>${INAPP_IOS?'•••':'⋮'}</b> at the top right and choose <b>${INAPP_IOS?'Open in external browser':'Open in Chrome'}</b>.</span></p>`;}
 function signInHTML(){const o=ACC.otp;
   const top=o?`<div class="otpst"><p>We sent a 6-digit code to <b>${esc(fmtPhone(o.phone))}</b>.</p>
       <input id="otpIn" class="otpin" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••" aria-label="6-digit code">
@@ -2077,9 +2074,10 @@ function signInHTML(){const o=ACC.otp;
   const inGate=GATE&&!ACC.user;
   return `<div class="card2 signin"><h2>Sign in or sign up</h2><p class="mute">${inGate?'New here? The same steps create your account.':'New to ComeOff? The same steps create your account. Save rides, plan group rides with RSVPs, invite friends and keep a ride log.'}</p>
     ${top}
-    <div class="orl"><span>or</span></div>
-    ${INAPP?inAppHTML():`<button class="btn gbtn" id="gIn"><svg viewBox="0 0 24 24"><path fill="#4285F4" d="M23 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.2a5.3 5.3 0 0 1-2.3 3.5v2.9h3.7c2.2-2 3.4-5 3.4-8.5z"/><path fill="#34A853" d="M12 23.5c3.1 0 5.7-1 7.6-2.8l-3.7-2.9c-1 .7-2.3 1.1-3.9 1.1-3 0-5.5-2-6.4-4.7H1.8v3A11.5 11.5 0 0 0 12 23.5z"/><path fill="#FBBC05" d="M5.6 14.2a6.9 6.9 0 0 1 0-4.4v-3H1.8a11.5 11.5 0 0 0 0 10.4z"/><path fill="#EA4335" d="M12 5.1c1.7 0 3.2.6 4.4 1.7l3.3-3.3A11.5 11.5 0 0 0 1.8 6.8l3.8 3c.9-2.8 3.4-4.7 6.4-4.7z"/></svg>Continue with Google</button>`}
+    ${INAPP?'':'<div class="orl"><span>or</span></div>'}
+    ${INAPP?'':`<button class="btn gbtn" id="gIn"><svg viewBox="0 0 24 24"><path fill="#4285F4" d="M23 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.2a5.3 5.3 0 0 1-2.3 3.5v2.9h3.7c2.2-2 3.4-5 3.4-8.5z"/><path fill="#34A853" d="M12 23.5c3.1 0 5.7-1 7.6-2.8l-3.7-2.9c-1 .7-2.3 1.1-3.9 1.1-3 0-5.5-2-6.4-4.7H1.8v3A11.5 11.5 0 0 0 12 23.5z"/><path fill="#FBBC05" d="M5.6 14.2a6.9 6.9 0 0 1 0-4.4v-3H1.8a11.5 11.5 0 0 0 0 10.4z"/><path fill="#EA4335" d="M12 5.1c1.7 0 3.2.6 4.4 1.7l3.3-3.3A11.5 11.5 0 0 0 1.8 6.8l3.8 3c.9-2.8 3.4-4.7 6.4-4.7z"/></svg>Continue with Google</button>`}
     <details><summary class="small mute">Get a sign-in link by email</summary><div style="margin-top:8px;display:grid;grid-template-columns:1fr auto;gap:8px"><input id="emIn" type="email" placeholder="you@example.com" autocomplete="email"><button class="btn" id="emGo">Send link</button></div></details>
+    ${INAPP?inAppHTML():''}
     <p class="small mute" style="margin:0">By signing in you agree to our <a href="privacy.html" target="_blank" rel="noopener">privacy policy</a>. Standard SMS rates may apply.</p></div>`;}
 function redrawSignIn(){document.querySelectorAll('.signin').forEach(el=>{el.outerHTML=signInHTML();});otpTick();
   setTimeout(()=>{const f=$('#otpIn')||null;if(f)f.focus();},50);}
@@ -2740,6 +2738,7 @@ document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id
 document.addEventListener('click',async e=>{const t=e.target;
   if(t.closest('[data-close]')||t===$('#sheet')){closeSheet();return;}
   if(t.closest('#gIn')){signInGoogle();return;}
+  if(t.closest('#inAppOut')){const b=$('#inApp');setTimeout(()=>{if(b&&!document.hidden)b.classList.add('tried');},1500);}
   if(t.closest('#inAppCopy')){(async()=>{try{await navigator.clipboard.writeText(location.href);toast(`Link copied. Paste it in ${INAPP_IOS?'Safari':'Chrome'}.`);}catch(e){prompt('Copy this link',location.href);}})();return;}
   if(t.closest('#gStart')){$('#gate').classList.add('open');setTimeout(()=>{const f=$('#gate #phIn');if(f)f.focus();},330);return;}
   if(t.closest('#gClose')){if(!(ACC.user&&ACC.needName))$('#gate').classList.remove('open');return;}
