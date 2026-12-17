@@ -156,6 +156,26 @@ Deno.serve(async (req) => {
       }
     }
 
+    // Ride reminders a rider turned on: a once-a-minute database job calls this with its key; due reminders go to that rider's phones.
+    if (q.a === 'tick') {
+      const { data: k } = await db.from('cron_keys').select('key').eq('id', 'reminders').maybeSingle();
+      if (!k || typeof q.key !== 'string' || q.key !== k.key) return json({ error: 'no' }, 403);
+      const { data: due, error } = await db.rpc('claim_due_reminders');
+      if (error) throw error;
+      if (!due || !due.length) return json({ ok: true, due: 0, sent: 0 });
+      const ids = [...new Set(due.map((r: any) => r.user_id))];
+      const { data: subs } = await db.from('user_push_subs').select('endpoint,sub,user_id').in('user_id', ids);
+      const v = await vapid(); let sent = 0;
+      await Promise.all(due.flatMap((r: any) => (subs || []).filter(s => s.user_id === r.user_id).map(async s => {
+        const alarm = r.kind === 'wake';
+        try {
+          const resp = await sendPush(s.sub, { t: r.title, b: r.body, tag: `co-rem-${r.id}`, url: r.url, alarm }, v, { ttl: 1800, urgency: alarm || r.kind === 'leave' ? 'high' : 'normal' });
+          if (resp.status === 404 || resp.status === 410) await db.from('user_push_subs').delete().eq('endpoint', s.endpoint); else if (resp.status < 300) sent++;
+        } catch { /* skip */ }
+      })));
+      return json({ ok: true, due: due.length, sent });
+    }
+
     if (q.a === 'send') {
       if (!okCode(q.code) || !okId(q.from)) return json({ error: 'bad' }, 400);
       let who = q.n;
