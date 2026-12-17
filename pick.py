@@ -55,7 +55,9 @@ def brief(args):
     h = load_hist()
     dests, res = app_data(args.app)
     order = {d['id']: i for i, d in enumerate(dests)}
-    ride = sorted(dests, key=lambda d: (h['rides'].get(d['id'], ''), order[d['id']]))[0]
+    # only rides that have a photo of the place (photos/places.json): every ride post shows the real location
+    photos = json.loads((HERE / 'photos' / 'places.json').read_text())
+    ride = sorted([d for d in dests if d['id'] in photos], key=lambda d: (h['rides'].get(d['id'], ''), order[d['id']]))[0]
     today = dt.date.today()
     recent = [p for p in h['posts'] if p.get('date', '') >= str(today - dt.timedelta(days=21))]
     rnd = random.Random(str(today))
@@ -81,6 +83,7 @@ def brief(args):
         'ride': {**ride, 'research': res.get(ride['id'], {})},
         'ride_never_featured_left': sum(1 for d in dests if d['id'] not in h['rides']),
         'new_app_changes': commits,
+        'place_photos': {k: v.get('about', '') for k, v in photos.items()},
         'recent_post2': [{'date': p['date'], 'kind': p.get('kind'), 'topic': p.get('topic')} for p in recent],
         'fact_pool': pool[:40],
         'all_destinations': [{'id': d['id'], 'name': d['name'], 'tags': d['tags'], 'stay_hours': d['stay_hours']} for d in dests],

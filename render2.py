@@ -5,6 +5,9 @@ posts.json is a list of posts; each has "file" and "kind". Output: 2160x2700 PNG
 Headlines: "title" is "first line|second line"; the second line is drawn grey (two-tone).
 
 Kinds
+  ride_place  DEFAULT for ride posts (approved by Gautam 17 Dec 2026). dest_id (or place), kicker, title, sub, hud, optional
+              stops: [names] to override the strip. A photo of the actual place from photos/places.json fills the middle, with
+              the photographer's credit printed on it, and the route is a plain labelled strip (start, towns, destination).
   ride_photo  photo (id in photos/photos.json), dest_id, route (index, default 0), kicker, title, sub,
               labels: [2 short place names for the near route, from start to destination], shield (e.g. "NH44" or ""),
               hud: {dest, big, tiles: [[LABEL, value] x3], corner}
@@ -15,6 +18,7 @@ Kinds
   fact        kicker, title, text (<=230 chars), source, photo (optional, blurred dark background)
   checklist   kicker, title, sub, items (<=5, each <=42 chars), photo (optional)
   list        kicker, title, sub, rows: [{name, right}] (<=6)
+  fact, checklist and list also take "place" (a ride id with a photo): use it whenever one fits.
 Every fact must come from the app's data (see PLAYBOOK.md). The renderer prints OVERFLOW when text does not fit.
 """
 import asyncio, html, json, math, pathlib, re, sys
@@ -182,6 +186,49 @@ def ride_points(app, dest_id, ri):
     return pts, dests
 
 
+def place_bg(p, pid, dim=0, cred_top=958):
+    """Photo of the place, faded into black top and bottom, plus its credit line (the licence requires it)."""
+    places = json.loads((ROOT / 'photos' / 'places.json').read_text())
+    if pid not in places:
+        raise ValueError(f"{p['file']}: no place photo for {pid}; pick a ride that has one (see PLAYBOOK.md)")
+    m = places[pid]
+    if not m.get('own'):
+        need({**m, 'file': p['file']}, 'credit', 'licence', 'source')
+    bg = (f'<div style="position:absolute;left:0;top:170px;width:1080px;height:960px;background:url(\'file://{ROOT}/photos/places/{pid}.jpg\') {m.get("pos", "50% 50%")}/cover;filter:{m.get("grade", "brightness(.86) contrast(1.1) saturate(.85) sepia(.1)")}"></div>'
+          '<div style="position:absolute;inset:0;background:linear-gradient(180deg,#09090b 0,#09090b 170px,rgba(9,9,11,.62) 350px,rgba(9,9,11,0) 520px,rgba(9,9,11,0) 800px,rgba(9,9,11,.78) 1000px,#09090b 1110px)"></div>'
+          + (f'<div style="position:absolute;inset:0;background:rgba(9,9,11,{dim})"></div>' if dim else ''))
+    cred = '' if m.get('own') else f'<div style="position:absolute;right:60px;top:{cred_top}px;font:500 15px Mono;color:rgba(255,255,255,.8);text-shadow:0 0 5px #000">Photo: {e(m["credit"])}, {e(m["licence"])}, edited</div>'
+    return bg, cred
+
+
+def strip_stops(app, dest_id, ri):
+    """MG Road, up to two towns on the way, the destination (names from the app's data)."""
+    pts, dests = ride_points(app, dest_id, ri)
+    d = next(x for x in dests if x['id'] == dest_id)
+    words = lambda t: {w for w in re.findall(r'[a-z]{5,}', t.lower())}
+    mid = []
+    for nm, la, lo in pts[1:-1]:
+        close = math.hypot(la - d['lat'], (lo - d['lon']) * .97) < .035   # right next to the destination: skip
+        if not close and not words(nm) & words(d['name']) and nm not in mid:
+            mid.append(nm)
+    if len(mid) > 2:
+        mid = [mid[0], mid[-1]]
+    return ['MG Road'] + [x.title() if x.isupper() else x for x in mid] + [d['name'].split(' (')[0]]
+
+
+def strip_line(stops):
+    n = len(stops) - 1
+    s = ('<div style="position:absolute;left:80px;right:80px;top:1000px;height:70px"><div style="position:absolute;left:8px;right:8px;top:9px;height:7px;'
+         'border-radius:9px;background:#ffc94a;box-shadow:0 0 18px rgba(255,170,20,.95)"></div>')
+    for i, t in enumerate(stops):
+        x = i / n * 100; last = i == n
+        dot = 'left:0' if i == 0 else 'right:0' if last else f'left:calc({x}% - 12px)'
+        lab = 'left:0' if i == 0 else 'right:0' if last else f'left:{x}%;transform:translateX(-50%)'
+        s += (f'<div style="position:absolute;{dot};top:0;width:25px;height:25px;border-radius:50%;background:{"#ffb81c" if last else "#fff6d6"};border:4px solid {"#fff" if last else "#ffb81c"};box-shadow:0 0 14px rgba(255,170,20,.9)"></div>'
+              f'<div class="stop" style="position:absolute;{lab};top:34px;font:700 24px IT;white-space:nowrap;color:{"#ffb81c" if last else "#fff"};text-shadow:0 0 8px #000,0 0 3px #000">{e(t)}</div>')
+    return s + '</div>'
+
+
 def build(p, app):
     k = p['kind']
     if k == 'ride_photo':
@@ -197,6 +244,12 @@ def build(p, app):
                 + f'<div class="kick">{e(p.get("kicker"))}</div>' + title(p['title']) + f'<div class="sub fit" style="top:318px;width:760px;white-space:nowrap">{e(p.get("sub"))}</div>'
                 + pin + labs + sh + hud(p['hud']))
         return page(body, js)
+    if k == 'ride_place':
+        need(p, 'title', 'hud')
+        stops = p.get('stops') or strip_stops(app, p['dest_id'], int(p.get('route', 0)))
+        bg, cred = place_bg(p, p.get('place') or p['dest_id'])
+        return page(bg + f'<div class="kick">{e(p.get("kicker"))}</div>' + title(p['title']).replace('class="g"', 'class="g" style="color:#c9c9d0"')
+                    + f'<div class="sub fit" style="top:318px;width:900px;white-space:nowrap">{e(p.get("sub"))}</div>' + strip_line(stops) + cred + hud(p['hud']))
     if k == 'ride_map':
         need(p, 'dest_id', 'title', 'hud')
         pts, dests = ride_points(app, p['dest_id'], int(p.get('route', 0)))
@@ -270,7 +323,14 @@ def build(p, app):
         bg = '<div class="bgdark"></div><div class="grid"></div>'
         if p.get('photo'):
             _, bg = photo_bg(p['photo'], blur=True)
-        head = f'<div class="kick">{e(p.get("kicker"))}</div>' + title(p['title'])
+        cred = ''
+        if p.get('place'):   # a place photo behind the post, same treatment as ride_place
+            bg, cred = place_bg(p, p['place'], 0 if k == 'fact' else .35, 890 if k == 'fact' else 1282)
+        head = f'<div class="kick">{e(p.get("kicker"))}</div>' + title(p['title']) + cred
+        if k == 'fact' and p.get('place'):
+            need(p, 'text')
+            return page(bg + head + f'<div class="card fit" style="position:absolute;left:52px;width:976px;bottom:84px;max-height:350px;padding:28px 36px"><div class="ftext" style="font-size:33px">{e(p["text"])}</div>'
+                        + (f'<div class="src" style="margin-top:14px;font-size:16px">SOURCE: {e(p["source"])}</div>' if p.get('source') else '') + '</div><div class="foot">COMEOFF.IN</div>')
         if k == 'fact':
             need(p, 'text')
             src = f'<div class="src">SOURCE: {e(p["source"])}</div>' if p.get('source') else ''
@@ -292,6 +352,8 @@ OVER = """() => { const bad=[];
     const r=n.getBoundingClientRect();
     if (n.scrollWidth>n.clientWidth+2 || n.scrollHeight>n.clientHeight+2 || r.right>1082 || r.bottom>1352 || r.left<-2) bad.push((n.className||n.tagName)+': '+(n.textContent||'').trim().slice(0,40)); }
   for (const n of document.querySelectorAll('.h1')) { const fs=parseFloat(getComputedStyle(n).fontSize); if (n.getBoundingClientRect().height>fs*2.15) bad.push('headline wraps past 2 lines: '+n.textContent.trim().slice(0,40)); }
+  const st=[...document.querySelectorAll('.stop')].map(n=>[n.getBoundingClientRect(),n.textContent]);
+  for (let i=1;i<st.length;i++) if (st[i][0].left<st[i-1][0].right+14) bad.push('route strip names collide: '+st[i-1][1]+' / '+st[i][1]+' (set shorter "stops")');
   return bad; }"""
 
 
