@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ComeOff connector for AI assistants</title>
+<style>
+body{margin:0;background:#fef5da;color:#0d0d12;font:16px/1.6 Inter,system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:32px 20px 60px}
+h1{font:400 40px/1.05 'Baloo 2',system-ui,sans-serif;margin:0 0 6px}
+h2{font-size:19px;margin:28px 0 6px}
+p,li{color:#3d3830}
+.mute{color:#6b645a;font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+td,th{border:1px solid #e2d6b8;padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#f6ebcc}
+</style>
+</head>
+<body><main>
+<h1>ComeOff connector for AI assistants</h1>
+<p class="mute"><a href="./">Back to ComeOff</a> · <a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms of service</a> · <a href="support.html">Support</a></p>
+<p>ComeOff plans motorcycle rides from Bangalore. The ComeOff connector lets AI assistants such as Meta Muse, Claude and ChatGPT find rides, read ride guides, and manage a rider's group rides and reminders when the rider asks.</p>
+
+<h2>Connect</h2>
+<table>
+<tr><th>Server address (MCP, Streamable HTTP)</th><td><code>https://fttreqayejhsemphkqyj.supabase.co/functions/v1/comeoff-mcp</code></td></tr>
+<tr><th>Sign-in</th><td>OAuth 2.1 with PKCE (Supabase Auth). Dynamic client registration is on. Discovery: <code>/.well-known/oauth-protected-resource</code> on the server address, which points to <code>https://fttreqayejhsemphkqyj.supabase.co/auth/v1</code>.</td></tr>
+<tr><th>Scopes</th><td><code>openid email profile</code></td></tr>
+<tr><th>Approval</th><td>Riders sign in with their ComeOff account (Google or phone) and tap Allow on <code>comeoff.in/oauth/consent/</code>.</td></tr>
+</table>
+
+<h2>Tools</h2>
+<table><tr><th>Tool</th><th>Type</th><th>What it does</th><th>Inputs</th></tr><tr><td><code>find_rides</code></td><td>Read only</td><td>Curated rides from Bangalore that fit the time or distance a rider has.</td><td>hours, days, max_km, kind (sunrise, fort, waterfall, lake, temple, forest, trek), limit</td></tr><tr><td><code>get_ride_guide</code></td><td>Read only</td><td>Full guide for one place: routes, start time, season, meetup, breakfast, fuel, photo stops, warnings.</td><td>place</td></tr><tr><td><code>plan_ride</code></td><td>Read only</td><td>Rough timing (leave, riding time, arrive, back home) and a link to the full plan in ComeOff.</td><td>place, date (YYYY-MM-DD), when (early, day, night)</td></tr><tr><td><code>list_my_rides</code></td><td>Read only</td><td>The rider's upcoming group rides and their reply to each.</td><td>none</td></tr><tr><td><code>get_group_ride</code></td><td>Read only</td><td>One group ride: time, place, meetup, host, notes, who is going, maybe or has not replied.</td><td>ride (link or code)</td></tr><tr><td><code>create_group_ride</code></td><td>Write</td><td>Creates a group ride hosted by the rider and returns the invite link and a ready-to-send invite message.</td><td>place, date, time (HH:MM, IST), title, notes</td></tr><tr><td><code>rsvp_group_ride</code></td><td>Write</td><td>Sets the rider's reply: going, maybe or no.</td><td>ride, status</td></tr><tr><td><code>set_ride_reminders</code></td><td>Write</td><td>Turns reminders on or off for a group ride: night before, wake-up, leave, roll call, back home.</td><td>ride, on, get_ready_minutes, travel_minutes</td></tr><tr><td><code>my_rewards</code></td><td>Read only</td><td>XP, rank, progress to next rank, ride stats, awards, this month's gear claim.</td><td>none</td></tr></table>
+<p class="mute">Times are India time (IST). Distances are one way from central Bangalore. Tool errors come back as readable messages, for example an unknown place or a time in the past.</p>
+
+<h2>Example prompts</h2>
+<ul>
+<li>"I've got 4 hours on Sunday morning. Where should I ride?"</li>
+<li>"Find me a sunrise ride under 80 km."</li>
+<li>"What's the best route to Kabini, and where do I fuel up?"</li>
+<li>"Create a group ride to Savandurga this Sunday at 6 AM and give me the invite to send on WhatsApp."</li>
+<li>"Who's coming on Sunday's ride?"</li>
+<li>"Turn on reminders for Sunday's ride. I need 30 minutes to get ready."</li>
+<li>"What's my rank, and how much XP do I need for the next one?"</li>
+</ul>
+
+<h2>What it can't do</h2>
+<p>It acts only as the signed-in rider, with the same database rules as the app. It can't see phone numbers, live location, contacts or garage details, can't change a profile, and can't delete anything. It doesn't take payments.</p>
+
+<h2>Requirements and limits</h2>
+<ul>
+<li>A free ComeOff account (sign in with Google or an Indian phone number).</li>
+<li>Rides cover Bangalore and places within a few hundred km of it; group rides can be planned up to 90 days ahead.</li>
+<li>Ride reminders arrive only on phones where ComeOff alerts are turned on.</li>
+</ul>
+
+<h2>Help</h2>
+<p>See <a href="support.html">support</a> or email <a href="mailto:gautamr2310@gmail.com">gautamr2310@gmail.com</a>. To disconnect, remove ComeOff in your assistant's connector settings.</p>
+</main></body>
+</html>

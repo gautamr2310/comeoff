@@ -125,7 +125,7 @@ fs.writeFileSync(path.join(out, 'data.json'), JSON.stringify({ updated: new Date
   fuel: p.res.fuel || [], photo: (p.res.photo || []).map(f => ({ name: f[0], note: f[1] || null })), warn: p.res.warn || [], timing_tip: (p.times && p.times.tip) || null })) }));
 
 const today = new Date().toISOString().slice(0, 10);
-const urls = [[SITE + '/', '1.0'], [SITE + '/rides/', '0.9'], ...places.map(p => [`${SITE}/rides/${p.slug}/`, '0.8']), [SITE + '/install.html', '0.4'], [SITE + '/privacy.html', '0.2'], [SITE + '/terms.html', '0.2'], [SITE + '/support.html', '0.3']];
+const urls = [[SITE + '/', '1.0'], [SITE + '/rides/', '0.9'], ...places.map(p => [`${SITE}/rides/${p.slug}/`, '0.8']), [SITE + '/install.html', '0.4'], [SITE + '/privacy.html', '0.2'], [SITE + '/terms.html', '0.2'], [SITE + '/support.html', '0.3'], [SITE + '/connector.html', '0.5']];
 fs.writeFileSync(path.join(WWW, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([u, p]) => `  <url><loc>${u}</loc><lastmod>${today}</lastmod><priority>${p}</priority></url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(path.join(WWW, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /admin.html\nDisallow: /admin.js\nDisallow: /offline/\nDisallow: /pois/\nDisallow: /oauth/\n\nSitemap: ${SITE}/sitemap.xml\n`);
 console.log(`${places.length} ride pages, rides index, sitemap (${urls.length} urls), robots.txt`);
