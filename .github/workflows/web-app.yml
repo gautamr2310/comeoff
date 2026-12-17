@@ -42,6 +42,8 @@ jobs:
         run: |
           gh release download offline-maps -R ${{ github.repository }} -p 'pois.tar.gz' -D . --clobber && tar xzf pois.tar.gz -C www && rm pois.tar.gz || echo "No stops data built yet"
           ls www/pois | wc -l || true
+      - name: Build the ride guide pages, sitemap and robots.txt from the app's ride data
+        run: node scripts/seo_pages.js
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:

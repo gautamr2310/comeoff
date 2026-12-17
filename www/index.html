@@ -6,9 +6,16 @@
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<title>ComeOff · Plan the ride, ride together</title>
+<title>ComeOff · Motorcycle ride planner for Bangalore: routes, stops and group rides</title>
 <meta name="theme-color" content="#fef5da">
 <meta name="description" content="ComeOff plans motorcycle rides from Bangalore: pick how much time you have, see places worth riding to, get the route with fuel, breakfast, breaks and photo stops, then ride together on a live group map with quick messages and SOS.">
+<link rel="canonical" href="https://comeoff.in/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ComeOff"><meta property="og:locale" content="en_IN">
+<meta property="og:title" content="ComeOff · Motorcycle ride planner for Bangalore riders">
+<meta property="og:description" content="Pick how much time you have and ComeOff plans the ride: places worth riding to, the route with fuel, breakfast and photo stops, then a live group map with SOS.">
+<meta property="og:url" content="https://comeoff.in/"><meta property="og:image" content="https://comeoff.in/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://comeoff.in/og.png">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"ComeOff","alternateName":"ComeOff ride planner","url":"https://comeoff.in/","description":"Motorcycle ride planner for Bangalore riders: pick how much time you have, get places worth riding to, the route with fuel, breakfast and photo stops, then ride together on a live group map with quick messages and SOS.","applicationCategory":"TravelApplication","operatingSystem":"Web, Android","inLanguage":"en-IN","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"areaServed":{"@type":"City","name":"Bengaluru"},"image":"https://comeoff.in/og.png","featureList":["Ride plans from Bangalore by time available","Fuel, breakfast and photo stops on the route","Group rides with invites and RSVPs","Live group map, quick messages and SOS","Ride reminders and wake-up alarm","Offline maps for the ride"]},{"@context":"https://schema.org","@type":"Organization","name":"ComeOff","url":"https://comeoff.in/","logo":"https://comeoff.in/icons/icon-512.png"},{"@context":"https://schema.org","@type":"WebSite","name":"ComeOff","url":"https://comeoff.in/"}]</script>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -50,17 +57,17 @@ input,select{min-height:48px;font-size:16px;background:var(--card);border:2px so
   <div class="gart"><img src="icons/splash.webp" srcset="icons/splash-640.webp 640w, icons/splash.webp 852w" sizes="(min-width:860px) 45vw, 100vw" alt="ComeOff. Plan. Ride. Explore." fetchpriority="high"></div>
   <div class="gcta">
     <button class="btn pri gbig" id="gStart">Get started</button>
-    <p class="gfoot">Free, no ads · <a href="privacy.html">Privacy policy</a></p>
+    <p class="gfoot">Free, no ads · <a href="/rides/">Ride guides</a> · <a href="privacy.html">Privacy policy</a></p>
   </div>
   <div class="gsheet" id="gSheet" role="dialog" aria-label="Sign in">
     <button class="ghandle" id="gClose" aria-label="Close"><span></span></button>
     <div id="gateCard" class="gcard"></div>
     <ul class="gfeat">
-      <li><b>46 rides</b> around Bangalore, picked for the time you have</li>
+      <li><b>47 rides</b> around Bangalore, picked for the time you have</li>
       <li><b>The whole gang</b> on one live map, with quick messages and SOS</li>
       <li><b>Breakfast and fuel</b> stops on your route, before you leave</li>
     </ul>
-    <p class="gfoot gfoot2">Free, no ads · <a href="privacy.html">Privacy policy</a></p>
+    <p class="gfoot gfoot2">Free, no ads · <a href="/rides/">Ride guides</a> · <a href="privacy.html">Privacy policy</a></p>
   </div>
 </div>
 <script src="config.js"></script>
@@ -241,6 +248,7 @@ input.sw.t:checked::before{animation:sqOn .38s cubic-bezier(.4,1.4,.5,1)}input.s
     <div class="seg" id="mode" role="group" aria-label="View"><button data-m="list" aria-pressed="true">List</button><button data-m="map" aria-pressed="false">Map</button></div>
   </div>
   <p class="note">Shortlist and worth-it scores are curated picks for this early version. Distances are estimates until you open a place.</p>
+  <p class="note"><a href="/rides/">Ride guides for every place: bike rides from Bangalore</a></p>
   <div id="dmapWrap" class="hide"><div id="dmap"></div></div>
   <div class="list" id="list"></div>
   <footer class="sitef"><a href="privacy.html">Privacy policy</a> · ComeOff, ride planning for Bangalore bikers · <a href="mailto:gautamr2310@gmail.com">Contact</a></footer>

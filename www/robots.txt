@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /admin.js
+Disallow: /offline/
+Disallow: /pois/
+
+Sitemap: https://comeoff.in/sitemap.xml
