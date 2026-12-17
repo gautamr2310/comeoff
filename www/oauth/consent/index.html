@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Connect ComeOff</title>
+<link rel="icon" href="/icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#fef5da;color:#0d0d12;font:16px/1.55 Inter,system-ui,sans-serif;display:grid;place-items:center;padding:20px}
+.card{width:100%;max-width:440px;background:#fffaee;border:2px solid #0d0d12;border-radius:22px;box-shadow:0 5px 0 #0d0d12;padding:22px 22px 18px;display:grid;gap:14px}
+.top{display:flex;align-items:center;gap:12px}.top img{width:52px;height:52px;border-radius:12px;border:2px solid #0d0d12;object-fit:cover;background:#fff}
+.plus{font:800 22px 'Baloo 2',system-ui,sans-serif;color:#6b6150}
+h1{font:800 26px/1.1 'Baloo 2',system-ui,sans-serif;margin:0}
+p{margin:0}.mute{color:#6b6150;font-size:14px}
+ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}li{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border:2px solid #ecd9ae;border-radius:12px;background:#fef5da;font-size:15px}
+li b{font-weight:700}li i{font-style:normal;flex:none;width:22px;text-align:center}
+.no li{background:#fffaee}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button,a.btn{min-height:50px;border-radius:14px;border:2px solid #0d0d12;background:#fffaee;font:700 16px Inter,system-ui,sans-serif;color:#0d0d12;cursor:pointer;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.pri{background:#00e4e6;box-shadow:0 3px 0 #0d0d12}button:disabled{opacity:.55;cursor:default}
+.err{color:#e8240a;font-weight:600}
+.who{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:14px}.who a{color:#1764c0;font-weight:600}
+</style>
+</head>
+<body>
+<main class="card" id="c"><p class="mute">Loading…</p></main>
+<script src="/vendor/supabase.js"></script>
+<script>
+(async function(){
+  const $=s=>document.querySelector(s),c=$('#c');
+  const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+  const id=new URLSearchParams(location.search).get('authorization_id');
+  const show=h=>{c.innerHTML=h;};
+  if(!id||!/^[\w-]{8,100}$/.test(id)){show('<h1>Nothing to approve</h1><p>This link is missing its request. Start connecting ComeOff again from your AI assistant.</p><a class="btn" href="/">Open ComeOff</a>');return;}
+  const sb=window.supabase.createClient('https://fttreqayejhsemphkqyj.supabase.co','sb_publishable_TpohBTreqijbT5C3sG_HlQ_amcuf0H_',{auth:{flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,storageKey:'co_auth'}});
+  const {data:sd}=await sb.auth.getSession();const ses=sd&&sd.session;
+  const back=location.pathname+location.search;
+  if(!ses){
+    show(`<div class="top"><img src="/brand/comeoff-connector-icon-512.png" alt=""><h1>Sign in to connect ComeOff</h1></div>
+      <p>An AI assistant wants to use your ComeOff account. Sign in first; you'll come straight back here to approve it.</p>
+      <a class="btn pri" id="go" href="/?after=${encodeURIComponent(back)}">Sign in to ComeOff</a>`);
+    return;}
+  let d,error;
+  try{({data:d,error}=await sb.auth.oauth.getAuthorizationDetails(id));}catch(e){error=e;}
+  if(error||!d){show(`<h1>This request has expired</h1><p class="err">${esc((error&&error.message)||'Request not found.')}</p><p>Start connecting ComeOff again from your AI assistant.</p>`);return;}
+  if(d.redirect_url&&!d.client){location.replace(d.redirect_url);return;}
+  const cl=d.client||{},app=cl.name||cl.client_name||'An AI assistant',logo=cl.logo_uri||'';
+  const host=(()=>{try{return new URL(d.redirect_uri||cl.uri||'').host;}catch(e){return '';}})();
+  const me=(ses.user.email||(ses.user.phone?'+'+String(ses.user.phone).replace(/^\+/,''):'')||'your account');
+  show(`<div class="top">${logo?`<img src="${esc(logo)}" alt="">`:''}<span class="plus">${logo?'+':''}</span><img src="/brand/comeoff-connector-icon-512.png" alt="ComeOff"></div>
+    <h1>${esc(app)} wants to use your ComeOff account</h1>
+    ${host?`<p class="mute">It will send you back to ${esc(host)}.</p>`:''}
+    <p><b>When you ask it to, it can:</b></p>
+    <ul>
+      <li><i>🗺️</i><span>Look up ride guides and rough ride timings</span></li>
+      <li><i>👥</i><span>See your group rides, with the names and replies of riders on them</span></li>
+      <li><i>✍️</i><span>Create group rides you host, reply going, maybe or no, and turn ride reminders on or off</span></li>
+      <li><i>🏅</i><span>See your XP, rank, ride stats and awards</span></li>
+    </ul>
+    <p><b>It can't</b> see your phone number, live location, contacts or garage, change your profile, or delete anything.</p>
+    <div class="btns"><button id="no">Deny</button><button class="pri" id="yes">Allow</button></div>
+    <div class="who"><span class="mute">Signed in as ${esc(me)}</span><a href="#" id="sw">Not you?</a></div>
+    <p class="mute">You can disconnect any time in ${esc(app)}'s connector settings. <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>`);
+  const busy=b=>{$('#yes').disabled=$('#no').disabled=b;};
+  $('#yes').onclick=async()=>{busy(true);$('#yes').textContent='Connecting…';
+    const {data,error}=await sb.auth.oauth.approveAuthorization(id,{skipBrowserRedirect:true});
+    if(error||!data||!data.redirect_url){busy(false);$('#yes').textContent='Allow';c.insertAdjacentHTML('beforeend',`<p class="err">${esc((error&&error.message)||'Could not connect. Try again.')}</p>`);return;}
+    location.replace(data.redirect_url);};
+  $('#no').onclick=async()=>{busy(true);
+    const {data,error}=await sb.auth.oauth.denyAuthorization(id,{skipBrowserRedirect:true});
+    if(data&&data.redirect_url){location.replace(data.redirect_url);return;}
+    show(`<h1>Not connected</h1><p>${esc(app)} can't use your ComeOff account.</p>${error?`<p class="err">${esc(error.message)}</p>`:''}`);};
+  $('#sw').onclick=async e=>{e.preventDefault();await sb.auth.signOut({scope:'local'});location.href='/?after='+encodeURIComponent(back);};
+})();
+</script>
+</body>
+</html>

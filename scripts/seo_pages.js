@@ -59,7 +59,7 @@ ${ld.map(x => `<script type="application/ld+json">${JSON.stringify(x).replace(/<
 <main class="wrap">
 ${body}
 </main>
-<footer>ComeOff plans motorcycle rides from Bangalore: routes, fuel, breakfast and photo stops, then group rides with live location.<br><a href="/">comeoff.in</a> · <a href="/rides/">All rides from Bangalore</a> · <a href="/privacy.html">Privacy</a></footer>
+<footer>ComeOff plans motorcycle rides from Bangalore: routes, fuel, breakfast and photo stops, then group rides with live location.<br><a href="/">comeoff.in</a> · <a href="/rides/">All rides from Bangalore</a> · <a href="/support.html">Support</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></footer>
 </body>
 </html>
 `;
@@ -118,8 +118,14 @@ fs.writeFileSync(path.join(out, 'index.html'), page({ title: `${places.length} b
   url: SITE + '/rides/', body: ib,
   ld: [{ '@context': 'https://schema.org', '@type': 'ItemList', name: 'Bike rides from Bangalore', itemListElement: places.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/rides/${p.slug}/`, name: p.name })) }] }));
 
+// public ride data for the ComeOff connector (Muse, Claude, ChatGPT): the same places and research as the guides
+fs.writeFileSync(path.join(out, 'data.json'), JSON.stringify({ updated: new Date().toISOString(), places: places.map(p => ({ id: p.id, slug: p.slug, name: p.name, lat: p.lat, lon: p.lon, tags: p.tags, arrive: p.arrive, stay: p.stay, km: p.km, blurb: p.blurb, note: p.note, guide: `${SITE}/rides/${p.slug}/`,
+  start: p.res.start || null, season: p.res.season || null, routes: (p.res.routes || []).map(r => ({ label: r.label, kind: r.kind || null, note: r.note || null })),
+  meet: (p.res.meet || []).map(m => ({ name: m[0], lat: m[1], lon: m[2] })), breakfast: (p.res.bk || []).map(b => ({ name: b[0], area: b[1] || null, note: typeof b[4] === 'string' ? b[4] : null })),
+  fuel: p.res.fuel || [], photo: (p.res.photo || []).map(f => ({ name: f[0], note: f[1] || null })), warn: p.res.warn || [], timing_tip: (p.times && p.times.tip) || null })) }));
+
 const today = new Date().toISOString().slice(0, 10);
-const urls = [[SITE + '/', '1.0'], [SITE + '/rides/', '0.9'], ...places.map(p => [`${SITE}/rides/${p.slug}/`, '0.8']), [SITE + '/install.html', '0.4'], [SITE + '/privacy.html', '0.2']];
+const urls = [[SITE + '/', '1.0'], [SITE + '/rides/', '0.9'], ...places.map(p => [`${SITE}/rides/${p.slug}/`, '0.8']), [SITE + '/install.html', '0.4'], [SITE + '/privacy.html', '0.2'], [SITE + '/terms.html', '0.2'], [SITE + '/support.html', '0.3']];
 fs.writeFileSync(path.join(WWW, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([u, p]) => `  <url><loc>${u}</loc><lastmod>${today}</lastmod><priority>${p}</priority></url>`).join('\n')}\n</urlset>\n`);
-fs.writeFileSync(path.join(WWW, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /admin.html\nDisallow: /admin.js\nDisallow: /offline/\nDisallow: /pois/\n\nSitemap: ${SITE}/sitemap.xml\n`);
+fs.writeFileSync(path.join(WWW, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /admin.html\nDisallow: /admin.js\nDisallow: /offline/\nDisallow: /pois/\nDisallow: /oauth/\n\nSitemap: ${SITE}/sitemap.xml\n`);
 console.log(`${places.length} ride pages, rides index, sitemap (${urls.length} urls), robots.txt`);

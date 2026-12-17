@@ -4,5 +4,6 @@ Disallow: /admin.html
 Disallow: /admin.js
 Disallow: /offline/
 Disallow: /pois/
+Disallow: /oauth/
 
 Sitemap: https://comeoff.in/sitemap.xml

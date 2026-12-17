@@ -72,6 +72,7 @@ input,select{min-height:48px;font-size:16px;background:var(--card);border:2px so
 </div>
 <script src="config.js"></script>
 <script>(function(){try{var q=location.search;
+  try{var af=new URLSearchParams(q).get('after');if(af&&/^\/oauth\/consent\/(index\.html)?\?authorization_id=[\w-]{8,100}$/.test(af))localStorage.setItem('co_after',af);}catch(e){}
   try{if(/[?&]voice=1/.test(q))localStorage.setItem('co_voiceTest','1');if(/[?&]voice=0/.test(q))localStorage.removeItem('co_voiceTest');}catch(e){}
   if(!window.COMEOFF_VOICE&&!localStorage.getItem('co_voiceTest'))document.documentElement.classList.add('novoice');
   if((window.COMEOFF_SIGNIN_REQUIRED||/[?&]gate=1/.test(q))&&!/[?&]gate=0/.test(q)&&(!localStorage.getItem('co_auth')||/[?&]code=/.test(q))){document.getElementById('gate').hidden=false;document.documentElement.classList.add('gated');}}catch(e){}})();</script>
@@ -2004,6 +2005,10 @@ async function accBoot(){
   ACC.booting=false;gateRender();
 }
 function signupPing(){const k='su_'+(ACC.user&&ACC.user.id);if(!ACC.user||store.get(k))return;store.set(k,1);authCall({a:'signup'});}
+/* Signing in from the AI-assistant approval page (comeoff.in/oauth/consent/): go back there once signed in */
+function afterSignIn(){let a=null;try{a=localStorage.getItem('co_after');}catch(e){}
+  if(!a)return false;try{localStorage.removeItem('co_after');}catch(e){}
+  if(!/^\/oauth\/consent\/(index\.html)?\?authorization_id=[\w-]{8,100}$/.test(a))return false;location.replace(a);return true;}
 async function setUser(u,ev){
   if(u&&ACC.loading&&ACC.loading.id===u.id)return ACC.loading.p;
   const p=setUser1(u,ev);if(u)ACC.loading={id:u.id,p};try{return await p;}finally{if(ACC.loading&&ACC.loading.p===p)ACC.loading=null;}
@@ -2015,6 +2020,7 @@ async function setUser1(u,ev){
   const was=ACC.user&&ACC.user.id;ACC.user=u;
   if(!u){ACC.profile=ACC.priv=ACC.data=null;ACC.needName=false;$('#meTab').textContent='You';if(!$('#v-me').classList.contains('hide'))renderMe();gateRender();return;}
   if(was===u.id&&ACC.profile&&ev!=='USER_UPDATED'){return;}
+  if(afterSignIn())return;
   const c=await sbc();
   let {data:p}=await c.from('profiles').select('*').eq('id',u.id).maybeSingle();
   if(!p){const m=u.user_metadata||{};p={id:u.id,name:(m.full_name||m.name||(u.email||'').split('@')[0]||'Rider').slice(0,40),avatar:m.avatar_url||m.picture||null};await c.from('profiles').insert(p);
