@@ -189,6 +189,27 @@ input.sw.t:checked::before{animation:sqOn .38s cubic-bezier(.4,1.4,.5,1)}input.s
 @keyframes sqOn{0%{transform:none;width:24px}45%{transform:none;width:36px}100%{transform:translateX(20px);width:24px}}
 @keyframes sqOff{0%{transform:translateX(20px);width:24px}45%{transform:translateX(8px);width:36px}100%{transform:none;width:24px}}
 .chk:has(.sw),.opts label:has(.sw){flex-direction:row-reverse;justify-content:space-between;align-items:center;gap:12px}
+.chips.wrap{flex-wrap:wrap;padding:6px 0 0}
+.garc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center}.garc .btn{grid-column:1/-1}
+.garc .gring{width:56px;height:56px;position:relative}.garc .gring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:800 16px 'Baloo 2',system-ui,sans-serif}
+.garrow{display:flex;gap:12px;align-items:center}.garrow .grow{flex:1;min-width:0}.garrow small{display:block;color:var(--mute)}
+.awb{width:64px;height:64px;flex:none;background:none;border:0;padding:0;cursor:pointer}.awb svg{width:64px;height:64px}
+.garfoot{display:flex;justify-content:space-between;font-weight:700;font-size:14px;margin:12px 0 8px}.garfoot b{color:var(--acc-d)}
+#garErr{color:var(--red);font-weight:600;margin:0 0 8px}
+.rwbadge.hx{background:none}.rwbadge.hx svg{width:52px;height:52px}
+.fx{position:fixed;inset:0;z-index:2100;overflow:auto;background:radial-gradient(60% 40% at 50% 22%,rgba(0,228,230,.32),rgba(0,228,230,.06) 60%,transparent),linear-gradient(rgba(13,13,18,.05) 1px,transparent 1px) 0 0/26px 26px,linear-gradient(90deg,rgba(13,13,18,.05) 1px,transparent 1px) 0 0/26px 26px,var(--bg);color:var(--ink)}
+.fx-in{max-width:420px;margin:0 auto;min-height:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;padding:calc(var(--sat) + 48px) 20px calc(var(--sab) + 24px);text-align:center}
+.fx-k{font:800 13px Inter,sans-serif;letter-spacing:2.2px;color:var(--acc-d)}
+.fx-em{width:min(340px,92vw);margin-top:6px}.fx-em.aw{width:min(230px,62vw);margin:18px 0 8px}.fx-em svg{width:100%;height:auto;display:block}
+.fx h1{margin:4px 0 0;font:800 42px/1 'Baloo 2',system-ui,sans-serif}.fx p{margin:6px 0 0;color:var(--mute);font-weight:600}
+.fx-div{display:flex;align-items:center;gap:10px;width:100%;margin-top:24px;font:800 12px Inter,sans-serif;letter-spacing:2px;color:var(--acc-d)}.fx-div span{flex:1;height:2px;background:linear-gradient(90deg,transparent,var(--ink))}.fx-div span:last-child{background:linear-gradient(90deg,var(--ink),transparent)}
+.fx-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%;margin-top:14px}
+.fx-t{border:2px solid var(--ink);border-radius:16px;background:var(--card);box-shadow:0 4px 0 var(--ink);padding:14px 6px;display:flex;flex-direction:column;gap:4px;align-items:center}.fx-t b{font:800 22px/1 'Baloo 2',system-ui,sans-serif}.fx-t span{font-size:12px;color:var(--mute);font-weight:600}
+.fx-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-top:auto;padding-top:28px}.fx-btns .btn{min-height:52px;box-shadow:0 4px 0 var(--ink)}
+@keyframes fxwl{from{transform:translateX(60px) scale(.6);opacity:0}}@keyframes fxwr{from{transform:translateX(-60px) scale(.6);opacity:0}}
+@keyframes fxpop{from{transform:scale(.3);opacity:0}60%{transform:scale(1.1);opacity:1}to{transform:none}}@keyframes fxup{from{transform:translateY(18px);opacity:0}}
+.fx .fwl{animation:fxwl .7s .15s cubic-bezier(.3,1.3,.5,1) both;transform-origin:160px 110px;transform-box:view-box}.fx .fwr{animation:fxwr .7s .15s cubic-bezier(.3,1.3,.5,1) both;transform-origin:160px 110px;transform-box:view-box}
+.fx .fpop{animation:fxpop .7s cubic-bezier(.3,1.5,.5,1) both;transform-origin:center;transform-box:fill-box}.fx .fup{animation:fxup .5s cubic-bezier(.3,1.2,.5,1) both}
 </style>
 <section id="v-discover">
   <div class="hero">
@@ -494,6 +515,7 @@ nav.tabs button[aria-current=page] svg{stroke:var(--acc)}
   <button data-v="me"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span id="meTab">You</span></button>
 </nav>
 <div id="sheet" class="sheet hide" role="dialog" aria-modal="true"><div class="sheet-in" id="sheetIn"></div></div>
+<div id="fx" class="fx hide" role="dialog" aria-modal="true" aria-labelledby="fxT"></div>
 <div id="banner" class="banner hide" role="alert"></div>
 <audio id="player" playsinline></audio>
 
@@ -2104,7 +2126,7 @@ async function loadMine(){
     c.from('ride_history').select('id,title,km,riders,started_at').order('started_at',{ascending:false}).limit(20),
     c.from('profile_private').select('*').eq('id',me).maybeSingle(),
     c.rpc('my_rewards')]);
-  ACC.rw=(rw&&rw.data)||null;
+  rwSet((rw&&rw.data)||null);
   const st={};(mm.data||[]).forEach(r=>st[r.ride_id]=r.status);
   ACC.data={plans:pl.data||[],rides:(gr.data||[]).map(r=>({...r,mine:r.owner===me,st:st[r.id]})),hist:hi.data||[]};ACC.priv=pv.data||null;
 }
@@ -2121,6 +2143,7 @@ async function renderMe(){
       <label class="fld">Phone number (optional)<input id="pfPhone" type="tel" inputmode="tel" maxlength="20" placeholder="98xxxxxxxx" value="${esc(pv.phone||'')}"></label>
       <label class="chk"><input type="checkbox" class="sw" role="switch" id="pfFind" ${pv.discoverable?'checked':''}> <span>Let friends who have my number find me on ComeOff, so they can invite me in the app</span></label>
       <button class="btn" id="pfSave">Save profile</button></div>
+    ${garageCard()}
     ${garageHTML()}
     ${alertsCard()}
     ${inv.length?`<div class="card2"><h3>Invites</h3><ul class="list">${inv.map(rideLi).join('')}</ul></div>`:''}
@@ -2133,7 +2156,7 @@ async function renderMe(){
 function delAcctSheet(){
   if(R.client){toast('Leave the live ride first, then delete your account.',true,6000);return;}
   openSheet(`<h3 style="margin:0 0 6px">Delete your ComeOff account?</h3>
-    <p class="small">This removes your account and everything tied to it: your profile and phone number, saved rides, group rides you host, your RSVPs, check-ins, ride results, titles, XP and gear progress, and your ride log. It can't be undone.</p>
+    <p class="small">This removes your account and everything tied to it: your profile and phone number, garage details, saved rides, group rides you host, your RSVPs, check-ins, ride results, titles, XP and gear progress, and your ride log. It can't be undone.</p>
     <p class="small mute">If gear was already ordered for you, we keep the item, size and cost for our records, without your name, phone or address.</p>
     <div style="display:flex;gap:8px;margin-top:12px"><button class="btn" data-close style="flex:1">Cancel</button><button class="btn pri hold" id="delGo" aria-describedby="delHint" style="flex:1;background:#e8240a;color:#fff;--holdc:rgba(0,0,0,.3);--hold:2000ms">Hold to delete</button></div>
     <p class="small mute" id="delHint" style="text-align:center;margin:8px 0 0">Press and hold for 2 seconds. Let go to cancel.</p>`);
@@ -2322,7 +2345,7 @@ async function rwFinish(G,trk,show){
   if(!G||!ACC.user)return;const ck=RW.ck[G.id]||{};
   if(!ck.start&&trkKm(trk)<2){store.set('trk_'+G.id,null);return;}
   try{const c=await sbc();const {data,error}=await c.rpc('finish_ride',{p_ride:G.id,p_track:trk||[]});if(error)throw error;
-    store.set('trk_'+G.id,null);ACC.data=null;const rw=await c.rpc('my_rewards');ACC.rw=rw.data||ACC.rw;if(show&&data)showRideDone(data);}catch(e){}
+    store.set('trk_'+G.id,null);ACC.data=null;const rw=await c.rpc('my_rewards');rwSet(rw.data||ACC.rw);if(show&&data)showRideDone(data);}catch(e){}
 }
 // trails left behind when the app was closed mid-ride, then rides checked in to but never finished
 async function rwFlush(c){rwFlush.ran=Date.now();try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!/^co_trk_/.test(k))continue;const id=k.slice(7);if(R.gride&&R.gride.id===id)continue;
@@ -2364,7 +2387,7 @@ function garageHTML(){
   const stamps=rw.stamps||[],got=new Set(stamps.map(s=>s.id));
   const pass=DEST.filter(d=>got.has(d.id)).concat(stamps.filter(s=>!DEST.some(d=>d.id===s.id)));
   const rec=(rw.recent||[]).slice(0,6);
-  return `<div class="card2 garage"><div class="rwrank"><span class="rwbadge" aria-hidden="true">${GEAR_ICON.rank}</span><div class="grow"><div class="small mute" style="font-weight:700">YOUR RANK</div><h2>${esc(rk.name)}</h2>
+  return `<div class="card2 garage"><div class="rwrank"><span class="rwbadge hx" aria-hidden="true">${rankMini(RANKS.indexOf(rk.name)+1)}</span><div class="grow"><div class="small mute" style="font-weight:700">YOUR RANK</div><h2>${esc(rk.name)}</h2>
       <div class="small" style="display:flex;justify-content:space-between"><b>${(rw.xp||0).toLocaleString('en-IN')} XP</b><span class="mute">${rk.next?`${rk.next_min.toLocaleString('en-IN')} XP for ${esc(rk.next)}`:'Top rank'}</span></div><div class="rwbar"><i style="width:${pct}%"></i></div></div></div>
     <div class="rwstats"><div><b>${st.rides||0}</b><small>verified rides</small></div><div><b>${(st.km||0).toLocaleString('en-IN')}</b><small>verified km</small></div><div><b>${st.places||0}</b><small>places</small></div></div>
     <h3>Gear you can earn</h3><p class="small mute" style="margin-top:-6px">Real riding gear, shipped to you. Gear counts verified rides. One claim a month.</p>${items}
@@ -2373,6 +2396,107 @@ function garageHTML(){
     <h3>Rewarded rides</h3>${rec.length?`<ul class="list">${rec.map(r=>`<li data-rwres="${esc(r.id)}"><div class="grow"><b>${esc(r.headline||r.title||'Ride')}</b><small>${r.started_at?esc(dtLbl(r.started_at))+' · ':''}${Math.round(r.km||0)} km · +${r.xp||0} XP</small></div>${rwStatusPill(r.status)}</li>`).join('')}</ul>`:''}
     <details class="rwhow"><summary>How a ride counts</summary><p class="small">Start the live ride from your group ride card and keep ComeOff open. You're checked in automatically at the meet point and again at the destination. A ride is <b>verified</b> when you check in at both, another rider on the ride checks in at the destination within 30 minutes of you, and the route adds up (times and trail fit real road speeds). Rides that miss a step are <b>solo</b>: they still earn titles, XP and stamps.</p></details></div>`;
 }
+
+/* ---------- garage setup, awards and rank-up ---------- */
+const RANKS=['Kickstart','Clutch','Throttle','Redline','Road Legend'];
+const GAR_BRANDS=['Royal Enfield','KTM','Bajaj','TVS','Yamaha','Honda','Hero','Triumph','Suzuki','Kawasaki','Jawa','Other'];
+const GAR_TOP=['KA','TN','KL','AP','TS','MH','GA'];
+const GAR_STATES={AN:'Andaman and Nicobar',AP:'Andhra Pradesh',AR:'Arunachal Pradesh',AS:'Assam',BR:'Bihar',CG:'Chhattisgarh',CH:'Chandigarh',DD:'Dadra, Nagar Haveli, Daman and Diu',DL:'Delhi',GA:'Goa',GJ:'Gujarat',HP:'Himachal Pradesh',HR:'Haryana',JH:'Jharkhand',JK:'Jammu and Kashmir',KA:'Karnataka',KL:'Kerala',LA:'Ladakh',LD:'Lakshadweep',MH:'Maharashtra',ML:'Meghalaya',MN:'Manipur',MP:'Madhya Pradesh',MZ:'Mizoram',NL:'Nagaland',OD:'Odisha',PB:'Punjab',PY:'Puducherry',RJ:'Rajasthan',SK:'Sikkim',TN:'Tamil Nadu',TR:'Tripura',TS:'Telangana',UK:'Uttarakhand',UP:'Uttar Pradesh',WB:'West Bengal'};
+const AWARDS={garage:{name:'Garage Ready',tier:'Bronze',how:'Set up your garage'}};
+function rwSet(d){ACC.rw=d;checkRankUp();}
+function rankMini(n){n=Math.max(1,Math.min(5,n||1));return `<svg viewBox="0 0 48 48"><path d="M24 3L42 13.5V34.5L24 45L6 34.5V13.5Z" fill="#0d0d12" stroke="#00e4e6" stroke-width="2.5" stroke-linejoin="miter"/><path d="M24 9L37 16.5V31.5L24 39L11 31.5V16.5Z" fill="none" stroke="#00e4e6" stroke-width="1" opacity=".6"/><text x="24" y="31.5" text-anchor="middle" fill="#00e4e6" style="font:800 20px 'Baloo 2',sans-serif">${n}</text></svg>`;}
+function rankSVG(n,img){const W='M120 64 L36 8 L54 38 L120 86 Z|M120 94 L22 46 L42 76 L120 116 Z|M120 124 L30 90 L50 118 L120 146 Z|M120 154 L56 136 L74 158 L120 172 Z'.split('|');
+  const HL='M116 70 L52 26|M116 100 L40 62|M116 130 L48 104'.split('|');
+  const wing=W.map(d=>`<path d="${d}" fill="url(#fxb)" stroke="#0d0d12" stroke-width="3" stroke-linejoin="miter" stroke-miterlimit="12"/>`).join('')+HL.map(d=>`<path d="${d}" stroke="#fff" stroke-width="1.2" opacity=".6"/>`).join('')+'<path d="M128 58 V176 L160 204" fill="none" stroke="#0d0d12" stroke-width="4"/>';
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 247" width="640" height="494" aria-hidden="true"><defs><linearGradient id="fxb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7ff6f7"/><stop offset="1" stop-color="#00b8ba"/></linearGradient><linearGradient id="fxd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2a33"/><stop offset="1" stop-color="#0d0d12"/></linearGradient></defs>
+  <g class="fwl">${wing}</g><g class="fwr"><g transform="translate(320 0) scale(-1 1)">${wing}</g></g>
+  <g class="fpop"><path d="M160 36 L210 64 V140 L160 168 L110 140 V64Z" fill="url(#fxd)" stroke="#0d0d12" stroke-width="5" stroke-linejoin="miter"/><path d="M160 48 L200 71 V133 L160 156 L120 133 V71Z" fill="none" stroke="#00e4e6" stroke-width="1.6"/>
+  ${img?'':`<text x="160" y="80" text-anchor="middle" fill="#fef5da" style="font:800 11px Inter,sans-serif;letter-spacing:2.5px">RANK</text><text x="160" y="136" text-anchor="middle" fill="#00e4e6" style="font:800 60px 'Baloo 2',sans-serif">${n}</text>`}
+  <path d="M146 206 L160 192 L174 206 L160 220Z" fill="#ff2a0e" stroke="#0d0d12" stroke-width="2.5" stroke-linejoin="miter"/></g></svg>`;}
+function awardSVG(id,img){return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="400" height="400" aria-hidden="true"><defs><linearGradient id="fxz" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd9b0"/><stop offset=".55" stop-color="#d08a4f"/><stop offset="1" stop-color="#8a5226"/></linearGradient><linearGradient id="fxd2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2a33"/><stop offset="1" stop-color="#0d0d12"/></linearGradient></defs>
+  <g class="fpop"><path d="M100 12 L176 56 V144 L100 188 L24 144 V56Z" fill="url(#fxz)" stroke="#0d0d12" stroke-width="6" stroke-linejoin="miter"/><path d="M100 30 L160 65 V135 L100 170 L40 135 V65Z" fill="url(#fxd2)" stroke="#0d0d12" stroke-width="3" stroke-linejoin="miter"/><path d="M100 40 L151 70 V130 L100 160 L49 130 V70Z" fill="none" stroke="#00e4e6" stroke-width="1.6"/>
+  <g transform="translate(36 36) scale(2)" fill="none" stroke="#00e4e6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 44l14-14M42 12a9 9 0 0 0-11 12L18 37l7 7 13-13a9 9 0 0 0 12-11l-6 6-6-1-1-6z"/></g></g></svg>`;}
+const FX={q:[],cur:null};
+function fxShow(o){if(FX.cur){FX.q.push(o);return;}FX.cur=o;const f=$('#fx');
+  f.innerHTML=`<div class="fx-in"><div class="fx-k fup">${esc(o.kicker)}</div><div class="fx-em${o.kind==='award'?' aw':''}">${o.svg}</div><h1 id="fxT" class="fup" style="animation-delay:.6s">${esc(o.title)}</h1><p class="fup" style="animation-delay:.7s">${esc(o.sub)}</p>
+    <div class="fx-div fup" style="animation-delay:.8s"><span></span>${esc(o.section)}<span></span></div>
+    <div class="fx-tiles">${o.tiles.map((t,i)=>`<div class="fx-t fup" style="animation-delay:${(.9+i*.1).toFixed(1)}s"><b>${esc(t[0])}</b><span>${esc(t[1])}</span></div>`).join('')}</div>
+    <div class="fx-btns"><button class="btn" id="fxDone">Done</button><button class="btn pri" id="fxShare">Share</button></div></div>`;
+  f.classList.remove('hide');setTimeout(()=>{const b=$('#fxDone');if(b)b.focus();},50);}
+function fxClose(){$('#fx').classList.add('hide');$('#fx').innerHTML='';FX.cur=null;const n=FX.q.shift();if(n)setTimeout(()=>fxShow(n),250);}
+function rankFx(i){const rw=ACC.rw||{},st=rw.stats||{},rk=rw.rank||{};
+  return {kind:'rank',n:i+1,kicker:'YOU HAVE REACHED A NEW RANK',title:RANKS[i],svg:rankSVG(i+1),
+    sub:`${(RANKS_MIN[i]).toLocaleString('en-IN')} XP reached${rk.next?` · ${rk.next} at ${Number(rk.next_min).toLocaleString('en-IN')} XP`:' · top rank'}`,
+    section:'YOUR RIDING SO FAR',tiles:[[(rw.xp||0).toLocaleString('en-IN'),'total XP'],[String(st.rides||0),'verified rides'],[String(st.places||0),'places']]};}
+const RANKS_MIN=[0,500,1500,3500,8000];
+function showRankUp(i){fxShow(rankFx(i));}
+function checkRankUp(){const rw=ACC.rw;if(!rw||!ACC.user)return;const i=RANKS.indexOf((rw.rank||{}).name);if(i<0)return;
+  const k='rank_'+ACC.user.id,seen=store.get(k,null);store.set(k,Math.max(i,seen==null?-1:seen));if(seen!=null&&i>seen)showRankUp(i);}
+function awardFx(id){const a=AWARDS[id],g=(ACC.rw||{}).garage||{},yr=new Date().getFullYear();
+  return {kind:'award',id,kicker:'NEW AWARD',title:a.name,svg:awardSVG(id),sub:`+100 XP · ${a.tier} award`,section:'YOUR GARAGE',
+    tiles:[[g.reg_state||'',g.reg_state==='Other'?'registered':'registered in'],[g.odo_km!=null?Number(g.odo_km).toLocaleString('en-IN'):'','km on the clock'],[g.riding_since?String(Math.max(0,yr-g.riding_since)):'','years riding']]};}
+function hasAward(id){return ((ACC.rw||{}).awards||[]).some(a=>a.id===id);}
+function garageCard(){const rw=ACC.rw;if(!rw)return '';const g=rw.garage;
+  if(!g)return `<div class="card2 garc"><div class="gring">${ringSVG(0)}<b>0/6</b></div><div><h3 style="margin:0">Set up your garage</h3><p class="small mute" style="margin:2px 0 0">Tell us about your bike. Earn <b style="color:var(--ink)">+100 XP</b> and your first award.</p></div><button class="btn pri" id="garOpen">Set up my garage</button></div>`;
+  return `<div class="card2"><div class="garrow">${hasAward('garage')?`<button class="awb" data-award="garage" aria-label="Garage Ready award">${awardSVG('garage')}</button>`:''}<div class="grow"><h3 style="margin:0">${esc(g.brand)} ${esc(g.model)}</h3><small>${g.year} · ${esc(g.reg_state==='Other'?'other state':g.reg_state)} · ${Number(g.odo_km).toLocaleString('en-IN')} km · riding since ${g.riding_since}</small></div><button class="btn" id="garOpen" style="min-height:40px;padding:0 14px">Edit</button></div></div>`;}
+function ringSVG(n){const off=Math.round(151*(1-n/6));return `<svg viewBox="0 0 56 56" width="56" height="56" aria-hidden="true" style="transform:rotate(-90deg)"><circle cx="28" cy="28" r="24" fill="none" stroke="#ecd9ae" stroke-width="6"/><circle cx="28" cy="28" r="24" fill="none" stroke="#00b8ba" stroke-width="6" stroke-linecap="round" stroke-dasharray="151" stroke-dashoffset="${off}"/></svg>`;}
+function garSheet(){if(needSignIn('set up your garage'))return;const g=(ACC.rw||{}).garage||{},br=g.brand&&!GAR_BRANDS.includes(g.brand)?'Other':g.brand,stO=g.reg_state&&!GAR_TOP.includes(g.reg_state);
+  openSheet(`<h3 style="margin:0 0 4px">${g.brand?'Your garage':'Set up your garage'}</h3><p class="small mute" style="margin:0 0 10px">${hasAward('garage')?'Keep your bike details up to date.':'Fill all 6 to earn +100 XP and the Garage Ready award.'}</p>
+    <div class="fld">Bike brand<div class="chips wrap" id="garBrand" role="group" aria-label="Bike brand">${GAR_BRANDS.map(b=>`<button type="button" class="chip" data-gbr="${esc(b)}" aria-pressed="${b===br}">${esc(b)}</button>`).join('')}</div>
+      <input id="garBrandO" class="${br==='Other'?'':'hide'}" maxlength="30" placeholder="Brand" aria-label="Other brand" value="${esc(br==='Other'?g.brand:'')}" style="margin-top:8px"></div>
+    <div class="row2"><label class="fld">Model<input id="garModel" maxlength="40" placeholder="e.g. Himalayan 450" value="${esc(g.model||'')}"></label><label class="fld">Year<input id="garYear" inputmode="numeric" maxlength="4" placeholder="2024" value="${g.year||''}"></label></div>
+    <div class="fld">Registered in<div class="chips wrap" id="garState" role="group" aria-label="State of registration">${GAR_TOP.concat(['Other']).map(c=>`<button type="button" class="chip" data-gst="${c}" aria-pressed="${c===(stO?'Other':g.reg_state)}" title="${esc(GAR_STATES[c]||'Another state')}">${c}</button>`).join('')}</div>
+      <select id="garStateO" class="${stO?'':'hide'}" aria-label="Other state" style="margin-top:8px"><option value="">Pick the state</option>${Object.keys(GAR_STATES).filter(c=>!GAR_TOP.includes(c)).map(c=>`<option value="${c}" ${c===g.reg_state?'selected':''}>${esc(GAR_STATES[c])}</option>`).join('')}<option value="Other" ${g.reg_state==='Other'?'selected':''}>Outside India</option></select>
+      <small class="mute">State only. We never ask for your number plate.</small></div>
+    <div class="row2"><label class="fld">Odometer (km)<input id="garOdo" inputmode="numeric" maxlength="9" placeholder="12400" value="${g.odo_km!=null?g.odo_km:''}"></label><label class="fld">Riding since<input id="garSince" inputmode="numeric" maxlength="4" placeholder="2018" value="${g.riding_since||''}"></label></div>
+    <div class="garfoot"><span id="garLeft"></span><b>${hasAward('garage')?'':'+100 XP'}</b></div><p id="garErr" class="small hide" role="alert"></p>
+    <button class="btn pri" id="garSave" style="width:100%">${g.brand?'Save changes':'Save my garage'}</button><button class="btn" data-close style="width:100%;margin-top:8px">Cancel</button>`);
+  garCount();}
+function garVals(){const b=$('#sheetIn [data-gbr][aria-pressed="true"]'),s=$('#sheetIn [data-gst][aria-pressed="true"]');
+  const brand=b?(b.dataset.gbr==='Other'?$('#garBrandO').value.trim():b.dataset.gbr):'';const state=s?(s.dataset.gst==='Other'?$('#garStateO').value:s.dataset.gst):'';
+  const num=v=>{v=String(v||'').replace(/[^0-9]/g,'');return v?parseInt(v,10):null;},yr=new Date().getFullYear();
+  const year=num($('#garYear').value),odo=num($('#garOdo').value),since=num($('#garSince').value),model=$('#garModel').value.trim();
+  const ok=[brand,model,year&&year>=1950&&year<=yr+1,state,odo!=null,since&&since>=1950&&since<=yr];return {brand,model,year,state,odo,since,n:ok.filter(Boolean).length};}
+function garCount(){const el=$('#garLeft');if(!el)return;const v=garVals();el.textContent=v.n===6?'All set':`${6-v.n} left`;const er=$('#garErr');if(er)er.classList.add('hide');}
+async function garSave(btn){const v=garVals(),err=$('#garErr');
+  if(v.n<6){err.textContent='Fill all 6: brand, model, year, state, odometer and the year you started riding.';err.classList.remove('hide');return;}
+  btn.disabled=true;btn.textContent='Saving…';err.classList.add('hide');
+  try{const c=await sbc();const {data,error}=await c.rpc('complete_garage',{p_brand:v.brand,p_model:v.model,p_year:v.year,p_state:v.state,p_odo:v.odo,p_since:v.since});if(error)throw error;
+    if(ACC.profile&&!(ACC.profile.bike||'').trim()){ACC.profile.bike=(v.brand+' '+v.model).slice(0,60);}
+    const rw=await c.rpc('my_rewards');closeSheet();ACC.rw=rw.data||ACC.rw;renderMe();
+    if(data&&data.new_award)fxShow(awardFx('garage'));else toast('Garage saved.',false,2500);
+    checkRankUp();
+  }catch(e){btn.disabled=false;btn.textContent='Save my garage';err.textContent=(e&&e.message)||'Could not save. Check your connection and try again.';err.classList.remove('hide');}}
+async function fxShare(){const o=FX.cur;if(!o)return;const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');if(!x.roundRect)x.roundRect=function(a,b,w,h){this.rect(a,b,w,h);};
+  try{await Promise.all([document.fonts.load('800 150px "Baloo 2"'),document.fonts.load('700 40px Inter')]);}catch(e){}
+  x.fillStyle='#fef5da';x.fillRect(0,0,W,H);x.strokeStyle='rgba(13,13,18,.05)';x.lineWidth=2;for(let i=0;i<W;i+=54){x.beginPath();x.moveTo(i,0);x.lineTo(i,H);x.stroke();}for(let j=0;j<H;j+=54){x.beginPath();x.moveTo(0,j);x.lineTo(W,j);x.stroke();}
+  const g=x.createRadialGradient(W/2,640,40,W/2,640,700);g.addColorStop(0,'rgba(0,228,230,.38)');g.addColorStop(1,'rgba(0,228,230,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
+  const img=s=>new Promise(res=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);i.src=s;});
+  const logo=await img('icons/logo-wide.png');if(logo)x.drawImage(logo,W/2-150,90,300,197);
+  x.fillStyle='#00757b';x.font='800 40px Inter,sans-serif';x.textAlign='center';x.fillText(o.kicker,W/2,380);
+  const svg=o.kind==='rank'?rankSVG(o.n,true):awardSVG(o.id,true);const url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));const em=await img(url);URL.revokeObjectURL(url);
+  if(o.kind==='rank'){if(em)x.drawImage(em,W/2-450,430,900,695);x.fillStyle='#fef5da';x.font='800 34px Inter,sans-serif';x.fillText('RANK',W/2,680);x.fillStyle='#00e4e6';x.font='800 190px "Baloo 2",sans-serif';x.fillText(String(o.n),W/2,850);}
+  else if(em)x.drawImage(em,W/2-300,430,600,600);
+  x.fillStyle='#0d0d12';x.font='800 130px "Baloo 2",sans-serif';x.fillText(o.title,W/2,1260);
+  x.fillStyle='#6b6150';x.font='600 42px Inter,sans-serif';x.fillText(((ACC.profile&&firstName(ACC.profile.name))||'Rider')+' · '+o.sub,W/2,1340);
+  o.tiles.forEach((t,i)=>{const cx=W/2+(i-1)*320;x.fillStyle='#0d0d12';x.beginPath();x.roundRect(cx-140,1450,280,200,32);x.fill();x.fillStyle='#fffaee';x.beginPath();x.roundRect(cx-140,1440,280,196,32);x.fill();x.strokeStyle='#0d0d12';x.lineWidth=5;x.stroke();
+    x.fillStyle='#0d0d12';x.font='800 70px "Baloo 2",sans-serif';x.fillText(String(t[0]),cx,1540);x.fillStyle='#6b6150';x.font='600 32px Inter,sans-serif';x.fillText(t[1],cx,1595);});
+  x.fillStyle='#00757b';x.font='800 44px Inter,sans-serif';x.fillText('comeoff.in',W/2,H-110);x.textAlign='left';
+  const blob=await new Promise(res=>cv.toBlob(res,'image/png'));if(!blob){toast('Could not make the image.',true);return;}
+  const file=new File([blob],'comeoff-'+o.title.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.png',{type:'image/png'});
+  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:o.title,text:`${o.title} on ComeOff. comeoff.in`});return;}}catch(e){if(e&&e.name==='AbortError')return;}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('Image saved. Post it to your story.',false,3500);}
+document.addEventListener('click',e=>{const t=e.target;
+  if(t.closest('#garOpen')){garSheet();return;}
+  const gb=t.closest('[data-gbr]');if(gb){document.querySelectorAll('#sheetIn [data-gbr]').forEach(x=>x.setAttribute('aria-pressed',String(x===gb)));$('#garBrandO').classList.toggle('hide',gb.dataset.gbr!=='Other');if(gb.dataset.gbr==='Other')$('#garBrandO').focus();garCount();return;}
+  const gs=t.closest('[data-gst]');if(gs){document.querySelectorAll('#sheetIn [data-gst]').forEach(x=>x.setAttribute('aria-pressed',String(x===gs)));$('#garStateO').classList.toggle('hide',gs.dataset.gst!=='Other');garCount();return;}
+  if(t.closest('#garSave')){garSave(t.closest('#garSave'));return;}
+  const aw=t.closest('[data-award]');if(aw){fxShow(awardFx(aw.dataset.award));return;}
+  if(t.closest('#fxDone')){fxClose();return;}
+  if(t.closest('#fxShare')){fxShare();return;}});
+document.addEventListener('input',e=>{if(e.target.closest&&e.target.closest('#sheetIn')&&$('#garLeft'))garCount();});
+document.addEventListener('change',e=>{if(e.target.id==='garStateO')garCount();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&FX.cur)fxClose();});
 const GEAR_ICON={
   gloves:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M15 38V21c0-2.4 3.6-2.4 3.6 0V11c0-2.4 3.6-2.4 3.6 0v-2c0-2.4 3.6-2.4 3.6 0v2c0-2.4 3.6-2.4 3.6 0v12l3.4-3.4c1.8-1.8 4.4.4 3 2.6L31 34v4z"/><path d="M14 38h18v5H14z"/></svg>',
   pants:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M13 6h22l3 37h-9l-5-23-5 23h-9z"/><path d="M13 11h22"/></svg>',
@@ -2391,7 +2515,7 @@ async function sendClaim(b){const size=($('#sheetIn [data-size][aria-pressed="tr
   if(!p.size){toast('Pick a size.',true);return;}if(!/^[1-9]\d{5}$/.test(p.ship_pincode)){toast('Enter a 6-digit pincode.',true);return;}if(!p.ship_address||!p.ship_name){toast('Add your name and address.',true);return;}
   b.disabled=true;try{const c=await sbc();const {error}=await c.rpc('claim_gear',{p_item:b.dataset.item,p});if(error)throw error;
     closeSheet();toast('Claim sent. We check it and ship with this month\'s batch; you\'ll get a WhatsApp message when it\'s on the way.',false,7000);
-    const rw=await c.rpc('my_rewards');ACC.rw=rw.data||ACC.rw;renderMe();}catch(e){b.disabled=false;toast('Could not send: '+(e.message||e),true);}}
+    const rw=await c.rpc('my_rewards');rwSet(rw.data||ACC.rw);renderMe();}catch(e){b.disabled=false;toast('Could not send: '+(e.message||e),true);}}
 async function shareTitle(r){
   if(!r)return;const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');if(!x.roundRect)x.roundRect=function(a,b,w,h){this.rect(a,b,w,h);};
   try{await Promise.all([document.fonts.load('800 150px "Baloo 2"'),document.fonts.load('700 40px Inter')]);}catch(e){}
