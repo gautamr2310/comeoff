@@ -1694,7 +1694,7 @@ function startGps(){
     if(!ok){bgNotice(()=>startGps(),fgGps);return;}
     // the background watcher only reports after the first movement; one quick reading puts a rider who is standing
     // still (the lead waiting at the meetup) on everyone's map straight away
-    try{navigator.geolocation&&navigator.geolocation.getCurrentPosition(p=>onPos({lat:p.coords.latitude,lon:p.coords.longitude,spd:p.coords.speed,acc:p.coords.accuracy}),()=>{},{enableHighAccuracy:true,maximumAge:15000,timeout:15000});}catch(e){}
+    try{navigator.geolocation&&navigator.geolocation.getCurrentPosition(p=>onPos({lat:p.coords.latitude,lon:p.coords.longitude,spd:p.coords.speed,acc:p.coords.accuracy}),()=>{},{enableHighAccuracy:false,maximumAge:300000,timeout:10000});}catch(e){}
     Promise.resolve(BG.addWatcher({backgroundTitle:'ComeOff ride is live',backgroundMessage:'Sharing your location with your group until the ride ends.',requestPermissions:true,stale:false,distanceFilter:15},
       (loc,err)=>{if(err){if(err.code==='NOT_AUTHORIZED')toast('Location is off. Allow location so the group can see you.');return;}
         onPos({lat:loc.latitude,lon:loc.longitude,spd:loc.speed,acc:loc.accuracy});}))

@@ -177,6 +177,7 @@ async def main():
         shot('07a-location-explainer')
         if notice: await tap_el(pg, '#bgYes'); time.sleep(3)
         hits = allow_dialogs(); print('dialogs tapped:', hits, flush=True)
+        for k in range(3): geo(12.9756 + 0.00002*k, 77.6067); time.sleep(1)  # a real phone's GPS keeps ticking; the emulator only reports when told
         shot('07b-after-permission')
         try:
             await pg.wait_for_function("document.querySelector('#netState').textContent==='Connected'", timeout=60000); con = True
