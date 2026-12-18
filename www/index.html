@@ -156,7 +156,7 @@ input,select{min-height:48px;font-size:16px;background:var(--card);border:2px so
 .inapp a{font-weight:700}.inapp .iahelp{display:none}.inapp.flash .iahelp,.inapp.tried .iahelp{display:inline}
 .inapp.flash{animation:iaf .9s}@keyframes iaf{30%{color:var(--ink)}}
 /* ride reminders */
-.remc{gap:10px}.ticket .remc{margin:2px 16px 12px;padding:12px 14px;border:2px solid var(--line);border-radius:16px;box-shadow:none;background:var(--bg)}.ticket .remc .reml label{background:var(--card)}.remh{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.remh h3{margin:0 0 2px}
+.remc{gap:10px}.remx{display:grid;gap:8px;padding:10px 12px;border:2px dashed var(--acc-d);border-radius:14px;background:#e9fbfb}.ticket .remc{margin:2px 16px 12px;padding:12px 14px;border:2px solid var(--line);border-radius:16px;box-shadow:none;background:var(--bg)}.ticket .remc .reml label{background:var(--card)}.remh{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.remh h3{margin:0 0 2px}
 .remgr{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700}.remgr .step{display:flex;align-items:center;gap:8px}.remgr .step .btn{min-width:40px;padding:4px 0}
 .reml{list-style:none;margin:0;padding:0;display:grid;gap:6px}.reml label{display:flex;align-items:center;gap:10px;padding:8px 10px;border:2px solid var(--line);border-radius:12px;background:var(--bg);cursor:pointer}
 .reml label>span{display:grid}.reml input{width:20px;height:20px;accent-color:var(--acc-d);flex:none}.reml li.past label{opacity:.55;cursor:default}
@@ -2457,6 +2457,7 @@ function remCardHTML(R0){
     ${on?`<div class="remgr"><span>Time to get ready</span><div class="step"><button class="btn sm" data-rgr="-5" aria-label="Less">−</button><b>${st.ready||45} min</b><button class="btn sm" data-rgr="5" aria-label="More">+</button></div></div>
     <ul class="reml">${items.map(x=>`<li class="${x.past?'past':''}"><label><input type="checkbox" data-rk="${x.kind}"${x.on&&!x.past?' checked':''}${x.past?' disabled':''}><span><b>${remLbl[x.kind]}</b><span class="small mute">${x.past?'Time has passed':esc(remWhen(x.at))}</span></span></label></li>`).join('')}</ul>
     ${R0.group&&R0.km==null?`<p class="small mute" style="margin:0">Pick your start point on Explore to time the wake-up from your place. Until then it allows 30 min to reach the meetup.</p>`:''}
+    ${ANDROID_APP&&REM_EXACT===false&&items.some(x=>x.kind==='wake'&&x.on&&!x.past)?`<div class="remx"><p class="small" style="margin:0">Android may let reminders slip by a few minutes. Allow exact alarms so the wake-up rings right on time.</p><button class="btn sm" id="remExact">Allow exact alarms</button></div>`:''}
     <button class="btn" id="remCal">Add wake-up to calendar</button>
     <p class="small" id="remMsg" style="margin:0">${esc(st.msg||'')}</p>`:''}
   </div>`;
@@ -2464,6 +2465,10 @@ function remCardHTML(R0){
 function remCurrent(){const c=$('#remCard');if(!c)return null;const ref=c.dataset.ref;
   if(ref.startsWith('group:'))return ACC.view&&ACC.view.ride?remGroup(ACC.view.ride):null;return remSolo();}
 function remRedraw(){const c=$('#remCard');if(!c)return;const R0=remCurrent();if(!R0)return;c.outerHTML=remCardHTML(R0);}
+// Android 12+: exact alarms need the rider's OK (Settings > Alarms & reminders). Without it reminders are scheduled
+// as near-exact alarms that still fire with the phone idle, and the card offers a one-tap way to allow exact ones.
+let REM_EXACT=null;const ANDROID_APP=CAP&&window.Capacitor.getPlatform&&window.Capacitor.getPlatform()==='android';
+async function remExactOk(){if(!ANDROID_APP||!LN||!LN.checkExactNotificationSetting)return true;try{const r=await LN.checkExactNotificationSetting();return !!r&&r.exact_alarm==='granted';}catch(e){return false;}}
 const remLnId=(ref,k)=>{let h=7;for(const ch of ref+k)h=(h*31+ch.charCodeAt(0))%700000;return 200000+h;};
 async function remSync(R0,st){
   const items=st.on?remItems(R0,st).filter(x=>x.on&&!x.past):[];
@@ -2472,7 +2477,8 @@ async function remSync(R0,st){
     const ids=Object.keys(remLbl).map(k=>({id:remLnId(R0.ref,k)}));try{await LN.cancel({notifications:ids});}catch(e){}
     if(!items.length)return 0;
     const p=await LN.requestPermissions();if(p&&p.display&&p.display!=='granted')throw new Error('Allow notifications for ComeOff in your phone settings.');
-    await LN.schedule({notifications:items.map(x=>({id:remLnId(R0.ref,x.kind),title:x.title,body:x.body,schedule:{at:x.at,allowWhileIdle:true},extra:{url:x.url}}))});
+    REM_EXACT=await remExactOk();
+    await LN.schedule({notifications:items.map(x=>({id:remLnId(R0.ref,x.kind),title:x.title,body:x.body,isExactNotification:REM_EXACT,schedule:{at:x.at,allowWhileIdle:true},extra:{url:x.url}}))});
     return items.length;
   }
   if(!ACC.user){if(!items.length)return 0;throw new Error('Sign in on the You tab to get reminders.');}
@@ -2514,7 +2520,11 @@ document.addEventListener('change',e=>{const t=e.target;
   if(t.dataset&&t.dataset.rk){const R0=remCurrent();if(!R0)return;const st=remState(R0.ref)||{};remApply({k:{...(st.k||REM_DEF),[t.dataset.rk]:t.checked}});}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-rgr]');
   if(b){const R0=remCurrent();if(!R0)return;const st=remState(R0.ref)||{};const v=Math.min(120,Math.max(15,(st.ready||45)+ +b.dataset.rgr));if(v!==(st.ready||45))remApply({ready:v});return;}
-  if(e.target.closest('#remCal'))remIcs();});
+  if(e.target.closest('#remCal'))remIcs();
+  if(e.target.closest('#remExact')&&LN&&LN.changeExactNotificationSetting){remExactWait=true;LN.changeExactNotificationSetting().catch(()=>{});}});
+// back from Android's Alarms & reminders screen: reschedule so the reminders become exact
+let remExactWait=false;document.addEventListener('visibilitychange',async()=>{if(document.hidden||!remExactWait)return;remExactWait=false;
+  const was=REM_EXACT;REM_EXACT=await remExactOk();if(REM_EXACT!==was){const R0=remCurrent();const st=R0&&remState(R0.ref);if(R0&&st&&st.on){try{await remSync(R0,st);}catch(e){}}remRedraw();}});
 function calSheet(){const g=ACC.view.ride,{gc,ics}=calLinks(g);const url=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));
   openSheet(`<h3>Add to calendar</h3><a class="btn pri" href="${gc}" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center">Google Calendar</a><a class="btn" href="${url}" download="${esc(g.slug)}.ics" style="display:flex;align-items:center;justify-content:center">iPhone or other calendar (.ics)</a><p class="small mute">Includes a reminder 90 minutes before you leave.</p><button class="btn" data-close>Close</button>`);}
 async function shareText(text,title){try{if(SHARE){await SHARE.share({title,text,dialogTitle:title});return;}if(navigator.share){await navigator.share({title,text});return;}}catch(e){if(e&&e.name==='AbortError')return;}
@@ -2867,7 +2877,7 @@ document.addEventListener('click',async e=>{const t=e.target;
   if(t.closest('#cShare')){const {text,title}=inviteCtx();shareText(text,title);return;}
   if(t.closest('#cInApp')){inviteInApp();return;}
 });
-window.__co={shareTitle,rwState:()=>({g:R.gride&&R.gride.id,n:(R.trk||[]).length}),rwReset:()=>{RW.last=0;},goRide:()=>{go('ride');$('#createBtn').classList.remove('hide');},sbc,ACC,openGRide,phoneHash,normPhone,addPicked,accHistory,ageRide:ms=>{if(R.joinedAt)R.joinedAt-=ms;},showPicker:list=>{INV.all=list;renderPicker();},inviteSheet};
+window.__co={nat:()=>({cap:CAP,bg:!!BG,ln:!!LN,android:ANDROID_APP,exact:REM_EXACT}),shareTitle,rwState:()=>({g:R.gride&&R.gride.id,n:(R.trk||[]).length}),rwReset:()=>{RW.last=0;},goRide:()=>{go('ride');$('#createBtn').classList.remove('hide');},sbc,ACC,openGRide,phoneHash,normPhone,addPicked,accHistory,ageRide:ms=>{if(R.joinedAt)R.joinedAt-=ms;},showPicker:list=>{INV.all=list;renderPicker();},inviteSheet};
 
 /* ---------- Notifications: reach riders whose phone is locked or the app is in the background ---------- */
 const PUSH_FN='https://fttreqayejhsemphkqyj.supabase.co/functions/v1/ride-push';
@@ -2914,7 +2924,7 @@ function notifyStop(){clearInterval(PUSH.hb);PUSH.hb=null;if(PUSH.ep)pushCall({a
 function notifyGroup(k,x){if(!R.code)return;if(k==='voice'){if(Date.now()-PUSH.voiceAt<60000)return;PUSH.voiceAt=Date.now();}
   pushCall({a:'send',code:R.code,from:R.me,n:R.name,k,x});}
 /* Android app: show a notification when ComeOff is in the background */
-let lnId=1;function bgNote(title,body){if(!CAP||!LN||!document.hidden||!R.code)return;try{LN.schedule({notifications:[{id:(lnId++)%100000,title,body:body||('Group ride '+R.code)}]});}catch(e){}}
+let lnId=1;function bgNote(title,body){if(!CAP||!LN||!document.hidden||!R.code)return;try{LN.schedule({notifications:[{id:(lnId++)%100000,title,body:body||('Group ride '+R.code),isExactNotification:false}]});}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(PUSH.ep)pushCall({a:'fg',endpoint:PUSH.ep,fg:!document.hidden},true);});
 document.addEventListener('click',e=>{if(e.target.closest('#nOn'))pushSubscribe(true);if(e.target.closest('#nX')){PUSH.hidden=Date.now();store.set('nbarX',PUSH.hidden);notifBar();}});
 
