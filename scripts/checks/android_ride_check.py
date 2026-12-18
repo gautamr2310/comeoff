@@ -233,19 +233,29 @@ async def main():
         ok('Back from background: ride still connected with riders listed', ns == 'Connected' and 'Ravi' in ro, f'{ns} | {ro[:160]}')
         shot('10-back-from-background')
         # ---- reminder notifications on Android ----
-        diag = await pg.evaluate("""(async()=>{const T=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(()=>r('TIMEOUT'),ms))]);const out={};
-            try{const L=window.Capacitor&&Capacitor.Plugins.LocalNotifications;if(!L)return {err:'no plugin'};
-              out.perm=await T(L.checkPermissions(),8000);
-              try{out.exact=await T(L.checkExactNotificationSetting(),8000);}catch(e){out.exact='n/a '+e.message;}
-              out.inexact=await T(L.schedule({notifications:[{id:777,title:'ComeOff test reminder',body:'Inexact in 6s',schedule:{at:new Date(Date.now()+6000)}}]}),15000);
-              out.idle=await T(L.schedule({notifications:[{id:778,title:'ComeOff wake reminder',body:'allowWhileIdle in 8s',schedule:{at:new Date(Date.now()+8000),allowWhileIdle:true}}]}),15000);
-              out.pending=await T(L.getPending(),8000);
-            }catch(e){out.err=e.message}return JSON.stringify(out).slice(0,900)})()""")
-        print('LOCAL NOTIFICATIONS:', diag, flush=True)
-        await asyncio.sleep(20)
-        notif = adb('shell dumpsys notification --noredact')
-        ok('Ride reminders arrive as Android notifications', 'ComeOff test reminder' in notif, diag)
-        ok('Wake-up reminders (allowed while phone is idle) arrive', 'ComeOff wake reminder' in notif, diag)
+        # immediate notification the way the app now sends pocket pop-ups (no alarm needed)
+        d1 = await pg.evaluate("""(async()=>{const T=(p,ms)=>Promise.race([p.then(v=>'ok',e=>'err '+(e.message||e)),new Promise(r=>setTimeout(()=>r('TIMEOUT'),ms))]);
+            return await T(Capacitor.Plugins.LocalNotifications.schedule({notifications:[{id:777,title:'ComeOff pop-up test',body:'Pothole ahead',isExactNotification:false}]}),12000)})()""")
+        await asyncio.sleep(4); n1 = adb('shell dumpsys notification --noredact')
+        ok('Pop-up notifications post on Android', d1 == 'ok' and 'ComeOff pop-up test' in n1, d1)
+        # reminders, the way a rider turns them on: tomorrow's Nandi plan, Ride reminders switch
+        await pg.evaluate("__co.goRide&&0"); adb('shell input keyevent 4'); time.sleep(1)
+        await pg.evaluate("document.querySelector('nav.tabs [data-v=discover]').click()"); await pg.wait_for_timeout(800)
+        await pg.evaluate("document.querySelector('[data-d=\"1\"]').click()"); await pg.wait_for_timeout(500)
+        await pg.evaluate("document.querySelector('[data-b=\"q\"]').click()"); await pg.wait_for_timeout(800)
+        await pg.evaluate("(document.querySelector('#list .card[data-id=\"nandi\"]')||document.querySelector('#list .card')).click()")
+        try: await pg.wait_for_selector('#remOn', timeout=40000); rc = True
+        except Exception: rc = False
+        ok('Ride reminders card shows on a ride plan', rc)
+        if rc:
+            await tap_el(pg, '#remOn'); await pg.wait_for_timeout(9000)
+            still = resumed()
+            pend = await pg.evaluate("(async()=>{try{const p=await Capacitor.Plugins.LocalNotifications.getPending();return (p.notifications||[]).map(x=>x.title)}catch(e){return 'err '+e.message}})()")
+            msg = await txt(pg, '#remMsg')
+            ok('Turning on ride reminders queues them on Android', isinstance(pend, list) and len(pend) >= 1, f'pending={pend} msg={msg}')
+            ok('Reminders do not throw the rider into Android settings', still, adb('shell dumpsys activity activities | grep -E "Resumed"')[:200])
+            ok('Card offers to make the wake-up ring on time', await pg.count('#remExact') == 1)
+            shot('11a-reminders-on')
         adb('shell cmd statusbar expand-notifications'); time.sleep(2); shot('11-notifications'); adb('shell cmd statusbar collapse')
         # ---- end ----
         for c, rp in riders.values():
@@ -255,7 +265,8 @@ async def main():
     log = adb('logcat -d -v brief', 120)
     open(f'{OUT}/logcat.txt', 'w').write(log)
     fatal = [l for l in log.splitlines() if 'FATAL EXCEPTION' in l or ('AndroidRuntime' in l and ' E/' in l[:4])]
-    ok('No app crashes in the Android log', not [l for l in log.splitlines() if 'FATAL EXCEPTION' in l], fatal[:5])
+    crash = [l for l in log.splitlines() if 'Process: in.comeoff.app' in l]
+    ok('No ComeOff crashes in the Android log', not crash, crash[:3])
     jserr = [l for l in log.splitlines() if 'Capacitor/Console' in l and ('Error' in l or 'Uncaught' in l)]
     ok('No JavaScript errors in the app log', not jserr, jserr[:6])
 

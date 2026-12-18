@@ -1510,7 +1510,9 @@ $('#planBack').addEventListener('click',()=>{if(history.state&&history.state.v==
 /* ---------- group ride ---------- */
 /* native (Capacitor) adapters: used when running as the Android or iOS app */
 const CAP=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
-const plug=n=>{try{return CAP&&window.Capacitor.registerPlugin?window.Capacitor.registerPlugin(n):null;}catch(e){return null;}};
+// Native plugins. In the installed app the bridge puts them on Capacitor.Plugins; registerPlugin only exists when
+// @capacitor/core is bundled (it isn't here), so without this fallback every native feature was silently off.
+const plug=n=>{try{if(!CAP)return null;const C=window.Capacitor;return (C.Plugins&&C.Plugins[n])||(C.registerPlugin?C.registerPlugin(n):null);}catch(e){return null;}};
 const BG=plug('BackgroundGeolocation'),AWAKE=plug('KeepAwake'),SHARE=plug('Share'),LN=plug('LocalNotifications'),APPP=plug('App'),BROWSER=plug('Browser'),CONTACTS=plug('Contacts');
 const BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
 const R={code:null,client:null,me:store.get('uid',null),name:store.get('name',''),bike:store.get('bike',''),riders:{},markers:{},watch:null,lastPub:0,lastPos:null,wake:null,behindWarned:{}};
@@ -1690,9 +1692,9 @@ function startGps(){
   if(BG){
     let ok=false;try{ok=localStorage.getItem('co_bgok')==='1';}catch(e){}
     if(!ok){bgNotice(()=>startGps(),fgGps);return;}
-    BG.addWatcher({backgroundTitle:'ComeOff ride is live',backgroundMessage:'Sharing your location with your group until the ride ends.',requestPermissions:true,stale:false,distanceFilter:15},
+    Promise.resolve(BG.addWatcher({backgroundTitle:'ComeOff ride is live',backgroundMessage:'Sharing your location with your group until the ride ends.',requestPermissions:true,stale:false,distanceFilter:15},
       (loc,err)=>{if(err){if(err.code==='NOT_AUTHORIZED')toast('Location is off. Allow location so the group can see you.');return;}
-        onPos({lat:loc.latitude,lon:loc.longitude,spd:loc.speed,acc:loc.accuracy});})
+        onPos({lat:loc.latitude,lon:loc.longitude,spd:loc.speed,acc:loc.accuracy});}))
       .then(id=>{R.bgId=id;}).catch(()=>toast('Could not start location sharing.'));
     return;
   }
