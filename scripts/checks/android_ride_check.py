@@ -85,7 +85,7 @@ async def connect(p):
             lst = json.loads(urllib.request.urlopen('http://127.0.0.1:9222/json/list', timeout=5).read())
             pages = [x for x in lst if x.get('type') == 'page' and x.get('url', '').startswith('https://localhost')]
             if pages:
-                ws = await websockets.connect(pages[0]['webSocketDebuggerUrl'], max_size=2**26, open_timeout=20)
+                ws = await websockets.connect(pages[0]['webSocketDebuggerUrl'], max_size=2**26, open_timeout=20, ping_interval=None)
                 w = WV(ws); await w.cmd('Runtime.enable'); await w.cmd('Page.enable')
                 return None, w
             last = [x.get('url') for x in lst]
