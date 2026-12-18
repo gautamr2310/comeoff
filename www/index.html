@@ -3096,6 +3096,20 @@ document.addEventListener('click',async e=>{const t=e.target;
   if(t.closest('#cShare')){const {text,title}=inviteCtx();shareText(text,title);return;}
   if(t.closest('#cInApp')){inviteInApp();return;}
 });
+/* iPhone: after the keyboard closes (typing a name, an OTP, a search), iOS can leave the page believing the screen is
+   still short, and the tab bar floats mid-screen over the content. Measure where the real bottom of the screen is and
+   move the bar down to it; also nudge the page so iOS re-measures. No effect when the bar is already at the bottom. */
+(function(){const vv=window.visualViewport,nav=document.querySelector('nav.tabs');if(!vv||!nav)return;
+  const fix=()=>{const ae=document.activeElement,typing=ae&&/^(INPUT|TEXTAREA)$/.test(ae.tagName)&&!/^(checkbox|radio|button|range)$/.test(ae.type||'');
+    const base=nav.getBoundingClientRect().bottom-(nav._dy||0),gap=Math.round(vv.offsetTop+vv.height-base),dy=!typing&&gap>8?gap:0;
+    if(dy!==(nav._dy||0)){nav._dy=dy;nav.style.transform=dy?`translateY(${dy}px)`:'';}};
+  const nudge=()=>{try{window.scrollTo(window.scrollX,window.scrollY);}catch(e){}fix();};
+  vv.addEventListener('resize',fix);vv.addEventListener('scroll',fix);
+  document.addEventListener('focusout',()=>{setTimeout(nudge,120);setTimeout(nudge,500);});
+  ['pageshow','orientationchange','resize'].forEach(n=>window.addEventListener(n,()=>setTimeout(fix,200)));
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(nudge,200);});
+  window.addEventListener('scroll',()=>{if(nav._dy||0)fix();},{passive:true});
+  setTimeout(fix,600);window.__navFix=fix;})();
 window.__co={nat:()=>({cap:CAP,bg:!!BG,ln:!!LN,android:ANDROID_APP,exact:REM_EXACT}),shareTitle,rwState:()=>({g:R.gride&&R.gride.id,n:(R.trk||[]).length}),rwReset:()=>{RW.last=0;},goRide:()=>{go('ride');$('#createBtn').classList.remove('hide');},sbc,ACC,openGRide,phoneHash,normPhone,addPicked,accHistory,ageRide:ms=>{if(R.joinedAt)R.joinedAt-=ms;},showPicker:list=>{INV.all=list;renderPicker();},inviteSheet};
 
 /* ---------- Notifications: reach riders whose phone is locked or the app is in the background ---------- */
