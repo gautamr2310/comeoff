@@ -69,5 +69,13 @@
   "source": "https://commons.wikimedia.org/wiki/File:Savandurga_Hill_02.jpg",
   "pos": "25% 50%",
   "about": "Savandurga monolith above trees and a small blue temple at its foot"
+ },
+ "nandi": {
+  "credit": "Sri Chakra Pranav, edit by UnpetitproleX",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Sun_rising_over_a_blanket_of_clouds,_Nandi_Hills,_Karnataka_(edit).jpg",
+  "pos": "32% 50%",
+  "about": "Sunrise over a blanket of clouds from a grassy slope at Nandi Hills",
+  "grade": "brightness(.97) contrast(1.06) saturate(1.02) hue-rotate(-8deg)"
  }
 }
