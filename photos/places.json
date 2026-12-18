@@ -62,5 +62,12 @@
   "pos": "65% 50%",
   "about": "View down from Horsley Hills: green slopes and red farm fields below",
   "grade": "brightness(1.3) contrast(1.12) saturate(1.2)"
+ },
+ "savandurga": {
+  "credit": "Pravega",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Savandurga_Hill_02.jpg",
+  "pos": "25% 50%",
+  "about": "Savandurga monolith above trees and a small blue temple at its foot"
  }
 }
