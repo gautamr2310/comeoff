@@ -1565,7 +1565,7 @@ async function startRide(code,leader){
   {const bn=$('#banner');toast.q=(toast.q||[]).filter(x=>!/tap Join ride/.test(x.msg));if(/tap Join ride/.test(bn.textContent)){bn.className='banner hide';toast.q=[];}}R.code=code;R.leader=leader;R.joinedAt=Date.now();R.tgt=null;R.allReady=false;if(tgtMk){tgtMk.remove();tgtMk=null;}setTimeout(notifyStart,1500);R.gapSaid={};R.meet=null;R.meetDone=false;R.sugg=null;R.hist={};R.arr={};R.st={};R.d0={};R.stopSaid={};R.allHere=false;R.fitN=0;unlockAudio();
   $('#rideJoin').classList.add('hide');$('#rideLive').classList.remove('hide');$('#rcode').textContent=code;
   try{history.replaceState(null,'',location.pathname+'?ride='+code);}catch(e){}
-  if(!rmap){rmap=L.map('rmap',{zoomControl:false}).setView([S.start.lat,S.start.lon],12);addTiles(rmap);rLayer=L.layerGroup().addTo(rmap);}
+  if(!rmap){rmap=L.map('rmap',{zoomControl:false}).setView([S.start.lat,S.start.lon],12);addTiles(rmap);rLayer=L.layerGroup().addTo(rmap);rmap.on('zoomend moveend resize',()=>rDeclutter());}
   setTimeout(()=>rmap.invalidateSize(),80);
   setNet('Connecting to ride relay…');
   try{const k=await rideKeys(code);if(R.code!==code)return;R.room=k.room;R.key=k.key;}catch(e){setNet('This browser can\'t join live rides securely.');toast('This browser can\'t join live rides securely. Open comeoff.in in Chrome or Safari.',true,8000);return;}
@@ -1736,6 +1736,25 @@ function placeRider(id,m){
   if(!R.markers[id])R.markers[id]=L.marker([m.lat,m.lon],{icon}).bindTooltip(esc(m.n+(id===R.me?' (you)':'')),{permanent:true,direction:'top',offset:[0,-14],className:'rl'}).addTo(rLayer);
   else{R.markers[id].setLatLng([m.lat,m.lon]);R.markers[id].setIcon(icon);}
   if(!placeRider.fitted&&Object.keys(R.markers).length){placeRider.fitted=true;rmap.setView([m.lat,m.lon],13);}
+  rDeclutter();
+}
+// Keep rider name labels from sitting on top of each other: each label tries above, below, right, left of its rider;
+// if every spot is taken it hides, and the rider's initials on the map still show who it is. Your own label is placed first.
+function rDeclutter(){
+  if(rDeclutter.q)return;rDeclutter.q=requestAnimationFrame(()=>{rDeclutter.q=0;
+    const OFF={top:[0,-14],bottom:[0,14],right:[16,0],left:[-16,0]};const placed=[];
+    const ms=Object.entries(R.markers).sort((a,b)=>(b[0]===R.me)-(a[0]===R.me));
+    for(const [id,mk] of ms){const t=mk.getTooltip&&mk.getTooltip();if(!t||!rmap||!rmap.hasLayer(mk))continue;
+      let done=false;
+      for(const dir of ['top','bottom','right','left']){
+        t.options.direction=dir;t.options.offset=OFF[dir];try{t.update();}catch(e){}
+        const el=t.getElement&&t.getElement();if(!el){done=true;break;}
+        el.style.visibility='';const r=el.getBoundingClientRect();
+        if(!r.width||!placed.some(p=>r.left<p.right+3&&r.right>p.left-3&&r.top<p.bottom+2&&r.bottom>p.top-2)){placed.push(r);done=true;break;}
+      }
+      if(!done){const el=t.getElement&&t.getElement();if(el)el.style.visibility='hidden';}
+    }
+  });
 }
 // Position along the planned route (km from start). Without a route, fall back to distance left to the destination.
 function alongOf(m){if(S.rt){const k=routeIdx(S.rt,m);return k.d<3?{a:S.rt.cum[k.i],off:k.d}:null;}if(S.dest)return {a:-hav(m,S.dest),off:0};return null;}
@@ -1842,7 +1861,7 @@ function gatherBoard(ids){
       line=`${I.road.toFixed(1)} km away · ${I.stopped?'not moving for 5+ min':I.v&&I.v>5?Math.round(I.v)+' km/h':'just started'}`;
       tag=`<span class="gt${lb?' late':''}"><small>ETA</small> ${fmt(new Date(I.eta))}${lb?` · +${lb}m`:''}</span>`;cls=I.stopped?'warn':lb?'late':'';
       if(I.stopped&&(!R.stopSaid[id]||now-R.stopSaid[id]>600000)&&now-R.joinedAt>60000){R.stopSaid[id]=now;if(id!==R.me){ping();toast(`${m.n} hasn't moved for 5 minutes, ${I.road.toFixed(1)} km from the meetup.`,true,7000);}}}
-    try{if(R.markers[id])R.markers[id].setTooltipContent(esc(`${m.n}${id===R.me?' (you)':''} · ${I.here?'here':I.offline?'no signal':fmt(new Date(I.eta))}`));}catch(e){}
+    try{if(R.markers[id])R.markers[id].setTooltipContent(esc(`${m.n}${id===R.me?' (you)':''} · ${I.here?'here':I.offline?'no signal':fmt(new Date(I.eta))}`));}catch(e){}rDeclutter();
     return `<li class="${cls}"><span class="av" style="background:hsl(${hue(id)} 80% 60%)">${esc(initials(m.n))}</span><div class="gm"><b>${esc(m.n)}</b>${id===R.me?' <span class="mute">(you)</span>':''}${m.lead?' <span class="tag">Lead</span>':''}<small>${esc(line)}</small>${st?`<small class="gs">“${esc(st)}”</small>`:''}<div class="gbar"><i style="width:${Math.round(I.prog*100)}%"></i></div></div>${tag}</li>`;}).join('');
   const mine=`<div class="gq"><span class="small mute">Tell the group, no call needed:</span>${Object.entries(GSTAT).map(([k,v])=>`<button class="btn" data-gs="${k}">${esc(v)}</button>`).join('')}</div>`;
   const lead=R.leader?`<div class="glead"><label>Meet at <input type="time" id="gTime" value="${mt?hhmm(new Date(mt).getHours()*60+new Date(mt).getMinutes()):''}"></label><button class="btn pri" id="gGo">${hereN===ids.length&&ids.length>1?'Everyone here: start the ride':'Start the ride now'}</button></div>`:'';
