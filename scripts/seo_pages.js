@@ -12,6 +12,7 @@ const DEST = vm.runInNewContext(grab('const DEST=[', '].map(a=>', ']')).map(a =>
 const RES = JSON.parse(src.slice(src.indexOf('const RES=') + 10, src.indexOf('\n', src.indexOf('const RES='))).replace(/;\s*$/, ''));
 const TIMES = vm.runInNewContext('(' + grab('const TIMES={', '\n};', '}') + ')');
 const CENTRE = { lat: 12.9756, lon: 77.6067 };
+const PHOTOS = fs.existsSync(path.join(WWW, 'img', 'rides', 'credits.json')) ? JSON.parse(fs.readFileSync(path.join(WWW, 'img', 'rides', 'credits.json'), 'utf8')) : {};
 
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const slug = n => n.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -34,6 +35,7 @@ header img{height:46px;width:auto;display:block}.cta{display:inline-flex;align-i
 ul{padding-left:20px;margin:6px 0}li{margin:4px 0}.crumb{font-size:14px;color:var(--mute);margin:4px 0 10px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}.grid a{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 12px}
 .grid a b{font-family:'Baloo 2',system-ui,sans-serif;font-size:18px}.grid a span{display:block;color:var(--mute);font-size:13px;font-weight:500}
+figure.ph{margin:14px 0 6px;border:2px solid var(--ink);border-radius:18px;overflow:hidden;box-shadow:0 4px 0 var(--ink);background:var(--ink)}figure.ph img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}figure.ph figcaption{background:var(--card);padding:6px 12px;font-size:12px;color:var(--mute)}
 footer{border-top:2px solid var(--ink);margin-top:24px;padding:18px 16px;font-size:14px;color:var(--mute);text-align:center}`;
 
 function page({ title, desc, url, body, ld, ogImage }) {
@@ -78,9 +80,11 @@ for (const p of places) {
   const routes = (R.routes || []).map(r => `<li><b>${esc(r.label)}</b>${r.kind ? ` <span class="mute">(${esc(r.kind)})</span>` : ''}${r.note ? ': ' + esc(r.note) : ''}</li>`).join('');
   const list = (arr, f) => (arr && arr.length) ? `<ul>${arr.map(f).join('')}</ul>` : '';
   const near = places.filter(x => x !== p).map(x => ({ x, k: hav(p, x) })).sort((a, b) => a.k - b.k).slice(0, 6).map(({ x }) => `<a href="/rides/${x.slug}/"><b>${esc(x.name)}</b><span>${esc(x.tags)} · about ${x.km} km</span></a>`).join('');
+  const PH = PHOTOS[p.id];
   const sec = (h, inner) => inner ? `<section class="card"><h2>${h}</h2>${inner}</section>` : '';
   const body = `<p class="crumb"><a href="/rides/">Rides from Bangalore</a> › ${esc(p.name)}</p>
 <h1>${esc(short)} ride from Bangalore</h1>
+${PH ? `<figure class="ph"><img src="/img/rides/${p.id}-l.webp" alt="${esc(p.name)}" width="960" height="640"><figcaption>Photo: <a href="${esc(PH.src)}" rel="nofollow noopener" target="_blank">${esc(PH.by)}</a>, ${esc(PH.lic)}, via Wikimedia Commons</figcaption></figure>` : ''}
 <p>${esc(p.blurb)}</p>
 <div class="facts"><div><b>About ${p.km} km</b><span>one way from MG Road</span></div><div><b>${hrs(p.km)}</b><span>riding time, one way</span></div>
 <div><b>${esc(when[p.arrive] || 'Any time of day')}</b><span>${esc(R.start ? 'Start ' + R.start : p.tags)}</span></div><div><b>${p.stay >= 8 ? 'Overnight' : p.stay + ' h'}</b><span>${p.stay >= 8 ? 'plan to stay the night' : 'time to spend there'}</span></div></div>
@@ -97,13 +101,13 @@ ${sec('Before you go', list(R.warn, w => `<li>${esc(w)}</li>`))}
 ${(R.src && R.src.length) || (p.times && p.times.src) ? `<section><h2 style="font-size:18px">Sources</h2><ul class="mute">${[...(R.src || []), ...((p.times && p.times.src) || [])].map(s => `<li><a href="${esc(s[1])}" rel="nofollow noopener" target="_blank">${esc(s[0])}</a></li>`).join('')}</ul></section>` : ''}
 <p class="mute">Distances are road estimates from MG Road; ComeOff gives the exact route and times for your start point. Check opening hours and road conditions before you ride.</p>`;
   const ld = [
-    { '@context': 'https://schema.org', '@type': 'TouristTrip', name: `${short} ride from Bangalore`, description: p.blurb, url, touristType: 'Motorcycle riders',
+    { '@context': 'https://schema.org', '@type': 'TouristTrip', name: `${short} ride from Bangalore`, description: p.blurb, url, touristType: 'Motorcycle riders', ...(PH ? { image: `${SITE}/img/rides/${p.id}-l.webp` } : {}),
       itinerary: { '@type': 'ItemList', itemListElement: [{ '@type': 'ListItem', position: 1, item: { '@type': 'Place', name: 'Bangalore (MG Road)' } }, { '@type': 'ListItem', position: 2, item: { '@type': 'TouristAttraction', name: p.name, geo: { '@type': 'GeoCoordinates', latitude: p.lat, longitude: p.lon } } }] },
       provider: { '@type': 'Organization', name: 'ComeOff', url: SITE } },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'ComeOff', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: 'Rides from Bangalore', item: SITE + '/rides/' }, { '@type': 'ListItem', position: 3, name: p.name, item: url }] },
   ];
   fs.mkdirSync(path.join(out, p.slug), { recursive: true });
-  fs.writeFileSync(path.join(out, p.slug, 'index.html'), page({ title, desc, url, body, ld }));
+  fs.writeFileSync(path.join(out, p.slug, 'index.html'), page({ title, desc, url, body, ld, ogImage: PH ? `${SITE}/img/rides/${p.id}-og.jpg` : undefined }));
 }
 
 // the index of all rides
@@ -125,7 +129,16 @@ fs.writeFileSync(path.join(out, 'data.json'), JSON.stringify({ updated: new Date
   fuel: p.res.fuel || [], photo: (p.res.photo || []).map(f => ({ name: f[0], note: f[1] || null })), warn: p.res.warn || [], timing_tip: (p.times && p.times.tip) || null })) }));
 
 const today = new Date().toISOString().slice(0, 10);
-const urls = [[SITE + '/', '1.0'], [SITE + '/rides/', '0.9'], ...places.map(p => [`${SITE}/rides/${p.slug}/`, '0.8']), [SITE + '/install.html', '0.4'], [SITE + '/privacy.html', '0.2'], [SITE + '/terms.html', '0.2'], [SITE + '/support.html', '0.3'], [SITE + '/connector.html', '0.5']];
+const urls = [[SITE + '/', '1.0'], [SITE + '/rides/', '0.9'], ...places.map(p => [`${SITE}/rides/${p.slug}/`, '0.8']), [SITE + '/install.html', '0.4'], [SITE + '/privacy.html', '0.2'], [SITE + '/terms.html', '0.2'], [SITE + '/support.html', '0.3'], [SITE + '/connector.html', '0.5'], [SITE + '/photo-credits.html', '0.2']];
+// photo credits page (every photo the app and guides use)
+{
+  const rows = places.filter(p => PHOTOS[p.id]).map(p => { const c = PHOTOS[p.id]; return `<li><b>${esc(p.name)}</b>: <a href="${esc(c.src)}" rel="nofollow noopener" target="_blank">${esc(c.title)}</a> by ${esc(c.by)}, ${esc(c.lic)}</li>`; }).join('\n');
+  const missing = places.filter(p => !PHOTOS[p.id]).map(p => esc(p.name)).join(', ');
+  const body = `<p class="crumb"><a href="/">ComeOff</a> › Photo credits</p><h1>Photo credits</h1>
+<p>The ride photos in ComeOff come from Wikimedia Commons, shared by their photographers under free licences (Creative Commons and public domain). Thank you to each of them. Licences: <a href="https://creativecommons.org/licenses/" rel="nofollow noopener" target="_blank">creativecommons.org/licenses</a>. Photos are resized and cropped to fit the app.</p>
+<section class="card"><ul>${rows}</ul></section>${missing ? `<p class="mute">No photo yet: ${missing}. Rode there and have a photo you're happy to share? Write to us from the <a href="/support.html">support page</a>.</p>` : ''}`;
+  fs.writeFileSync(path.join(WWW, 'photo-credits.html'), page({ title: 'Photo credits | ComeOff', desc: 'Who took the ride photos used in ComeOff, and their licences.', url: SITE + '/photo-credits.html', body, ld: [] }));
+}
 fs.writeFileSync(path.join(WWW, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([u, p]) => `  <url><loc>${u}</loc><lastmod>${today}</lastmod><priority>${p}</priority></url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(path.join(WWW, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /admin.html\nDisallow: /admin.js\nDisallow: /offline/\nDisallow: /pois/\nDisallow: /oauth/\n\nSitemap: ${SITE}/sitemap.xml\n`);
 console.log(`${places.length} ride pages, rides index, sitemap (${urls.length} urls), robots.txt`);
