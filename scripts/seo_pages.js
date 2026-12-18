@@ -84,7 +84,7 @@ for (const p of places) {
   const sec = (h, inner) => inner ? `<section class="card"><h2>${h}</h2>${inner}</section>` : '';
   const body = `<p class="crumb"><a href="/rides/">Rides from Bangalore</a> › ${esc(p.name)}</p>
 <h1>${esc(short)} ride from Bangalore</h1>
-${PH ? `<figure class="ph"><img src="/img/rides/${p.id}-l.webp" alt="${esc(p.name)}" width="960" height="640"><figcaption>Photo: <a href="${esc(PH.src)}" rel="nofollow noopener" target="_blank">${esc(PH.by)}</a>, ${esc(PH.lic)}, via Wikimedia Commons</figcaption></figure>` : ''}
+${PH ? `<figure class="ph"><img src="/img/rides/${p.id}-l.webp" alt="${esc(p.name)}${PH.kind === 'illustration' ? ' (illustration)' : ''}" width="960" height="640"><figcaption>${PH.kind === 'illustration' ? 'Illustration by ComeOff, not a photo of the place. Have a photo from here? Send it from the <a href="/support.html">support page</a>.' : `Photo: <a href="${esc(PH.src)}" rel="nofollow noopener" target="_blank">${esc(PH.by)}</a>, ${esc(PH.lic)}, via Wikimedia Commons`}</figcaption></figure>` : ''}
 <p>${esc(p.blurb)}</p>
 <div class="facts"><div><b>About ${p.km} km</b><span>one way from MG Road</span></div><div><b>${hrs(p.km)}</b><span>riding time, one way</span></div>
 <div><b>${esc(when[p.arrive] || 'Any time of day')}</b><span>${esc(R.start ? 'Start ' + R.start : p.tags)}</span></div><div><b>${p.stay >= 8 ? 'Overnight' : p.stay + ' h'}</b><span>${p.stay >= 8 ? 'plan to stay the night' : 'time to spend there'}</span></div></div>
@@ -132,11 +132,11 @@ const today = new Date().toISOString().slice(0, 10);
 const urls = [[SITE + '/', '1.0'], [SITE + '/rides/', '0.9'], ...places.map(p => [`${SITE}/rides/${p.slug}/`, '0.8']), [SITE + '/install.html', '0.4'], [SITE + '/privacy.html', '0.2'], [SITE + '/terms.html', '0.2'], [SITE + '/support.html', '0.3'], [SITE + '/connector.html', '0.5'], [SITE + '/photo-credits.html', '0.2']];
 // photo credits page (every photo the app and guides use)
 {
-  const rows = places.filter(p => PHOTOS[p.id]).map(p => { const c = PHOTOS[p.id]; return `<li><b>${esc(p.name)}</b>: <a href="${esc(c.src)}" rel="nofollow noopener" target="_blank">${esc(c.title)}</a> by ${esc(c.by)}, ${esc(c.lic)}</li>`; }).join('\n');
-  const missing = places.filter(p => !PHOTOS[p.id]).map(p => esc(p.name)).join(', ');
+  const rows = places.filter(p => PHOTOS[p.id] && PHOTOS[p.id].kind !== 'illustration').map(p => { const c = PHOTOS[p.id]; return `<li><b>${esc(p.name)}</b>: <a href="${esc(c.src)}" rel="nofollow noopener" target="_blank">${esc(c.title)}</a> by ${esc(c.by)}, ${esc(c.lic)}</li>`; }).join('\n');
+  const missing = places.filter(p => !PHOTOS[p.id] || PHOTOS[p.id].kind === 'illustration').map(p => esc(p.name)).join(', ');
   const body = `<p class="crumb"><a href="/">ComeOff</a> › Photo credits</p><h1>Photo credits</h1>
 <p>The ride photos in ComeOff come from Wikimedia Commons, shared by their photographers under free licences (Creative Commons and public domain). Thank you to each of them. Licences: <a href="https://creativecommons.org/licenses/" rel="nofollow noopener" target="_blank">creativecommons.org/licenses</a>. Photos are resized and cropped to fit the app.</p>
-<section class="card"><ul>${rows}</ul></section>${missing ? `<p class="mute">No photo yet: ${missing}. Rode there and have a photo you're happy to share? Write to us from the <a href="/support.html">support page</a>.</p>` : ''}`;
+<section class="card"><ul>${rows}</ul></section>${missing ? `<p class="mute">No photo yet, so these show an illustration drawn by ComeOff: ${missing}. Rode there and have a photo you're happy to share? Write to us from the <a href="/support.html">support page</a>.</p>` : ''}`;
   fs.writeFileSync(path.join(WWW, 'photo-credits.html'), page({ title: 'Photo credits | ComeOff', desc: 'Who took the ride photos used in ComeOff, and their licences.', url: SITE + '/photo-credits.html', body, ld: [] }));
 }
 fs.writeFileSync(path.join(WWW, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([u, p]) => `  <url><loc>${u}</loc><lastmod>${today}</lastmod><priority>${p}</priority></url>`).join('\n')}\n</urlset>\n`);
