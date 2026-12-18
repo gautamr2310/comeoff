@@ -1,6 +1,7 @@
 """Android check: the released ComeOff.apk on an Android 14 emulator, driven like a rider would,
 leading a live group ride that two riders join on comeoff.in over the real relays."""
-import asyncio, json, os, re, subprocess, time
+import asyncio, json, os, re, subprocess, time, urllib.request
+import websockets
 from playwright.async_api import async_playwright
 PKG = 'in.comeoff.app'
 OUT = 'out'; os.makedirs(OUT, exist_ok=True)
@@ -36,18 +37,61 @@ def webview_box():
     return (0, 0, 1080, 2400)
 GATE_OFF = "Object.defineProperty(window,'COMEOFF_SIGNIN_REQUIRED',{get:()=>false,set(){},configurable:false});"
 
+class WV:
+    """Minimal DevTools client for the app's WebView (Android WebView has no browser-level endpoint)."""
+    def __init__(self, ws): self.ws = ws; self.i = 0
+    async def cmd(self, method, params=None):
+        self.i += 1; i = self.i
+        await self.ws.send(json.dumps({'id': i, 'method': method, 'params': params or {}}))
+        while True:
+            m = json.loads(await asyncio.wait_for(self.ws.recv(), 60))
+            if m.get('id') == i:
+                if 'error' in m: raise RuntimeError(m['error'])
+                return m.get('result', {})
+    async def evaluate(self, expr, arg=None):
+        if arg is not None: expr = f'({expr})({json.dumps(arg)})'
+        r = await self.cmd('Runtime.evaluate', {'expression': expr, 'awaitPromise': True, 'returnByValue': True})
+        if 'exceptionDetails' in r: raise RuntimeError(str(r['exceptionDetails'].get('exception', {}).get('description', r['exceptionDetails'].get('text')))[:300])
+        return r.get('result', {}).get('value')
+    async def eval_on_selector_all(self, sel, fn): return await self.evaluate(f'({fn})([...document.querySelectorAll({json.dumps(sel)})])')
+    async def count(self, sel): return await self.evaluate(f'document.querySelectorAll({json.dumps(sel)}).length')
+    async def fill(self, sel, v): return await self.evaluate("a=>{const e=document.querySelector(a[0]);e.focus();e.value=a[1];e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));}", [sel, v])
+    async def inner_text(self, sel, timeout=0):
+        v = await self.evaluate(f'(()=>{{const e=document.querySelector({json.dumps(sel)});return e?e.innerText:null}})()')
+        if v is None: raise RuntimeError('missing ' + sel)
+        return v
+    async def wait_for_function(self, expr, timeout=30000):
+        t = time.time() + timeout/1000
+        while time.time() < t:
+            try:
+                if await self.evaluate(f'!!({expr})'): return True
+            except Exception: pass
+            await asyncio.sleep(0.7)
+        raise TimeoutError(expr)
+    async def wait_for_selector(self, sel, timeout=30000): return await self.wait_for_function(f'document.querySelector({json.dumps(sel)})', timeout)
+    async def wait_for_timeout(self, ms): await asyncio.sleep(ms/1000)
+    async def add_init_script(self, js): await self.cmd('Page.addScriptToEvaluateOnNewDocument', {'source': js})
+    async def reload(self): await self.cmd('Page.reload', {'ignoreCache': True}); await asyncio.sleep(3)
+
 async def connect(p):
-    pid = adb(f'shell pidof {PKG}').strip().split()[0] if adb(f'shell pidof {PKG}').strip() else ''
-    adb('forward --remove-all'); adb(f'forward tcp:9222 localabstract:webview_devtools_remote_{pid}')
-    for _ in range(20):
+    pid = adb(f'shell pidof {PKG}').strip().split()
+    socks = adb('shell cat /proc/net/unix | grep -o "webview_devtools_remote_[0-9]*"')
+    print('pid', pid, 'devtools sockets:', socks.split(), flush=True)
+    sock = ('webview_devtools_remote_' + pid[0]) if pid else (socks.split() or [''])[0]
+    adb('forward --remove-all'); adb(f'forward tcp:9222 localabstract:{sock}')
+    last = None
+    for _ in range(25):
         try:
-            b = await p.chromium.connect_over_cdp('http://127.0.0.1:9222', timeout=10000)
-            for ctx in b.contexts:
-                for pg in ctx.pages:
-                    if pg.url.startswith('https://localhost'): return b, pg
-        except Exception as e: err = e
+            lst = json.loads(urllib.request.urlopen('http://127.0.0.1:9222/json/list', timeout=5).read())
+            pages = [x for x in lst if x.get('type') == 'page' and x.get('url', '').startswith('https://localhost')]
+            if pages:
+                ws = await websockets.connect(pages[0]['webSocketDebuggerUrl'], max_size=2**26, open_timeout=20)
+                w = WV(ws); await w.cmd('Runtime.enable'); await w.cmd('Page.enable')
+                return None, w
+            last = [x.get('url') for x in lst]
+        except Exception as e: last = repr(e)
         await asyncio.sleep(2)
-    raise RuntimeError('no WebView page found')
+    raise RuntimeError(f'no WebView page found: {last}')
 
 async def tap_el(pg, sel, long_ms=0):
     r = await pg.evaluate("s=>{const e=document.querySelector(s);if(!e)return null;e.scrollIntoView({block:'center'});const b=e.getBoundingClientRect();return [b.x+b.width/2,b.y+b.height/2,devicePixelRatio]}", sel)
@@ -60,7 +104,7 @@ async def tap_el(pg, sel, long_ms=0):
     return True
 
 async def txt(pg, sel):
-    try: return (await pg.inner_text(sel, timeout=3000)).replace('\n', ' | ')
+    try: return (await pg.inner_text(sel)).replace('\n', ' | ')
     except Exception: return ''
 
 async def main():
@@ -82,9 +126,9 @@ async def main():
         shot('02-signin')
         # ---- Explore (sign-in switched off for this test only) ----
         await pg.add_init_script(GATE_OFF); await pg.reload(); await pg.wait_for_timeout(5000)
-        n = await pg.locator('#list .card').count(); ok('Explore lists rides', n > 5, n)
-        ok('Top pick card shows', await pg.locator('#tpk .tpick').count() == 1)
-        rails = await pg.locator('#tpk .rail').count(); ok('Mood rows show', rails >= 2, rails)
+        n = await pg.count('#list .card'); ok('Explore lists rides', n > 5, n)
+        ok('Top pick card shows', await pg.count('#tpk .tpick') == 1)
+        rails = await pg.count('#tpk .rail'); ok('Mood rows show', rails >= 2, rails)
         await pg.evaluate("document.querySelectorAll('#tpk img,#list img').forEach(i=>i.loading='eager')"); await pg.wait_for_timeout(3000)
         broken = await pg.evaluate("[...document.querySelectorAll('#tpk img,#list img')].filter(i=>!i.complete||!i.naturalWidth).length")
         total = await pg.evaluate("document.querySelectorAll('#tpk img,#list img').length")
@@ -107,7 +151,7 @@ async def main():
         except Exception: okr = False
         ok('Ride plan builds with stops (real routing)', okr, await txt(pg, '#planBody'))
         tiles = await pg.evaluate("document.querySelectorAll('#pmap .leaflet-tile-loaded').length"); ok('Map tiles load on the ride page', tiles > 3, tiles)
-        ok('Ride page photo shows', await pg.locator('#planBody .phero img').count() == 1)
+        ok('Ride page photo shows', await pg.count('#planBody .phero img') == 1)
         shot('05-ride-page')
         # ---- phone back button ----
         adb('shell input keyevent 4'); time.sleep(2.5)
@@ -157,7 +201,6 @@ async def main():
         await rv.click('#moreBtn'); await rv.click('[data-q="Slow down"]'); await pg.wait_for_timeout(3000)
         bn = await txt(pg, '#banner'); ok('Quick message from Ravi reaches the phone', 'Slow down' in bn, bn[:160])
         # SOS from the phone by a real long press
-        if await pg.locator('#sosOk').count(): pass
         await tap_el(pg, '#sosBtn', long_ms=1800); await rv.wait_for_timeout(4000)
         sb = await txt(rv, '#banner'); ok('Long-press SOS on the phone reaches Ravi', 'SOS' in sb.upper() and 'Android' in sb, sb[:160])
         shot('09-sos')
