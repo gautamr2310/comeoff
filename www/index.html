@@ -1511,7 +1511,7 @@ function buildAndRender(status,retry){
       <p class="small mute">Fuel, breaks and viewpoints come live from OpenStreetMap; breakfast picks and route advice come from the rider sources listed above. Tap Maps to check reviews and opening hours.</p>
     </div>
     ${wpKey}
-    <div class="actions"><a class="btn" href="${nav}" target="_blank" rel="noopener" style="grid-column:1/-1">Navigate</a></div>`;
+    <div class="actions"><a class="btn pri" href="${nav}" target="_blank" rel="noopener" style="grid-column:1/-1">Navigate</a></div>`;
   glide($('.ropts'),'ro:'+d.id,'.ropt[aria-pressed=true]','gp-ropt');remRefresh();
   document.querySelectorAll('.ropt').forEach(b=>b.onclick=()=>{const k=+b.dataset.ri;if(k===S.ri)return;document.querySelectorAll('.ropt').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));glide($('.ropts'),'ro:'+d.id,'.ropt[aria-pressed=true]','gp-ropt');selectRoute(k);});
   document.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{S.riders.splice(+b.dataset.rm,1);store.set('riders',S.riders);buildAndRender(status,retry);});
@@ -2036,7 +2036,7 @@ function rideBoard(ids,fair){ids=liveIds(ids);
     else{rank=lb?3:4;cls=lb?'late':'';tag=eta;line=`On the way · ${km} km away${I.v&&I.v>5?' · '+Math.round(I.v)+' km/h':''}`;tip=fmt(new Date(I.eta));}
     try{if(R.markers[id])R.markers[id].setTooltipContent(esc(`${m.n}${me?' (you)':''} · ${tip}`));}catch(e){}
     const st=R.st[id]&&now-R.st[id].at<1200000?GSTAT[R.st[id].s]:'',ph=m.a&&pb[m.a];
-    const act=me?(I.here||!lead?'':`<a class="btn" href="${dirTo(R.meet)}" target="_blank" rel="noopener">Navigate</a>`):rank<=2?(ph?call(ph):`<button class="btn" data-rnudge="${esc(id)}" data-nn="${esc(m.n)}">Ping</button>`):'';
+    const act=me?(I.here||!lead?'':`<a class="btn pri" href="${dirTo(R.meet)}" target="_blank" rel="noopener">Navigate</a>`):rank<=2?(ph?call(ph):`<button class="btn" data-rnudge="${esc(id)}" data-nn="${esc(m.n)}">Ping</button>`):'';
     return {rank,eta:I.eta,arr:R.arr[id]||0,here:I.here,id,html:`<li class="${cls}">${avHTML(id,m.n)}<div class="gm"><b>${esc(m.n)}</b>${me?' <span class="mute">(you)</span>':''}${m.lead?' <span class="tag">Lead</span>':''}<small>${esc(line)}</small>${st?`<small class="gs">“${esc(st)}”</small>`:''}</div><span class="gact">${tag}${act}</span></li>`};
   }).sort((a,b)=>a.rank-b.rank||(a.here?a.arr-b.arr:b.eta-a.eta));
   rDeclutter();
