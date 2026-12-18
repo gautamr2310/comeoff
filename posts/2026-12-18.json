@@ -1,0 +1,45 @@
+[
+ {
+  "file": "2026-12-18-1-ride",
+  "kind": "ride_place",
+  "dest_id": "manchanabele",
+  "route": 0,
+  "kicker": "RIDE GUIDE · MANCHANABELE",
+  "title": "Sunrise by|the backwaters.",
+  "sub": "A short loop past the Big Banyan Tree.",
+  "stops": [
+   "MG Road",
+   "Kengeri",
+   "Big Banyan Tree",
+   "Manchanabele"
+  ],
+  "hud": {
+   "dest": "Manchanabele Dam",
+   "big": "Sunrise run",
+   "corner": "FROM BANGALORE",
+   "tiles": [
+    [
+     "LEAVE",
+     "By 4:45 AM"
+    ],
+    [
+     "ROUTE",
+     "Via Big Banyan Tree"
+    ],
+    [
+     "BEST",
+     "Monsoon and winter"
+    ]
+   ]
+  }
+ },
+ {
+  "file": "2026-12-18-2-fact",
+  "kind": "fact",
+  "place": "melkote",
+  "kicker": "NEW IN COMEOFF · RIDE REMINDERS",
+  "title": "Wake up on time.|Leave on time.",
+  "text": "Turn on reminders for a ride and get a note the night before, an alert to wake up and a nudge when it's time to leave. Group rides add a roll call and a back home check. They stay off until you switch them on.",
+  "source": "COMEOFF APP"
+ }
+]
