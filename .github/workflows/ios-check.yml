@@ -1,0 +1,55 @@
+name: iPhone check
+# Builds the iPhone app from this branch for the simulator (nothing is published), runs a test-only script inside it,
+# and joins its live ride from comeoff.in.
+on:
+  push:
+    branches: [android-fixes]
+    paths: ['scripts/checks/ios_*', '.github/workflows/ios-check.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sim:
+    runs-on: macos-15
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx cap sync ios
+      - name: Add the test-only script to this build
+        run: |
+          cp scripts/checks/ios_inapp_test.js ios/App/App/public/iostest.js
+          echo "window.COMEOFF_SIGNIN_REQUIRED=false;" >> ios/App/App/public/config.js
+          python3 - <<'PY'
+          p='ios/App/App/public/index.html'; s=open(p).read()
+          s=s.replace('</body>','<script src="iostest.js"></script></body>'); open(p,'w').write(s)
+          PY
+      - name: Build for the iPhone simulator
+        run: |
+          set -o pipefail
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tail -15
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.49.1 && python -m playwright install chromium
+      - name: Run on a simulated iPhone
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];c=[x['udid'] for k,v in d.items() if 'iOS' in k for x in v if x['name'].startswith('iPhone')];print(c[-1])")
+          xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b
+          APP=$(find build/Build/Products/Debug-iphonesimulator -maxdepth 1 -name '*.app' | head -1)
+          xcrun simctl install "$UDID" "$APP"
+          xcrun simctl privacy "$UDID" grant location in.comeoff.app || true
+          xcrun simctl privacy "$UDID" grant location-always in.comeoff.app || true
+          xcrun simctl location "$UDID" set 12.9756,77.6067 || true
+          SIMCTL_CHILD_NSUnbufferedIO=YES xcrun simctl launch --terminate-running-process --stdout="$PWD/ios-out.txt" --stderr="$PWD/ios-out.txt" "$UDID" in.comeoff.app
+          python3 scripts/checks/ios_runner.py "$UDID" "$PWD/ios-out.txt" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios-check
+          path: out/
