@@ -30,7 +30,7 @@ async def main():
     m = await wait_log(r'IOSTEST-CODE (\w{8})', 240)
     if not m: ok('Phone produced a ride code', False, log()[-600:]); return
     code = m.group(1)
-    for k in range(3): geo(12.9756 + 0.00002*k, 77.6067); time.sleep(1)
+    geo(12.9760, 77.6067); time.sleep(2)  # one first GPS fix, then the phone stands still
     async with async_playwright() as p:
         b = await p.chromium.launch(); riders = {}
         for nm, ll in [('Ravi', (12.9698, 77.7499)), ('Arjun', (13.1007, 77.5963))]:
@@ -41,8 +41,8 @@ async def main():
             try: await pg.wait_for_function("document.querySelector('#netState').textContent==='Connected'", timeout=45000); j = True
             except Exception: j = False
             ok(f'{nm} joins from comeoff.in over the real relays', j); riders[nm] = pg
-        rv = riders['Ravi']; await rv.wait_for_timeout(10000)
-        ro = await txt(rv, '#roster'); ok('Ravi sees the iPhone leader with a distance', 'iPhone' in ro and 'km' in ro, ro[:300])
+        rv = riders['Ravi']; await rv.wait_for_timeout(30000)
+        ro = await txt(rv, '#roster'); ok('Ravi sees the iPhone leader while it stands still', 'iPhone' in ro and 'km' in ro, ro[:300])
         before = ro
         for k in range(1, 9): geo(12.9756 + 0.009*k, 77.6067); await asyncio.sleep(1.5)
         await rv.wait_for_timeout(10000); after = await txt(rv, '#roster')

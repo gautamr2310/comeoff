@@ -1666,8 +1666,11 @@ function nxRender(){
   $('#nxFill').onclick=()=>{NX.fuelBase=S.range;NX.fuelProg=NX.prog;NX.lowSaid=false;toast(`Fuel reset to a full tank (${S.range} km).`,false,3000);nxRender();};
   const sk=$('#nxSkip');if(sk&&nx)sk.onclick=()=>{NX.done[nx.t+nx.name+nx.along.toFixed(1)]=1;nxRender();};
 }
+// A rider standing still gets no new GPS readings from the phone app (it reports every 15 m), so their last position
+// is re-sent every 20 s: they stay on everyone's map and never grey out as "stale" while waiting at a stop.
+setInterval(()=>{if(R.code&&R.client&&R.hb&&Date.now()-R.lastPub>20000){R.lastPub=Date.now();publishPos(R.hb);}},10000);
 function onPos(me){
-  NX.pos=me;try{nxPos(me);}catch(e){}try{rwPos(me);}catch(e){}
+  R.hb=me;NX.pos=me;try{nxPos(me);}catch(e){}try{rwPos(me);}catch(e){}
   const now=Date.now();
   const moved=R.lastPos?hav(R.lastPos,me)*1000:999;
   if(now-R.lastPub>5000||moved>30){R.lastPub=now;R.lastPos=me;publishPos(me);}
@@ -2974,7 +2977,7 @@ function leaveRide(){
   clearTimeout(R.failT);R.failT=null;Object.assign(R,{code:null,client:null,riders:{},markers:{},watch:null,bgId:null,leader:false,planStops:null,tgt:null,expect:null,gride:null,trk:null,room:null,key:null});placeRider.fitted=false;NX.rt=null;NX.prog=null;$('#rnext').classList.add('hide');
   $('#rideLive').classList.add('hide');$('#rideJoin').classList.remove('hide');$('#rplan').classList.add('hide');
   try{history.replaceState(null,'',location.pathname);}catch(e){}
-  releaseMic(true);notifyStop();try{liveBar();}catch(e){}
+  R.hb=null;releaseMic(true);notifyStop();try{liveBar();}catch(e){}
   if(RWG)rwFinish(RWG,RWT,true);
 }
 
