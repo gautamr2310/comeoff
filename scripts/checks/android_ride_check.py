@@ -254,9 +254,10 @@ async def main():
     jserr = [l for l in log.splitlines() if 'Capacitor/Console' in l and ('Error' in l or 'Uncaught' in l)]
     ok('No JavaScript errors in the app log', not jserr, jserr[:6])
 
-try:
-    asyncio.run(main())
-except Exception as e:
-    ok('Test run finished without stopping', False, repr(e)); shot('zz-stopped')
-json.dump(R, open(f'{OUT}/results.json', 'w'), indent=1)
-print(f"{sum(r['ok'] for r in R)}/{len(R)} passed")
+if __name__ == '__main__':
+    try:
+        asyncio.run(main())
+    except Exception as e:
+        ok('Test run finished without stopping', False, repr(e)); shot('zz-stopped')
+    json.dump(R, open(f'{OUT}/results.json', 'w'), indent=1)
+    print(f"{sum(r['ok'] for r in R)}/{len(R)} passed")
