@@ -195,6 +195,16 @@ input,select{min-height:48px;font-size:16px;background:var(--card);border:2px so
 .phero{position:relative;margin:0 0 4px;height:180px;border-bottom:2px solid var(--ink);background:var(--ink);overflow:hidden}
 .phero img{width:100%;height:100%;object-fit:cover;display:block}
 .phero figcaption{position:absolute;right:8px;bottom:6px;max-width:80%;background:rgba(13,13,18,.72);color:#fff;border-radius:6px;padding:2px 6px;font-size:10px;line-height:1.3}
+/* even list cards: same height whatever the name or description length */
+.card.wp{height:188px}
+.card.wp .cbody{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden}
+.card.wp h3{font-size:22px;line-height:1.08;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;flex:none}
+.card.wp p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.38;flex:none}
+.card.wp .worth{margin-top:auto}
+.card.wp .meta{flex-wrap:nowrap;white-space:nowrap;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+.card.wp .meta span{flex:none}
+.card.wp .meta .mw{color:var(--acc-d);font-weight:800}
+.card.wp .dist.ph{min-height:0}
 /* micro-interactions */
 .gpill{position:absolute;pointer-events:none;z-index:1;left:0;top:0;width:0;height:0}
 #budgets{position:relative}.gp-tile{background:var(--acc);border-radius:18px;mix-blend-mode:multiply}
@@ -818,10 +828,10 @@ function renderList(){
     <button class="card wp" data-id="${d.id}">
       <div class="dist ph">${phImg(d,'s')}<span class="kmb"><b>${d.km}</b><span>km</span></span></div>
       <div class="cbody">
-        <div class="ctop"><h3>${esc(d.name)}</h3><span class="when">${whenTxt(d)}</span></div>
+        <h3>${esc(d.name)}</h3>
         <p>${esc(d.blurb)}</p>
         <div class="worth"><div class="meter"><i style="width:${(d.score*10).toFixed(0)}%"></i></div><span><b>${d.score.toFixed(1)}</b> worth it</span></div>
-        <div class="meta">${S.slot==='night'&&nightShut(d.id)?`<span class="sig">${TIMES[d.id].gates?'Forest road shut at night':'Closed at night'}</span>`:''}${NET[d.id]?`<span class="sig">${NET[d.id].lvl==='none'?'No signal stretches':'Patchy signal'}</span>`:''}${OFF.has(d.id)?'<span class="sig ok">Offline map saved</span>':''}<span>~${dur(d.hrs*60)} each way</span>${d.tags.split(' · ').map(t=>`<span>${esc(t)}</span>`).join('')}</div>
+        <div class="meta">${S.slot==='night'&&nightShut(d.id)?`<span class="sig">${TIMES[d.id].gates?'Forest road shut at night':'Closed at night'}</span>`:''}${NET[d.id]?`<span class="sig">${NET[d.id].lvl==='none'?'No signal stretches':'Patchy signal'}</span>`:''}${OFF.has(d.id)?'<span class="sig ok">Offline map saved</span>':''}<span class="mw">${whenTxt(d)}</span><span>~${dur(d.hrs*60)} each way</span>${d.tags.split(' · ').map(t=>`<span>${esc(t)}</span>`).join('')}</div>
       </div>
     </button>`).join('');
 }
