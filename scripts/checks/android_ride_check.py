@@ -196,7 +196,8 @@ async def main():
             except Exception: j = False
             ok(f'{nm} joins from comeoff.in over the real relays', j, await txt(rp, '#netState'))
             riders[nm] = (c, rp)
-        await pg.wait_for_timeout(12000)
+        geo(12.9760, 77.6067)  # one first GPS fix after the ride is up, then the phone stands still
+        await pg.wait_for_timeout(30000)
         ro = await txt(pg, '#roster')
         ok('Phone sees all 3 riders on the meetup board', 'of 3 here' in ro and 'Ravi' in ro and 'Arjun' in ro, ro[:300])
         rv = riders['Ravi'][1]; rro = await txt(rv, '#roster')
