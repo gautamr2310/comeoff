@@ -225,7 +225,7 @@ nav.tabs button{position:relative;z-index:1}.gp-tab{z-index:0;background:#24242c
  animation:shim .9s linear infinite,wipeOut .5s cubic-bezier(.4,0,.2,1) forwards;animation-delay:0s,calc(.26s + var(--i,0)*.07s)}
 @keyframes shim{from{background-position:96px 22px,96px 48px,96px 68px,0 0,120% 0}to{background-position:96px 22px,96px 48px,96px 68px,0 0,-20% 0}}
 @keyframes wipeOut{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 0 0 100%)}}
-#savePlan{gap:6px;white-space:nowrap;padding:0 8px}.lheart{width:19px;height:19px;flex:none;overflow:visible}.lout{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round}.lwave{fill:var(--pin)}
+#savePlan{gap:7px;white-space:nowrap}.lheart{width:19px;height:19px;flex:none;overflow:visible}.lout{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round}.lwave{fill:var(--pin)}
 .lfill{transform:translateY(17px);transition:transform .5s ease}.saved .lfill{transform:none;transition:transform .9s cubic-bezier(.35,1.25,.5,1)}
 .lsl{transform-origin:12px 14px}.go .lsl{animation:slosh 1s cubic-bezier(.3,.6,.3,1)}.go .lwave{animation:wave .9s linear 2}.go .lheart{animation:hpop .45s cubic-bezier(.3,1.6,.5,1)}
 @keyframes slosh{20%{transform:rotate(-14deg)}45%{transform:rotate(9deg)}70%{transform:rotate(-4deg)}}@keyframes wave{to{transform:translateX(-12px)}}@keyframes hpop{40%{transform:scale(1.22)}}
@@ -405,7 +405,16 @@ html.novoice .ctl .mbtn{flex-direction:row;gap:10px;font-size:16px}html.novoice 
 .rid{display:flex;flex-direction:column;gap:2px}.rbtns{display:flex;gap:8px}.rbtns .btn{min-height:40px;padding:0 14px;font-size:15px}
 .net{font-size:12px;font-weight:600;color:var(--mute);display:flex;align-items:center;gap:5px}.net::before{content:"";width:8px;height:8px;border-radius:50%;background:#e0a526;flex:none}.net.ok::before{background:#5aa82c}
 body[data-v=ride] .from,body[data-v=me] .from{display:none}#cInApp{width:100%}
-.pacts{display:flex;gap:8px;padding:10px 16px}.pacts .btn{flex:1;min-height:42px;font-size:14px;padding:0 10px}
+.pacts{display:flex;gap:10px;padding:10px 16px 12px}.pacts .btn{flex:1 1 0;min-width:0;min-height:46px;font-size:14.5px;line-height:1.15;padding:0 12px;box-shadow:0 3px 0 var(--ink)}
+/* plan notes folded into one dropdown */
+.gtk{margin:8px 16px;border:2px solid #a5e4e6;border-radius:14px;background:#e9fbfb}
+.gtk summary{min-height:48px;padding:0 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700;font-size:15px;cursor:pointer;list-style:none}
+.gtk summary::-webkit-details-marker{display:none}
+.gtk summary b{flex:none;font-size:13px;color:var(--acc-d);display:flex;align-items:center;gap:6px}
+.gtk summary b::after{content:"";width:8px;height:8px;border-right:2.5px solid var(--acc-d);border-bottom:2.5px solid var(--acc-d);transform:rotate(45deg) translate(-2px,-2px);transition:transform .15s}
+.gtk[open] summary b::after{transform:rotate(-135deg) translate(-2px,-2px)}
+.gtk .info{margin:0;border:0;border-top:1.5px solid #a5e4e6;border-radius:0;background:transparent}
+.gtk .info:last-child{border-radius:0 0 12px 12px}
 .me{padding:16px 16px 120px;display:grid;gap:14px;max-width:640px;margin:0 auto}
 .card2{background:var(--card);border:2px solid var(--ink);border-radius:18px;box-shadow:0 4px 0 var(--ink);padding:14px 16px;display:grid;gap:10px}
 .card2 h2{margin:0;font-size:24px}.card2 h3{margin:0;font-size:17px}.card2 p{margin:0}
@@ -1469,7 +1478,7 @@ function buildAndRender(status,retry){
     <h4>Sources</h4><ul class="plain src">${R0.src.map(s=>`<li><a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join('')}${(S.cur||[]).filter(p=>P.stops.some(s=>s.cur===p)&&p.src).map(p=>`<li><a href="${esc(p.src)}" target="_blank" rel="noopener">${esc(p.name)}: rider breakfast guide</a></li>`).join('')}</ul></div>`:'';
   $('#planBody').innerHTML=`
     <div class="ticket">${pHero(d)}<div class="ptitle"><div><h2>${esc(d.name)}</h2><div class="small mute">${esc(d.tags)} · ride ${esc(dayLbl)}</div></div><button class="btn sharep" id="sharePlan" aria-label="Share this ride plan">Share plan</button></div>
-    <div class="pacts"><button class="btn${S.savedFor===saveKey()?' saved':''}" id="savePlan"><svg class="lheart" viewBox="0 0 24 24" aria-hidden="true"><defs><clipPath id="lhc"><path d="M12 21s-8-5.2-8-11.2A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8C20 15.8 12 21 12 21z"/></clipPath></defs><g clip-path="url(#lhc)"><g class="lfill"><g class="lsl"><path class="lwave" d="M-6 6q3-2.4 6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0V30H-6Z"/></g></g></g><path class="lout" d="M12 21s-8-5.2-8-11.2A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8C20 15.8 12 21 12 21z"/></svg><span>${S.savedFor===saveKey()?'Saved':'Save to my rides'}</span></button><button class="btn pri" id="schedPlan">Plan a group ride</button></div>
+    <div class="pacts"><button class="btn${S.savedFor===saveKey()?' saved':''}" id="savePlan"><svg class="lheart" viewBox="0 0 24 24" aria-hidden="true"><defs><clipPath id="lhc"><path d="M12 21s-8-5.2-8-11.2A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8C20 15.8 12 21 12 21z"/></clipPath></defs><g clip-path="url(#lhc)"><g class="lfill"><g class="lsl"><path class="lwave" d="M-6 6q3-2.4 6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0V30H-6Z"/></g></g></g><path class="lout" d="M12 21s-8-5.2-8-11.2A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8C20 15.8 12 21 12 21z"/></svg><span>${S.savedFor===saveKey()?'Saved':'Save ride'}</span></button><button class="btn pri" id="schedPlan">Plan a group ride</button></div>
     ${remCardHTML(remSolo())}
     ${ropts}
     <div class="slots" role="group" aria-label="When are you riding?"><span class="small mute">When</span>${SLOTS.map(x=>`<button class="chip" data-slot="${x.id}" aria-pressed="${x.id===P.slot&&S.leave==null}">${x.t}</button>`).join('')}<label class="lv">Leave at <input type="time" id="leaveIn" value="${hhmm(P.crew?P.crew[0].leave:P.dep)}"></label></div>
@@ -1482,7 +1491,7 @@ function buildAndRender(status,retry){
     </div>
     <div class="wx">${S.wx?`<span>Sunrise ${fmt(atMin(i,P.sr))}</span><span>Sunset ${fmt(atMin(i,P.ss))}</span>${P.tmin!=null?`<span>${Math.round(P.tmin)} to ${Math.round(P.tmax)}°C</span>`:''}${P.rain!=null?`<span>Rain chance ${P.rain}%</span>`:''}${P.tDep!=null?`<span>${Math.round(P.tDep)}°C when you leave, ${Math.round(P.tArr)}°C on arrival</span>`:''}`:'<span>Weather unavailable right now</span>'}</div></div>
     ${riders}
-    ${(R0.warn||[]).concat(d.note&&!(R0.warn||[]).length?[d.note]:[]).map(n=>`<div class="info">${esc(n)}</div>`).join('')}
+    ${(ns=>ns.length>1?`<details class="gtk"><summary><span>Good to know before you go</span><b>${ns.length} notes</b></summary>${ns.map(n=>`<div class="info">${esc(n)}</div>`).join('')}</details>`:ns.map(n=>`<div class="info">${esc(n)}</div>`).join(''))((R0.warn||[]).concat(d.note&&!(R0.warn||[]).length?[d.note]:[]))}
     ${P.notes.map(n=>`<div class="warn">${esc(n)}</div>`).join('')}
     ${status?`<div class="status">${esc(status)} ${retry?'<button class="btn" id="retryPois" style="min-height:36px">Retry stops</button>':''}</div>`:''}
     ${offCard(d)}
