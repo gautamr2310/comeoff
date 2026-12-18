@@ -167,7 +167,12 @@ async def main():
         # ---- live group ride: Android phone leads ----
         await pg.evaluate('__co.goRide()'); await pg.fill('#myName', 'Android Lead'); await pg.fill('#myBike', 'Pixel test')
         await tap_el(pg, '#createBtn'); time.sleep(3)
-        hits = allow_dialogs(); print('dialogs tapped:', hits)
+        notice = await pg.count('#bgYes')
+        ok('Location explainer shows before background sharing starts', notice == 1)
+        shot('07a-location-explainer')
+        if notice: await tap_el(pg, '#bgYes'); time.sleep(3)
+        hits = allow_dialogs(); print('dialogs tapped:', hits, flush=True)
+        shot('07b-after-permission')
         try:
             await pg.wait_for_function("document.querySelector('#netState').textContent==='Connected'", timeout=60000); con = True
         except Exception: con = False
@@ -208,6 +213,10 @@ async def main():
         adb('shell input keyevent 3'); time.sleep(3)
         notif = adb('shell dumpsys notification --noredact')
         ok('Background: "ride is live" notification shows while sharing', 'ComeOff ride is live' in notif or 'Sharing your location' in notif, re.findall(r'android.title=[^\n]{0,80}', notif)[:6])
+        await rv.click('#moreBtn'); await rv.click('[data-q="Pothole ahead"]'); await asyncio.sleep(6)
+        notif2 = adb('shell dumpsys notification --noredact')
+        ok('Background: a rider message pops up as a phone notification', 'Pothole ahead' in notif2, re.findall(r'android.(?:title|text)=[^\n]{0,80}', notif2)[:8])
+        adb('shell cmd statusbar expand-notifications'); time.sleep(2); shot('09b-background-notifications'); adb('shell cmd statusbar collapse')
         before = await txt(rv, '#roster')
         for k in range(1, 9):
             geo(13.0476 + 0.009*k, 77.6067); await asyncio.sleep(2)
@@ -219,11 +228,19 @@ async def main():
         ok('Back from background: ride still connected with riders listed', ns == 'Connected' and 'Ravi' in ro, f'{ns} | {ro[:160]}')
         shot('10-back-from-background')
         # ---- reminder notifications on Android ----
-        res = await pg.evaluate("""(async()=>{try{const L=window.Capacitor&&Capacitor.Plugins.LocalNotifications;if(!L)return 'no plugin';
-            await L.schedule({notifications:[{id:777,title:'ComeOff test reminder',body:'Wake up for the Nandi ride',schedule:{at:new Date(Date.now()+6000),allowWhileIdle:true}}]});return 'scheduled'}catch(e){return 'error '+e.message}})()""")
-        await asyncio.sleep(14)
+        diag = await pg.evaluate("""(async()=>{const T=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(()=>r('TIMEOUT'),ms))]);const out={};
+            try{const L=window.Capacitor&&Capacitor.Plugins.LocalNotifications;if(!L)return {err:'no plugin'};
+              out.perm=await T(L.checkPermissions(),8000);
+              try{out.exact=await T(L.checkExactNotificationSetting(),8000);}catch(e){out.exact='n/a '+e.message;}
+              out.inexact=await T(L.schedule({notifications:[{id:777,title:'ComeOff test reminder',body:'Inexact in 6s',schedule:{at:new Date(Date.now()+6000)}}]}),15000);
+              out.idle=await T(L.schedule({notifications:[{id:778,title:'ComeOff wake reminder',body:'allowWhileIdle in 8s',schedule:{at:new Date(Date.now()+8000),allowWhileIdle:true}}]}),15000);
+              out.pending=await T(L.getPending(),8000);
+            }catch(e){out.err=e.message}return JSON.stringify(out).slice(0,900)})()""")
+        print('LOCAL NOTIFICATIONS:', diag, flush=True)
+        await asyncio.sleep(20)
         notif = adb('shell dumpsys notification --noredact')
-        ok('Ride reminders arrive as Android notifications', res == 'scheduled' and 'ComeOff test reminder' in notif, res)
+        ok('Ride reminders arrive as Android notifications', 'ComeOff test reminder' in notif, diag)
+        ok('Wake-up reminders (allowed while phone is idle) arrive', 'ComeOff wake reminder' in notif, diag)
         adb('shell cmd statusbar expand-notifications'); time.sleep(2); shot('11-notifications'); adb('shell cmd statusbar collapse')
         # ---- end ----
         for c, rp in riders.values():
