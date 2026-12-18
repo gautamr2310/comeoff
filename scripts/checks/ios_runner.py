@@ -1,4 +1,4 @@
-"""Runs beside the simulated iPhone: reads the in-app test's log, joins the ride as two riders on comeoff.in, moves the phone."""
+"""Runs beside the simulated iPhone (also covers the group ride board): reads the in-app test's log, joins the ride as two riders on comeoff.in, moves the phone."""
 import asyncio, json, os, re, subprocess, sys, time
 from playwright.async_api import async_playwright
 UDID, LOG = sys.argv[1], sys.argv[2]

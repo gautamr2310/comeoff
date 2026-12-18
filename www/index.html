@@ -516,7 +516,47 @@ html.gated body{overflow:hidden}
 .gt{flex:none;font-weight:800;font-size:13px;padding:4px 8px;border-radius:999px;background:#e6f9fa;border:2px solid var(--ink);white-space:nowrap}
 .gt small{font-size:10px;font-weight:700}.gt.ok{background:#75ad3d;color:#fff}.gt.late{background:#ffe3a8}.gt.off{background:#ddd}
 .gq{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}.gq .btn{min-height:36px;padding:0 10px;font-size:13px}
-.glead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}.glead label{font-size:14px;font-weight:600;display:flex;gap:6px;align-items:center}.glead input{min-height:38px}.glead .btn{flex:1;min-height:44px}
+.glead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}.glead label{font-size:14px;font-weight:600;display:flex;gap:6px;align-items:center}.glead input{min-height:38px}
+/* group ride board: gate deadline on top, riders sorted most urgent first */
+.gdl{background:var(--ink);color:#fef5da;border-radius:16px;padding:14px;margin:4px 0;display:grid;gap:4px}
+.gdl .gk{display:flex;justify-content:space-between;gap:10px;font:700 12px Inter,sans-serif;letter-spacing:.05em;color:#cfc8b6;text-transform:uppercase}
+.gdl .gdbig{font:800 34px/1.1 'Baloo 2',system-ui,sans-serif}
+.gdl.late .gdbig{color:#ff9a88}.gdl.ok .gdbig{color:#8fe58c}
+.gdl .gsub{font-size:14px;color:#efe7d2}
+.gfix{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid #3a3a44;margin-top:8px;padding-top:10px}
+.gfix b{display:block;font-size:15px}.gfix small{display:block;color:#cfc8b6;font-size:13px}
+.gfix .btn{flex:none;min-height:44px}
+.gdl .btn.gh{background:transparent;color:#fef5da;border-color:#cfc8b6;box-shadow:none}
+.gset{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;font-weight:600}
+.gset label{display:flex;gap:6px;align-items:center}.gset input{min-height:44px}
+.gset small{flex-basis:100%;font-weight:400;color:var(--mute)}
+.gdl .gset{border-top:1px solid #3a3a44;margin-top:8px;padding-top:10px;color:#efe7d2}
+.pchips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 4px;-webkit-overflow-scrolling:touch}
+.pchips span{flex:none;border:2px solid var(--line);background:var(--card);border-radius:10px;padding:5px 9px;max-width:150px}
+.pchips small{display:block;font-size:11.5px;color:var(--mute);white-space:nowrap}
+.pchips b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pchips span.opt{border-style:dashed;border-color:#b98a2f}
+.pchips span.skp{background:#f1e9d3}.pchips span.skp b{text-decoration:line-through;color:var(--mute)}
+.pchips span.end{border-color:var(--ink)}
+.mycard{border:3px solid var(--ink);border-radius:16px;background:#fff;box-shadow:4px 4px 0 var(--ink);padding:12px;display:grid;gap:4px;margin:4px 0}
+.mycard .gk{font:700 12px Inter,sans-serif;letter-spacing:.05em;color:var(--mute);text-transform:uppercase}
+.mycard .gdbig{font:800 30px/1.1 'Baloo 2',system-ui,sans-serif}.mycard.late .gdbig{color:#b3200a}
+.mycard .btn{margin-top:6px}
+.bhd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
+.bhd .gsum{margin:0}.bhd .btn{flex:none;min-height:44px;padding:0 14px;font-size:14px}
+.glist li.gbad{border-color:var(--red);background:#fff2ef}
+.gt.gbad{background:#f9d6cf;color:#8a1f0b}
+.gact{display:flex;flex-direction:column;gap:5px;align-items:flex-end;flex:none}
+.gact .btn{min-height:44px;padding:0 14px;font-size:14px;border-radius:10px}
+.board .gq .btn{min-height:44px;flex:1 1 40%}
+.board #gGo{width:100%;margin-top:10px}
+.gctl{border:2px solid var(--line);border-radius:14px;background:var(--card);padding:0 12px;margin-top:10px}
+.gctl summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+.gctl[open]{padding-bottom:12px}.gctl>div{display:grid;gap:10px}
+.gctl .info{margin:0}.gctl .glead{margin:0}
+#rideLive.gath:not(.hide){display:flex;flex-direction:column}
+#rideLive.gath #roster{order:1}#rideLive.gath #rmap{order:2}#rideLive.gath .dock{order:3}
+#rideLive.gath #rplan,#rideLive.gath #rnext{display:none}.glead .btn{flex:1;min-height:44px}
 .av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:800 12px/1 Inter,sans-serif;color:#111;flex:none;border:2px solid #0d0d12}
 .talking{border-color:var(--acc)!important;box-shadow:0 0 0 3px #a8f3f4}
 .tag{font-size:11px;padding:2px 8px;border-radius:999px;background:var(--ink);color:#fff;font-weight:700}
@@ -1564,7 +1604,7 @@ function connect(){
 }
 async function startRide(code,leader){
   R.name=$('#myName').value.trim()||'Rider';R.bike=$('#myBike').value.trim();store.set('name',R.name);store.set('bike',R.bike);
-  {const bn=$('#banner');toast.q=(toast.q||[]).filter(x=>!/tap Join ride/.test(x.msg));if(/tap Join ride/.test(bn.textContent)){bn.className='banner hide';toast.q=[];}}R.code=code;R.leader=leader;R.joinedAt=Date.now();R.tgt=null;R.allReady=false;if(tgtMk){tgtMk.remove();tgtMk=null;}setTimeout(notifyStart,1500);R.gapSaid={};R.meet=null;R.meetDone=false;R.sugg=null;R.hist={};R.arr={};R.st={};R.d0={};R.stopSaid={};R.allHere=false;R.fitN=0;unlockAudio();
+  {const bn=$('#banner');toast.q=(toast.q||[]).filter(x=>!/tap Join ride/.test(x.msg));if(/tap Join ride/.test(bn.textContent)){bn.className='banner hide';toast.q=[];}}R.code=code;R.leader=leader;R.joinedAt=Date.now();R.tgt=null;R.allReady=false;if(tgtMk){tgtMk.remove();tgtMk=null;}setTimeout(notifyStart,1500);R.gapSaid={};R.meet=null;R.meetDone=false;R.sugg=null;R.hist={};R.arr={};R.st={};R.d0={};R.stopSaid={};R.allHere=false;R.fitN=0;R.gate=null;R.p0={};R.gateSaid=0;R.hold=0;unlockAudio();
   $('#rideJoin').classList.add('hide');$('#rideLive').classList.remove('hide');$('#rcode').textContent=code;
   try{history.replaceState(null,'',location.pathname+'?ride='+code);}catch(e){}
   if(!rmap){rmap=L.map('rmap',{zoomControl:false}).setView([S.start.lat,S.start.lon],12);addTiles(rmap);rLayer=L.layerGroup().addTo(rmap);rmap.on('zoomend moveend resize',()=>rDeclutter());}
@@ -1583,7 +1623,7 @@ async function startRide(code,leader){
   renderQuick();
 }
 function setNet(t){const n=$('#netState');n.textContent=t;n.classList.toggle('ok',t==='Connected');}
-function publishPlan(){if(!R.leader||!R.client||!S.dest||!S.plan)return;try{R.client.publish(T('plan'),JSON.stringify({dest:S.dest.id,name:S.dest.name,dlat:S.dest.lat,dlon:S.dest.lon,ri:S.ri,meet:R.meet?R.meet.name:(S.plan.meet||S.plan.stops[0]).name,dep:fmt(atMin(S.day,(S.plan.meet||S.plan.stops[0]).time)),day:dayDate(S.day).toDateString(),by:R.name,stops:S.plan.stops.filter(x=>x.t!=='start'&&x.lat!=null).map(x=>({t:x.t,name:x.name,lat:+x.lat.toFixed(5),lon:+x.lon.toFixed(5),refuel:!!x.refuel,must:!!x.must,lbl:x.lbl||''}))}),{retain:true});}catch(e){}}
+function publishPlan(){if(!R.leader||!R.client||!S.dest||!S.plan)return;try{R.client.publish(T('plan'),JSON.stringify({dest:S.dest.id,name:S.dest.name,dlat:S.dest.lat,dlon:S.dest.lon,ri:S.ri,meet:R.meet?R.meet.name:(S.plan.meet||S.plan.stops[0]).name,dep:fmt(atMin(S.day,(S.plan.meet||S.plan.stops[0]).time)),day:dayDate(S.day).toDateString(),by:R.name,stops:S.plan.stops.filter(x=>x.t!=='start'&&x.lat!=null).map(x=>({t:x.t,name:x.name,lat:+x.lat.toFixed(5),lon:+x.lon.toFixed(5),refuel:!!x.refuel,must:!!x.must,lbl:x.lbl||'',dur:x.dur||0,km:x.km!=null?+x.km.toFixed(1):null}))}),{retain:true});}catch(e){}}
 function wireClient(c){
   c.on('reconnect',()=>setNet('Reconnecting…'));
   c.on('connect',()=>{setNet('Connected');clearTimeout(R.failT);R.failT=null;});
@@ -1593,7 +1633,7 @@ function wireClient(c){
 }
 function armFailover(){if(R.failT||!R.code)return;R.failT=setTimeout(async()=>{R.failT=null;if(!R.client||R.client.connected||!R.code)return;
   setNet('Switching relay…');try{R.client.end(true);}catch(e){}try{R.client=await connect();wireClient(R.client);setNet('Connected');if(R.lastPos)publishPos(R.lastPos);
-    if(R.leader){publishPlan();if(R.meet)try{R.client.publish(T('meet'),JSON.stringify(R.meet),{retain:true});}catch(e){}}}catch(e){setNet('No connection. Retrying…');armFailover();}},15000);}
+    if(R.leader){publishPlan();if(R.meet)try{R.client.publish(T('meet'),JSON.stringify(R.meet),{retain:true});}catch(e){}if(R.gate&&R.gate.by===R.me)gatePub();}}catch(e){setNet('No connection. Retrying…');armFailover();}},15000);}
 function kickRelay(){if(R.client&&R.code&&!R.client.connected){setNet('Reconnecting…');try{R.client.reconnect();}catch(e){}armFailover();}}
 window.addEventListener('online',kickRelay);
 function netBar(){const el=$('#netbar');if(!el)return;if(navigator.onLine||!R.code){el.classList.add('hide');return;}
@@ -1615,7 +1655,7 @@ function nxSetup(){
   if(NX.rt===rt)return;NX.rt=rt;NX.done={};NX.said={};NX.lowSaid=false;
   const src=(R.leader||!R.planStops)&&S.plan?S.plan.stops.filter(x=>x.t!=='start'&&x.lat!=null):(R.planStops||[]);
   const src2=R.meet?src.filter(x=>x.t!=='meet'&&!(x.t==='fuel'&&hav(x,R.meet)<0.4)).concat([{t:'meet',name:R.meet.name,lat:R.meet.lat,lon:R.meet.lon}]):src;
-  NX.stops=src2.map(x=>{const n=routeIdx(rt,x);return {...x,along:rt.cum[n.i]};}).sort((a,b)=>a.along-b.along);
+  const gsk=gSkip();NX.stops=src2.filter(x=>x.t==='meet'||x.t==='dest'||!gsk.includes(x.name)).map(x=>{const n=routeIdx(rt,x);return {...x,along:rt.cum[n.i]};}).sort((a,b)=>a.along-b.along);
   const mt=R.meet&&NX.stops.find(x=>x.t==='meet');
   if(mt&&/^Fuel/.test(R.meet.kind||''))NX.stops=NX.stops.filter(x=>!(x.t==='fuel'&&!x.must&&Math.abs(x.along-mt.along)<8));
   // until the group meets, everyone heads straight to the rendezvous (stops before it are on other people's way, not yours)
@@ -1734,6 +1774,17 @@ function onMsg(topic,payload){
     if(fresh&&m.by!==R.me){ping();toast(`Next stop for everyone: ${m.name}`,true,7000);say(`Next stop, ${m.name}`);bgNote('Next stop: '+m.name,'Set by '+(m.n||'the lead'));}renderRoster();return;}
   if(sub==='nudge'){let m;try{m=JSON.parse(txt);}catch(e){return;}if(!m||m.to!==R.me||Date.now()-m.at>300000)return;ping('alert');toast(`${m.n} asks: are you ready? Tap "I'm ready" when you are.`,true,9000);say(`${m.n} asks if you are ready`);bgNote(`${m.n}: are you ready?`,'Open ComeOff and tap I\'m ready.');return;}
   if(sub==='go'){let m;try{m=JSON.parse(txt);}catch(e){return;}if(R.meetDone||Date.now()-m.at>3600000)return;if(m.by!==R.me)bgNote(`${m.n||'The lead'} started the ride`,'Ride out. Ride safe.');rideOut(m.by===R.me);return;}
+  if(sub==='gate'){let m;try{m=JSON.parse(txt);}catch(e){return;}if(!m||typeof m!=='object')return;const old=R.gate;
+    if(m.by===R.me&&old)return;
+    R.gate=m;const settled=R.joinedAt&&Date.now()-R.joinedAt>4000;
+    if(m.by!==R.me&&(!old||old.at!==m.at)){
+      const ns=(m.skip||[]).filter(x=>!((old&&old.skip)||[]).includes(x));
+      if((m.wo||[]).includes(R.me)&&!((old&&old.wo)||[]).includes(R.me)){const cu=m.cu?m.cu.name:'the next stop';ping('alert');toast(`The group is leaving without you to make the gate. Catch up at ${cu}.`,true,10000);say(`The group is leaving without you. Catch up at ${cu}`);bgNote('Catch up at '+cu,'The group left to make the gate.');}
+      else if(ns.length&&settled){ping();toast(`Plan changed to make the gate: ${ns.join(', ')} skipped.`,true,7000);say('Plan changed. '+ns.join(', ')+' skipped');bgNote('Plan changed','Skipped: '+ns.join(', '));}
+      else if(m.t&&settled&&(!old||old.t!==m.t))toast(`Gate deadline: reach by ${fmt(new Date(m.t))}.`,false,5000);
+    }
+    if(JSON.stringify((old&&old.skip)||[])!==JSON.stringify(m.skip||[])){NX.rt=null;drawRideRoute();}
+    renderRoster();return;}
   if(sub==='alert'){let m;try{m=JSON.parse(txt);}catch(e){return;}if(m.by===R.me||Date.now()-m.at>120000)return;onAlert(m);return;}
   if(sub==='sos'){let m;try{m=JSON.parse(txt);}catch(e){return;}if(m.u===R.me)return;sosAlert(m);bgNote(`SOS from ${m.n}`,'They need help. Open ComeOff to see where they are.');return;}
 }
@@ -1830,16 +1881,17 @@ function meetBox(act){
   return h;
 }
 /* ---------- Meetup board: everyone's distance, speed and ETA to the rendezvous, so nobody has to call ---------- */
-const GSTAT={leaving:'Leaving now',late:'Running 10 min late',fuel:'At a fuel stop',traffic:'Stuck in traffic',here:"I'm at the meetup",ready:'Ready to ride'};
+const GSTAT={leaving:'Leaving now',late:'Running 10 min late',fuel:'At a fuel stop',traffic:'Stuck in traffic',here:"I'm at the meetup",ready:'Ready to ride',prob:'Has a problem'};
 const gathering=()=>!!(R.meet&&!R.meetDone);
 function gTrack(id,m){
   const h=(R.hist[id]=R.hist[id]||[]),now=Date.now();h.push({t:now,lat:m.lat,lon:m.lon});while(h.length>2&&now-h[0].t>900000)h.shift();
+  R.p0=R.p0||{};if(!R.p0[id])R.p0[id]={lat:m.lat,lon:m.lon};else if(!R.p0[id].mv&&hav(m,R.p0[id])>0.2)R.p0[id].mv=now;
   if(!gathering())return;
   if(R.d0[id]==null)R.d0[id]=hav(m,R.meet)*1.3;
   if(hav(m,R.meet)<0.35&&!R.arr[id]){R.arr[id]=now;if(id===R.me&&now-R.joinedAt>4000)notifyGroup('here');else if(id!==R.me)bgNote(`${m.n} reached the meetup`);
     if(id!==R.me&&now-R.joinedAt>4000){ping();toast(`${m.n} reached the meetup.`,false,5000);say(`${m.n} has reached the meetup`);}
     const act=Object.keys(R.riders).filter(k=>now-(R.riders[k].rt||0)<120000);
-    if(act.length>1&&act.every(k=>R.arr[k])&&!R.allHere){R.allHere=true;ping('alert');toast(R.leader?'Everyone is at the meetup. Tap Start the ride when you are set.':'Everyone is at the meetup.',true,8000);say('Everyone is at the meetup');}}
+    if(act.length>1&&act.every(k=>R.arr[k]||gWo().includes(k))&&!R.allHere){R.allHere=true;ping('alert');toast(R.leader?'Everyone is at the meetup. Tap Start the ride when you are set.':'Everyone is at the meetup.',true,8000);say('Everyone is at the meetup');}}
 }
 function gInfo(id){
   const m=R.riders[id],now=Date.now(),h=R.hist[id]||[],d=hav(m,R.meet),road=d*1.3,here=!!R.arr[id]||d<0.35;
@@ -1875,6 +1927,144 @@ function gatherBoard(ids){
   const lead=R.leader?`<div class="glead"><label>Meet at <input type="time" id="gTime" value="${mt?hhmm(new Date(mt).getHours()*60+new Date(mt).getMinutes()):''}"></label><button class="btn pri" id="gGo">${hereN===ids.length&&ids.length>1?'Everyone here: start the ride':'Start the ride now'}</button></div>`:'';
   return `<div class="gather"><div class="gsum">${sum}${mt?` · meet at ${fmt(new Date(mt))}`:''}</div><ul class="glist">${rows}</ul>${mine}${lead}</div>`;
 }
+/* ---------- Group ride board ----------
+   One question for the lead: will we make the gate? R.gate={t:deadline, skip:[stop names], wo:[riders the group leaves without],
+   arr:expected arrival, cu:catch-up point}. The lead's phone works it out from everyone's live ETA and the plan, and shares it. */
+const GBTN={leaving:'Leaving now',fuel:'Fuel stop',late:'Running late',prob:'Problem'};
+function gWo(){return (R.gate&&R.gate.wo)||[];}function gSkip(){return (R.gate&&R.gate.skip)||[];}
+const minTxt=n=>n>=90?`${Math.floor(n/60)} h ${n%60} min`:`${n} min`;
+const dirTo=p=>`https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lon}&travelmode=two-wheeler`;
+function gatePub(){if(!R.gate||!R.client)return;try{R.client.publish(T('gate'),JSON.stringify(R.gate),{retain:true});}catch(e){}}
+function gateSet(p){const was=JSON.stringify(gSkip());R.gate={t:null,skip:[],wo:[],...(R.gate||{}),...p,by:R.me,n:R.name,at:Date.now()};
+  const c=gateCalc();if(c){R.gate.arr=c.arr;R.gate.cu=c.cu;}gatePub();R.gateSaid=0;R.hold=0;
+  if(was!==JSON.stringify(gSkip())){NX.rt=null;drawRideRoute();}renderRoster();}
+function gateTime(v){const [h,m]=v.split(':').map(Number);const base=Math.max(Date.now(),(gathering()&&R.meet.time)||0);const t=new Date(base);t.setHours(h,m,0,0);if(t.getTime()<base)t.setDate(t.getDate()+1);return t.getTime();}
+function gateCalc(){
+  if(!S.plan||!S.rt||!S.plan.stops||!S.rt.km)return null;
+  const st=S.plan.stops,D=S.rt.km,rideMin=rideMinOf(S.rt),now=Date.now(),skip=gSkip(),wo=gWo();
+  let fromKm=0,dep=now,dep2=now,last=null;
+  if(gathering()){const k=routeIdx(S.rt,R.meet);fromKm=S.rt.cum[k.i]||0;dep=dep2=Math.max(now,R.meet.time||0);
+    const e=[];for(const id of liveIds(Object.keys(R.riders))){if(wo.includes(id))continue;const I=gInfo(id);if(I.here||I.offline)continue;e.push([I.eta,id]);}
+    e.sort((a,b)=>b[0]-a[0]);
+    if(e.length&&e[0][0]>dep){dep2=Math.max(dep,e[1]?e[1][0]:0);dep=e[0][0];last=e[0][1];}
+  }else{const me=R.riders[R.me],k=me&&routeIdx(S.rt,me);if(k&&k.d<5)fromKm=S.rt.cum[k.i]||0;}
+  const ahead=st.filter(x=>x.t!=='start'&&x.t!=='meet'&&x.t!=='dest'&&x.km>fromKm+0.3&&x.dur>0);
+  const kept=ahead.filter(x=>!skip.includes(x.name));
+  const arr=dep+(Math.max(0,D-fromKm)/D*rideMin+kept.reduce((a,x)=>a+x.dur,0))*60000;
+  const c0=kept.find(x=>x.lat!=null)||(S.dest?{name:S.dest.name,lat:S.dest.lat,lon:S.dest.lon}:null);
+  const cu=c0?{name:c0.name,lat:+(+c0.lat).toFixed(5),lon:+(+c0.lon).toFixed(5)}:null;
+  const opts=kept.filter(x=>!x.must&&!(x.t==='fuel'&&x.refuel)).map(x=>({k:'skip',v:x.name,save:Math.round(x.dur),ttl:`Skip ${stopLbl(x).toLowerCase()}: ${x.name}`}));
+  const sv=Math.round((dep-dep2)/60000);
+  if(last&&last!==R.me&&sv>=3)opts.push({k:'wo',v:last,save:sv,ttl:`Leave without ${R.riders[last].n}`,note:cu?`${R.riders[last].n} catches up at ${cu.name}.`:''});
+  opts.sort((a,b)=>a.save-b.save);
+  return {arr,cu,opts};
+}
+function gateCard(){
+  const g=R.gate,lead=!!(R.leader&&S.plan&&S.rt),now=Date.now();let c=null;
+  if(lead){try{c=gateCalc();}catch(e){}if(c&&g&&g.t&&g.by===R.me&&Math.abs(c.arr-(g.arr||0))>120000){g.arr=c.arr;g.cu=c.cu;gatePub();}}
+  const T0=S.dest&&TIMES[S.dest.id],hint=T0&&T0.open&&T0.what?`${T0.what}: open ${clock(T0.open[0])} to ${clock(T0.open[1])}.`:'';
+  const setRow=(v,rm)=>`<div class="gset"><label>Gate closes at <input type="time" id="gateT" value="${v}"></label>${rm?'<button class="btn sm gh" id="gateClr">Remove</button>':''}${!rm&&c?`<small>Set it if the destination has a hard deadline. ${esc(hint)} On this plan you arrive about ${fmt(new Date(c.arr))}.</small>`:''}</div>`;
+  if(!g||!g.t)return lead?setRow('',false):'';
+  const arr=c?c.arr:g.arr;if(!arr)return '';
+  const sl=Math.round((g.t-arr)/60000),late=sl<0,gd=new Date(g.t);
+  if(lead&&late&&now-(R.gateSaid||0)>600000&&R.joinedAt&&now-R.joinedAt>20000){R.gateSaid=now;ping('alert');toast(`On this plan you reach at ${fmt(new Date(arr))}, ${minTxt(-sl)} after the gate closes. Fix it on the board.`,true,9000);}
+  let fix='';
+  if(lead&&late&&c&&c.opts.length){const need=-sl,pick=c.opts.find(o=>o.save>=need)||c.opts[c.opts.length-1];
+    const alt=c.opts.filter(o=>o!==pick).sort((a,b)=>(b.k==='wo')-(a.k==='wo')||b.save-a.save)[0];
+    for(const o of [pick,alt].filter(Boolean)){const left=need-o.save;
+      fix+=`<div class="gfix"><div><b>${esc(o.ttl)}</b><small>Saves ${minTxt(o.save)}. Arrive ${fmt(new Date(arr-o.save*60000))}${left>0?`, still ${minTxt(left)} late`:''}. ${esc(o.note||'')}</small></div><button class="btn pri" data-gfix="${o.k}" data-v="${esc(o.v)}">Apply</button></div>`;}}
+  else if(lead&&late)fix='<div class="gfix"><div><b>Nothing left to skip</b><small>Start earlier or keep the stops short.</small></div></div>';
+  let done='';
+  for(const x of g.skip||[])done+=lead?`<div class="gfix"><div><b>Skipped: ${esc(x)}</b><small>Everyone has the new plan.</small></div><button class="btn gh" data-gundo="skip" data-v="${esc(x)}">Undo</button></div>`:'';
+  for(const id of g.wo||[]){const n=(R.riders[id]||{}).n||'One rider';done+=lead?`<div class="gfix"><div><b>Leaving without ${esc(n)}</b><small>${g.cu?'Catch-up point: '+esc(g.cu.name)+'.':''}</small></div><button class="btn gh" data-gundo="wo" data-v="${esc(id)}">Undo</button></div>`:'';}
+  if(!lead&&(g.skip||[]).length)done=`<div class="gsub">Skipped to make the gate: ${esc(g.skip.join(', '))}</div>`;
+  return `<div class="gdl ${late?'late':'ok'}"><div class="gk"><span>Gate closes ${fmt(gd)}</span>${gathering()&&R.meet.time?`<span>Meet ${fmt(new Date(R.meet.time))}</span>`:''}</div>
+    <div class="gdbig">${late?minTxt(-sl)+' late':minTxt(sl)+' spare'}</div><div class="gsub">Arriving ${fmt(new Date(arr))} with the current plan</div>${fix}${done}
+    ${lead?setRow(hhmm(gd.getHours()*60+gd.getMinutes()),true):''}</div>`;
+}
+function planChips(){
+  const all=(((R.leader||!R.planStops)&&S.plan)?S.plan.stops:(R.planStops||[]));
+  const ms=all.find(x=>x.t==='meet'),mk=ms&&ms.km!=null?ms.km:null;
+  const src=all.filter(x=>x.t!=='start'&&x.t!=='meet'&&x.t!=='dest'&&x.lat!=null&&(mk==null||x.km==null||x.km>mk-0.3));
+  const sk=gSkip(),M=R.meet,g=R.gate;
+  let h=M?`<span><small>Meet</small><b>${M.time?fmt(new Date(M.time)):esc(M.name)}</b></span>`:'';
+  for(const x of src){const s=sk.includes(x.name),opt=!x.must&&!(x.t==='fuel'&&x.refuel);
+    h+=`<span class="${s?'skp':opt?'opt':''}" title="${esc(x.name)}"><small>${esc(stopLbl(x))}${s?' · skipped':x.dur?' · '+Math.round(x.dur)+' min':''}</small><b>${esc(x.name)}</b></span>`;}
+  h+=`<span class="end"><small>${g&&g.t?'Gate closes':'Finish'}</small><b>${g&&g.t?fmt(new Date(g.t)):esc((S.dest&&S.dest.name)||'Destination')}</b></span>`;
+  return (src.length||M)?`<div class="pchips" aria-label="Ride plan">${h}</div>`:'';
+}
+function myCard(){
+  const m=R.riders[R.me],M=R.meet,mt=M.time,now=Date.now(),at=mt?fmt(new Date(mt)):'';
+  const nav=p=>`<a class="btn pri" href="${dirTo(p)}" target="_blank" rel="noopener">Navigate</a>`;
+  if(gWo().includes(R.me)&&R.gate.cu)return `<div class="mycard late"><div class="gk">The group rides out without you</div><div class="gdbig">Catch up at ${esc(R.gate.cu.name)}</div><div class="small">Ride straight there. The group still sees you on the map.</div>${nav(R.gate.cu)}</div>`;
+  if(!m)return `<div class="mycard"><div class="gk">Meet point · ${esc(M.name)}</div><div class="gdbig">${at?'Meet at '+at:'Waiting for your location'}</div><div class="small mute">Your ETA shows here once your location comes in.</div>${nav(M)}</div>`;
+  const I=gInfo(R.me),p0=(R.p0||{})[R.me]||{},started=!!p0.mv||(m.spd!=null&&m.spd>2);
+  if(I.here)return `<div class="mycard"><div class="gk">Meet point · ${esc(M.name)}</div><div class="gdbig">You're here</div><div class="small mute">${at?'Ride out at '+at+'. ':''}The lead starts the ride.</div></div>`;
+  const mins=Math.max(2,Math.round((I.eta-now)/60000)),lb=mt&&I.eta>mt+180000?Math.round((I.eta-mt)/60000):0,early=mt&&I.eta<mt?Math.round((mt-I.eta)/60000):0;
+  if(!started&&mt){const lv=mt-I.road/25*3600000,over=now>lv+120000;
+    return `<div class="mycard${over?' late':''}"><div class="gk">Meet point · ${esc(M.name)} · ${at}</div><div class="gdbig">${over?'Leave now':'Leave by '+fmt(new Date(lv))}</div><div class="small">${I.road.toFixed(1)} km to the meet point, about ${mins} min.${over&&lb?` Leaving now puts you ${lb} min late.`:''}</div>${nav(M)}</div>`;}
+  return `<div class="mycard${lb?' late':''}"><div class="gk">To the meet point · ${esc(M.name)}</div><div class="gdbig">ETA ${fmt(new Date(I.eta))}</div><div class="small">${lb?`${lb} min after the ${at} start`:mt?(early?`${early} min before the ${at} start`:`Right on the ${at} start`):'About '+mins+' min'} · ${I.road.toFixed(1)} km to go</div>${nav(M)}</div>`;
+}
+function rideBoard(ids,fair){ids=liveIds(ids);
+  const now=Date.now(),mt=R.meet.time,wo=gWo(),lead=R.leader,pb=PB();
+  const byAcc={};for(const id of ids){const a=R.riders[id].a;if(a)byAcc[a]=id;}
+  const missing=((R.expect&&R.expect.list)||[]).filter(e=>e.id&&!byAcc[e.id]&&!(ACC.user&&e.id===ACC.user.id));
+  const lateBy=t=>mt&&t>mt+180000&&t<mt+4*3600000?Math.round((t-mt)/60000):0;
+  const call=ph=>`<a class="btn" href="tel:+91${esc(ph)}">Call</a>`;
+  const rows=ids.map(id=>{const m=R.riders[id],I=gInfo(id),p0=(R.p0||{})[id]||{},me=id===R.me;
+    const started=!!p0.mv||(m.spd!=null&&m.spd>2),lv=mt?mt-I.road/25*3600000:null,lb=I.here?0:lateBy(I.eta),km=I.road.toFixed(1);
+    const eta=`<span class="gt${lb?' late':''}"><small>ETA</small> ${fmt(new Date(I.eta))}${lb?` · +${lb}m`:''}</span>`;
+    let rank,cls='',tag,line,tip;
+    if(I.here){rank=7;cls='ok';tag='<span class="gt ok">Here</span>';line=`At the meet point${R.arr[id]?' since '+fmt(new Date(R.arr[id])):''}`;tip='here';}
+    else if(wo.includes(id)){rank=6;tag=eta;line=`Catching up later · ${km} km away`;tip='catching up';}
+    else if(I.offline){rank=1;cls='off';tag='<span class="gt off">No signal</span>';line=`Last seen ${fmt(new Date(m.rt))}, ${km} km away`;tip='no signal';}
+    else if(!started){const over=!!lv&&now>lv+120000;rank=over?0:5;cls=over?'gbad':'';tip='not started';
+      tag=over?'<span class="gt gbad">Not started</span>':lv?`<span class="gt"><small>LEAVE BY</small> ${fmt(new Date(lv))}</span>`:'<span class="gt">Not started</span>';
+      line=over?`Should have left at ${fmt(new Date(lv))} · ${km} km away${lb?` · ${lb} min late if leaving now`:''}`:`Not started · ${km} km away`;}
+    else if(I.stopped){rank=2;cls='warn';tag=eta;line=`Stopped 5+ min · ${km} km away`;tip='stopped';
+      if((!R.stopSaid[id]||now-R.stopSaid[id]>600000)&&now-R.joinedAt>60000){R.stopSaid[id]=now;if(!me){ping();toast(`${m.n} hasn't moved for 5 minutes, ${km} km from the meetup.`,true,7000);}}}
+    else{rank=lb?3:4;cls=lb?'late':'';tag=eta;line=`On the way · ${km} km away${I.v&&I.v>5?' · '+Math.round(I.v)+' km/h':''}`;tip=fmt(new Date(I.eta));}
+    try{if(R.markers[id])R.markers[id].setTooltipContent(esc(`${m.n}${me?' (you)':''} · ${tip}`));}catch(e){}
+    const st=R.st[id]&&now-R.st[id].at<1200000?GSTAT[R.st[id].s]:'',ph=m.a&&pb[m.a];
+    const act=me?(I.here||!lead?'':`<a class="btn" href="${dirTo(R.meet)}" target="_blank" rel="noopener">Navigate</a>`):rank<=2?(ph?call(ph):`<button class="btn" data-rnudge="${esc(id)}" data-nn="${esc(m.n)}">Ping</button>`):'';
+    return {rank,eta:I.eta,arr:R.arr[id]||0,here:I.here,id,html:`<li class="${cls}">${avHTML(id,m.n)}<div class="gm"><b>${esc(m.n)}</b>${me?' <span class="mute">(you)</span>':''}${m.lead?' <span class="tag">Lead</span>':''}<small>${esc(line)}</small>${st?`<small class="gs">“${esc(st)}”</small>`:''}</div><span class="gact">${tag}${act}</span></li>`};
+  }).sort((a,b)=>a.rank-b.rank||(a.here?a.arr-b.arr:b.eta-a.eta));
+  rDeclutter();
+  const miss=missing.map(e=>{const ph=pb[e.id];return `<li class="gbad">${avHTML(e.id,e.name)}<div class="gm"><b>${esc(e.name)}</b><small>Hasn't opened the live ride</small></div><span class="gact">${ph?call(ph):`<a class="btn wa" href="${esc(waLink(e.id,`${e.name}, we're starting the ride. Open ComeOff and join: https://comeoff.in/?ride=${R.code}`))}" target="_blank" rel="noopener">WhatsApp</a>`}<button class="btn" data-lnudge="${esc(e.id)}" data-nn="${esc(e.name)}">Nudge</button></span></li>`;}).join('');
+  const hereN=rows.filter(r=>r.here).length,total=rows.length+missing.length,wait=rows.filter(r=>!r.here&&!wo.includes(r.id));
+  const all=total>1&&!missing.length&&!wait.length;
+  let sum=`<b>${hereN} of ${total} here</b>`;
+  if(all)sum+=' · Everyone is here.';
+  else if(wait.length){const L=wait.reduce((a,b)=>a.eta>b.eta?a:b),lb=lateBy(L.eta);sum+=` · ${esc(R.riders[L.id].n)} last, about ${fmt(new Date(L.eta))}${lb?` (${lb} min late)`:''}`;}
+  let h=gateCard();
+  if(!lead)h+=myCard();
+  h+=planChips();
+  h+=`<div class="bhd"><div class="gsum">${sum}</div><button class="btn" id="bMap">Map</button></div><ul class="glist">${miss}${rows.map(r=>r.html).join('')}</ul>`;
+  h+=`<div class="gq"><span class="small mute" style="flex-basis:100%">Tell the group, no call needed:</span>${Object.entries(GBTN).map(([k,v])=>`<button class="btn" data-gs="${k}">${esc(v)}</button>`).join('')}</div>`;
+  if(lead){const o=targetOptions();
+    h+=`<button class="btn pri" id="gGo">${all?'Everyone here: start the ride':'Start the ride now'}</button>
+    <details class="gctl" id="gCtl"${R.ctlOpen?' open':''}><summary>Ride controls</summary><div>
+      <div class="glead"><label>Meet at <input type="time" id="gTime" value="${mt?hhmm(new Date(mt).getHours()*60+new Date(mt).getMinutes()):''}"></label></div>
+      ${o.length?`<label class="fld">First stop for everyone<select id="tgtSel">${o.map((x,i)=>`<option value="${i}">${esc(x.label)}</option>`).join('')}</select></label>`:''}${fair||''}</div></details>`;}
+  else h+='<p class="small mute" style="margin:8px 0 0">The lead starts the ride and picks the first stop.</p>';
+  return `<div class="board">${h}</div>`;
+}
+document.addEventListener('toggle',e=>{if(e.target&&e.target.id==='gCtl')R.ctlOpen=e.target.open;},true);
+document.addEventListener('focusin',e=>{if(e.target.closest&&e.target.closest('#roster')&&/^(INPUT|SELECT)$/.test(e.target.tagName))R.hold=Date.now()+20000;});
+document.addEventListener('focusout',e=>{if(e.target.closest&&e.target.closest('#roster'))R.hold=0;});
+document.addEventListener('change',e=>{if(e.target.closest&&e.target.closest('#roster'))R.hold=0;},true);
+document.addEventListener('change',e=>{if(e.target.id!=='gateT'||!R.leader||!e.target.value)return;const t=gateTime(e.target.value);gateSet({t});toast('Gate deadline set to '+fmt(new Date(t)),false,3000);});
+document.addEventListener('click',e=>{
+  const f=e.target.closest('[data-gfix]');
+  if(f&&R.leader){const v=f.dataset.v,g=R.gate||{};
+    if(f.dataset.gfix==='skip'){gateSet({skip:[...(g.skip||[]),v]});toast(`${v} skipped. Everyone has the new plan.`,false,4000);}
+    else{gateSet({wo:[...(g.wo||[]),v]});toast(`The group leaves without ${(R.riders[v]||{}).n||'them'}. They have the catch-up point.`,false,5000);}
+    return;}
+  const u=e.target.closest('[data-gundo]');
+  if(u&&R.leader){const k=u.dataset.gundo,g=R.gate||{};gateSet({[k]:(g[k]||[]).filter(x=>x!==u.dataset.v)});return;}
+  if(e.target.closest('#gateClr')&&R.leader){gateSet({t:null,skip:[],wo:[]});toast('Gate deadline removed.',false,3000);return;}
+  if(e.target.closest('#bMap')){const m=$('#rmap');if(m)m.scrollIntoView({behavior:'smooth',block:'center'});return;}
+});
 /* ---------- Ready check before the ride, and one next stop for everyone after it ---------- */
 const isReady=id=>{const st=R.st[id];return !!(st&&(st.s==='ready'||st.s==='here')&&Date.now()-st.at<3*3600000)||!!(R.meet&&R.arr&&R.arr[id]);};
 function etaTo(id,pt){const m=R.riders[id],now=Date.now(),h=R.hist[id]||[],d=hav(m,pt),road=d*1.3;
@@ -1882,7 +2072,7 @@ function etaTo(id,pt){const m=R.riders[id],now=Date.now(),h=R.hist[id]||[],d=hav
   if((v==null||v<5)&&m.spd!=null&&m.spd>1.5)v=m.spd*3.6;const vUse=v&&v>8?Math.min(v,70):35;
   return {road,eta:now+road/vUse*3600000,here:d<0.35,offline:now-(m.rt||m.t||0)>120000};}
 function targetOptions(){const src=(R.leader||!R.planStops)&&S.plan?(S.plan.stops||[]):(R.planStops||[]);
-  const o=src.filter(x=>x.t!=='start'&&x.t!=='meet'&&x.lat!=null).map(x=>({name:x.name,lat:x.lat,lon:x.lon,kind:x.t,label:`${stopLbl(x)} · ${x.name}`}));
+  const o=src.filter(x=>x.t!=='start'&&x.t!=='meet'&&x.lat!=null&&!gSkip().includes(x.name)).map(x=>({name:x.name,lat:x.lat,lon:x.lon,kind:x.t,label:`${stopLbl(x)} · ${x.name}`}));
   if(S.dest&&!o.some(x=>hav(x,S.dest)<0.3))o.push({name:S.dest.name,lat:S.dest.lat,lon:S.dest.lon,kind:'dest',label:'Destination · '+S.dest.name});
   return o;}
 function pickTarget(){const o=targetOptions();if(!o.length)return null;const sel=$('#tgtSel');const i=sel?+sel.value:0;return o[i]||o[0];}
@@ -1932,12 +2122,14 @@ function rideOut(mine){
   renderRoster();
 }
 document.addEventListener('click',e=>{
-  const b=e.target.closest('[data-gs]');if(b&&R.client){const m={u:R.me,n:R.name,s:b.dataset.gs,at:Date.now()};R.st[R.me]=m;try{R.client.publish(T('st'),JSON.stringify(m));}catch(err){}toast('Sent: '+GSTAT[m.s],false,2500);notifyGroup('st',m.s);renderRoster();return;}
+  const b=e.target.closest('[data-gs]');if(b&&R.client){const m={u:R.me,n:R.name,s:b.dataset.gs,at:Date.now()};R.st[R.me]=m;try{R.client.publish(T('st'),JSON.stringify(m));}catch(err){}toast('Sent: '+GSTAT[m.s],false,2500);if(m.s==='prob')notifyGroup('msg',GSTAT.prob);else notifyGroup('st',m.s);renderRoster();return;}
   if(e.target.closest('#gGo')){rideOut(true);return;}
 });
 document.addEventListener('change',e=>{if(e.target.id!=='gTime'||!R.meet)return;const v=e.target.value;if(!v)return;const [h,mm]=v.split(':').map(Number);const t=new Date();t.setHours(h,mm,0,0);if(t.getTime()<Date.now()-6*3600000)t.setDate(t.getDate()+1);
   R.meet.time=t.getTime();R.meet.at=Date.now();try{R.client.publish(T('meet'),JSON.stringify(R.meet),{retain:true});}catch(err){}toast('Meet time set to '+fmt(t),false,3000);renderRoster();});
 function renderRoster(){try{liveBar();}catch(e){}
+  if(R.hold&&Date.now()<R.hold)return;
+  {const rl=$('#rideLive'),ga=gathering();if(rl&&rl.classList.contains('gath')!==ga){rl.classList.toggle('gath',ga);setTimeout(()=>{try{rmap&&rmap.invalidateSize();}catch(e){}},80);}}
   const ids=Object.keys(R.riders);const now=Date.now();
   const act=ids.filter(id=>now-R.riders[id].t<120000);
   let spread=0;for(const a of act)for(const b of act)spread=Math.max(spread,hav(R.riders[a],R.riders[b]));
@@ -1958,11 +2150,11 @@ function renderRoster(){try{liveBar();}catch(e){}
   setTimeout(()=>{const u=$('#useMeet');if(u)u.onclick=()=>setMeet(R.sugg);},0);
   if(gathering()){
     const gid=ids.filter(id=>act.includes(id)||now-(R.riders[id].rt||0)<900000);
-    $('#roster').innerHTML=fair+readyPanel(gid)+gatherBoard(gid);
+    $('#roster').innerHTML=rideBoard(gid,fair);
     if(rmap&&gid.length>R.fitN){R.fitN=gid.length;try{const pts=gid.map(id=>[R.riders[id].lat,R.riders[id].lon]).concat([[R.meet.lat,R.meet.lon]]);if(pts.length>1)rmap.fitBounds(pts,{padding:[40,40],maxZoom:14});}catch(e){}}
     return;}
   const top=!R.meetDone?readyPanel(ids.filter(id=>act.includes(id)||now-(R.riders[id].rt||0)<900000)):targetBoard(act);
-  $('#roster').innerHTML=fair+top+`<div class="small mute">${act.length} rider${act.length===1?'':'s'} live${act.length>1?' · group spread '+spread.toFixed(1)+' km':''}</div>`+rows;
+  $('#roster').innerHTML=gateCard()+fair+top+`<div class="small mute">${act.length} rider${act.length===1?'':'s'} live${act.length>1?' · group spread '+spread.toFixed(1)+' km':''}</div>`+rows;
 }
 setInterval(()=>{if(R.code)renderRoster();},15000);
 
