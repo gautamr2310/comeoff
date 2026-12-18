@@ -208,7 +208,8 @@ input,select{min-height:48px;font-size:16px;background:var(--card);border:2px so
 /* micro-interactions */
 .gpill{position:absolute;pointer-events:none;z-index:1;left:0;top:0;width:0;height:0}
 #budgets{position:relative}.gp-tile{background:var(--acc);border-radius:18px;mix-blend-mode:multiply}
-.tile[aria-pressed=true]{background:var(--card)}
+/* time tiles: the picked tile just turns blue in place (the sliding blue block looked odd crossing the grid) */
+#budgets .gp-tile{display:none}.tile{transition:background-color .12s ease}.tile[aria-pressed=true]{background:var(--acc)}
 nav.tabs button{position:relative;z-index:1}.gp-tab{z-index:0;background:#24242c;clip-path:inset(6px 8px round 16px)}
 .ropts{position:relative}.gp-ropt{background:#d6fafa;border:2px solid var(--ink);border-radius:14px;box-shadow:0 3px 0 var(--ink);mix-blend-mode:multiply;box-sizing:border-box}
 .ropt[aria-pressed=true]{background:var(--card);border-color:var(--line);box-shadow:none}
