@@ -416,6 +416,8 @@ body[data-v=ride] .from,body[data-v=me] .from{display:none}#cInApp{width:100%}
 .gtk[open] summary b::after{transform:rotate(-135deg) translate(-2px,-2px)}
 .gtk .info{margin:0;border:0;border-top:1.5px solid #a5e4e6;border-radius:0;background:transparent}
 .gtk .info:last-child{border-radius:0 0 12px 12px}
+.gtk.red{border-color:#f3b4ad;background:#fdecea}.gtk.red summary b{color:#b3261e}.gtk.red summary b::after{border-color:#b3261e}
+.gtk .warn{margin:0;border:0;border-top:1.5px solid #f3b4ad;border-radius:0;background:transparent}
 .me{padding:16px 16px 120px;display:grid;gap:14px;max-width:640px;margin:0 auto}
 .card2{background:var(--card);border:2px solid var(--ink);border-radius:18px;box-shadow:0 4px 0 var(--ink);padding:14px 16px;display:grid;gap:10px}
 .card2 h2{margin:0;font-size:24px}.card2 h3{margin:0;font-size:17px}.card2 p{margin:0}
@@ -1498,7 +1500,7 @@ function buildAndRender(status,retry){
     <div class="wx">${S.wx?`<span>Sunrise ${fmt(atMin(i,P.sr))}</span><span>Sunset ${fmt(atMin(i,P.ss))}</span>${P.tmin!=null?`<span>${Math.round(P.tmin)} to ${Math.round(P.tmax)}°C</span>`:''}${P.rain!=null?`<span>Rain chance ${P.rain}%</span>`:''}${P.tDep!=null?`<span>${Math.round(P.tDep)}°C when you leave, ${Math.round(P.tArr)}°C on arrival</span>`:''}`:'<span>Weather unavailable right now</span>'}</div></div>
     ${riders}
     ${(ns=>ns.length>1?`<details class="gtk"><summary><span>Good to know before you go</span><b>${ns.length} notes</b></summary>${ns.map(n=>`<div class="info">${esc(n)}</div>`).join('')}</details>`:ns.map(n=>`<div class="info">${esc(n)}</div>`).join(''))((R0.warn||[]).concat(d.note&&!(R0.warn||[]).length?[d.note]:[]))}
-    ${P.notes.map(n=>`<div class="warn">${esc(n)}</div>`).join('')}
+    ${P.notes.length>1?`<details class="gtk red"><summary><span>Warnings for this ride</span><b>${P.notes.length} warnings</b></summary>${P.notes.map(n=>`<div class="warn">${esc(n)}</div>`).join('')}</details>`:P.notes.map(n=>`<div class="warn">${esc(n)}</div>`).join('')}
     ${status?`<div class="status">${esc(status)} ${retry?'<button class="btn" id="retryPois" style="min-height:36px">Retry stops</button>':''}</div>`:''}
     ${offCard(d)}
     <div class="set"><label for="fuelIn">Fuel in your tank right now</label><input id="fuelIn" type="number" inputmode="numeric" min="5" max="900" step="5" placeholder="Full" value="${S.fuelNow??''}"> km left</div>
