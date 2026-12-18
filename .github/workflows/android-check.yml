@@ -15,6 +15,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release download -R ${{ github.repository }} --pattern ComeOff.apk --clobber && ls -la ComeOff.apk
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - name: Test tools
         run: pip install playwright==1.49.1 && python -m playwright install --with-deps chromium
       - name: Enable KVM
