@@ -6,4 +6,5 @@
     <string name="custom_url_scheme">in.comeoff.app</string>
     <string name="capacitor_background_geolocation_notification_channel_name">Live ride</string>
     <string name="capacitor_background_geolocation_notification_color">#00E4E6</string>
+    <string name="capacitor_background_geolocation_notification_icon">drawable/ic_stat_comeoff</string>
 </resources>
