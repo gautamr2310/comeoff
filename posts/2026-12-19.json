@@ -1,0 +1,27 @@
+[
+ {
+  "file": "2026-12-19-1-ride",
+  "kind": "ride_place",
+  "dest_id": "devarayanadurga",
+  "route": 0,
+  "kicker": "RIDE GUIDE · DEVARAYANADURGA",
+  "title": "Forest climb to|a hill temple.",
+  "sub": "A winding road through reserve forest.",
+  "stops": ["MG Road", "Nelamangala", "Dobbaspet", "Devarayanadurga"],
+  "hud": {
+   "dest": "Devarayanadurga",
+   "big": "Morning ride",
+   "corner": "FROM BANGALORE",
+   "tiles": [["MEET", "5:15 AM"], ["ROUTE", "Via Dobbaspet"], ["SEASON", "Oct to Feb"]]
+  }
+ },
+ {
+  "file": "2026-12-19-2-fact",
+  "kind": "fact",
+  "place": "nandi",
+  "kicker": "NEW IN COMEOFF · GROUP RIDES",
+  "title": "Make the gate.|No guesswork.",
+  "text": "The lead sets when the gate closes. The ride board shows if the group is running late and which stop to skip to make it. Each rider sees when to leave and their ETA to the meet point.",
+  "source": "COMEOFF APP"
+ }
+]
