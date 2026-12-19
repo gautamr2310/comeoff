@@ -2,7 +2,7 @@ name: Place photos (fetch candidates)
 on:
   push:
     branches: [place-photos]
-    paths: [scripts/fetch_ooty.py, .github/workflows/place-photos.yml]
+    paths: [scripts/fetch_new.py, .github/workflows/place-photos.yml]
 permissions:
   contents: write
 jobs:
@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 scripts/fetch_ooty.py
+      - run: python3 scripts/fetch_new.py
       - run: |
           git config user.name "comeoff-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add photos-ooty && git commit -m "Ooty pass photo candidates" && git push
+          git add photos-new && git commit -m "Gandikota and Kolli Hills photo candidates" && git push
