@@ -132,7 +132,8 @@ const today = new Date().toISOString().slice(0, 10);
 const urls = [[SITE + '/', '1.0'], [SITE + '/rides/', '0.9'], ...places.map(p => [`${SITE}/rides/${p.slug}/`, '0.8']), [SITE + '/install.html', '0.4'], [SITE + '/privacy.html', '0.2'], [SITE + '/terms.html', '0.2'], [SITE + '/support.html', '0.3'], [SITE + '/connector.html', '0.5'], [SITE + '/photo-credits.html', '0.2']];
 // photo credits page (every photo the app and guides use)
 {
-  const rows = places.filter(p => PHOTOS[p.id] && PHOTOS[p.id].kind !== 'illustration').map(p => { const c = PHOTOS[p.id]; return `<li><b>${esc(p.name)}</b>: <a href="${esc(c.src)}" rel="nofollow noopener" target="_blank">${esc(c.title)}</a> by ${esc(c.by)}, ${esc(c.lic)}</li>`; }).join('\n');
+  const rows = places.filter(p => PHOTOS[p.id] && PHOTOS[p.id].kind !== 'illustration').map(p => { const c = PHOTOS[p.id]; return `<li><b>${esc(p.name)}</b>: <a href="${esc(c.src)}" rel="nofollow noopener" target="_blank">${esc(c.title)}</a> by ${esc(c.by)}, ${esc(c.lic)}</li>`; })
+    .concat(Object.keys(PHOTOS).filter(id => PHOTOS[id].kind !== 'illustration' && !places.some(p => p.id === id)).map(id => { const c = PHOTOS[id]; return `<li><b>${esc(c.name || id)}</b>: <a href="${esc(c.src)}" rel="nofollow noopener" target="_blank">${esc(c.title)}</a> by ${esc(c.by)}, ${esc(c.lic)}</li>`; })).join('\n');
   const missing = places.filter(p => !PHOTOS[p.id] || PHOTOS[p.id].kind === 'illustration').map(p => esc(p.name)).join(', ');
   const body = `<p class="crumb"><a href="/">ComeOff</a> › Photo credits</p><h1>Photo credits</h1>
 <p>The ride photos in ComeOff come from Wikimedia Commons, shared by their photographers under free licences (Creative Commons and public domain). Thank you to each of them. Licences: <a href="https://creativecommons.org/licenses/" rel="nofollow noopener" target="_blank">creativecommons.org/licenses</a>. Photos are resized and cropped to fit the app.</p>

@@ -283,5 +283,19 @@
   "src": "",
   "title": "",
   "kind": "illustration"
+ },
+ "gandikota": {
+  "by": "Kartik Kumar S",
+  "lic": "CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Gandikota_Canyon.jpg",
+  "title": "Gandikota Canyon.jpg",
+  "name": "Gandikota"
+ },
+ "kollihills": {
+  "by": "Chinchu.c",
+  "lic": "CC BY 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:34th_Hairpin_Kolli_Hill_road.jpg",
+  "title": "34th Hairpin Kolli Hill road.jpg",
+  "name": "Kolli Hills"
  }
 }
