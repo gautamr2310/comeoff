@@ -416,6 +416,8 @@ body[data-v=ride] .from,body[data-v=me] .from{display:none}#cInApp{width:100%}
 .gtk[open] summary b::after{transform:rotate(-135deg) translate(-2px,-2px)}
 .gtk .info{margin:0;border:0;border-top:1.5px solid #a5e4e6;border-radius:0;background:transparent}
 .gtk .info:last-child{border-radius:0 0 12px 12px}
+.gtk.srcd{margin:14px 0 0;border-color:#ead7a9;background:transparent}.gtk.srcd summary b{color:var(--mute)}.gtk.srcd summary b::after{border-color:var(--mute)}
+.gtk.srcd ul.src{margin:0;padding:10px 14px 12px;border-top:1.5px solid #ead7a9}
 .gtk.red{border-color:#f3b4ad;background:#fdecea}.gtk.red summary b{color:#b3261e}.gtk.red summary b::after{border-color:#b3261e}
 .gtk .warn{margin:0;border:0;border-top:1.5px solid #f3b4ad;border-radius:0;background:transparent}
 .me{padding:16px 16px 120px;display:grid;gap:14px;max-width:640px;margin:0 auto}
@@ -1483,7 +1485,7 @@ function buildAndRender(status,retry){
     <ul class="facts"><li><span>Riders usually leave</span><b>${esc(R0.start)}</b></li><li><span>Best season</span><b>${esc(R0.season)}</b></li></ul>
     ${R0.fuel&&R0.fuel.length?`<h4>Fuel</h4><p>${R0.fuel.map(esc).join(' ')}</p>`:''}
     ${R0.photo&&R0.photo.length?`<h4>Photo spots riders mention</h4><ul class="plain">${R0.photo.map(p=>`<li><b>${esc(p[0])}</b>: ${esc(p[1])} <a href="${gq(p[0]+' '+d.name)}" target="_blank" rel="noopener">Maps</a></li>`).join('')}</ul>`:''}
-    <h4>Sources</h4><ul class="plain src">${R0.src.map(s=>`<li><a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join('')}${(S.cur||[]).filter(p=>P.stops.some(s=>s.cur===p)&&p.src).map(p=>`<li><a href="${esc(p.src)}" target="_blank" rel="noopener">${esc(p.name)}: rider breakfast guide</a></li>`).join('')}</ul></div>`:'';
+    ${(ls=>`<details class="gtk srcd"><summary><span>Sources</span><b>${ls.length} link${ls.length===1?'':'s'}</b></summary><ul class="plain src">${ls.join('')}</ul></details>`)(R0.src.map(s=>`<li><a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).concat((S.cur||[]).filter(p=>P.stops.some(s=>s.cur===p)&&p.src).map(p=>`<li><a href="${esc(p.src)}" target="_blank" rel="noopener">${esc(p.name)}: rider breakfast guide</a></li>`)))}</div>`:'';
   $('#planBody').innerHTML=`
     <div class="ticket">${pHero(d)}<div class="ptitle"><div><h2>${esc(d.name)}</h2><div class="small mute">${esc(d.tags)} · ride ${esc(dayLbl)}</div></div><button class="btn sharep" id="sharePlan" aria-label="Share this ride plan">Share plan</button></div>
     <div class="pacts"><button class="btn${S.savedFor===saveKey()?' saved':''}" id="savePlan"><svg class="lheart" viewBox="0 0 24 24" aria-hidden="true"><defs><clipPath id="lhc"><path d="M12 21s-8-5.2-8-11.2A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8C20 15.8 12 21 12 21z"/></clipPath></defs><g clip-path="url(#lhc)"><g class="lfill"><g class="lsl"><path class="lwave" d="M-6 6q3-2.4 6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0V30H-6Z"/></g></g></g><path class="lout" d="M12 21s-8-5.2-8-11.2A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8C20 15.8 12 21 12 21z"/></svg><span>${S.savedFor===saveKey()?'Saved':'Save ride'}</span></button><button class="btn pri" id="schedPlan">Plan a group ride</button></div>
