@@ -77,5 +77,13 @@
   "pos": "32% 50%",
   "about": "Sunrise over a blanket of clouds from a grassy slope at Nandi Hills",
   "grade": "brightness(.97) contrast(1.06) saturate(1.02) hue-rotate(-8deg)"
+ },
+ "gudibande": {
+  "credit": "Clicker009",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Gudibande_fort.jpg",
+  "pos": "55% 50%",
+  "about": "Gudibande Fort: stone steps climbing a rock hill to the fort walls at the top",
+  "grade": "brightness(1.35) contrast(1.05) saturate(1.25)"
  }
 }
