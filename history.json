@@ -3,7 +3,8 @@
   "nandi": "2026-12-16",
   "savandurga": "2026-12-16",
   "ramanagara": "2026-12-17",
-  "manchanabele": "2026-12-18"
+  "manchanabele": "2026-12-18",
+  "devarayanadurga": "2026-12-19"
  },
  "posts": [
   {
@@ -29,7 +30,13 @@
    "kind": "fact",
    "topic": "New feature: ride reminders",
    "ride": "manchanabele"
+  },
+  {
+   "date": "2026-12-19",
+   "kind": "fact",
+   "topic": "New feature: group ride board with gate deadline",
+   "ride": "devarayanadurga"
   }
  ],
- "last_feature_commit": "f95e57cc60715f7fc1087c6ecb866afc74a3c48a"
+ "last_feature_commit": "a498f5b167ba8dea61ac7a137f2a10fb65fc7a85"
 }
