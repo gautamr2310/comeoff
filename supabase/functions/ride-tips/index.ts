@@ -20,7 +20,7 @@ Deno.serve(async (req) => {
     const ist = (ms: number) => new Date(ms + 19800000).toISOString();
     const today = ist(Date.now()).slice(0, 10), tomorrow = ist(Date.now() + 86400000).slice(0, 10);
     const day = slot === 'am' ? today : tomorrow;                 // the morning the tip is about
-    const h0 = slot === 'am' ? 6 : 5, h1 = slot === 'am' ? 10 : 9; // hours of that morning that matter to a rider
+    const h0 = slot === 'am' ? 8 : 5, h1 = slot === 'am' ? 11 : 9; // hours of that morning that matter to a rider
     const dow = new Date(day + 'T12:00:00Z').getUTCDay(), weekend = dow === 0 || dow === 6;
     const reach = slot === 'pm' && weekend ? 220 : 90;            // straight-line km from the city centre
     const { data: rides } = await db.from('rides').select('id,name,lat,lon').eq('status', 'live');

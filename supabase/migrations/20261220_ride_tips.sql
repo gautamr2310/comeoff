@@ -24,6 +24,6 @@ begin
 end $$;
 revoke all on function public.tips_tick(text) from public, anon, authenticated;
 
--- Schedules (IST = UTC + 5:30): morning tip 6:30 am, night tip 8:00 pm.
--- select cron.schedule('ride-tips-am', '0 1 * * *',  $$select public.tips_tick('am')$$);
+-- Schedules (IST = UTC + 5:30): morning tip 8:00 am, night tip 8:00 pm.
+-- select cron.schedule('ride-tips-am', '30 2 * * *', $$select public.tips_tick('am')$$);
 -- select cron.schedule('ride-tips-pm', '30 14 * * *', $$select public.tips_tick('pm')$$);
