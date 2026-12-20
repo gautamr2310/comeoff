@@ -2846,7 +2846,7 @@ async function rwFinish(G,trk,show){
 }
 // trails left behind when the app was closed mid-ride, then rides checked in to but never finished
 async function rwFlush(c){rwFlush.ran=Date.now();try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!/^co_trk_/.test(k))continue;const id=k.slice(7);if(R.gride&&R.gride.id===id)continue;
-    const t=store.get('trk_'+id,null);if(!t||!t.length){localStorage.removeItem(k);i--;continue;}
+    const t=store.get('trk_'+id,null);if(!t||!t.length||trkKm(t)<2){localStorage.removeItem(k);i--;continue;} /* a few points from opening a ride at home is not a ride */
     const r=await c.rpc('finish_ride',{p_ride:id,p_track:t});if(!r.error||/not on this ride/i.test(r.error.message||'')){localStorage.removeItem(k);i--;}}
   await c.rpc('finish_pending');}catch(e){}}
 function rwStatusPill(s){return s==='verified'?'<span class="rwp ok">Verified ride</span>':'<span class="rwp solo">Solo ride</span>';}
@@ -2859,7 +2859,7 @@ function showRideDone(r){
   const s=c.sanity||{};
   openSheet(`<div class="rwdone"><div class="rwhd"><div class="small" style="font-weight:800;letter-spacing:.05em">RIDE COMPLETE${r.started_at?' · '+esc(new Date(r.started_at).toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})).toUpperCase():''}</div>
       <h2>${esc(r.headline||d.name||'Ride')}</h2>${rwStatusPill(r.status)} <span class="rwp xp">+${r.xp||0} XP</span></div>
-    <div class="rwstats"><div><b>${Math.round(r.km||0)}</b><small>km</small></div><div><b>${mins!=null?Math.floor(mins/60)+':'+String(Math.round(mins%60)).padStart(2,'0'):'–'}</b><small>hours</small></div><div><b>${r.finishers||1}</b><small>reached ${esc(d.name||'it')}</small></div></div>
+    <div class="rwstats"><div><b>${Math.round(r.km||0)}</b><small>km</small></div><div><b>${mins!=null?Math.floor(mins/60)+':'+String(Math.round(mins%60)).padStart(2,'0'):'–'}</b><small>hours</small></div><div><b>${r.finishers||0}</b><small>reached ${esc(d.name||'it')}</small></div></div>
     <h3>${r.status==='verified'?'Why it counts':'What it needs to count for gear'}</h3>
     <ul class="rwck">${ck(c.start&&c.start.ok,`Checked in at the start${c.start&&c.start.at?', '+tm(c.start.at):''}`,'Open the live ride at the meet point next time.')}
       ${ck(c.dest&&c.dest.ok,`Reached ${esc(d.name||'the destination')}${c.dest&&c.dest.at?', '+tm(c.dest.at):''}`,'Keep ComeOff open on the live ride when you arrive.')}
@@ -2868,7 +2868,7 @@ function showRideDone(r){
     ${r.status!=='verified'?`<p class="small mute">Solo rides still earn titles, XP and passport stamps. Gear counts verified rides.</p>`:''}
     ${(r.titles||[]).length?`<h3>Titles earned</h3><div class="rwtl">${r.titles.map(t=>`<div><b>${esc(t)}</b><small>${esc((TITLE_INFO[t]||[''])[0])}</small><span>+${(TITLE_INFO[t]||[0,0])[1]}</span></div>`).join('')}</div>`:''}
     ${nx?`<div class="rwgp"><div class="small" style="font-weight:800;color:var(--acc-d)">GEAR PROGRESS</div><div style="display:flex;justify-content:space-between"><b>${esc(nx.name)}</b><b>${nx.pct}%</b></div><div class="rwbar"><i style="width:${nx.pct}%"></i></div></div>`:''}
-    <button class="btn pri" id="rwShare" data-res="${esc(r.id||'')}">Share your title</button>
+    ${(r.titles||[]).length||r.xp>0?`<button class="btn pri" id="rwShare" data-res="${esc(r.id||'')}">Share your title</button>`:''}
     <div class="row2"><button class="btn" id="rwGarage">See your garage</button><button class="btn" data-close>Close</button></div></div>`);
   RW.shown=r;
 }

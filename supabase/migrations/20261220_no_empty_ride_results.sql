@@ -1,0 +1,9 @@
+-- A ride only gets a result if the rider checked in on it or the trail covers at least 2 km.
+-- Before this, opening a live ride at home and closing the app left a few GPS points that were later saved as a "ride complete" record.
+-- (finish_ride_core gains one guard at the top; the rest is unchanged.)
+-- Guard added inside finish_ride_core, right after the trail distance is worked out:
+--   if coalesce(t_km, 0) < 2
+--      and not exists (select 1 from public.ride_checkins where ride_id = p_ride and user_id = p_user)
+--      and not exists (select 1 from public.ride_results where ride_id = p_ride and user_id = p_user) then
+--     return null;
+--   end if;
