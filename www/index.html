@@ -489,7 +489,7 @@ html.gated body{overflow:hidden}
 .list .x{background:none;border:0;font-size:20px;color:var(--mute);cursor:pointer;padding:4px 6px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .fld{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--mute)}.fld input,.fld textarea{font-size:16px;color:var(--ink)}
-.chk{display:flex;gap:8px;align-items:flex-start;font-size:14px}.chk input{width:22px;min-height:22px;margin-top:1px;accent-color:var(--acc)}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:14px}.tipck{margin:4px 0 12px;line-height:1.35}.chk input{width:22px;min-height:22px;margin-top:1px;accent-color:var(--acc)}
 .rsvp .btn[aria-pressed=true]{background:var(--acc)}
 .mem{display:flex;flex-wrap:wrap;gap:6px}.mem span{padding:4px 10px;border-radius:999px;border:2px solid var(--line);font-size:13px;font-weight:600;background:#fff}.mem span.going{border-color:#75ad3d;background:#eef8e6}.mem span.maybe{border-color:#f1b24a}.mem span.invited{border-style:dashed}
 .sheet{position:fixed;inset:0;z-index:2000;background:rgba(22,19,15,.45);display:flex;align-items:flex-end;justify-content:center}
@@ -2354,7 +2354,7 @@ async function setUser1(u,ev){
     else ACC.needName=true;}
   if(u.phone&&p.id&&ev==='SIGNED_IN')savePhonePrivate(c,u);
   if(!p.name)p.name=ACC.needName?'Rider':firstName((u.user_metadata||{}).full_name||'Rider');
-  if(!ACC.needName&&Date.now()-new Date(u.created_at||0).getTime()<86400000)signupPing();
+  if(!ACC.needName&&Date.now()-new Date(u.created_at||0).getTime()<86400000){signupPing();if(p.ride_tips==null)setTimeout(()=>{try{tipsSheet();}catch(e){}},1500);}
   if(!rwFlush.done){rwFlush.done=1;setTimeout(()=>sbc().then(c=>rwFlush(c)).catch(()=>{}),1500);}
   ACC.profile=p;$('#meTab').textContent=firstName(p.name);
   if(!$('#myName').value||$('#myName').value==='Rider'){$('#myName').value=firstName(p.name);}
@@ -2446,14 +2446,16 @@ async function verifyPhoneCode(){
 function signInSheet(){openSheet(signInHTML()+`<button class="btn" data-close>Not now</button>`);otpTick();}
 function welcomeHTML(){return ACC.needName?`<div class="card2 welcome"><h2>Welcome to ComeOff</h2><p>What should other riders call you?</p>
       <div class="row2"><label class="fld">Your name<input id="wName" maxlength="40" autocomplete="given-name" placeholder="e.g. Arjun"></label><label class="fld">Bike (optional)<input id="wBike" maxlength="60" placeholder="e.g. Himalayan 450"></label></div>
+      ${CAP?'':`<label class="chk tipck"><input type="checkbox" id="wTips" checked> <span><b>Send me ride tips</b><br><span class="mute">A weather nudge in the morning and at night. You can turn it off any time on the You tab.</span></span></label>`}
       <button class="btn pri" id="wSave">Let's ride</button></div>`:'';}
 async function saveWelcome(){const name=$('#wName').value.trim().slice(0,40),bike=$('#wBike').value.trim().slice(0,60);
   if(!name){toast('Add the name riders should see.',true);$('#wName').focus();return;}
   const btn=$('#wSave');if(btn){if(btn.disabled)return;btn.disabled=true;btn.textContent='Saving…';}
+  const tk=$('#wTips'),tips=tk?tk.checked:null,pm=tips?tipsPerm():null; /* ask for alerts while the tap is still fresh */
   const c=await sbc(),me=ACC.user.id;
-  const r=await c.from('profiles').update({name,bike,updated_at:new Date().toISOString()}).eq('id',me);
+  const r=await c.from('profiles').update(tips==null?{name,bike,updated_at:new Date().toISOString()}:{name,bike,ride_tips:tips,updated_at:new Date().toISOString()}).eq('id',me);
   if(r.error){if(btn){btn.disabled=false;btn.textContent="Let's ride";}toast(/fetch|network/i.test(r.error.message||'')?'No connection. Check your data and tap Let\u2019s ride again.':'Could not save: '+r.error.message,true,6000);return;}
-  ACC.profile={...(ACC.profile||{id:me}),name,bike};ACC.needName=false;ACC.nameSaved=true;$('#meTab').textContent=firstName(name);$('#myName').value=firstName(name);if(bike)$('#myBike').value=bike;
+  ACC.profile={...(ACC.profile||{id:me}),name,bike,...(tips==null?{}:{ride_tips:tips})};ACC.needName=false;ACC.nameSaved=true;if(pm)pm.then(p=>{if(p==='granted')userPushSub();}).catch(()=>{});$('#meTab').textContent=firstName(name);$('#myName').value=firstName(name);if(bike)$('#myBike').value=bike;
   toast(`Welcome, ${firstName(name)}!`,false,3000);signupPing();gateRender();if(ACC.view)renderGRide();else renderMe();}
 async function signInEmail(email){
   if(!/^\S+@\S+\.\S+$/.test(email)){toast('Enter your email address.');return;}
@@ -2497,6 +2499,7 @@ async function renderMe(){
       <button class="btn" id="pfSave">Save profile</button></div>
     ${garageCard()}
     ${garageHTML()}
+    ${tipsCard()}
     ${alertsCard()}
     ${inv.length?`<div class="card2"><h3>Invites</h3><ul class="list">${inv.map(rideLi).join('')}</ul></div>`:''}
     <div class="card2"><h3>Upcoming group rides</h3>${up.length?`<ul class="list">${up.map(rideLi).join('')}</ul>`:`<p class="small mute">None yet. Open a ride in Plan and tap <b>Plan a group ride</b> to set a date and invite friends.</p>`}</div>
@@ -2769,6 +2772,28 @@ async function shareText(text,title){try{if(SHARE){await SHARE.share({title,text
   try{await navigator.clipboard.writeText(text);toast('Copied. Paste it in WhatsApp.',false,3000);}catch(e){location.href='https://wa.me/?text='+encodeURIComponent(text);}}
 async function authCall(body){try{const c=await sbc();const {data}=await c.auth.getSession();const tok=data.session&&data.session.access_token;if(!tok)return null;
   return await fetch(PUSH_FN,{method:'POST',headers:{'Content-Type':'application/json',apikey:DB_KEY,Authorization:'Bearer '+tok},body:JSON.stringify(body)}).then(r=>r.json());}catch(e){return null;}}
+/* ---------- ride tips: a weather nudge in the morning and at night, only for riders who said yes ---------- */
+function tipsPerm(){try{if(!PUSHOK||IOS_TAB)return null;return Notification.permission==='default'?Notification.requestPermission():Promise.resolve(Notification.permission);}catch(e){return null;}}
+async function setTips(on,quiet){if(!ACC.user)return false;const pm=on?tipsPerm():null;
+  try{const c=await sbc();const r=await c.from('profiles').update({ride_tips:on,updated_at:new Date().toISOString()}).eq('id',ACC.user.id);if(r.error)throw r.error;}
+  catch(e){if(!quiet)toast('Could not save that. Check your connection and try again.',true);return false;}
+  ACC.profile={...(ACC.profile||{}),ride_tips:on};
+  if(on){let p=null;try{p=pm?await pm:null;}catch(e){}
+    if(p==='granted'){await userPushSub();toast('Ride tips are on: one in the morning, one at night.',false,3500);}
+    else if(IOS_TAB)toast('Saved. To get tips on iPhone, add ComeOff to your Home Screen and open it from there.',false,6500);
+    else if(p==='denied')toast('Saved, but alerts are blocked for comeoff.in. Allow notifications in your browser settings.',true,6500);
+    else if(!quiet)toast('Saved.',false,2500);}
+  else if(!quiet)toast('Ride tips are off.',false,2500);
+  return true;}
+function tipsCard(){if(CAP||!ACC.user)return '';const on=!!(ACC.profile&&ACC.profile.ride_tips);let n='';
+  if(on){if(IOS_TAB)n='To receive them on iPhone, add ComeOff to your Home Screen (Share, then <b>Add to Home Screen</b>) and open it from there.';
+    else if(!PUSHOK)n="This browser can't show alerts.";
+    else if(Notification.permission==='denied')n='Alerts are blocked for comeoff.in. Allow notifications for this site in your browser settings.';
+    else if(Notification.permission==='default')n='<button class="btn pri" id="tipsAllow">Allow alerts on this phone</button>';}
+  return `<div class="card2" id="tipsCard"><div class="remh"><div><h3>Ride tips</h3><p class="small mute" style="margin:0">A weather nudge in the morning and at night, like "15°C at Nandi Hills this morning".</p></div>
+      <input type="checkbox" class="sw" id="tipsOn" aria-label="Ride tips"${on?' checked':''}></div>${n?`<p class="small mute" style="margin:8px 0 0">${n}</p>`:''}</div>`;}
+function tipsSheet(){const u=ACC.user;if(!u||CAP||R.code||ACC.needName||!$('#sheet').classList.contains('hide')||(ACC.profile&&ACC.profile.ride_tips!=null)||store.get('tipsAsked_'+u.id))return;store.set('tipsAsked_'+u.id,1);
+  openSheet(`<h3>Get ride tips?</h3><p>A weather nudge in the morning and at night, like "15°C at Nandi Hills this morning". You can turn it off any time on the You tab.</p><button class="btn pri" id="tipsYes">Turn on ride tips</button><button class="btn" id="tipsNo">No thanks</button>`);}
 function alertsCard(){
   let h='';
   if(CAP)return '';
@@ -2968,6 +2993,7 @@ document.addEventListener('click',e=>{const t=e.target;
   if(t.closest('#fxShare')){fxShare();return;}});
 document.addEventListener('input',e=>{if(e.target.closest&&e.target.closest('#sheetIn')&&$('#garLeft'))garCount();});
 document.addEventListener('change',e=>{if(e.target.id==='garStateO')garCount();});
+document.addEventListener('change',e=>{const x=e.target;if(x.id!=='tipsOn')return;const on=x.checked;setTips(on).then(ok=>{if(!ok)x.checked=!on;renderMe();});});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&FX.cur)fxClose();});
 const GEAR_ICON={
   gloves:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M15 38V21c0-2.4 3.6-2.4 3.6 0V11c0-2.4 3.6-2.4 3.6 0v-2c0-2.4 3.6-2.4 3.6 0v2c0-2.4 3.6-2.4 3.6 0v12l3.4-3.4c1.8-1.8 4.4.4 3 2.6L31 34v4z"/><path d="M14 38h18v5H14z"/></svg>',
@@ -3079,6 +3105,9 @@ document.addEventListener('click',async e=>{const t=e.target;
   if(t.closest('#otpBack')){ACC.otp=null;if(ACC.otpAbort){try{ACC.otpAbort.abort();}catch(x){}ACC.otpAbort=null;}redrawSignIn();setTimeout(()=>$('#phIn')&&$('#phIn').focus(),60);return;}
   if(t.closest('#signSheet')){signInSheet();return;}
   if(t.closest('#wSave')){saveWelcome();return;}
+  if(t.closest('#tipsYes')){closeSheet();setTips(true).then(()=>{if(!$('#v-me').classList.contains('hide'))renderMe();});return;}
+  if(t.closest('#tipsNo')){closeSheet();setTips(false,true);return;}
+  if(t.closest('#tipsAllow')){setTips(true).then(()=>renderMe());return;}
   if(t.closest('#emGo')){signInEmail($('#emIn').value.trim());return;}
   if(t.closest('#signOut')){const b=t.closest('#signOut');b.disabled=true;b.textContent='Signing out…';
     try{const c=await sbc();await Promise.race([c.auth.signOut(),new Promise(r=>setTimeout(r,4000))]);}catch(e){}
