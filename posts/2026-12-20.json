@@ -1,0 +1,45 @@
+[
+ {
+  "file": "2026-12-20-1-ride",
+  "kind": "ride_place",
+  "dest_id": "antargange",
+  "route": 0,
+  "kicker": "RIDE GUIDE · ANTARA GANGE",
+  "title": "Boulder trails|above Kolar.",
+  "sub": "Volcanic caves on a hill you can ride up.",
+  "stops": [
+   "MG Road",
+   "Hoskote",
+   "Narsapura",
+   "Antara Gange"
+  ],
+  "hud": {
+   "dest": "Antara Gange",
+   "big": "Morning ride",
+   "corner": "FROM BANGALORE",
+   "tiles": [
+    [
+     "LEAVE",
+     "6:00 AM"
+    ],
+    [
+     "ROUTE",
+     "NH75 via Hoskote"
+    ],
+    [
+     "BEST",
+     "Winter"
+    ]
+   ]
+  }
+ },
+ {
+  "file": "2026-12-20-2-fact",
+  "kind": "fact",
+  "place": "savandurga",
+  "kicker": "RIDE TIPS · FUEL STOPS",
+  "title": "Last fuel before|the quiet roads.",
+  "text": "Savandurga: Mysore Road. Bheemeshwari and Mekedatu: Kanakapura. Yelagiri: Ponneri, before the ghat. MM Hills: Kollegal or Hanur. No pumps on the last stretch.",
+  "source": "COMEOFF RIDE NOTES"
+ }
+]
