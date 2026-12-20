@@ -85,5 +85,12 @@
   "pos": "55% 50%",
   "about": "Gudibande Fort: stone steps climbing a rock hill to the fort walls at the top",
   "grade": "brightness(1.17) contrast(1.03) saturate(1.12)"
+ },
+ "shivagange": {
+  "credit": "Manjeshpv",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Shivagange_From_Foot_Hills.JPG",
+  "pos": "30% 50%",
+  "about": "Shivagange: the rocky peak seen from the foothills, trees on either side"
  }
 }
