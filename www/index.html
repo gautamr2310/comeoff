@@ -494,7 +494,7 @@ html.gated body{overflow:hidden}
 .mem{display:flex;flex-wrap:wrap;gap:6px}.mem span{padding:4px 10px;border-radius:999px;border:2px solid var(--line);font-size:13px;font-weight:600;background:#fff}.mem span.going{border-color:#75ad3d;background:#eef8e6}.mem span.maybe{border-color:#f1b24a}.mem span.invited{border-style:dashed}
 .sheet{position:fixed;inset:0;z-index:2000;background:rgba(22,19,15,.45);display:flex;align-items:flex-end;justify-content:center}
 .sheet-in{background:var(--bg);width:100%;max-width:560px;max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;border:2px solid var(--ink);padding:18px 16px calc(18px + var(--sab));display:grid;gap:12px}
-.sheet-in h3{margin:0;font-size:20px}.clist{display:grid;gap:6px;max-height:44vh;overflow:auto}.clist label{display:flex;gap:10px;align-items:center;padding:8px 10px;border:2px solid var(--line);border-radius:12px;background:#fff;font-size:14px}
+.sheet-in h3{margin:0;font-size:20px}.shx{position:sticky;top:0;z-index:3;justify-self:end;display:grid;place-items:center;width:36px;height:36px;min-height:36px;margin:-6px -4px -48px 0;padding:0;border:2px solid var(--ink);border-radius:50%;background:var(--card);color:var(--ink);font:800 22px/1 system-ui,sans-serif;cursor:pointer}.shx+h3{padding-right:44px}.clist{display:grid;gap:6px;max-height:44vh;overflow:auto}.clist label{display:flex;gap:10px;align-items:center;padding:8px 10px;border:2px solid var(--line);border-radius:12px;background:#fff;font-size:14px}
 .clist label small{color:var(--mute);display:block}.clist .on{margin-left:auto;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;background:var(--acc);border:2px solid var(--ink);white-space:nowrap}
 .wa{display:flex;flex-wrap:wrap;gap:6px}.wa a{font-size:13px;padding:6px 10px;border-radius:999px;border:2px solid var(--ink);background:#dff6d8;color:var(--ink);text-decoration:none;font-weight:600}
 .notifbar{display:flex;gap:10px;align-items:center;margin:8px 16px 0;padding:8px 10px 8px 12px;border:2px solid var(--ink);border-radius:14px;background:#fff7d6;font-size:13.5px;line-height:1.35}
@@ -2808,7 +2808,7 @@ async function userPushSub(){if(!ACC.user||!PUSHOK||Notification.permission!=='g
 function accHistory(){if(!ACC.user||!R.code||!R.joinedAt||Date.now()-R.joinedAt<300000)return;
   const row={title:(S.dest&&S.dest.name)||'Group ride',dest:S.dest?{id:S.dest.id,name:S.dest.name}:null,code:R.code,km:NX.prog!=null?Math.round(NX.prog*10)/10:null,riders:Object.keys(R.riders||{}).length||1,started_at:new Date(R.joinedAt).toISOString()};
   sbc().then(c=>c.from('ride_history').insert(row)).then(()=>{ACC.data=null;}).catch(()=>{});}
-function openSheet(h){$('#sheetIn').innerHTML=h;$('#sheet').classList.remove('hide');}
+function openSheet(h){const si=$('#sheetIn');si.innerHTML='<button class="shx" data-close aria-label="Close">×</button>'+h;si.scrollTop=0;$('#sheet').classList.remove('hide');}
 function closeSheet(){$('#sheet').classList.add('hide');$('#sheetIn').innerHTML='';}
 
 /* ---------- rewards: check-ins and trail during a live group ride, ride results, garage, claims ---------- */
