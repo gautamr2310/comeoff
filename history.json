@@ -4,7 +4,8 @@
   "savandurga": "2026-12-16",
   "ramanagara": "2026-12-17",
   "manchanabele": "2026-12-18",
-  "devarayanadurga": "2026-12-19"
+  "devarayanadurga": "2026-12-19",
+  "antargange": "2026-12-20"
  },
  "posts": [
   {
@@ -36,6 +37,12 @@
    "kind": "fact",
    "topic": "New feature: group ride board with gate deadline",
    "ride": "devarayanadurga"
+  },
+  {
+   "date": "2026-12-20",
+   "kind": "fact",
+   "topic": "Last fuel stops before forest and hill roads",
+   "ride": "antargange"
   }
  ],
  "last_feature_commit": "a498f5b167ba8dea61ac7a137f2a10fb65fc7a85"
