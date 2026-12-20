@@ -1,0 +1,13 @@
+name: Geo lookup (one-off)
+on:
+  push:
+    branches: [geo-lookup]
+    paths: [scripts/geo_lookup.py, .github/workflows/geo-lookup.yml]
+permissions:
+  contents: read
+jobs:
+  lookup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/geo_lookup.py
