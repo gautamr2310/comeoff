@@ -1417,6 +1417,7 @@ function wireOffCard(d){
 function packFor(id){const p=store.get('pack_'+id,null);return p&&p.routes&&p.routes.length?p:null;}
 async function openPlan(id,ri0){
   const d=findDest(id);if(!d)return;
+  try{track('plan',d.id);}catch(e){}
   S.dest=d;S.rt=null;S.wx=null;S.pois=null;S.plan=null;S.lastFill=null;S.routes=[];S.ri=0;
   VIEW.came=VIEW.cur;go('plan');$('#planBack').classList.remove('hide');ensurePmap();pLayer.clearLayers();
   $('#planBody').innerHTML=`<div class="ticket">${pHero(d)}<div class="ptitle"><h2>${esc(d.name)}</h2></div><div class="status" id="pstat">Working out the route options riders use…</div></div>`;
@@ -3306,6 +3307,12 @@ function openFromQuery(qs){ // a shared ride plan: same ride, route, day and tim
     try{renderBudgets();renderList();renderRecent();}catch(e){}openPlan(d.id,+(qs.get('r')||0));
     history.replaceState(null,'',location.pathname);}
 }
+/* ---------- visit counter: app opens and ride plans opened, against a random ID kept on this device. No name, number or location. ---------- */
+function track(kind,ride){try{let a=store.get('aid');if(!a||!/^[A-Za-z0-9-]{12,64}$/.test(a)){a=(crypto.randomUUID?crypto.randomUUID():(Date.now().toString(36)+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2)).slice(0,32));store.set('aid',a);}
+  const pf=CAP?(ANDROID_APP?'android':'ios'):((window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone?'installed':'web');
+  sbc().then(c=>c.rpc('log_event',{p_kind:kind,p_ride:ride?(/^c_/.test(ride)?'custom':ride):null,p_device:a,p_platform:pf,p_src:TRACK_SRC})).then(()=>{},()=>{});}catch(e){}}
+const TRACK_SRC=(()=>{try{const u=qs.get('utm_source');if(u)return u.slice(0,40);const r=document.referrer?new URL(document.referrer).hostname.replace(/^www\./,''):'';return r&&r!==location.hostname?r:'';}catch(e){return '';}})();
+setTimeout(()=>track('open'),2500);
 if(qs.get('go'))openFromQuery(qs);
 if(qs.get('r')&&/^[a-z0-9]{6,16}$/.test(qs.get('r')))openGRide(qs.get('r'));
 accBoot();
