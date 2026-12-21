@@ -45,8 +45,8 @@ async function load(manual){
   S.loading=true;const b=$('#refresh');if(b){b.disabled=true;b.textContent='Loading…';}
   let ok=false;
   try{
-    const [ov,riders,claims,items]=await Promise.all([rpc('admin_overview'),rpc('admin_riders'),rpc('admin_claims'),rpc('admin_items')]);
-    Object.assign(S,{ov,riders,claims,items});S.updated=new Date();ok=true;
+    const [ov,riders,claims,items,usage]=await Promise.all([rpc('admin_overview'),rpc('admin_riders'),rpc('admin_claims'),rpc('admin_items'),rpc('admin_usage').catch(()=>null)]);
+    Object.assign(S,{ov,riders,claims,items,usage});S.updated=new Date();ok=true;
   }catch(e){toast('Could not load: '+(e.message||e));}
   S.loading=false;render();
   if(manual===true&&ok)toast('Up to date as of '+hhmm(S.updated));
@@ -71,7 +71,7 @@ function gate(kind){
   const o=$('#gOut');if(o)o.onclick=async()=>{await sb.auth.signOut();location.reload();};
 }
 
-const TABS=[['overview','Overview'],['riders','Riders'],['claims','Claims'],['shipping','Shipping'],['billing','Billing']];
+const TABS=[['overview','Overview'],['visits','Visits'],['riders','Riders'],['claims','Claims'],['shipping','Shipping'],['billing','Billing']];
 function render(){
   const open=S.claims.filter(c=>c.status==='requested').length;
   $('#app').innerHTML=`<header><img src="icons/logo-wide.png" alt="ComeOff"><h1 style="font-size:24px">Admin</h1>
@@ -84,6 +84,25 @@ function render(){
 }
 
 const VIEWS={
+visits(){
+  const u=S.usage;if(!u)return '<p class="empty">Visit counts are not available yet.</p>';
+  const max=Math.max(1,...u.by_day.map(d=>d.n)),pf=u.platforms||{},PF=[['web','Browser'],['installed','Added to Home Screen'],['android','Android app'],['ios','iPhone app']];
+  return `<div class="grid kpis">
+    ${kpi(u.today,'visitors today',u.today>0)}${kpi(u.week,'visitors in 7 days')}${kpi(u.month,'visitors in 30 days')}${kpi(u.returning,'came back on another day (7 days)')}
+    ${kpi(u.planners_week,'visitors who opened a ride plan (7 days)')}${kpi(u.plans_week,'ride plans opened (7 days)')}${kpi(u.signed_week,'visitors signed in (7 days)')}</div>
+  <p class="small mute" style="margin-top:8px">A visitor is one phone or browser. Your own signed-in use is left out. ${u.since?'Counting since '+esc(day(u.since))+'.':'Nothing counted yet.'}</p>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr));margin-top:12px">
+    <div class="card"><h3 style="font-size:20px">Visitors, last 14 days</h3>
+      <div class="chart" role="img" aria-label="Daily visitors for the last 14 days">${u.by_day.map(d=>`<div class="${d.n?'':'z'}" style="height:${Math.max(2,100*d.n/max)}%" title="${esc(day(d.d))}: ${d.n} visitors, ${d.plans} plans opened"></div>`).join('')}</div>
+      <div class="row small mute" style="margin-top:4px"><span>${esc(day(u.by_day[0].d))}</span><span class="sp"></span><span>today</span></div></div>
+    <div class="card"><h3 style="font-size:20px;margin-bottom:8px">Ride plans opened, last 30 days</h3>
+      ${u.rides.length?`<table class="tbl"><thead><tr><th>Ride</th><th class="num">Opens</th><th class="num">Visitors</th></tr></thead><tbody>${u.rides.map(r=>`<tr><td><b>${esc(r.name)}</b></td><td class="num">${r.n}</td><td class="num">${r.riders}</td></tr>`).join('')}</tbody></table>`:'<p class="empty">No ride plans opened yet</p>'}</div>
+    <div class="card"><h3 style="font-size:20px;margin-bottom:8px">Where visitors came from, last 30 days</h3>
+      ${u.sources.length?`<table class="tbl"><tbody>${u.sources.map(r=>`<tr><td>${esc(r.src)}</td><td class="num">${r.n}</td></tr>`).join('')}</tbody></table>`:'<p class="empty">No visits yet</p>'}</div>
+    <div class="card"><h3 style="font-size:20px;margin-bottom:8px">How they opened it, last 30 days</h3>
+      <table class="tbl"><tbody>${PF.map(([k,l])=>`<tr><td>${l}</td><td class="num">${pf[k]||0}</td></tr>`).join('')}</tbody></table></div>
+  </div>`;
+},
 overview(){
   const o=S.ov,c=o.claims||{},max=Math.max(1,...o.by_day.map(d=>d.n));
   const recent=S.riders.slice(0,6);
