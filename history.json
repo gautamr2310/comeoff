@@ -5,7 +5,8 @@
   "ramanagara": "2026-12-17",
   "manchanabele": "2026-12-18",
   "devarayanadurga": "2026-12-19",
-  "antargange": "2026-12-20"
+  "antargange": "2026-12-20",
+  "horsley": "2026-12-21"
  },
  "posts": [
   {
@@ -43,7 +44,13 @@
    "kind": "fact",
    "topic": "Last fuel stops before forest and hill roads",
    "ride": "antargange"
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "fact",
+   "topic": "New feature: ride tips, weather nudge at 8 am and 8 pm",
+   "ride": "horsley"
   }
  ],
- "last_feature_commit": "a498f5b167ba8dea61ac7a137f2a10fb65fc7a85"
+ "last_feature_commit": "d5426dcee524b98547fffff04d8bb34104bbe371"
 }

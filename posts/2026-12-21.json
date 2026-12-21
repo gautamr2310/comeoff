@@ -1,0 +1,27 @@
+[
+ {
+  "file": "2026-12-21-1-ride",
+  "kind": "ride_place",
+  "dest_id": "horsley",
+  "route": 0,
+  "kicker": "RIDE GUIDE · HORSLEY HILLS",
+  "title": "Hairpins up to|Horsley Hills.",
+  "sub": "Eucalyptus, cool air and 10.5 km of bends.",
+  "stops": ["MG Road", "Hoskote", "Chintamani", "Madanapalle", "Horsley Hills"],
+  "hud": {
+   "dest": "Horsley Hills",
+   "big": "Day out",
+   "corner": "FROM BANGALORE",
+   "tiles": [["LEAVE", "5:00 AM"], ["ROUTE", "Via Chintamani"], ["SEASON", "Oct to March"]]
+  }
+ },
+ {
+  "file": "2026-12-21-2-fact",
+  "kind": "fact",
+  "place": "gudibande",
+  "kicker": "NEW IN COMEOFF · RIDE TIPS",
+  "title": "Check the sky|before you ride.",
+  "text": "Switch on ride tips for a weather nudge at 8 am and 8 pm: a dry ride near the city, its temperature and the chance of rain. If rain looks likely everywhere, it says so. Turn it off any time on the You tab.",
+  "source": "COMEOFF APP"
+ }
+]
