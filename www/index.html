@@ -55,9 +55,24 @@ input,select{min-height:48px;font-size:16px;background:var(--card);border:2px so
 <body>
 <div id="gate" class="gate" hidden>
   <div class="gart"><img src="icons/splash.webp" srcset="icons/splash-640.webp 640w, icons/splash.webp 852w" sizes="(min-width:860px) 45vw, 100vw" alt="ComeOff. Plan. Ride. Explore." fetchpriority="high"></div>
-  <div class="gcta">
-    <button class="btn pri gbig" id="gStart">Get started</button>
-    <p class="gfoot">Free, no ads · <a href="/rides/">Ride guides</a> · <a href="privacy.html">Privacy policy</a></p>
+  <div class="gcta gwel" id="gWel">
+    <img class="glogo" src="icons/logo-wide.png" alt="ComeOff" width="137" height="90">
+    <div id="gIntro" class="gintro">
+      <h2 class="gh">Bike rides from Bangalore, planned for you</h2>
+      <p class="gsub">Tell us how much time you have. Get the route, timings and stops.</p>
+      <ul class="gsteps">
+        <li><span class="gi" style="background:var(--acc)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></span><div><b>1. Pick your time</b><small>3 hours, a day or a long weekend</small></div></li>
+        <li><span class="gi" style="background:#ffd24a"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="19" r="2"/><circle cx="19" cy="5" r="2"/><path d="M7 19h8a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h8"/></svg></span><div><b>2. Get a full plan</b><small>Fuel, breakfast and weather, timed</small></div></li>
+        <li><span class="gi" style="background:#9cd66b"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.2a5 5 0 0 1 4.5 5"/></svg></span><div><b>3. Ride with your crew</b><small>Fair meetup point and a live map</small></div></li>
+      </ul>
+      <div class="ggear"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13a8 8 0 0 1 16 0v2H4z"/><path d="M4 15h9l2 3h5v-3M13 9v3"/></svg><div><b>Ride and earn free riding gear</b><small>Gloves, pants, jacket, helmet</small></div></div>
+    </div>
+    <div id="gPick" class="gpick" hidden></div>
+    <div class="gbtns">
+      <button class="btn pri gbig" id="gBrowse">Browse rides</button>
+      <p class="gfoot">No sign-in needed to look around · <button class="glink" id="gStart">I have an account</button></p>
+    </div>
+    <p class="gfoot gfl"><a href="/rides/">Ride guides</a> · <a href="privacy.html">Privacy policy</a></p>
   </div>
   <div class="gsheet" id="gSheet" role="dialog" aria-label="Sign in">
     <button class="ghandle" id="gClose" aria-label="Close"><span></span></button>
@@ -67,6 +82,7 @@ input,select{min-height:48px;font-size:16px;background:var(--card);border:2px so
       <li><b>The whole gang</b> on one live map, with quick messages and SOS</li>
       <li><b>Breakfast and fuel</b> stops on your route, before you leave</li>
     </ul>
+    <button class="glink gskip" id="gBrowse2">Not now, keep browsing</button>
     <p class="gfoot gfoot2">Free, no ads · <a href="/rides/">Ride guides</a> · <a href="privacy.html">Privacy policy</a></p>
   </div>
 </div>
@@ -75,7 +91,7 @@ input,select{min-height:48px;font-size:16px;background:var(--card);border:2px so
   try{var af=new URLSearchParams(q).get('after');if(af&&/^\/oauth\/consent\/(index\.html)?\?authorization_id=[\w-]{8,100}$/.test(af))localStorage.setItem('co_after',af);}catch(e){}
   try{if(/[?&]voice=1/.test(q))localStorage.setItem('co_voiceTest','1');if(/[?&]voice=0/.test(q))localStorage.removeItem('co_voiceTest');}catch(e){}
   if(!window.COMEOFF_VOICE&&!localStorage.getItem('co_voiceTest'))document.documentElement.classList.add('novoice');
-  if((window.COMEOFF_SIGNIN_REQUIRED||/[?&]gate=1/.test(q))&&!/[?&]gate=0/.test(q)&&(!localStorage.getItem('co_auth')||/[?&]code=/.test(q))){document.getElementById('gate').hidden=false;document.documentElement.classList.add('gated');}}catch(e){}})();</script>
+  if((window.COMEOFF_SIGNIN_REQUIRED||/[?&]gate=1/.test(q))&&!/[?&]gate=0/.test(q)&&((!localStorage.getItem('co_auth')&&!localStorage.getItem('co_guest'))||/[?&]code=/.test(q))){document.getElementById('gate').hidden=false;document.documentElement.classList.add('gated');}}catch(e){}})();</script>
 
 <style>
 .top{position:sticky;top:0;z-index:1300;background:var(--bg);border-bottom:2px solid var(--ink);padding:calc(var(--sat) + 10px) 16px 10px}
@@ -293,12 +309,12 @@ input.sw.t:checked::before{animation:sqOn .38s cubic-bezier(.4,1.4,.5,1)}input.s
   <div class="budgets" id="budgets" role="group" aria-label="Time or distance budget"></div>
   <div class="chips scroll" id="days" role="group" aria-label="Ride day"></div>
   <div class="chips scroll" id="slotsX" role="group" aria-label="Ride time"></div>
+  <div id="gearAd"></div>
   <div class="lhead"><h2 id="count">Rides that fit</h2>
     <div class="seg" id="mode" role="group" aria-label="View"><button data-m="list" aria-pressed="true">List</button><button data-m="map" aria-pressed="false">Map</button></div>
   </div>
-  <p class="note">Shortlist and worth-it scores are curated picks for this early version. Distances are estimates until you open a place.</p>
   <p class="note"><a href="/rides/">Ride guides for every place: bike rides from Bangalore</a></p>
-  <div id="dmapWrap" class="hide"><div id="dmap"></div></div>
+  <div id="dmapWrap" class="hide"><div id="dmap"></div><p class="small mute" id="dmapHint">Numbers match the list below. Tap a pin to see its name.</p><div id="dmapList" class="dml"></div></div>
   <div id="tpk"></div>
   <div class="list" id="list"></div>
   <footer class="sitef"><a href="privacy.html">Privacy policy</a> · <a href="photo-credits.html">Photo credits</a> · ComeOff, ride planning for Bangalore bikers · <a href="mailto:gautamr2310@gmail.com">Contact</a></footer>
@@ -316,6 +332,7 @@ input.sw.t:checked::before{animation:sqOn .38s cubic-bezier(.4,1.4,.5,1)}input.s
 .sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 .sum div{padding:10px 12px;border-right:1px solid var(--line)}
 .sum div:last-child{border-right:0}
+.pic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}.sum .pic{display:block;margin-bottom:4px;color:var(--mute)}.wx span{display:inline-flex;align-items:center;gap:5px}.wx .pic{width:17px;height:17px}#schedPlan{gap:7px}
 .sum b{display:block;font:800 21.6px/1.1 'Baloo 2',system-ui,sans-serif;white-space:nowrap}
 .sum div:nth-child(3) b{color:var(--pin)}
 .sum span{font-size:12px;color:var(--mute);font-weight:600}
@@ -447,22 +464,69 @@ body[data-v=ride] .from,body[data-v=me] .from{display:none}#cInApp{width:100%}
 .otpin{font-size:28px!important;letter-spacing:10px;text-align:center;font-weight:700;padding:10px!important}
 .otpst{display:grid;gap:10px}.otprow{display:flex;justify-content:space-between}.linkb{background:none;border:0;padding:4px 0;font:inherit;font-size:14px;font-weight:700;color:var(--ink);text-decoration:underline;cursor:pointer}.linkb:disabled{color:var(--mute);text-decoration:none;cursor:default}
 .sitef{margin:28px 0 8px;text-align:center;font-size:13px;color:var(--mute)}.sitef a{color:var(--ink);font-weight:600}
-.gate{position:fixed;inset:0;z-index:5000;background:#1b78e6;overflow:hidden;transition:opacity .3s}
+.gate{position:fixed;inset:0;z-index:5000;background:var(--bg);overflow:hidden;transition:opacity .3s}
 .gate[hidden]{display:none}.gate.out{opacity:0}
 html.gated body{overflow:hidden}
-.gart{position:absolute;inset:0}.gart img{width:100%;height:100%;object-fit:cover;object-position:50% 32%;display:block}
-.gcta{position:absolute;left:0;right:0;bottom:0;padding:60px 20px calc(var(--sab) + 18px);display:grid;gap:10px;justify-items:center;background:linear-gradient(180deg,rgba(13,13,18,0),rgba(13,13,18,.55) 45%,rgba(13,13,18,.8));transition:opacity .25s}
+.gart{position:absolute;inset:0;display:none}.gart img{width:100%;height:100%;object-fit:cover;object-position:50% 32%;display:block}
+.gcta{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(var(--sat,0px) + 18px) 20px calc(var(--sab) + 16px);display:flex;flex-direction:column;gap:14px;transition:opacity .25s}
+.glogo{height:54px;width:auto;align-self:flex-start;flex:none}
+.gintro{display:grid;gap:12px}.gh{margin:0;font:800 clamp(30px,9.4vw,38px)/1.02 'Baloo 2',system-ui,sans-serif}.gsub{margin:0;font-size:15px;line-height:1.4;color:var(--mute)}
+.gsteps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.gsteps li{display:flex;align-items:center;gap:14px;background:var(--card);border:2px solid var(--ink);border-radius:20px;box-shadow:0 4px 0 var(--ink);padding:10px 14px}
+.gsteps b{display:block;font:800 19px/1.1 'Baloo 2',system-ui,sans-serif}.gsteps small,.ggear small{display:block;font-size:13.5px;color:var(--mute)}
+.gi{flex:none;width:56px;height:56px;border-radius:16px;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center}
+.gi svg,.ggear svg{width:34px;height:34px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ggear{display:flex;align-items:center;gap:12px;background:var(--ink);color:var(--bg);border-radius:18px;padding:12px 14px}.ggear svg{flex:none;stroke:var(--acc)}.ggear b{font-size:15px}.ggear small{color:#d9cfb4;font-size:13px}
+.gbtns{margin-top:auto;display:grid;gap:4px;justify-items:center;padding:14px 0 2px;position:sticky;bottom:calc(-1 * (var(--sab) + 16px));padding-bottom:calc(var(--sab) + 4px);background:linear-gradient(rgba(254,245,218,0),var(--bg) 16px);z-index:3}
+.gfl{text-align:center}
+@media (max-height:720px){.gcta{gap:10px}.glogo{height:44px}.gh{font-size:clamp(26px,8vw,31px)}.gsub{font-size:14px}.gintro{gap:9px}.gsteps{gap:8px}.gsteps li{padding:7px 12px;box-shadow:0 3px 0 var(--ink)}.gi{width:44px;height:44px;border-radius:13px}.gi svg{width:27px;height:27px}.gsteps b{font-size:17.5px}.gsteps small,.ggear small{font-size:12.5px}.ggear{padding:9px 12px}.gfl{display:none}
+  .gpick figure{height:34vh}.gpick h2{font-size:36px}}
+.glink{background:none;border:0;padding:6px 2px;font:700 13.5px Inter,system-ui,sans-serif;color:var(--acc-d);text-decoration:underline;cursor:pointer}
+.gskip{min-height:44px;font-size:14.5px;justify-self:center}
+.gpick{display:grid;gap:14px}.gpick[hidden],.gintro[hidden]{display:none}
+.gpick figure{margin:-18px -20px 0;height:min(42vh,400px);border-bottom:2px solid var(--ink);position:relative;overflow:hidden;background:var(--line)}.gpick figure img,.gpick figure svg{width:100%;height:100%;object-fit:cover;display:block}
+.gpick .gk{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--acc-d)}
+.gpick h2{margin:0;font:800 clamp(36px,11.5vw,46px)/.98 'Baloo 2',system-ui,sans-serif}.gpick p{margin:0;font-size:15px;color:var(--mute)}
+.gpstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.gpstats div{padding:10px 12px;background:var(--card);border:2px solid var(--ink);border-radius:14px}
+.gpstats b{display:block;font:800 21px/1.1 'Baloo 2',system-ui,sans-serif;white-space:nowrap}.gpstats small{font-size:12px;color:var(--mute)}
+.gate.picked .glogo{position:absolute;left:16px;top:calc(var(--sat,0px) + 14px);z-index:2;height:46px}.gate.picked .gcta{padding-top:18px}
 .gbig{width:100%;max-width:420px;min-height:58px;font-size:19px;font-weight:800;border-radius:16px;box-shadow:0 5px 0 var(--ink)}
-.gcta .gfoot{color:#fff;margin:0;font-size:13px}.gcta .gfoot a{color:#fff;font-weight:700}
+.gcta .gfoot{margin:0;font-size:13px}
 .gsheet{position:absolute;left:0;right:0;bottom:0;max-height:92%;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--bg);border-top:2px solid var(--ink);border-radius:24px 24px 0 0;padding:6px 16px calc(var(--sab) + 18px);box-shadow:0 -10px 40px rgba(0,0,0,.35);transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.8,.2,1);display:grid;gap:14px}
 .gate.open .gsheet{transform:none}.gate.open .gcta{opacity:0;pointer-events:none}
 .ghandle{justify-self:center;background:none;border:0;padding:8px 30px;cursor:pointer}.ghandle span{display:block;width:44px;height:5px;border-radius:3px;background:var(--line)}
 .gcard{width:100%;max-width:460px;justify-self:center}.gcard .card2{border:0;box-shadow:none;background:none;padding:0}
+.gad{background:var(--ink);color:var(--bg);border-radius:22px;padding:14px 16px;display:grid;gap:10px;margin:6px 16px 4px}
+.gadh{display:flex;align-items:center;justify-content:space-between;gap:10px}.gadh h3{margin:0;font:800 23px/1.05 'Baloo 2',system-ui,sans-serif;color:var(--bg)}.gadh span{flex:none;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;background:#ffd24a;color:var(--ink)}
+.gadi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.gadi div{display:grid;justify-items:center;gap:4px;padding:9px 2px;border-radius:14px;background:#2a2a33;color:var(--bg);font-size:12.5px;font-weight:800}
+.gadi svg{width:30px;height:30px}.gadi div.on{background:var(--acc);color:var(--ink)}.gadi.lt div{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.gadf{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13.5px;color:#d9cfb4}.gadf .glink{color:var(--acc);font-size:14px;font-weight:800;min-height:36px}
+.ghow{margin:0;padding-left:20px;display:grid;gap:8px;font-size:14.5px;line-height:1.4}
+.scbig{flex:none;width:86px;height:86px;border-radius:50%;background:#9cd66b;border:2px solid var(--ink);box-shadow:0 4px 0 var(--ink);display:grid;place-content:center;text-align:center}.scbig b{font:800 34px/.9 'Baloo 2',system-ui,sans-serif}.scbig small{font-size:11px;font-weight:800}
+.scr{display:grid;gap:6px}.scl{display:flex;justify-content:space-between;font-size:15px;font-weight:700}
+.scb{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.scb i{height:12px;border-radius:6px;background:var(--line);overflow:hidden}.scb u{display:block;height:100%;background:var(--ink)}
+.scf{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;background:var(--card);border:2px solid var(--ink);border-radius:14px;font-size:14.5px;font-weight:700}.scf.hi b{color:#2c6a1c}.scf.lo b{color:#a51806}
+.worth .why{font-weight:700;color:var(--acc-d);text-decoration:underline;text-underline-offset:2px}
+.scchip{display:inline-block;margin-top:8px;font:800 13px Inter,system-ui,sans-serif;padding:6px 10px;border-radius:999px;background:#9cd66b;border:2px solid var(--ink);color:var(--ink);cursor:pointer;white-space:nowrap}
+.dml{display:grid;gap:8px;margin-top:10px}.dml button{display:flex;align-items:center;gap:12px;padding:9px 12px;background:var(--card);border:2px solid var(--line);border-radius:16px;font:inherit;color:var(--ink);text-align:left;cursor:pointer;min-height:52px}
+.dml button.on{border-color:var(--ink);box-shadow:0 3px 0 var(--ink)}.dml .n{flex:none;width:32px;height:32px;border-radius:50%;background:var(--card);border:2px solid var(--ink);display:grid;place-content:center;font-size:14px;font-weight:800}.dml button.on .n{background:var(--acc)}
+.dml b{flex:1;min-width:0;font-size:15.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dml small{font-size:13px;color:var(--mute);white-space:nowrap}.dml em{font:800 12.5px Inter,system-ui,sans-serif;padding:3px 8px;border-radius:999px;background:#9cd66b;border:2px solid var(--ink)}
+#dmapHint{margin:8px 2px 0}
+.npin{width:32px;height:32px;border-radius:50%;background:var(--card);border:2px solid var(--ink);box-shadow:0 3px 0 var(--ink);display:grid;place-content:center;font:800 14px Inter,system-ui,sans-serif;color:var(--ink);cursor:pointer}
+.npin.on{width:40px;height:40px;background:var(--acc);font-size:16px;margin:-4px 0 0 -4px}.npin.more{background:var(--ink);color:var(--bg)}
+.nlab.a{left:-4px;transform:none}.nlab.b{left:auto;right:-4px;transform:none}
+.nlab{position:absolute;left:50%;top:44px;transform:translateX(-50%);max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:800 13px Inter,system-ui,sans-serif;background:var(--ink);color:var(--bg);border-radius:10px;padding:6px 9px;cursor:pointer}
+.siw{display:grid;gap:14px}.siwh{display:flex;align-items:center;gap:14px;padding-right:40px}.siwh h3{margin:0;font:800 25px/1.05 'Baloo 2',system-ui,sans-serif}
+.siwi{flex:none;width:56px;height:56px;border-radius:16px;background:var(--pin);border:2px solid var(--ink);display:flex;align-items:center;justify-content:center}.siwi svg{width:30px;height:30px;fill:var(--bg);stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+.siwt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.siwt div{display:grid;justify-items:center;gap:6px;padding:10px 4px;background:var(--card);border:2px solid var(--line);border-radius:14px;font-size:12.5px;font-weight:700;text-align:center}
+.siwt svg{width:26px;height:26px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.siwno{background:none;border:0;box-shadow:none;color:var(--acc-d);text-decoration:underline;min-height:44px}
 .gfeat{list-style:none;margin:0 auto;padding:0;display:none;gap:8px;max-width:460px;width:100%}
 .gfeat li{position:relative;padding-left:24px;font-size:15px;color:var(--mute);line-height:1.35}.gfeat li b{color:var(--ink)}
 .gfeat li:before{content:"";position:absolute;left:2px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--acc);border:2px solid var(--ink)}
 .gfoot{text-align:center;font-size:13px;color:var(--mute)}.gfoot a{color:var(--ink);font-weight:600}.gfoot2{display:none;margin:0}
 @media (min-width:860px){
+  .gart{display:block}
   .gate{background:var(--bg);display:grid;grid-template-columns:minmax(0,46vh) minmax(360px,480px);justify-content:center;align-items:center;gap:56px;padding:24px}
   .gart{position:relative;inset:auto;height:calc(100vh - 48px);max-height:1000px;border-radius:28px;overflow:hidden;border:2px solid var(--ink);box-shadow:0 8px 0 var(--ink)}
   .gcta,.ghandle{display:none}
@@ -884,11 +948,11 @@ function renderList(){
       <div class="cbody">
         <h3>${esc(d.name)}</h3>
         <p>${esc(d.blurb)}</p>
-        <div class="worth"><div class="meter"><i style="width:${(d.score*10).toFixed(0)}%"></i></div><span><b>${d.score.toFixed(1)}</b> worth it</span></div>
+        <div class="worth"><div class="meter"><i style="width:${(d.score*10).toFixed(0)}%"></i></div><span><b>${d.score.toFixed(1)}</b> worth it · <span class="why">why?</span></span></div>
         <div class="meta">${S.slot==='night'&&nightShut(d.id)?`<span class="sig">${TIMES[d.id].gates?'Forest road shut at night':'Closed at night'}</span>`:''}${NET[d.id]?`<span class="sig">${NET[d.id].lvl==='none'?'No signal stretches':'Patchy signal'}</span>`:''}${OFF.has(d.id)?'<span class="sig ok">Offline map saved</span>':''}<span class="mw">${whenTxt(d)}</span><span>~${dur(d.hrs*60)} each way</span>${d.tags.split(' · ').map(t=>`<span>${esc(t)}</span>`).join('')}</div>
       </div>
     </button>`).join('');
-  warmPh();
+  warmPh();try{gearAd();}catch(e){}
 }
 // photos are fetched and decoded a few at a time while the rider is reading, so scrolling never waits on a photo
 let WARM_T=null;
@@ -933,23 +997,22 @@ function renderDmap(){
       const pl=await placeName(ll.lat,ll.lng);pl.lat=ll.lat;pl.lon=ll.lng;
       pop.setContent(`<div style="min-width:170px"><b>${esc(pl.name)}</b><div class="small mute">${esc(pl.area||'')} · ${kmFrom(pl)} km away</div><button class="btn pri" id="pinGo" style="min-height:38px;margin-top:8px;width:100%">Plan a ride here</button></div>`);
       setTimeout(()=>{const g=document.getElementById('pinGo');if(g)g.onclick=()=>{dmap.closePopup();const d=addCustom(pl);renderRecent();openPlan(d.id);};},0);});}
-  dLayer.clearLayers();
+  dLayer.clearLayers();if(dPins)dPins.clearLayers();
   const pts=[[S.start.lat,S.start.lon]];
   L.marker([S.start.lat,S.start.lon],{icon:pin('start',26)}).bindTooltip('You start here',{className:'rl'}).addTo(dLayer);
-  (S.items||[]).forEach((d,k)=>{
-    const icon=k<4?L.divIcon({className:'',iconSize:null,iconAnchor:[0,0],html:`<div class="mpin"><b>${esc(d.name)}</b><span>${d.km} km · ${d.score.toFixed(1)}</span></div>`})
-      :L.divIcon({className:'',iconSize:[18,18],iconAnchor:[9,9],html:'<div class="mdot"></div>'});
-    const m=L.marker([d.lat,d.lon],{icon,zIndexOffset:k<4?1000-k:0}).on('click',()=>openPlan(d.id)).addTo(dLayer);
-    if(k>=4)m.bindTooltip(esc(`${d.name} · ${d.km} km`),{className:'rl'});
-    pts.push([d.lat,d.lon]);
-  });
-  setTimeout(()=>{dmap.invalidateSize();if(pts.length>1)dmap.fitBounds(pts,{padding:[50,50]});else dmap.setView(pts[0],9);},60);
+  const items=S.items||[];if(!items.some(d=>d.id===S.msel))S.msel=items.length?items[0].id:null;
+  items.forEach(d=>pts.push([d.lat,d.lon]));
+  dmap.off('zoomend',dmapPins);dmap.on('zoomend',dmapPins);
+  $('#dmapList').innerHTML=items.map((d,k)=>`<button data-mid="${esc(d.id)}" class="${d.id===S.msel?'on':''}"><span class="n">${k+1}</span><b>${esc(d.name)}</b><small>${d.km} km</small><em>${d.score.toFixed(1)}</em></button>`).join('');
+  $('#dmapHint').classList.toggle('hide',!items.length);
+  setTimeout(()=>{dmap.invalidateSize();if(pts.length>1)dmap.fitBounds(pts,{padding:[50,50]});else dmap.setView(pts[0],9);dmapPins();},60);
 }
+$('#dmapList').addEventListener('click',e=>{const b=e.target.closest('[data-mid]');if(!b)return;if(b.classList.contains('on')){openPlan(b.dataset.mid);return;}dmapSel(b.dataset.mid);const d=(S.items||[]).find(x=>x.id===b.dataset.mid);if(d&&dmap)dmap.panTo([d.lat,d.lon]);});
 $('#mode').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;S.mode=b.dataset.m;
   document.querySelectorAll('#mode button').forEach(x=>x.setAttribute('aria-pressed',x===b));
   $('#dmapWrap').classList.toggle('hide',S.mode!=='map');$('#list').classList.toggle('hide',S.mode==='map');$('#tpk').classList.toggle('hide',S.mode==='map');
   if(S.mode==='map'){renderDmap();setTimeout(()=>$('#dmapWrap').scrollIntoView({behavior:'smooth',block:'start'}),120);}});
-$('#list').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)openPlan(c.dataset.id);});
+$('#list').addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;if(e.target.closest('.worth')){const d=(S.items||[]).find(x=>x.id===c.dataset.id);if(d){scoreSheet(d);return;}}openPlan(c.dataset.id);});
 $('#tpk').addEventListener('click',e=>{const c=e.target.closest('.tpick,.rt');if(c)openPlan(c.dataset.id);});
 
 /* ---------- maps ---------- */
@@ -963,6 +1026,23 @@ let pmap=null,pLayer=null,rmap=null,rLayer=null,rRoute=null;
 function ensurePmap(){if(pmap)return;pmap=L.map('pmap',{zoomControl:false}).setView([S.start.lat,S.start.lon],9);pmap.attributionControl.setPosition('topright');addTiles(pmap);pLayer=L.layerGroup().addTo(pmap);}
 const COLORS={start:'#ffffff',meet:'#31c3fa',fuel:'#75ad3d',food:'#ffc233',break:'#f1d49a',photo:'#c58af9',dest:'#ff2a0e'};
 const LETTER={start:'S',meet:'M',fuel:'F',food:'B',break:'R',photo:'P',dest:'D'};
+/* Explore map pins: one numbered pin per ride, in list order. Names never sit on the map except for the selected ride.
+   Pins that would land on top of a better-ranked pin fold into it as "+N"; tapping that zooms in until they separate. */
+let dPins=null;
+function dmapPins(){if(!dmap||!dLayer)return;if(dPins)dPins.clearLayers();else dPins=L.layerGroup().addTo(dmap);
+  const items=S.items||[],px=items.map(d=>dmap.latLngToLayerPoint([d.lat,d.lon])),host=items.map(()=>-1),kids=items.map(()=>[]);
+  const order=items.map((d,k)=>k).sort((a,b)=>(items[b].id===S.msel)-(items[a].id===S.msel)||a-b);
+  const shown=[];
+  for(const k of order){const h=shown.find(j=>px[j].distanceTo(px[k])<34);if(h!=null&&dmap.getZoom()<dmap.getMaxZoom()){host[k]=h;kids[h].push(k);}else shown.push(k);}
+  for(const k of shown){const d=items[k],sel=d.id===S.msel,n=kids[k].length;
+    const html=`<div class="npin${sel?' on':''}${!sel&&n?' more':''}" data-n="${n+1}">${!sel&&n?'+'+(n+1):k+1}</div>${sel?`<span class="nlab${(x=>x<120?' a':x>dmap.getSize().x-120?' b':'')(dmap.latLngToContainerPoint([d.lat,d.lon]).x)}">${esc(d.name)} · ${d.score.toFixed(1)}${n?' · +'+n+' near':''}</span>`:''}`;
+    L.marker([d.lat,d.lon],{icon:L.divIcon({className:'',iconSize:[32,32],iconAnchor:[16,16],html}),zIndexOffset:sel?2000:1000-k,keyboard:false})
+      .on('click',e=>{if(e.originalEvent)L.DomEvent.stop(e.originalEvent);
+        if(sel&&e.originalEvent&&e.originalEvent.target.closest('.nlab')){openPlan(d.id);return;}
+        if(n&&(!sel||e.originalEvent&&!e.originalEvent.target.closest('.nlab'))&&dmap.getZoom()<dmap.getMaxZoom()){dmap.fitBounds([k,...kids[k]].map(j=>[items[j].lat,items[j].lon]),{padding:[70,70],maxZoom:Math.min(dmap.getMaxZoom(),dmap.getZoom()+3)});if(!sel)return;}
+        dmapSel(d.id);}).addTo(dPins);}
+}
+function dmapSel(id){S.msel=id;dmapPins();document.querySelectorAll('#dmapList [data-mid]').forEach(b=>b.classList.toggle('on',b.dataset.mid===id));}
 function pin(type,size){const s=size||22;return L.divIcon({className:'',iconSize:[s,s],iconAnchor:[s/2,s/2],html:`<div class="pin" style="width:${s}px;height:${s}px;background:${COLORS[type]}">${LETTER[type]}</div>`});}
 
 /* ---------- routing, weather, POIs ---------- */
@@ -1488,19 +1568,19 @@ function buildAndRender(status,retry){
     ${R0.photo&&R0.photo.length?`<h4>Photo spots riders mention</h4><ul class="plain">${R0.photo.map(p=>`<li><b>${esc(p[0])}</b>: ${esc(p[1])} <a href="${gq(p[0]+' '+d.name)}" target="_blank" rel="noopener">Maps</a></li>`).join('')}</ul>`:''}
     ${(ls=>`<details class="gtk srcd"><summary><span>Sources</span><b>${ls.length} link${ls.length===1?'':'s'}</b></summary><ul class="plain src">${ls.join('')}</ul></details>`)(R0.src.map(s=>`<li><a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).concat((S.cur||[]).filter(p=>P.stops.some(s=>s.cur===p)&&p.src).map(p=>`<li><a href="${esc(p.src)}" target="_blank" rel="noopener">${esc(p.name)}: rider breakfast guide</a></li>`)))}</div>`:'';
   $('#planBody').innerHTML=`
-    <div class="ticket">${pHero(d)}<div class="ptitle"><div><h2>${esc(d.name)}</h2><div class="small mute">${esc(d.tags)} · ride ${esc(dayLbl)}</div></div><button class="btn sharep" id="sharePlan" aria-label="Share this ride plan">Share plan</button></div>
-    <div class="pacts"><button class="btn${S.savedFor===saveKey()?' saved':''}" id="savePlan"><svg class="lheart" viewBox="0 0 24 24" aria-hidden="true"><defs><clipPath id="lhc"><path d="M12 21s-8-5.2-8-11.2A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8C20 15.8 12 21 12 21z"/></clipPath></defs><g clip-path="url(#lhc)"><g class="lfill"><g class="lsl"><path class="lwave" d="M-6 6q3-2.4 6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0V30H-6Z"/></g></g></g><path class="lout" d="M12 21s-8-5.2-8-11.2A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8C20 15.8 12 21 12 21z"/></svg><span>${S.savedFor===saveKey()?'Saved':'Save ride'}</span></button><button class="btn pri" id="schedPlan">Plan a group ride</button></div>
+    <div class="ticket">${pHero(d)}<div class="ptitle"><div><h2>${esc(d.name)}</h2><div class="small mute">${esc(d.tags)} · ride ${esc(dayLbl)}</div>${d.sc!=null&&!d.custom?`<button class="scchip" id="scoreWhy" aria-label="Why this score">${worth({...d,km:Math.round(hav(S.start,d)*1.3)},BUDGETS.find(x=>x.id===S.budget)||BUDGETS[3]).toFixed(1)} worth it · why?</button>`:''}</div><button class="btn sharep" id="sharePlan" aria-label="Share this ride plan">Share plan</button></div>
+    <div class="pacts"><button class="btn${S.savedFor===saveKey()?' saved':''}" id="savePlan"><svg class="lheart" viewBox="0 0 24 24" aria-hidden="true"><defs><clipPath id="lhc"><path d="M12 21s-8-5.2-8-11.2A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8C20 15.8 12 21 12 21z"/></clipPath></defs><g clip-path="url(#lhc)"><g class="lfill"><g class="lsl"><path class="lwave" d="M-6 6q3-2.4 6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0V30H-6Z"/></g></g></g><path class="lout" d="M12 21s-8-5.2-8-11.2A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8C20 15.8 12 21 12 21z"/></svg><span>${S.savedFor===saveKey()?'Saved':'Save ride'}</span></button><button class="btn" id="schedPlan"><svg class="pic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.2a5 5 0 0 1 4.5 5"/></svg>Plan a group ride</button></div>
     ${remCardHTML(remSolo())}
     ${ropts}
     <div class="slots" role="group" aria-label="When are you riding?"><span class="small mute">When</span>${SLOTS.map(x=>`<button class="chip" data-slot="${x.id}" aria-pressed="${x.id===P.slot&&S.leave==null}">${x.t}</button>`).join('')}<label class="lv">Leave at <input type="time" id="leaveIn" value="${hhmm(P.crew?P.crew[0].leave:P.dep)}"></label></div>
     ${P.timeWarn.map(n=>`<div class="warn">${esc(n)}</div>`).join('')}${P.timeWarn.length&&TIMES[d.id]?`<p class="small mute" style="padding:0 16px">Timings from: ${TIMES[d.id].src.map(x=>`<a href="${x[1]}" target="_blank" rel="noopener">${esc(x[0])}</a>`).join(' · ')}</p>`:''}
     <div class="sum">
-      <div><b>${Math.round(S.rt.km)} km</b><span>one way</span></div>
-      <div><b>${dur(P.rideMin)}</b><span>riding time</span></div>
-      <div><b>${fmt(atMin(i,P.crew?P.crew[0].leave:P.dep))}</b><span>${P.crew?'you leave at':'leave at'}</span></div>
-      <div><b>${P.back!=null?fmt(atMin(i,P.back)):fmt(atMin(i,P.arrive))}</b><span>${P.back!=null?'back home':'arrive'}</span></div>
+      <div><svg class="pic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="19" r="2"/><circle cx="19" cy="5" r="2"/><path d="M7 19h8a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h8"/></svg><b>${Math.round(S.rt.km)} km</b><span>one way</span></div>
+      <div><svg class="pic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b>${dur(P.rideMin)}</b><span>riding time</span></div>
+      <div><svg class="pic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><b>${fmt(atMin(i,P.crew?P.crew[0].leave:P.dep))}</b><span>${P.crew?'you leave at':'leave at'}</span></div>
+      <div><svg class="pic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7M6 10v10h12V10"/></svg><b>${P.back!=null?fmt(atMin(i,P.back)):fmt(atMin(i,P.arrive))}</b><span>${P.back!=null?'back home':'arrive'}</span></div>
     </div>
-    <div class="wx">${S.wx?`<span>Sunrise ${fmt(atMin(i,P.sr))}</span><span>Sunset ${fmt(atMin(i,P.ss))}</span>${P.tmin!=null?`<span>${Math.round(P.tmin)} to ${Math.round(P.tmax)}°C</span>`:''}${P.rain!=null?`<span>Rain chance ${P.rain}%</span>`:''}${P.tDep!=null?`<span>${Math.round(P.tDep)}°C when you leave, ${Math.round(P.tArr)}°C on arrival</span>`:''}`:'<span>Weather unavailable right now</span>'}</div></div>
+    <div class="wx">${S.wx?`<span><svg class="pic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="4"/><path d="M12 5v2M4.500 8.500l1.400 1.400M19.500 8.500l-1.400 1.400M2 20h20"/></svg>Sunrise ${fmt(atMin(i,P.sr))}</span><span><svg class="pic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500z"/></svg>Sunset ${fmt(atMin(i,P.ss))}</span>${P.tmin!=null?`<span><svg class="pic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z"/></svg>${Math.round(P.tmin)} to ${Math.round(P.tmax)}°C</span>`:''}${P.rain!=null?`<span><svg class="pic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17a4 4 0 0 1 .600-8 5.500 5.500 0 0 1 10.600 1.600A3.300 3.300 0 0 1 17.500 17z"/></svg>Rain chance ${P.rain}%</span>`:''}${P.tDep!=null?`<span>${Math.round(P.tDep)}°C when you leave, ${Math.round(P.tArr)}°C on arrival</span>`:''}`:'<span>Weather unavailable right now</span>'}</div></div>
     ${riders}
     ${(ns=>ns.length>1?`<details class="gtk"><summary><span>Good to know before you go</span><b>${ns.length} notes</b></summary>${ns.map(n=>`<div class="info">${esc(n)}</div>`).join('')}</details>`:ns.map(n=>`<div class="info">${esc(n)}</div>`).join(''))((R0.warn||[]).concat(d.note&&!(R0.warn||[]).length?[d.note]:[]))}
     ${P.notes.length>1?`<details class="gtk red"><summary><span>Warnings for this ride</span><b>${P.notes.length} warnings</b></summary>${P.notes.map(n=>`<div class="warn">${esc(n)}</div>`).join('')}</details>`:P.notes.map(n=>`<div class="warn">${esc(n)}</div>`).join('')}
@@ -2305,8 +2385,19 @@ const dtLbl=t=>new Date(t).toLocaleString('en-IN',{weekday:'short',day:'numeric'
 function untilLbl(t){const m=Math.round((new Date(t)-Date.now())/60000);if(m<-90)return 'done';if(m<0)return 'started';if(m<90)return `in ${m} min`;if(m<36*60)return `in ${Math.round(m/60)} h`;return `in ${Math.round(m/1440)} days`;}
 /* ---------- Sign-in gate (on when config.js sets COMEOFF_SIGNIN_REQUIRED, or preview with ?gate=1) ---------- */
 var GATE=(!!window.COMEOFF_SIGNIN_REQUIRED||/[?&]gate=1/.test(location.search))&&!/[?&]gate=0/.test(location.search);
+function isGuest(){try{return !!localStorage.getItem('co_guest');}catch(e){return false;}}
+function guestOn(){try{localStorage.setItem('co_guest','1');}catch(e){}const g=$('#gate');if(g&&!g.hidden){g.classList.add('out');setTimeout(()=>{g.classList.remove('out','open');gateRender();},300);}else gateRender();}
+/* arriving from a ride guide (/?go=nandi): the first screen shows that ride, never a generic welcome */
+function gatePick(){try{const g=$('#gate'),id=qs.get('go'),d=id&&!qs.get('la')?findDest(id):null;if(!g||g.hidden||!d)return;
+  const km=Math.round(hav(S.start,d)*1.3),tm=String((RES[d.id]||{}).start||'').match(/(\d{1,2}(?::\d\d)?)(?:\s*to\s*\d{1,2}(?::\d\d)?)?\s*(AM|PM)/i);
+  $('#gPick').innerHTML=`<figure>${hasPh(d.id)?`<img src="img/rides/${d.id}-l.webp" alt="${esc(d.name)}">`:artSVG(d)}</figure>
+    <div><div class="gk">You picked</div><h2>${esc(d.name)}</h2><p>${esc(d.tags||'')}</p></div>
+    <div class="gpstats"><div><b>${km} km</b><small>one way</small></div><div><b>${dur(km/45*60)}</b><small>riding time</small></div><div><b>${tm?esc(tm[1]+' '+tm[2].toUpperCase()):'Any day'}</b><small>${tm?'usual start':'you choose'}</small></div></div>`;
+  $('#gPick').hidden=false;$('#gIntro').hidden=true;g.classList.add('picked');$('#gBrowse').textContent='See the '+d.name+' plan';}catch(e){}}
 function gateRender(){const g=$('#gate');if(!g)return;
   if(!GATE){g.hidden=true;document.documentElement.classList.remove('gated');return;}
+  /* guests browse and plan freely; the app asks for sign-in only to save, invite or go live */
+  if(isGuest()&&!ACC.user&&!/[?&]code=/.test(location.search)){g.hidden=true;g.classList.remove('open');document.documentElement.classList.remove('gated');return;}
   const cachedOffline=!ACC.user&&!navigator.onLine&&!!localStorage.getItem('co_auth');
   if((ACC.user&&!ACC.needName)||cachedOffline){if(!g.hidden){g.classList.add('out');setTimeout(()=>{g.hidden=true;g.classList.remove('out');},320);}document.documentElement.classList.remove('gated');return;}
   if(ACC.booting&&g.hidden)return; /* still checking a saved sign-in: don't flash the splash */
@@ -2470,7 +2561,12 @@ window.onDeepLink=async url=>{
   if(err){toast('Sign-in cancelled: '+err,true);return;}
   if(code){try{const c=await sbc();const {error}=await c.auth.exchangeCodeForSession(code);if(error)throw error;go('me');}catch(e){toast('Sign-in failed: '+(e.message||e),true);}}
 };
-function needSignIn(why){if(ACC.user)return false;go('me');toast(`Sign in to ${why}.`,true,4000);return true;}
+function needSignIn(why,title){if(ACC.user)return false;
+  const tile=(ic,l)=>`<div><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg>${l}</div>`;
+  openSheet(`<div class="siw"><div class="siwh"><span class="siwi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5 4.2 12.8a4.8 4.8 0 0 1 6.8-6.8l1 1 1-1a4.8 4.8 0 0 1 6.8 6.8z"/></svg></span><h3>${esc(title||('Sign in to '+why))}</h3></div>
+    <div class="siwt">${tile('<path d="M6 3h12v18l-6-4-6 4z"/>','Save rides')}${tile('<circle cx="9" cy="8" r="3.2"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M19 8v6M16 11h6"/>','Invite friends')}${tile('<circle cx="12" cy="12" r="3"/><path d="M5.6 5.6a9 9 0 0 0 0 12.800M18.400 5.600a9 9 0 0 1 0 12.800"/>','Go live')}</div>
+    <button class="btn pri" id="siwGo">Sign in or sign up</button><button class="btn siwno" data-close>Not now, keep browsing</button></div>`);
+  return true;}
 async function loadMine(){
   if(!ACC.user)return;const c=await sbc(),me=ACC.user.id,since=new Date(Date.now()-36e5*12).toISOString();
   if(!rwFlush.ran||Date.now()-rwFlush.ran>60000)await rwFlush(c);
@@ -2542,7 +2638,7 @@ async function saveProfile(){
 }
 function saveKey(){return S.dest&&S.plan?`${S.dest.id}|${S.ri}|${S.plan.slot}`:'';}
 async function savePlanToAcc(){
-  if(!S.plan||needSignIn('save rides'))return;
+  if(!S.plan||needSignIn('save rides','Sign in to save '+(S.dest&&S.dest.name||'this ride')))return;
   if(S.savedFor===saveKey()){toast('Already in your rides (You tab).',false,2500);return;}
   const d=S.dest,P=S.plan,r=S.routes[S.ri]||{},c=await sbc();
   const title=`${d.name} · ${{early:'early morning',day:'day ride',night:'night ride'}[P.slot]||'ride'}`;
@@ -2873,6 +2969,27 @@ function showRideDone(r){
     <div class="row2"><button class="btn" id="rwGarage">See your garage</button><button class="btn" data-close>Close</button></div></div>`);
   RW.shown=r;
 }
+/* ---------- free gear, shown on Explore so riders find it without opening the You tab ---------- */
+function gearAd(){const el=$('#gearAd');if(!el)return;const rw=ACC.user&&ACC.rw,nx=rw?rwNext(rw):null;
+  el.innerHTML=`<div class="gad"><div class="gadh"><h3>Ride. Earn free gear.</h3><span>FREE</span></div>
+    <div class="gadi">${[['gloves','Gloves'],['pants','Pants'],['jacket','Jacket'],['helmet','Helmet']].map(([k,l],i)=>`<div class="${nx?(nx.id===k?'on':''):(i===0?'on':'')}">${GEAR_ICON[k]}${l}</div>`).join('')}</div>
+    <div class="gadf"><span>${nx?esc(nx.name)+': '+nx.pct+'% there':'Group rides count. One claim a month.'}</span><button class="glink" id="gearHow">See how</button></div></div>`;}
+function gearHowSheet(){openSheet(`<div class="siw"><h3 style="margin:0;font:800 25px/1.05 'Baloo 2',system-ui,sans-serif;padding-right:40px">How to earn free gear</h3>
+  <div class="gadi lt">${[['gloves','Gloves'],['pants','Pants'],['jacket','Jacket'],['helmet','Helmet']].map(([k,l])=>`<div>${GEAR_ICON[k]}${l}</div>`).join('')}</div>
+  <ol class="ghow"><li><b>Plan a group ride</b> and invite at least one friend.</li><li><b>Start the live ride</b> from its card and keep ComeOff open. You are checked in at the meet point and at the destination.</li><li><b>Verified rides add up</b> towards each item. Real riding gear, shipped to you. One claim a month.</li></ol>
+  <button class="btn pri" id="gearGo">${ACC.user?'See your garage':'Sign in to start earning'}</button><button class="btn siwno" data-close>Close</button></div>`);}
+/* ---------- why a ride scores what it does ---------- */
+function scoreSheet(d){const b=BUDGETS.find(x=>x.id===S.budget)||BUDGETS[3],km=d.km!=null?d.km:Math.round(hav(S.start,d)*1.3);
+  const shut=S.slot==='night'&&nightShut(d.id),sc=worth({...d,km},b)-(shut?3:0);
+  const fit=km>b.max*0.85?['Near the top of your distance budget','−0.6','lo']:km<b.max*0.5?['Easy fit for your time','+0.3','hi']:['Fits your time','no change',''];
+  const bars=v=>`<div class="scb" role="img" aria-label="${v} of 5">${[0,1,2,3,4].map(i=>`<i><u style="width:${Math.round(100*Math.max(0,Math.min(1,v-i)))}%"></u></i>`).join('')}</div>`;
+  openSheet(`<div class="siw scw"><div class="siwh"><span class="scbig"><b>${sc.toFixed(1)}</b><small>out of 10</small></span><div><h3>Why ${esc(d.name)} scores ${sc.toFixed(1)}</h3>${d.blurb?`<p class="small mute" style="margin:4px 0 0">${esc(d.blurb)}</p>`:''}</div></div>
+    <div class="scr"><div class="scl"><span>Scenery</span><b>${d.sc} of 5</b></div>${bars(d.sc)}</div>
+    <div class="scr"><div class="scl"><span>Riding road</span><b>${d.rd} of 5</b></div>${bars(d.rd)}</div>
+    <div class="scf ${fit[2]}"><span>${fit[0]}</span><b>${fit[1]}</b></div>
+    ${shut?`<div class="scf lo"><span>Closed at night</span><b>−3</b></div>`:''}
+    <p class="small mute" style="margin:0">Scenery and road ratings are our own picks from rider blogs and forums. The score shifts with the time you choose.</p>
+    <button class="btn pri" data-score-plan="${esc(d.id)}">Plan this ride</button></div>`);}
 function garageHTML(){
   const rw=ACC.rw;if(!rw)return '';
   const rk=rw.rank||{name:'Kickstart',min:0},st=rw.stats||{},pct=rk.next_min?Math.min(100,Math.round(100*(rw.xp-rk.min)/(rk.next_min-rk.min))):100;
@@ -2901,7 +3018,7 @@ const GAR_BRANDS=['Royal Enfield','KTM','Bajaj','TVS','Yamaha','Honda','Hero','T
 const GAR_TOP=['KA','TN','KL','AP','TS','MH','GA'];
 const GAR_STATES={AN:'Andaman and Nicobar',AP:'Andhra Pradesh',AR:'Arunachal Pradesh',AS:'Assam',BR:'Bihar',CG:'Chhattisgarh',CH:'Chandigarh',DD:'Dadra, Nagar Haveli, Daman and Diu',DL:'Delhi',GA:'Goa',GJ:'Gujarat',HP:'Himachal Pradesh',HR:'Haryana',JH:'Jharkhand',JK:'Jammu and Kashmir',KA:'Karnataka',KL:'Kerala',LA:'Ladakh',LD:'Lakshadweep',MH:'Maharashtra',ML:'Meghalaya',MN:'Manipur',MP:'Madhya Pradesh',MZ:'Mizoram',NL:'Nagaland',OD:'Odisha',PB:'Punjab',PY:'Puducherry',RJ:'Rajasthan',SK:'Sikkim',TN:'Tamil Nadu',TR:'Tripura',TS:'Telangana',UK:'Uttarakhand',UP:'Uttar Pradesh',WB:'West Bengal'};
 const AWARDS={garage:{name:'Garage Ready',tier:'Bronze',how:'Set up your garage'}};
-function rwSet(d){ACC.rw=d;checkRankUp();}
+function rwSet(d){ACC.rw=d;checkRankUp();try{gearAd();}catch(e){}}
 function rankMini(n){n=Math.max(1,Math.min(5,n||1));return `<svg viewBox="0 0 48 48"><path d="M24 3L42 13.5V34.5L24 45L6 34.5V13.5Z" fill="#0d0d12" stroke="#00e4e6" stroke-width="2.5" stroke-linejoin="miter"/><path d="M24 9L37 16.5V31.5L24 39L11 31.5V16.5Z" fill="none" stroke="#00e4e6" stroke-width="1" opacity=".6"/><text x="24" y="31.5" text-anchor="middle" fill="#00e4e6" style="font:800 20px 'Baloo 2',sans-serif">${n}</text></svg>`;}
 function rankSVG(n,img){const W='M120 64 L36 8 L54 38 L120 86 Z|M120 94 L22 46 L42 76 L120 116 Z|M120 124 L30 90 L50 118 L120 146 Z|M120 154 L56 136 L74 158 L120 172 Z'.split('|');
   const HL='M116 70 L52 26|M116 100 L40 62|M116 130 L48 104'.split('|');
@@ -3098,6 +3215,12 @@ document.addEventListener('click',async e=>{const t=e.target;
   if(t.closest('#gIn')){signInGoogle();return;}
   if(t.closest('#inAppOut')){const b=$('#inApp');setTimeout(()=>{if(b&&!document.hidden)b.classList.add('tried');},1500);}
   if(t.closest('#inAppCopy')){(async()=>{try{await navigator.clipboard.writeText(location.href);toast(`Link copied. Paste it in ${INAPP_IOS?'Safari':'Chrome'}.`);}catch(e){prompt('Copy this link',location.href);}})();return;}
+  if(t.closest('#gBrowse')||t.closest('#gBrowse2')){guestOn();return;}
+  if(t.closest('#gearHow')){gearHowSheet();return;}
+  if(t.closest('#gearGo')){closeSheet();go('me');setTimeout(()=>{const f=ACC.user?$('#meBody .garage'):$('#meBody #phIn');if(f){f.scrollIntoView({behavior:'smooth',block:'start'});if(!ACC.user)f.focus();}},350);return;}
+  {const sp=t.closest('[data-score-plan]');if(sp){closeSheet();openPlan(sp.dataset.scorePlan);return;}}
+  if(t.closest('#scoreWhy')&&S.dest){scoreSheet(S.dest);return;}
+  if(t.closest('#siwGo')){closeSheet();go('me');setTimeout(()=>{const f=$('#meBody #phIn');if(f)f.focus();},350);return;}
   if(t.closest('#gStart')){$('#gate').classList.add('open');setTimeout(()=>{const f=$('#gate #phIn');if(f)f.focus();},330);return;}
   if(t.closest('#gClose')){if(!(ACC.user&&ACC.needName))$('#gate').classList.remove('open');return;}
   if(t.closest('#phGo')){sendPhoneCode(false);return;}
@@ -3313,6 +3436,7 @@ function track(kind,ride){try{let a=store.get('aid');if(!a||!/^[A-Za-z0-9-]{12,6
   sbc().then(c=>c.rpc('log_event',{p_kind:kind,p_ride:ride?(/^c_/.test(ride)?'custom':ride):null,p_device:a,p_platform:pf,p_src:TRACK_SRC})).then(()=>{},()=>{});}catch(e){}}
 const TRACK_SRC=(()=>{try{const u=qs.get('utm_source');if(u)return u.slice(0,40);const r=document.referrer?new URL(document.referrer).hostname.replace(/^www\./,''):'';return r&&r!==location.hostname?r:'';}catch(e){return '';}})();
 setTimeout(()=>track('open'),2500);
+gatePick();
 if(qs.get('go'))openFromQuery(qs);
 if(qs.get('r')&&/^[a-z0-9]{6,16}$/.test(qs.get('r')))openGRide(qs.get('r'));
 accBoot();
