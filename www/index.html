@@ -332,11 +332,23 @@ input.sw.t:checked::before{animation:sqOn .38s cubic-bezier(.4,1.4,.5,1)}input.s
 .sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 .sum div{padding:10px 12px;border-right:1px solid var(--line)}
 .sum div:last-child{border-right:0}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.picb{display:flex;gap:8px;flex:none}.btn.icb{width:46px;min-width:46px;height:46px;min-height:46px;padding:0;border-radius:50%;box-shadow:0 3px 0 var(--ink);position:relative}.btn.icb .lheart{width:22px;height:22px}.btn.icb .pic{width:22px;height:22px}
+.sum.sum{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:6px 14px 12px}
+.sum.sum div{padding:9px 3px 8px;border:2px solid var(--ink);border-radius:16px;background:var(--card);text-align:center;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.sum.sum b small{font:800 10.5px Inter,system-ui,sans-serif;letter-spacing:.02em}.sum.sum div:nth-child(3){background:#ffe2dc}.sum.sum .pic{margin:0 auto 4px;color:var(--ink)}.sum.sum b{font-size:clamp(15px,4.4vw,18px)}.sum.sum span{font-size:clamp(10px,2.9vw,11.5px);white-space:nowrap}
+@media(max-width:350px){.sum.sum{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ticket .wx{margin:0 14px 14px;border:2px solid var(--ink);border-radius:16px;background:#f1d49a;padding:9px 12px}
+.tlc{margin:12px 16px;background:var(--card);border:2px solid var(--ink);border-radius:20px;box-shadow:0 4px 0 var(--ink);padding:6px 0 8px;overflow:hidden}
+.tl .sub{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}.tl .sub.open{display:block}
+.tl .dot .pic{width:15px;height:15px;stroke-width:2.300}
+.gtk.more>summary b{color:var(--mute)}.gtk.more .extra,.gtk.more .wpkey{margin:0;border:0;box-shadow:none;background:none}
+.tank{display:grid;gap:0}
+.actions.actions{display:grid;gap:2px;justify-items:stretch;background:var(--bg);border-top:2px solid var(--ink);padding:10px 16px 6px;box-shadow:0 20px 0 var(--bg)}.actions .nav{gap:9px;min-height:56px;font-size:18px;font-weight:800}.actions .glink{justify-self:center;min-height:40px;font-size:14.5px;padding:4px 10px;background:var(--bg);border-radius:10px}
 .pic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}.sum .pic{display:block;margin-bottom:4px;color:var(--mute)}.wx span{display:inline-flex;align-items:center;gap:5px}.wx .pic{width:17px;height:17px}#schedPlan{gap:7px}
 .sum b{display:block;font:800 21.6px/1.1 'Baloo 2',system-ui,sans-serif;white-space:nowrap}
 .sum div:nth-child(3) b{color:var(--pin)}
 .sum span{font-size:12px;color:var(--mute);font-weight:600}
-@media(max-width:440px){.sum{grid-template-columns:repeat(2,minmax(0,1fr))}.sum div:nth-child(2){border-right:0}.sum div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
 .wx{padding:10px 16px;background:#f8ebc8;font-size:13px;display:flex;flex-wrap:wrap;gap:4px 14px;font-weight:600;border-top:1px solid var(--line)}
 .warn{margin:8px 16px;padding:10px 14px;border-radius:14px;background:#fdecea;border:2px solid #f3b4ad;font-size:14px}
 .info{margin:8px 16px;padding:10px 14px;border-radius:14px;background:#e3fbfb;border:2px solid #8fe6e8;font-size:14px}
@@ -1525,6 +1537,10 @@ async function selectRoute(k){
   try{const p=await getPois(S.rt,d,multi);S.rt.pois=p;if(OFF.has(d.id)){try{store.set('pack_'+d.id,{routes:S.routes.map(x=>({...x,pois:x.pois||null})),wx:S.wx,at:Date.now()});}catch(e){}}if(S.dest!==d||S.rt!==S.routes[k])return;S.pois=p;buildAndRender('');}
   catch(e){if(S.dest===d&&S.ri===k)buildAndRender('Could not load live fuel and food stops right now (map data server busy). Rider-recommended stops are shown.',true);}
 }
+const ap=t=>String(t).replace(/\s?(AM|PM)$/i,'<small> $1</small>');
+const TLIC={start:'<path d="M12 21s7-6.300 7-11a7 7 0 0 0-14 0c0 4.700 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/>',meet:'<circle cx="9" cy="8" r="3.200"/><path d="M2.500 20a6.500 6.500 0 0 1 13 0"/><circle cx="17.500" cy="9" r="2.500"/><path d="M17 14.200a5 5 0 0 1 4.500 5"/>',
+  fuel:'<path d="M5 21V5a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v16M3 21h13M14 10h2a2 2 0 0 1 2 2v4a1.500 1.500 0 0 0 3 0V8l-3-3M7 7h5v4H7z"/>',food:'<path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h1.500a2.500 2.500 0 0 1 0 5H17M8 3v3M12 3v3"/>',
+  break:'<path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h1.500a2.500 2.500 0 0 1 0 5H17"/>',photo:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.500"/>',dest:'<path d="M3 20h18L14 6l-4 7-2-3z"/>'};
 function buildAndRender(status,retry){
   buildPlan();const d=S.dest,P=S.plan,i=S.day,R0=RES[d.id]||{};
   showOffline(pmap,d.id);
@@ -1543,7 +1559,7 @@ function buildAndRender(status,retry){
     const rec=s.rec?' <span class="rec">Riders recommend</span>':'';
     const alts=s.alts&&s.alts.length?`<div class="alts mute">Also on this route: ${s.alts.map(a=>esc(a.name)).join(' · ')}</div>`:'';
     const link=s.lat!=null?`<a href="${mlink(s)}" target="_blank" rel="noopener">Open in Maps</a>`:'';
-    return `<li><div class="tm">${fmt(atMin(i,s.time))}</div><div class="dot" style="background:${COLORS[s.t]}">${LETTER[s.t]}</div><div><h4>${esc(t)}: ${esc(s.name)}${rec}</h4><div class="sub">${esc(meta)}${s.note?' · '+esc(s.note):''}</div>${alts}${link}</div></li>`;
+    return `<li><div class="tm">${fmt(atMin(i,s.time))}</div><div class="dot" style="background:${COLORS[s.t]}">${TLIC[s.t]?`<svg class="pic" viewBox="0 0 24 24" aria-hidden="true">${TLIC[s.t]}</svg>`:LETTER[s.t]}</div><div><h4>${esc(t)}: ${esc(s.name)}${rec}</h4><div class="sub">${esc(meta)}${s.note?' · '+esc(s.note):''}</div>${alts}${link}</div></li>`;
   }).join('');
   const destPois=S.pois?S.pois.filter(p=>p.dDest<6):[];
   const dv=destPois.filter(p=>p.c==='view').sort((a,b)=>b.named-a.named||a.dDest-b.dDest).slice(0,5);
@@ -1568,40 +1584,45 @@ function buildAndRender(status,retry){
     ${R0.photo&&R0.photo.length?`<h4>Photo spots riders mention</h4><ul class="plain">${R0.photo.map(p=>`<li><b>${esc(p[0])}</b>: ${esc(p[1])} <a href="${gq(p[0]+' '+d.name)}" target="_blank" rel="noopener">Maps</a></li>`).join('')}</ul>`:''}
     ${(ls=>`<details class="gtk srcd"><summary><span>Sources</span><b>${ls.length} link${ls.length===1?'':'s'}</b></summary><ul class="plain src">${ls.join('')}</ul></details>`)(R0.src.map(s=>`<li><a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).concat((S.cur||[]).filter(p=>P.stops.some(s=>s.cur===p)&&p.src).map(p=>`<li><a href="${esc(p.src)}" target="_blank" rel="noopener">${esc(p.name)}: rider breakfast guide</a></li>`)))}</div>`:'';
   $('#planBody').innerHTML=`
-    <div class="ticket">${pHero(d)}<div class="ptitle"><div><h2>${esc(d.name)}</h2><div class="small mute">${esc(d.tags)} · ride ${esc(dayLbl)}</div>${d.sc!=null&&!d.custom?`<button class="scchip" id="scoreWhy" aria-label="Why this score">${worth({...d,km:Math.round(hav(S.start,d)*1.3)},BUDGETS.find(x=>x.id===S.budget)||BUDGETS[3]).toFixed(1)} worth it · why?</button>`:''}</div><button class="btn sharep" id="sharePlan" aria-label="Share this ride plan">Share plan</button></div>
-    <div class="pacts"><button class="btn${S.savedFor===saveKey()?' saved':''}" id="savePlan"><svg class="lheart" viewBox="0 0 24 24" aria-hidden="true"><defs><clipPath id="lhc"><path d="M12 21s-8-5.2-8-11.2A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8C20 15.8 12 21 12 21z"/></clipPath></defs><g clip-path="url(#lhc)"><g class="lfill"><g class="lsl"><path class="lwave" d="M-6 6q3-2.4 6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0V30H-6Z"/></g></g></g><path class="lout" d="M12 21s-8-5.2-8-11.2A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8C20 15.8 12 21 12 21z"/></svg><span>${S.savedFor===saveKey()?'Saved':'Save ride'}</span></button><button class="btn" id="schedPlan"><svg class="pic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.2a5 5 0 0 1 4.5 5"/></svg>Plan a group ride</button></div>
-    ${remCardHTML(remSolo())}
-    ${ropts}
-    <div class="slots" role="group" aria-label="When are you riding?"><span class="small mute">When</span>${SLOTS.map(x=>`<button class="chip" data-slot="${x.id}" aria-pressed="${x.id===P.slot&&S.leave==null}">${x.t}</button>`).join('')}<label class="lv">Leave at <input type="time" id="leaveIn" value="${hhmm(P.crew?P.crew[0].leave:P.dep)}"></label></div>
-    ${P.timeWarn.map(n=>`<div class="warn">${esc(n)}</div>`).join('')}${P.timeWarn.length&&TIMES[d.id]?`<p class="small mute" style="padding:0 16px">Timings from: ${TIMES[d.id].src.map(x=>`<a href="${x[1]}" target="_blank" rel="noopener">${esc(x[0])}</a>`).join(' · ')}</p>`:''}
+    <div class="ticket">${pHero(d)}<div class="ptitle"><div><h2>${esc(d.name)}</h2><div class="small mute">${esc(d.tags)} · ride ${esc(dayLbl)}</div>${d.sc!=null&&!d.custom?`<button class="scchip" id="scoreWhy" aria-label="Why this score">${worth({...d,km:Math.round(hav(S.start,d)*1.3)},BUDGETS.find(x=>x.id===S.budget)||BUDGETS[3]).toFixed(1)} worth it · why?</button>`:''}</div><div class="picb"><button class="btn icb${S.savedFor===saveKey()?' saved':''}" id="savePlan" aria-label="Save ride"><svg class="lheart" viewBox="0 0 24 24" aria-hidden="true"><defs><clipPath id="lhc"><path d="M12 21s-8-5.2-8-11.2A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8C20 15.8 12 21 12 21z"/></clipPath></defs><g clip-path="url(#lhc)"><g class="lfill"><g class="lsl"><path class="lwave" d="M-6 6q3-2.4 6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0V30H-6Z"/></g></g></g><path class="lout" d="M12 21s-8-5.2-8-11.2A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8C20 15.8 12 21 12 21z"/></svg><span class="vh">${S.savedFor===saveKey()?'Saved':'Save ride'}</span></button><button class="btn icb" id="sharePlan" aria-label="Share this ride plan"><svg class="pic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v7h14v-7"/></svg><span class="vh">Share plan</span></button></div></div>
     <div class="sum">
       <div><svg class="pic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="19" r="2"/><circle cx="19" cy="5" r="2"/><path d="M7 19h8a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h8"/></svg><b>${Math.round(S.rt.km)} km</b><span>one way</span></div>
       <div><svg class="pic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b>${dur(P.rideMin)}</b><span>riding time</span></div>
-      <div><svg class="pic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><b>${fmt(atMin(i,P.crew?P.crew[0].leave:P.dep))}</b><span>${P.crew?'you leave at':'leave at'}</span></div>
-      <div><svg class="pic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7M6 10v10h12V10"/></svg><b>${P.back!=null?fmt(atMin(i,P.back)):fmt(atMin(i,P.arrive))}</b><span>${P.back!=null?'back home':'arrive'}</span></div>
+      <div><svg class="pic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><b>${ap(fmt(atMin(i,P.crew?P.crew[0].leave:P.dep)))}</b><span>${P.crew?'you leave at':'leave at'}</span></div>
+      <div><svg class="pic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7M6 10v10h12V10"/></svg><b>${ap(P.back!=null?fmt(atMin(i,P.back)):fmt(atMin(i,P.arrive)))}</b><span>${P.back!=null?'back home':'arrive'}</span></div>
     </div>
     <div class="wx">${S.wx?`<span><svg class="pic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="4"/><path d="M12 5v2M4.500 8.500l1.400 1.400M19.500 8.500l-1.400 1.400M2 20h20"/></svg>Sunrise ${fmt(atMin(i,P.sr))}</span><span><svg class="pic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500z"/></svg>Sunset ${fmt(atMin(i,P.ss))}</span>${P.tmin!=null?`<span><svg class="pic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z"/></svg>${Math.round(P.tmin)} to ${Math.round(P.tmax)}°C</span>`:''}${P.rain!=null?`<span><svg class="pic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17a4 4 0 0 1 .600-8 5.500 5.500 0 0 1 10.600 1.600A3.300 3.300 0 0 1 17.500 17z"/></svg>Rain chance ${P.rain}%</span>`:''}${P.tDep!=null?`<span>${Math.round(P.tDep)}°C when you leave, ${Math.round(P.tArr)}°C on arrival</span>`:''}`:'<span>Weather unavailable right now</span>'}</div></div>
-    ${riders}
-    ${(ns=>ns.length>1?`<details class="gtk"><summary><span>Good to know before you go</span><b>${ns.length} notes</b></summary>${ns.map(n=>`<div class="info">${esc(n)}</div>`).join('')}</details>`:ns.map(n=>`<div class="info">${esc(n)}</div>`).join(''))((R0.warn||[]).concat(d.note&&!(R0.warn||[]).length?[d.note]:[]))}
-    ${P.notes.length>1?`<details class="gtk red"><summary><span>Warnings for this ride</span><b>${P.notes.length} warnings</b></summary>${P.notes.map(n=>`<div class="warn">${esc(n)}</div>`).join('')}</details>`:P.notes.map(n=>`<div class="warn">${esc(n)}</div>`).join('')}
+    ${P.timeWarn.map(n=>`<div class="warn">${esc(n)}</div>`).join('')}${P.timeWarn.length&&TIMES[d.id]?`<p class="small mute" style="padding:0 16px">Timings from: ${TIMES[d.id].src.map(x=>`<a href="${x[1]}" target="_blank" rel="noopener">${esc(x[0])}</a>`).join(' · ')}</p>`:''}
+    ${ropts}
+    <div class="slots" role="group" aria-label="When are you riding?"><span class="small mute">When</span>${SLOTS.map(x=>`<button class="chip" data-slot="${x.id}" aria-pressed="${x.id===P.slot&&S.leave==null}">${x.t}</button>`).join('')}<label class="lv">Leave at <input type="time" id="leaveIn" value="${hhmm(P.crew?P.crew[0].leave:P.dep)}"></label></div>
     ${status?`<div class="status">${esc(status)} ${retry?'<button class="btn" id="retryPois" style="min-height:36px">Retry stops</button>':''}</div>`:''}
-    ${offCard(d)}
-    <div class="set"><label for="fuelIn">Fuel in your tank right now</label><input id="fuelIn" type="number" inputmode="numeric" min="5" max="900" step="5" placeholder="Full" value="${S.fuelNow??''}"> km left</div>
     ${S.fuelWarn?`<div class="info warn">${esc(S.fuelWarn)}</div>`:''}
+    <div class="tlc">
     <ol class="tl">${tl}</ol>
     ${rb}
     ${!P.multi&&P.back!=null?`<p class="small mute" style="padding:0 16px">Back-home time includes ${d.stay} h at ${esc(d.name)}${P.early?', breakfast':''} and short breaks on the way back.</p>`:''}
     ${P.multi?`<div class="info">Overnight trip: day 1 is the ride out above, the middle day is for exploring around ${esc(d.name)}, and on the last day leave by 9:00 AM to be home around ${fmt(atMin(i,540+P.rideMin+15*Math.floor(P.rideMin/90)))}.</div>`:''}
+    </div>
+    ${riders}
+    ${P.notes.length>1?`<details class="gtk red"><summary><span>Warnings for this ride</span><b>${P.notes.length} warnings</b></summary>${P.notes.map(n=>`<div class="warn">${esc(n)}</div>`).join('')}</details>`:P.notes.map(n=>`<div class="warn">${esc(n)}</div>`).join('')}
+    ${(ns=>ns.length>1?`<details class="gtk"><summary><span>Good to know before you go</span><b>${ns.length} notes</b></summary>${ns.map(n=>`<div class="info">${esc(n)}</div>`).join('')}</details>`:ns.map(n=>`<div class="info">${esc(n)}</div>`).join(''))((R0.warn||[]).concat(d.note&&!(R0.warn||[]).length?[d.note]:[]))}
+    ${remCardHTML(remSolo())}
+    ${offCard(d)}
+    <div class="tank">
+    <div class="set"><label for="fuelIn">Fuel in your tank right now</label><input id="fuelIn" type="number" inputmode="numeric" min="5" max="900" step="5" placeholder="Full" value="${S.fuelNow??''}"> km left</div>
     <div class="set"><label for="rangeIn">Your bike's range on a full tank</label><input id="rangeIn" type="number" inputmode="numeric" min="80" max="900" step="10" value="${S.range}"> km</div>
-    ${research}
+    </div>
+    ${research?`<details class="gtk more" id="moreNotes"><summary><span>Road notes, photo spots and sources</span><b>Show</b></summary>${research}</details>`:''}
+    <details class="gtk more"><summary><span>Viewpoints, food and stays nearby</span><b>Show</b></summary>
     <div class="extra">
       ${dv.length?`<h3>Viewpoints on the map near ${esc(d.name)}</h3><ul>${dv.map(p=>li(p,p.kind+' · '+p.dDest.toFixed(1)+' km away')).join('')}</ul>`:''}
       ${df.length?`<h3>Food at the destination</h3><ul>${df.map(p=>li(p,(p.cuisine?p.cuisine.replace(/_/g,' ')+' · ':'')+p.dDest.toFixed(1)+' km away')).join('')}</ul>`:''}
       ${st.length?`<h3>Places to stay</h3><ul>${st.map(p=>li(p,p.kind+' · '+p.dDest.toFixed(1)+' km away')).join('')}</ul>`:''}
       <p class="small mute">Fuel, breaks and viewpoints come live from OpenStreetMap; breakfast picks and route advice come from the rider sources listed above. Tap Maps to check reviews and opening hours.</p>
     </div>
-    ${wpKey}
-    <div class="actions"><a class="btn pri" href="${nav}" target="_blank" rel="noopener" style="grid-column:1/-1">Navigate</a></div>`;
+    </details>
+    ${wpKey?`<details class="gtk more"><summary><span>Your stops in Google Maps</span><b>Show</b></summary>${wpKey}</details>`:''}
+    <div class="actions"><a class="btn pri nav" href="${nav}" target="_blank" rel="noopener"><svg class="pic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 21 3l-8 18-2-8z"/></svg>Navigate</a><button class="glink" id="schedPlan">Riding with friends? Plan a group ride</button></div>`;
   glide($('.ropts'),'ro:'+d.id,'.ropt[aria-pressed=true]','gp-ropt');remRefresh();
   document.querySelectorAll('.ropt').forEach(b=>b.onclick=()=>{const k=+b.dataset.ri;if(k===S.ri)return;document.querySelectorAll('.ropt').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));glide($('.ropts'),'ro:'+d.id,'.ropt[aria-pressed=true]','gp-ropt');selectRoute(k);});
   document.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{S.riders.splice(+b.dataset.rm,1);store.set('riders',S.riders);buildAndRender(status,retry);});
@@ -3216,6 +3237,7 @@ document.addEventListener('click',async e=>{const t=e.target;
   if(t.closest('#inAppOut')){const b=$('#inApp');setTimeout(()=>{if(b&&!document.hidden)b.classList.add('tried');},1500);}
   if(t.closest('#inAppCopy')){(async()=>{try{await navigator.clipboard.writeText(location.href);toast(`Link copied. Paste it in ${INAPP_IOS?'Safari':'Chrome'}.`);}catch(e){prompt('Copy this link',location.href);}})();return;}
   if(t.closest('#gBrowse')||t.closest('#gBrowse2')){guestOn();return;}
+  {const sb=t.closest('.tl .sub');if(sb&&!t.closest('a')){sb.classList.toggle('open');return;}}
   if(t.closest('#gearHow')){gearHowSheet();return;}
   if(t.closest('#gearGo')){closeSheet();go('me');setTimeout(()=>{const f=ACC.user?$('#meBody .garage'):$('#meBody #phIn');if(f){f.scrollIntoView({behavior:'smooth',block:'start'});if(!ACC.user)f.focus();}},350);return;}
   {const sp=t.closest('[data-score-plan]');if(sp){closeSheet();openPlan(sp.dataset.scorePlan);return;}}
