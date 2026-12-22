@@ -6,7 +6,8 @@
   "manchanabele": "2026-12-18",
   "devarayanadurga": "2026-12-19",
   "antargange": "2026-12-20",
-  "horsley": "2026-12-21"
+  "horsley": "2026-12-21",
+  "bheemeshwari": "2026-12-22"
  },
  "posts": [
   {
@@ -50,6 +51,12 @@
    "kind": "fact",
    "topic": "New feature: ride tips, weather nudge at 8 am and 8 pm",
    "ride": "horsley"
+  },
+  {
+   "date": "2026-12-22",
+   "kind": "list",
+   "topic": "Hill temple rides with leave times",
+   "ride": "bheemeshwari"
   }
  ],
  "last_feature_commit": "d5426dcee524b98547fffff04d8bb34104bbe371"

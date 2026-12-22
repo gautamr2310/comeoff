@@ -1,0 +1,32 @@
+[
+ {
+  "file": "2026-12-22-1-ride",
+  "kind": "ride_place",
+  "dest_id": "bheemeshwari",
+  "route": 0,
+  "kicker": "RIDE GUIDE · BHEEMESHWARI",
+  "title": "Forest road to|the Cauvery.",
+  "sub": "Through the Muthathi forest to the river.",
+  "stops": ["MG Road", "Kanakapura", "Sathanur", "Bheemeshwari"],
+  "hud": {
+   "dest": "Bheemeshwari",
+   "big": "Morning ride",
+   "corner": "FROM BANGALORE",
+   "tiles": [["LEAVE", "5:30 AM"], ["ROUTE", "Kanakapura Road"], ["FUEL", "Last at Kanakapura"]]
+  }
+ },
+ {
+  "file": "2026-12-22-2-list",
+  "kind": "list",
+  "place": "devarayanadurga",
+  "kicker": "RIDE LIST · HILL TEMPLES",
+  "title": "Ride up to|a hill temple.",
+  "sub": "Leave times from each ComeOff ride plan.",
+  "rows": [
+   {"name": "Gopalaswamy Betta", "right": "4:30 AM"},
+   {"name": "Shivagange", "right": "5:00 AM"},
+   {"name": "Devarayanadurga", "right": "5:15 AM"},
+   {"name": "Melkote", "right": "6:00 AM"}
+  ]
+ }
+]
