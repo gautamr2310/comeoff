@@ -13,4 +13,4 @@ jobs:
       - run: python3 scripts/fetch_new.py
       - run: |
           git config user.name "comeoff-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add photos-new && git commit -m "Gandikota and Kolli Hills photo candidates" && git push
+          git add photos-new && git commit -m "Photo candidates for six rides" && git push

@@ -12,19 +12,25 @@ def get(u):
             raise
 def strip(s): return html.unescape(re.sub(r'<[^>]+>', '', s or '')).strip()
 out = []
-for q in ['Gandikota gorge', 'Gandikota canyon Pennar', 'Gandikota fort', 'Kolli Hills', 'Kolli Hills hairpin road', 'Kolli Hills ghat', 'Agaya Gangai waterfalls']:
-    p = {'action': 'query', 'format': 'json', 'generator': 'search', 'gsrnamespace': 6, 'gsrlimit': 12, 'gsrsearch': q + ' filetype:bitmap',
-         'prop': 'imageinfo', 'iiprop': 'url|size|extmetadata|mime', 'iiurlwidth': 1000}
+RIDES = {'badami': ['Badami cave temples', 'Badami Agastya lake Bhutanatha temple', 'Badami sandstone cliffs'],
+ 'belum': ['Belum Caves', 'Belum Caves entrance', 'Belum Caves Buddha statue'],
+ 'belur': ['Chennakeshava Temple Belur', 'Hoysaleswara Temple Halebidu', 'Belur temple Hoysala'],
+ 'dandeli': ['Dandeli Kali river', 'Dandeli forest', 'Supa dam Kali river', 'Syntheri Rocks'],
+ 'shravanabelagola': ['Shravanabelagola Gommateshwara', 'Shravanabelagola Vindhyagiri', 'Shravanabelagola Chandragiri view'],
+ 'talakona': ['Talakona waterfall', 'Talakona falls', 'Talakona forest Sri Venkateswara National Park']}
+for rid, q in [(r, q) for r, qs in RIDES.items() for q in qs]:
+    p = {'action': 'query', 'format': 'json', 'generator': 'search', 'gsrnamespace': 6, 'gsrlimit': 15, 'gsrsearch': q + ' filetype:bitmap',
+         'prop': 'imageinfo', 'iiprop': 'url|size|extmetadata|mime', 'iiurlwidth': 1280}
     d = json.loads(get(API + '?' + urllib.parse.urlencode(p)))
     for pg in sorted((d.get('query') or {}).get('pages', {}).values(), key=lambda x: x.get('index', 99)):
         ii = (pg.get('imageinfo') or [{}])[0]; m = ii.get('extmetadata') or {}
         lic = strip((m.get('LicenseShortName') or {}).get('value', ''))
         if ii.get('mime') != 'image/jpeg' or not OK.match(lic) or ii.get('width', 0) < 1000 or ii['width'] < ii['height'] * 1.15: continue
-        if any(c['title'] == pg['title'] for c in out): continue
-        out.append({'q': q, 'title': pg['title'], 'thumb': ii['thumburl'], 'page': ii['descriptionurl'], 'license': lic, 'artist': strip((m.get('Artist') or {}).get('value', ''))[:120]})
+        if any(c['title'] == pg['title'] for c in out) or sum(c['ride'] == rid for c in out) >= 8: continue
+        out.append({'ride': rid, 'q': q, 'title': pg['title'], 'thumb': ii['thumburl'], 'page': ii['descriptionurl'], 'license': lic, 'artist': strip((m.get('Artist') or {}).get('value', ''))[:120]})
     time.sleep(1.5)
 keep = []
-for c in out[:40]:
+for c in out[:48]:
     f = f'n{len(keep)+1}.jpg'
     try: open('photos-new/' + f, 'wb').write(get(c['thumb'])); c['file'] = f; keep.append(c)
     except Exception as e: print('dl', e)
