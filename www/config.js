@@ -2,8 +2,9 @@
 // window.COMEOFF_APK = 'https://github.com/<your-username>/comeoff/releases/latest/download/ComeOff.apk';
 window.COMEOFF_APK = '';
 
-// Make everyone sign in before using the app (true) or let people browse without an account (false).
-// Preview the sign-in screen any time with https://comeoff.in/?gate=1
+// true: first-time visitors see the welcome screen (what ComeOff does, Browse rides, sign in). They can browse and
+// plan without an account; the app asks for sign-in only to save a ride, plan a group ride or go live.
+// false: no welcome screen at all. Preview the welcome screen any time with https://comeoff.in/?gate=1
 window.COMEOFF_SIGNIN_REQUIRED = true;
 
 // Push-to-talk voice in group rides. Off until it has been tested on real rides.
