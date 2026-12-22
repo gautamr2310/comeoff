@@ -515,7 +515,7 @@ html.gated body{overflow:hidden}
 .npin{width:32px;height:32px;border-radius:50%;background:var(--card);border:2px solid var(--ink);box-shadow:0 3px 0 var(--ink);display:grid;place-content:center;font:800 14px Inter,system-ui,sans-serif;color:var(--ink);cursor:pointer}
 .npin.on{width:40px;height:40px;background:var(--acc);font-size:16px;margin:-4px 0 0 -4px}.npin.more{background:var(--ink);color:var(--bg)}
 .nlab.a{left:-4px;transform:none}.nlab.b{left:auto;right:-4px;transform:none}
-.nlab{position:absolute;left:50%;top:44px;transform:translateX(-50%);max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:800 13px Inter,system-ui,sans-serif;background:var(--ink);color:var(--bg);border-radius:10px;padding:6px 9px;cursor:pointer}
+.nlab{position:absolute;left:50%;top:44px;transform:translateX(-50%);max-width:270px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:800 13px Inter,system-ui,sans-serif;background:var(--ink);color:var(--bg);border-radius:10px;padding:6px 9px;cursor:pointer}
 .siw{display:grid;gap:14px}.siwh{display:flex;align-items:center;gap:14px;padding-right:40px}.siwh h3{margin:0;font:800 25px/1.05 'Baloo 2',system-ui,sans-serif}
 .siwi{flex:none;width:56px;height:56px;border-radius:16px;background:var(--pin);border:2px solid var(--ink);display:flex;align-items:center;justify-content:center}.siwi svg{width:30px;height:30px;fill:var(--bg);stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
 .siwt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.siwt div{display:grid;justify-items:center;gap:6px;padding:10px 4px;background:var(--card);border:2px solid var(--line);border-radius:14px;font-size:12.5px;font-weight:700;text-align:center}
@@ -1035,7 +1035,7 @@ function dmapPins(){if(!dmap||!dLayer)return;if(dPins)dPins.clearLayers();else d
   const shown=[];
   for(const k of order){const h=shown.find(j=>px[j].distanceTo(px[k])<34);if(h!=null&&dmap.getZoom()<dmap.getMaxZoom()){host[k]=h;kids[h].push(k);}else shown.push(k);}
   for(const k of shown){const d=items[k],sel=d.id===S.msel,n=kids[k].length;
-    const html=`<div class="npin${sel?' on':''}${!sel&&n?' more':''}" data-n="${n+1}">${!sel&&n?'+'+(n+1):k+1}</div>${sel?`<span class="nlab${(x=>x<120?' a':x>dmap.getSize().x-120?' b':'')(dmap.latLngToContainerPoint([d.lat,d.lon]).x)}">${esc(d.name)} · ${d.score.toFixed(1)}${n?' · +'+n+' near':''}</span>`:''}`;
+    const html=`<div class="npin${sel?' on':''}${!sel&&n?' more':''}" data-n="${n+1}">${!sel&&n?'+'+(n+1):k+1}</div>${sel?`<span class="nlab${(x=>x<140?' a':x>dmap.getSize().x-140?' b':'')(dmap.latLngToContainerPoint([d.lat,d.lon]).x)}">${esc(d.name)} · ${d.score.toFixed(1)}${n?' · +'+n+' near':''}</span>`:''}`;
     L.marker([d.lat,d.lon],{icon:L.divIcon({className:'',iconSize:[32,32],iconAnchor:[16,16],html}),zIndexOffset:sel?2000:1000-k,keyboard:false})
       .on('click',e=>{if(e.originalEvent)L.DomEvent.stop(e.originalEvent);
         if(sel&&e.originalEvent&&e.originalEvent.target.closest('.nlab')){openPlan(d.id);return;}
