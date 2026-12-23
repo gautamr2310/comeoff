@@ -1,0 +1,27 @@
+[
+ {
+  "file": "2026-12-23-1-ride",
+  "kind": "ride_place",
+  "dest_id": "mekedatu",
+  "route": 0,
+  "kicker": "RIDE GUIDE · MEKEDATU",
+  "title": "Where two|rivers meet.",
+  "sub": "The Arkavathi meets the Cauvery at Sangama.",
+  "stops": ["MG Road", "Kanakapura", "Sangama", "Mekedatu"],
+  "hud": {
+   "dest": "Sangama and Mekedatu",
+   "big": "Morning ride",
+   "corner": "FROM BANGALORE",
+   "tiles": [["LEAVE", "6:00 AM"], ["ROUTE", "Kanakapura Road"], ["FUEL", "Fill at Kanakapura"]]
+  }
+ },
+ {
+  "file": "2026-12-23-2-fact",
+  "kind": "fact",
+  "place": "shivagange",
+  "kicker": "NEW IN COMEOFF · RIDE PLAN",
+  "title": "The plan, at|a glance.",
+  "text": "Every ride plan now opens with four numbers: distance, riding time, when to leave and when you're back. Then sunrise, sunset, temperature and rain chance. Stops sit in one timeline card, and Navigate is the one big button.",
+  "source": "COMEOFF APP"
+ }
+]

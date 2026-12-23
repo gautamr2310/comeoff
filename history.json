@@ -7,7 +7,8 @@
   "devarayanadurga": "2026-12-19",
   "antargange": "2026-12-20",
   "horsley": "2026-12-21",
-  "bheemeshwari": "2026-12-22"
+  "bheemeshwari": "2026-12-22",
+  "mekedatu": "2026-12-23"
  },
  "posts": [
   {
@@ -57,7 +58,13 @@
    "kind": "list",
    "topic": "Hill temple rides with leave times",
    "ride": "bheemeshwari"
+  },
+  {
+   "date": "2026-12-23",
+   "kind": "fact",
+   "topic": "New feature: plan page at a glance, numbers and weather first",
+   "ride": "mekedatu"
   }
  ],
- "last_feature_commit": "d5426dcee524b98547fffff04d8bb34104bbe371"
+ "last_feature_commit": "280f2e3b171f1c671424b7e6486f27998684eb5c"
 }
