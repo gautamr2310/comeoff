@@ -2998,7 +2998,7 @@ function showRideDone(r){
 }
 /* ---------- free gear, shown on Explore so riders find it without opening the You tab ---------- */
 /* the actual products riders earn; a photo where we have one, the line drawing otherwise */
-const GEAR_INFO={gloves:{d:'LS2 All Terrain 2 Riding Gloves - Black',img:1},pants:{d:'Raida Tourer Riding Pant - Black',img:1},jacket:{d:'Boreal Mid-Layer Warm Jacket',img:1},helmet:{d:'Stellar Matt Black - Full face SMK helmet',img:0}};
+const GEAR_INFO={gloves:{d:'LS2 All Terrain 2 Riding Gloves - Black',img:1},pants:{d:'Raida Tourer Riding Pant - Black',img:1},jacket:{d:'Boreal Mid-Layer Warm Jacket',img:1},helmet:{d:'Stellar Matt Black - Full face SMK helmet',img:1}};
 function gearPic(k){const g=GEAR_INFO[k];return g&&g.img?`<img class="gph" src="img/gear/${k}.webp" alt="${esc(g.d)}" width="120" height="120" loading="lazy" decoding="async">`:(GEAR_ICON[k]||'');}
 function gearAd(){const el=$('#gearAd');if(!el)return;const rw=ACC.user&&ACC.rw,nx=rw?rwNext(rw):null;
   el.innerHTML=`<div class="gad"><div class="gadh"><h3>Ride. Earn free gear.</h3><span>FREE</span></div>
