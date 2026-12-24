@@ -1,0 +1,33 @@
+[
+ {
+  "file": "2026-12-24-1-ride",
+  "kind": "ride_place",
+  "dest_id": "shivanasamudra",
+  "route": 0,
+  "kicker": "RIDE GUIDE · SHIVANASAMUDRA",
+  "title": "Two falls,|one ride out.",
+  "sub": "Bharachukki and Gaganachukki, a few km apart.",
+  "stops": ["MG Road", "Kanakapura", "Malavalli", "Shivanasamudra"],
+  "hud": {
+   "dest": "Shivanasamudra Falls",
+   "big": "Morning ride",
+   "corner": "FROM BANGALORE",
+   "tiles": [["LEAVE", "5:00 AM"], ["ROUTE", "Kanakapura Road"], ["FUEL", "Fill at Malavalli"]]
+  }
+ },
+ {
+  "file": "2026-12-24-2-checklist",
+  "kind": "checklist",
+  "place": "bheemeshwari",
+  "kicker": "RIDE TIPS · FOREST ROADS",
+  "title": "Before you ride|through a forest.",
+  "sub": "From the warnings in ComeOff ride plans.",
+  "items": [
+   "Be through forest stretches in daylight",
+   "Ride slowly and watch for animals",
+   "Gate timings can change, check first",
+   "Carry your documents for checkposts",
+   "Some checkposts have time limits"
+  ]
+ }
+]

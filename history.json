@@ -8,7 +8,8 @@
   "antargange": "2026-12-20",
   "horsley": "2026-12-21",
   "bheemeshwari": "2026-12-22",
-  "mekedatu": "2026-12-23"
+  "mekedatu": "2026-12-23",
+  "shivanasamudra": "2026-12-24"
  },
  "posts": [
   {
@@ -64,6 +65,12 @@
    "kind": "fact",
    "topic": "New feature: plan page at a glance, numbers and weather first",
    "ride": "mekedatu"
+  },
+  {
+   "date": "2026-12-24",
+   "kind": "checklist",
+   "topic": "Forest road checklist: daylight, animals, gates, documents, checkposts",
+   "ride": "shivanasamudra"
   }
  ],
  "last_feature_commit": "280f2e3b171f1c671424b7e6486f27998684eb5c"
