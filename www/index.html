@@ -536,8 +536,8 @@ html.gated body{overflow:hidden}
 .nlab{position:absolute;left:50%;top:44px;transform:translateX(-50%);max-width:270px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:800 13px Inter,system-ui,sans-serif;background:var(--ink);color:var(--bg);border-radius:10px;padding:6px 9px;cursor:pointer}
 .siw{display:grid;gap:14px}.siwh{display:flex;align-items:center;gap:14px;padding-right:40px}.siwh h3{margin:0;font:800 25px/1.05 'Baloo 2',system-ui,sans-serif}
 .siwi{flex:none;width:56px;height:56px;border-radius:16px;background:var(--pin);border:2px solid var(--ink);display:flex;align-items:center;justify-content:center}.siwi svg{width:30px;height:30px;fill:var(--bg);stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
-.siwt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.siwt div{display:grid;justify-items:center;gap:6px;padding:10px 4px;background:var(--card);border:2px solid var(--line);border-radius:14px;font-size:12.5px;font-weight:700;text-align:center}
-.siwt svg{width:26px;height:26px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.siwt{margin:0;padding:0;list-style:none;display:grid;gap:8px}.siwt li{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600}
+.siwt svg{flex:none;width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.siwl{margin:0 0 -6px;font-size:13px;color:var(--mute);font-weight:700}
 .siwno{background:none;border:0;box-shadow:none;color:var(--acc-d);text-decoration:underline;min-height:44px}
 .gfeat{list-style:none;margin:0 auto;padding:0;display:none;gap:8px;max-width:460px;width:100%}
 .gfeat li{position:relative;padding-left:24px;font-size:15px;color:var(--mute);line-height:1.35}.gfeat li b{color:var(--ink)}
@@ -2589,9 +2589,9 @@ window.onDeepLink=async url=>{
   if(code){try{const c=await sbc();const {error}=await c.auth.exchangeCodeForSession(code);if(error)throw error;go('me');}catch(e){toast('Sign-in failed: '+(e.message||e),true);}}
 };
 function needSignIn(why,title){if(ACC.user)return false;
-  const tile=(ic,l)=>`<div><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg>${l}</div>`;
+  const tile=(ic,l)=>`<li><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg>${l}</li>`;
   openSheet(`<div class="siw"><div class="siwh"><span class="siwi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5 4.2 12.8a4.8 4.8 0 0 1 6.8-6.8l1 1 1-1a4.8 4.8 0 0 1 6.8 6.8z"/></svg></span><h3>${esc(title||('Sign in to '+why))}</h3></div>
-    <div class="siwt">${tile('<path d="M6 3h12v18l-6-4-6 4z"/>','Save rides')}${tile('<circle cx="9" cy="8" r="3.2"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M19 8v6M16 11h6"/>','Invite friends')}${tile('<circle cx="12" cy="12" r="3"/><path d="M5.6 5.6a9 9 0 0 0 0 12.800M18.400 5.600a9 9 0 0 1 0 12.800"/>','Go live')}</div>
+    <p class="siwl">With an account you can</p><ul class="siwt">${tile('<path d="M6 3h12v18l-6-4-6 4z"/>','Save rides and plans')}${tile('<circle cx="9" cy="8" r="3.2"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M19 8v6M16 11h6"/>','Invite friends to a group ride')}${tile('<circle cx="12" cy="12" r="3"/><path d="M5.6 5.6a9 9 0 0 0 0 12.800M18.400 5.600a9 9 0 0 1 0 12.800"/>','Go live on group rides')}</ul>
     <button class="btn pri" id="siwGo">Sign in or sign up</button><button class="btn siwno" data-close>Not now, keep browsing</button></div>`);
   return true;}
 async function loadMine(){
