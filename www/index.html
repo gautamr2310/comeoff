@@ -135,7 +135,7 @@ input,select{min-height:48px;font-size:16px;background:var(--card);border:2px so
 .seg{display:flex;border:2px solid var(--ink);border-radius:12px;overflow:hidden;flex:none}
 .seg button{min-height:38px;padding:0 14px;border:0;background:var(--card);font-weight:700;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--acc);color:var(--ink)}
-.note{margin:2px 16px 0;font-size:12px;color:var(--mute)}
+.note{margin:2px 16px 0;font-size:12px;color:var(--mute)}.note a{color:var(--acc-d)}
 .inst{position:relative;margin:8px 16px 4px;padding:12px 44px 12px 14px;border:3px solid var(--ink);border-radius:18px;background:#d6fafa;box-shadow:0 4px 0 var(--ink)}
 .inst p{margin:4px 0 8px;font-size:14px}.inst .row{display:flex;gap:8px;flex-wrap:wrap}.inst .btn{min-height:42px}
 .inst .x{position:absolute;top:6px;right:6px;width:36px;height:36px;border:0;background:none;font-size:22px;cursor:pointer}
@@ -144,8 +144,8 @@ input,select{min-height:48px;font-size:16px;background:var(--card);border:2px so
 .mpin{transform:translate(-50%,-110%);background:var(--card);border:2px solid var(--ink);border-radius:10px;padding:4px 8px;white-space:nowrap;box-shadow:0 2px 0 var(--ink);cursor:pointer;text-align:center}
 .mdot{width:18px;height:18px;border-radius:50%;background:var(--pin);border:2px solid var(--ink);cursor:pointer}
 .mpin b{display:block;font-size:12px;line-height:1.2}.mpin span{font-size:11px;color:var(--acc-d);font-weight:700}
-.list{display:grid;gap:12px;padding:10px 16px 16px}
-@media(min-width:760px){.list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:10px 16px 16px}.list .empty{grid-column:1/-1}#list{gap:12px;padding:10px 16px 16px}
+@media(min-width:760px){.list{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .card{display:grid;grid-template-columns:78px minmax(0,1fr);gap:0;padding:0;border-radius:20px;background:var(--card);border:3px solid var(--ink);cursor:pointer;text-align:left;width:100%;overflow:hidden;box-shadow:0 4px 0 var(--ink)}
 .dist{background:var(--ink);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 4px}
 .dist b{font:800 28.8px/1.1 'Baloo 2',system-ui,sans-serif;color:var(--acc)}
@@ -180,7 +180,7 @@ input,select{min-height:48px;font-size:16px;background:var(--card);border:2px so
 #tpk{padding:12px 0 0}
 .tlbl{margin:0 16px 8px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
 .tpick{position:relative;display:block;width:calc(100% - 32px);margin:0 16px 20px;height:min(98vw,390px);padding:0;border:3px solid var(--ink);border-radius:22px;box-shadow:0 5px 0 var(--ink);overflow:hidden;background:var(--ink);text-align:left;cursor:pointer;color:var(--ink)}
-.tpick.cr{margin-bottom:6px}.tcr{margin:0 18px 16px;text-align:right;font-size:11px;line-height:1.35;color:var(--mute)}
+.tpick.cr{margin-bottom:6px}.tcr{margin:0 16px 16px;text-align:left;font-size:11px;line-height:1.35;color:var(--mute)}
 @media(min-width:760px){.tpick{height:360px}}
 .tpick>img,.tpick>.art,.rph>img,.rph>.art,.dist.ph>img,.dist.ph>.art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .tchip{position:absolute;left:12px;top:12px;background:var(--acc);border:2px solid var(--ink);border-radius:999px;padding:4px 11px;font-weight:800;font-size:12px}
@@ -194,11 +194,14 @@ input,select{min-height:48px;font-size:16px;background:var(--card);border:2px so
 .rhd h3{font-size:21px}.rhd span{font-size:12px;font-weight:800;color:var(--acc-d)}
 .rrow{display:flex;gap:12px;overflow-x:auto;padding:2px 16px 8px;scroll-snap-type:x proximity;scroll-padding:0 16px;scrollbar-width:none;overscroll-behavior-x:contain}
 .rrow::-webkit-scrollbar{display:none}
-.rt{flex:none;width:152px;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;scroll-snap-align:start;padding:0;border:2px solid var(--ink);border-radius:16px;box-shadow:0 3px 0 var(--ink);background:var(--card);overflow:hidden;text-align:left;cursor:pointer;color:var(--ink)}
+.rt,.card.rt{flex:none;width:auto;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;scroll-snap-align:start;padding:0;border:2px solid var(--ink);border-radius:16px;box-shadow:0 3px 0 var(--ink);background:var(--card);overflow:hidden;text-align:left;cursor:pointer;color:var(--ink)}
 .rph{position:relative;display:block;flex:none;height:100px;border-bottom:2px solid var(--ink);background:#ead7a9}
 .rday{position:absolute;left:6px;bottom:6px;background:var(--ink);color:#fff;font-style:normal;font-size:11px;font-weight:700;border-radius:8px;padding:2px 7px}
-.rt b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;box-sizing:border-box;height:calc(2.3em + 8px);padding:8px 10px 0;font:800 14px/1.15 'Baloo 2',system-ui,sans-serif}
-.rt small{display:block;padding:4px 10px 10px;font-size:11.5px;color:var(--mute);font-weight:600}
+.rt h3,.card.rt h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;margin:0;padding:8px 10px 0;font:800 15px/1.15 'Baloo 2',system-ui,sans-serif}
+.rrow .rt{flex:0 0 calc(50% - 6px);min-width:0}
+.gsc{position:absolute;left:6px;top:6px;z-index:1;display:flex;align-items:center;min-height:24px;padding:0 8px;background:var(--acc);border:2px solid var(--ink);border-radius:999px;font-style:normal;font-size:12px;line-height:1}.gsc b{font-weight:800}
+.gsc::after{content:"";position:absolute;inset:-8px}
+.rt small{display:block;padding:2px 10px 10px;font-size:12px;color:var(--mute);font-weight:600}
 .allh{margin:4px 16px 0;font-size:21px}
 .card.wp{grid-template-columns:112px minmax(0,1fr)}
 .dist.ph{position:relative;justify-content:flex-end;align-items:flex-start;padding:8px;min-height:140px;border-right:3px solid var(--ink)}
@@ -236,6 +239,8 @@ nav.tabs button{position:relative;z-index:1}.gp-tab{z-index:0;background:#24242c
 #anyOpen span{transition:opacity .2s}.srch.open #anyOpen{pointer-events:none}.srch.open #anyOpen span{opacity:0}.srch.open #anyOpen svg{transform:rotate(-90deg)}
 .anywhere .srch input{position:absolute;inset:0;width:100%;height:100%;min-height:0;border:0;border-radius:0;padding:0 12px 0 42px;background:transparent;opacity:0;visibility:hidden;transition:opacity .15s,visibility 0s .15s}
 .srch.open input{opacity:1;visibility:visible;transition:opacity .25s .2s,visibility 0s}
+.card.rt.hand::after{background:linear-gradient(100deg,#f7ebcb 30%,#fff9e6 50%,#f7ebcb 70%) 0 0/250% 100%;animation:shim2 .9s linear infinite,wipeOut .5s cubic-bezier(.4,0,.2,1) forwards;animation-delay:0s,calc(.26s + var(--i,0)*.07s)}
+@keyframes shim2{from{background-position:120% 0}to{background-position:-20% 0}}
 .card.hand{position:relative}
 .card.hand::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
  background:linear-gradient(#ead7a9,#ead7a9) 96px 22px/42% 14px no-repeat,linear-gradient(#ead7a9,#ead7a9) 96px 48px/28% 10px no-repeat,linear-gradient(#ead7a9,#ead7a9) 96px 68px/58% 10px no-repeat,linear-gradient(#f1e0b6,#f1e0b6) 0 0/78px 100% no-repeat,linear-gradient(100deg,#f7ebcb 30%,#fff9e6 50%,#f7ebcb 70%) 0 0/250% 100%;
@@ -932,6 +937,8 @@ const MOODS=[
  {id:'temple',t:'Temples and heritage',f:d=>/heritage|temple|statue/i.test(d.tags)},
  {id:'green',t:'Hills, coffee and forest',f:d=>/hills|forest|coffee|tea|hilltop|hillock/i.test(d.tags)}];
 function whenTxt(d){return S.slot==='night'?(nightShut(d.id)?'Day only':'Night ride'):S.slot==='day'?(d.stay>=8?'Stay over':'Day ride'):(d.arrive==='sunrise'?'Sunrise':d.stay>=8?'Stay over':'Morning');}
+function rtile(d,inList){const shut=S.slot==='night'&&nightShut(d.id);
+  return `<button class="${inList?'card ':''}rt" data-id="${d.id}" aria-label="${esc(d.name)}, ${d.km} km, worth it ${d.score.toFixed(1)}"><span class="rph">${phImg(d,'s')}<i class="gsc" title="Worth it score, tap for why"><b>${d.score.toFixed(1)}</b></i>${shut?'<i class="rday">Day only</i>':''}</span><h3>${esc(d.name)}</h3><small>${d.km} km · ~${dur(d.hrs*60)}</small></button>`;}
 function renderTop(items,b){
   const box=$('#tpk');if(!box)return;
   if(!items.length||S.mode==='map'){box.innerHTML='';return;}
@@ -942,9 +949,10 @@ function renderTop(items,b){
    <span class="tchip">Top pick · ${top.score.toFixed(1)} worth it</span>
    <span class="tinfo"><span class="tr1"><b class="tn">${esc(top.name)}</b><b class="tk">${top.km} km</b></span><span class="tb">${esc(top.blurb)}</span><span class="tm">~${dur(top.hrs*60)} each way · ${esc(whenTxt(top))}</span></span></button>${cr?`<p class="tcr">${cr}</p>`:''}`;
   if(items.length>=4){
-    const rails=MOODS.filter(m=>!m.early||S.slot==='early').map(m=>({m,xs:items.filter(m.f)})).filter(r=>r.xs.length>=2);
-    h+=rails.map(r=>`<section class="rail" aria-label="${esc(r.m.t)}"><div class="rhd"><h3>${esc(r.m.t)}</h3><span>${r.xs.length}</span></div>
-     <div class="rrow scroll">${r.xs.map(d=>`<button class="rt" data-id="${d.id}"><span class="rph">${phImg(d,'s')}${S.slot==='night'&&nightShut(d.id)?'<i class="rday">Day only</i>':''}</span><b>${esc(d.name)}</b><small>${d.km} km · ~${dur(d.hrs*60)}</small></button>`).join('')}</div></section>`).join('');
+    /* the top pick already has the big card, so the rows show the other rides */
+    const rest=items.slice(1),rails=MOODS.filter(m=>!m.early||S.slot==='early').map(m=>({m,xs:rest.filter(m.f),top:!!m.f(top)})).filter(r=>r.xs.length>=2);
+    h+=rails.map(r=>`<section class="rail" aria-label="${esc(r.m.t)}"><div class="rhd"><h3>${esc(r.m.t)}</h3><span>${r.xs.length}${r.top?' more':''} rides</span></div>
+     <div class="rrow scroll">${r.xs.map(d=>rtile(d)).join('')}</div></section>`).join('');
   }
   h+=`<h3 class="allh">All ${items.length} ride${items.length===1?'':'s'}</h3>`;
   box.innerHTML=h;
@@ -960,16 +968,7 @@ function renderList(){
   if(S.mode==='map')renderDmap();
   renderTop(items,b);
   if(!items.length){$('#list').innerHTML='<div class="empty">Nothing on the shortlist fits this budget from your start point yet. Try a bigger budget.</div>';return;}
-  $('#list').innerHTML=items.map(d=>`
-    <button class="card wp" data-id="${d.id}">
-      <div class="dist ph">${phImg(d,'s')}<span class="kmb"><b>${d.km}</b><span>km</span></span></div>
-      <div class="cbody">
-        <h3>${esc(d.name)}</h3>
-        <p>${esc(d.blurb)}</p>
-        <div class="worth"><div class="meter"><i style="width:${(d.score*10).toFixed(0)}%"></i></div><span><b>${d.score.toFixed(1)}</b> worth it · <span class="why">why?</span></span></div>
-        <div class="meta">${S.slot==='night'&&nightShut(d.id)?`<span class="sig">${TIMES[d.id].gates?'Forest road shut at night':'Closed at night'}</span>`:''}${NET[d.id]?`<span class="sig">${NET[d.id].lvl==='none'?'No signal stretches':'Patchy signal'}</span>`:''}${OFF.has(d.id)?'<span class="sig ok">Offline map saved</span>':''}<span class="mw">${whenTxt(d)}</span><span>~${dur(d.hrs*60)} each way</span>${d.tags.split(' · ').map(t=>`<span>${esc(t)}</span>`).join('')}</div>
-      </div>
-    </button>`).join('');
+  $('#list').innerHTML=items.map(d=>rtile(d,true)).join('');
   warmPh();try{gearAd();}catch(e){}
 }
 // photos are fetched and decoded a few at a time while the rider is reading, so scrolling never waits on a photo
@@ -1030,8 +1029,8 @@ $('#mode').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(
   document.querySelectorAll('#mode button').forEach(x=>x.setAttribute('aria-pressed',x===b));
   $('#dmapWrap').classList.toggle('hide',S.mode!=='map');$('#list').classList.toggle('hide',S.mode==='map');$('#tpk').classList.toggle('hide',S.mode==='map');
   if(S.mode==='map'){renderDmap();setTimeout(()=>$('#dmapWrap').scrollIntoView({behavior:'smooth',block:'start'}),120);}});
-$('#list').addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;if(e.target.closest('.worth')){const d=(S.items||[]).find(x=>x.id===c.dataset.id);if(d){scoreSheet(d);return;}}openPlan(c.dataset.id);});
-$('#tpk').addEventListener('click',e=>{const c=e.target.closest('.tpick,.rt');if(c)openPlan(c.dataset.id);});
+$('#list').addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;if(e.target.closest('.gsc')){const d=(S.items||[]).find(x=>x.id===c.dataset.id);if(d){scoreSheet(d);return;}}openPlan(c.dataset.id);});
+$('#tpk').addEventListener('click',e=>{const c=e.target.closest('.tpick,.rt');if(!c)return;if(e.target.closest('.gsc')){const d=(S.items||[]).find(x=>x.id===c.dataset.id);if(d){scoreSheet(d);return;}}openPlan(c.dataset.id);});
 
 /* ---------- maps ---------- */
 // Free map tiles, no API key. OpenStreetMap first; if its tiles keep failing, switch to Esri's street map.
