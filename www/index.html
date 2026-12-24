@@ -513,6 +513,12 @@ html.gated body{overflow:hidden}
 .gadi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.gadi div{display:grid;justify-items:center;gap:4px;padding:9px 2px;border-radius:14px;background:#2a2a33;color:var(--bg);font-size:12.5px;font-weight:800}
 .gadi svg{width:30px;height:30px}.gadi div.on{background:var(--acc);color:var(--ink)}.gadi.lt div{background:var(--card);color:var(--ink);border:2px solid var(--line)}
 .gadf{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13.5px;color:#d9cfb4}.gadf .glink{color:var(--acc);font-size:14px;font-weight:800;min-height:36px}
+.gph{display:block;object-fit:contain;background:#fff;border-radius:10px}
+.gadi .gph{width:100%;height:auto;aspect-ratio:1;max-width:64px}.gadi div{align-content:start}
+.glist{list-style:none;margin:0;padding:0;display:grid;gap:8px}.glist li{display:flex;align-items:center;gap:12px;padding:8px 10px;background:var(--card);border:2px solid var(--line);border-radius:14px}
+.glp{flex:none;width:64px;height:64px;border-radius:12px;border:2px solid var(--ink);background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}.glp .gph{width:60px;height:60px}.glp svg{width:34px;height:34px}
+.glist b{display:block;font-size:15.5px}.glist small{display:block;font-size:13px;color:var(--mute);line-height:1.3}
+.rwgi.ph{width:56px;height:56px;background:#fff;overflow:hidden}.rwgi.ph .gph{width:52px;height:52px}.rwgear.un .rwgi.ph{background:#fff}.gdesc{display:block;color:var(--mute);margin:1px 0 2px}
 .ghow{margin:0;padding-left:20px;display:grid;gap:8px;font-size:14.5px;line-height:1.4}
 .scbig{flex:none;width:86px;height:86px;border-radius:50%;background:#9cd66b;border:2px solid var(--ink);box-shadow:0 4px 0 var(--ink);display:grid;place-content:center;text-align:center}.scbig b{font:800 34px/.9 'Baloo 2',system-ui,sans-serif}.scbig small{font-size:11px;font-weight:800}
 .scr{display:grid;gap:6px}.scl{display:flex;justify-content:space-between;font-size:15px;font-weight:700}
@@ -2991,12 +2997,15 @@ function showRideDone(r){
   RW.shown=r;
 }
 /* ---------- free gear, shown on Explore so riders find it without opening the You tab ---------- */
+/* the actual products riders earn; a photo where we have one, the line drawing otherwise */
+const GEAR_INFO={gloves:{d:'LS2 All Terrain 2 Riding Gloves - Black',img:1},pants:{d:'Raida Tourer Riding Pant - Black',img:1},jacket:{d:'Boreal Mid-Layer Warm Jacket',img:1},helmet:{d:'Stellar Matt Black - Full face SMK helmet',img:0}};
+function gearPic(k){const g=GEAR_INFO[k];return g&&g.img?`<img class="gph" src="img/gear/${k}.webp" alt="${esc(g.d)}" width="120" height="120" loading="lazy" decoding="async">`:(GEAR_ICON[k]||'');}
 function gearAd(){const el=$('#gearAd');if(!el)return;const rw=ACC.user&&ACC.rw,nx=rw?rwNext(rw):null;
   el.innerHTML=`<div class="gad"><div class="gadh"><h3>Ride. Earn free gear.</h3><span>FREE</span></div>
-    <div class="gadi">${[['gloves','Gloves'],['pants','Pants'],['jacket','Jacket'],['helmet','Helmet']].map(([k,l],i)=>`<div class="${nx?(nx.id===k?'on':''):(i===0?'on':'')}">${GEAR_ICON[k]}${l}</div>`).join('')}</div>
+    <div class="gadi">${[['gloves','Gloves'],['pants','Pants'],['jacket','Jacket'],['helmet','Helmet']].map(([k,l],i)=>`<div class="${nx?(nx.id===k?'on':''):(i===0?'on':'')}">${gearPic(k)}${l}</div>`).join('')}</div>
     <div class="gadf"><span>${nx?esc(nx.name)+': '+nx.pct+'% there':'Group rides count. One claim a month.'}</span><button class="glink" id="gearHow">See how</button></div></div>`;}
 function gearHowSheet(){openSheet(`<div class="siw"><h3 style="margin:0;font:800 25px/1.05 'Baloo 2',system-ui,sans-serif;padding-right:40px">How to earn free gear</h3>
-  <div class="gadi lt">${[['gloves','Gloves'],['pants','Pants'],['jacket','Jacket'],['helmet','Helmet']].map(([k,l])=>`<div>${GEAR_ICON[k]}${l}</div>`).join('')}</div>
+  <ul class="glist">${[['gloves','Gloves'],['pants','Pants'],['jacket','Jacket'],['helmet','Helmet']].map(([k,l])=>`<li><span class="glp">${gearPic(k)}</span><div><b>${l}</b><small>${esc(GEAR_INFO[k].d)}</small></div></li>`).join('')}</ul>
   <ol class="ghow"><li><b>Plan a group ride</b> and invite at least one friend.</li><li><b>Start the live ride</b> from its card and keep ComeOff open. You are checked in at the meet point and at the destination.</li><li><b>Verified rides add up</b> towards each item. Real riding gear, shipped to you. One claim a month.</li></ol>
   <button class="btn pri" id="gearGo">${ACC.user?'See your garage':'Sign in to start earning'}</button><button class="btn siwno" data-close>Close</button></div>`);}
 /* ---------- why a ride scores what it does ---------- */
@@ -3017,7 +3026,7 @@ function garageHTML(){
   const items=(rw.items||[]).map(i=>{const cl=i.claim;let tag='',act='';
     if(cl)tag=`<span class="rwp ok">${esc({requested:'Claim sent',approved:'Approved',ordered:'Ordered',shipped:'On the way',delivered:'Delivered'}[cl.status]||cl.status)}</span>`;
     else if(i.unlocked){tag='<span class="rwp ok">Unlocked</span>';act=rw.month_claim?`<p class="small mute">One claim a month. Claim this next month.</p>`:`<button class="btn pri" data-claim-item="${esc(i.id)}">Claim your ${esc(i.name.replace(/^Riding /,'').toLowerCase())}</button>`;}
-    return `<details class="rwgear${i.unlocked?' un':''}"><summary><span class="rwgi">${GEAR_ICON[i.id]||''}</span><span class="grow"><b>${esc(i.name)}</b> ${tag}<small>${cl&&cl.tracking_no?`${esc(cl.courier||'')} ${esc(cl.tracking_no)}`:i.pct+'% there'}</small><span class="rwbar"><i style="width:${i.pct}%"></i></span></span></summary>
+    return `<details class="rwgear${i.unlocked?' un':''}"><summary><span class="rwgi${GEAR_INFO[i.id]&&GEAR_INFO[i.id].img?' ph':''}">${gearPic(i.id)}</span><span class="grow"><b>${esc(i.name)}</b> ${tag}${GEAR_INFO[i.id]?`<small class="gdesc">${esc(GEAR_INFO[i.id].d)}</small>`:''}<small>${cl&&cl.tracking_no?`${esc(cl.courier||'')} ${esc(cl.tracking_no)}`:i.pct+'% there'}</small><span class="rwbar"><i style="width:${i.pct}%"></i></span></span></summary>
       <ul class="rwgoals">${i.goals.map(g=>`<li class="${g.v>=g.g?'ok':''}"><span>${esc(g.label)}</span><b>${Math.min(g.v,g.g).toLocaleString('en-IN')} / ${g.g.toLocaleString('en-IN')}</b></li>`).join('')}</ul>${act}</details>`;}).join('');
   const tt=rw.titles||{},allT=Object.keys(TITLE_INFO);
   const stamps=rw.stamps||[],got=new Set(stamps.map(s=>s.id));
@@ -3238,6 +3247,8 @@ document.addEventListener('click',async e=>{const t=e.target;
   if(t.closest('#inAppCopy')){(async()=>{try{await navigator.clipboard.writeText(location.href);toast(`Link copied. Paste it in ${INAPP_IOS?'Safari':'Chrome'}.`);}catch(e){prompt('Copy this link',location.href);}})();return;}
   if(t.closest('#gBrowse')||t.closest('#gBrowse2')){guestOn();return;}
   {const sb=t.closest('.tl .sub');if(sb&&!t.closest('a')){sb.classList.toggle('open');return;}}
+  /* Navigate needs an account; browsing and planning stay open to guests */
+  if(t.closest('.actions .nav')&&!ACC.user){e.preventDefault();needSignIn('navigate','Sign in to navigate to '+(S.dest&&S.dest.name||'this ride'));return;}
   if(t.closest('#gearHow')){gearHowSheet();return;}
   if(t.closest('#gearGo')){closeSheet();go('me');setTimeout(()=>{const f=ACC.user?$('#meBody .garage'):$('#meBody #phIn');if(f){f.scrollIntoView({behavior:'smooth',block:'start'});if(!ACC.user)f.focus();}},350);return;}
   {const sp=t.closest('[data-score-plan]');if(sp){closeSheet();openPlan(sp.dataset.scorePlan);return;}}
