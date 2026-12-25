@@ -9,7 +9,8 @@
   "horsley": "2026-12-21",
   "bheemeshwari": "2026-12-22",
   "mekedatu": "2026-12-23",
-  "shivanasamudra": "2026-12-24"
+  "shivanasamudra": "2026-12-24",
+  "melkote": "2026-12-25"
  },
  "posts": [
   {
@@ -71,7 +72,13 @@
    "kind": "checklist",
    "topic": "Forest road checklist: daylight, animals, gates, documents, checkposts",
    "ride": "shivanasamudra"
+  },
+  {
+   "date": "2026-12-25",
+   "kind": "fact",
+   "topic": "New feature: free gear shows the real products",
+   "ride": "melkote"
   }
  ],
- "last_feature_commit": "280f2e3b171f1c671424b7e6486f27998684eb5c"
+ "last_feature_commit": "1a2161d27a48ac54fe3f27c2e6d9b2edaf22b659"
 }

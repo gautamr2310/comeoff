@@ -1,0 +1,26 @@
+[
+ {
+  "file": "2026-12-25-1-ride",
+  "kind": "ride_place",
+  "dest_id": "melkote",
+  "route": 0,
+  "kicker": "RIDE GUIDE · MELKOTE",
+  "title": "A temple town|up on a rock.",
+  "sub": "Stepped tanks and quiet back roads.",
+  "hud": {
+   "dest": "Melkote",
+   "big": "Morning ride",
+   "corner": "FROM BANGALORE",
+   "tiles": [["LEAVE", "6:00 AM"], ["ROUTE", "Via Mandya"], ["FUEL", "Fill at Mandya"]]
+  }
+ },
+ {
+  "file": "2026-12-25-2-fact",
+  "kind": "fact",
+  "place": "ramanagara",
+  "kicker": "NEW IN COMEOFF · FREE GEAR",
+  "title": "The gear you|can earn.",
+  "text": "The free gear list now shows the real products: LS2 All Terrain 2 gloves, Raida Tourer pants, a Boreal mid-layer jacket and an SMK Stellar full face helmet. Verified group rides add up to each. One claim a month.",
+  "source": "COMEOFF APP"
+ }
+]
