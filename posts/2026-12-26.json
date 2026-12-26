@@ -1,0 +1,70 @@
+[
+ {
+  "file": "2026-12-26-1-ride",
+  "kind": "ride_place",
+  "dest_id": "shivagange",
+  "route": 0,
+  "kicker": "RIDE GUIDE · SHIVAGANGE",
+  "title": "A hill temple|off Tumkur Road.",
+  "sub": "About 1,200 steps to a 1,368 m summit.",
+  "hud": {
+   "dest": "Shivagange",
+   "big": "Morning ride",
+   "corner": "FROM BANGALORE",
+   "tiles": [
+    [
+     "LEAVE",
+     "5:00 AM"
+    ],
+    [
+     "ROUTE",
+     "Tumkur Road (NH48)"
+    ],
+    [
+     "OPEN",
+     "6 AM to 6:30 PM"
+    ]
+   ]
+  },
+  "stops": [
+   "MG Road",
+   "Nelamangala",
+   "Dobbaspet",
+   "Shivagange"
+  ]
+ },
+ {
+  "file": "2026-12-26-2-list",
+  "kind": "list",
+  "place": "mekedatu",
+  "kicker": "RIDE LIST · RIVER RIDES",
+  "title": "Ride down|to the river.",
+  "sub": "In season now. Leave times from each ride plan.",
+  "rows": [
+   {
+    "name": "Bheemeshwari",
+    "right": "5:30 AM"
+   },
+   {
+    "name": "Srirangapatna",
+    "right": "5:30 AM"
+   },
+   {
+    "name": "Hogenakkal Falls",
+    "right": "5:30 AM"
+   },
+   {
+    "name": "Kabini",
+    "right": "5:30 AM"
+   },
+   {
+    "name": "Sangama, Mekedatu",
+    "right": "6:00 AM"
+   },
+   {
+    "name": "Talakadu",
+    "right": "6:00 AM"
+   }
+  ]
+ }
+]
