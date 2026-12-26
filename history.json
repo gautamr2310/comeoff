@@ -10,7 +10,8 @@
   "bheemeshwari": "2026-12-22",
   "mekedatu": "2026-12-23",
   "shivanasamudra": "2026-12-24",
-  "melkote": "2026-12-25"
+  "melkote": "2026-12-25",
+  "shivagange": "2026-12-26"
  },
  "posts": [
   {
@@ -78,6 +79,12 @@
    "kind": "fact",
    "topic": "New feature: free gear shows the real products",
    "ride": "melkote"
+  },
+  {
+   "date": "2026-12-26",
+   "kind": "list",
+   "topic": "River rides in season with leave times",
+   "ride": "shivagange"
   }
  ],
  "last_feature_commit": "b9add6e4a678c0c9a5fb0abe8e0b6d109f0c5326"
