@@ -228,7 +228,7 @@ def frame_ride(c, R, t):
     if d > 0:
         lt = leave_text(R) or ''; w = text(c, lt, 88, 1396, 'Inter', 31, CREAM, True, a * d) if lt else 0
         tg = ('  ·  ' if lt else '') + (R['tags'] or ''); text(c, tg, 88 + w, 1396, 'Inter', fit(c, tg, 'Inter', 31, 900 - w), CREAM, False, a * d)
-        via = 'via ' + R['route_label'] if R['route_label'] else ''; text(c, via, 88, 1438, 'Inter', fit(c, via, 'Inter', 27, 900), MUTE, False, a * d)
+        via = (R['route_label'] if R['route_label'].lower().startswith('via ') else 'via ' + R['route_label']) if R['route_label'] else ''; text(c, via, 88, 1438, 'Inter', fit(c, via, 'Inter', 27, 900), MUTE, False, a * d)
         kn = R['destination_note'] or ('Best time: ' + R['season'] if R['season'] else '')
         if kn: one_line(c, kn, 88, 1478, 'Inter', 27, 900, YEL, True, a * d, 21)
     c.restore(); footer(c)
@@ -382,8 +382,8 @@ def fetch_audio(wd, pairs, files):
 def short(R):
     n = re.split(r'[,(]', R['name'])[0].strip().upper()
     return n if len(n) <= 24 else n[:24].rsplit(' ', 1)[0]
-def next_id():
-    q = json.load(open(HERE + '/queue.json')); done = {p['id'] for p in json.load(open(HERE + '/posted.json'))}
+def next_id():  # one-ride format only; the daily job uses five.py
+    q = sorted(RIDES); done = {p['id'] for p in json.load(open(HERE + '/posted.json'))}
     left = [i for i in q if i not in done and i in RIDES]
     return left[0] if left else None
 if __name__ == '__main__':

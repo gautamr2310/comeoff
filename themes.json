@@ -1,0 +1,327 @@
+[
+ {
+  "id": "halfday",
+  "big": "Half-day",
+  "accent": "rides",
+  "words": "half-day rides",
+  "rides": [
+   "savandurga",
+   "adiyogi",
+   "kokkarebellur",
+   "avalabetta",
+   "kuntibetta"
+  ]
+ },
+ {
+  "id": "water",
+  "big": "River and",
+  "accent": "waterfall rides",
+  "words": "river and waterfall rides",
+  "rides": [
+   "mekedatu",
+   "bheemeshwari",
+   "shivanasamudra",
+   "hogenakkal",
+   "talakona"
+  ]
+ },
+ {
+  "id": "hairpins",
+  "big": "Hairpin",
+  "accent": "rides",
+  "words": "hairpin rides",
+  "rides": [
+   "yelagiri",
+   "mmhills",
+   "yercaud",
+   "kollihills",
+   "ooty"
+  ]
+ },
+ {
+  "id": "heritage",
+  "big": "Heritage",
+  "accent": "rides",
+  "words": "heritage rides",
+  "rides": [
+   "lepakshi",
+   "srirangapatna",
+   "shravanabelagola",
+   "somanathapura",
+   "talakadu"
+  ]
+ },
+ {
+  "id": "coffee",
+  "big": "Coffee country",
+  "accent": "rides",
+  "words": "coffee country rides",
+  "rides": [
+   "sakleshpur",
+   "coorg",
+   "chikmagalur",
+   "kemmangundi",
+   "kalasa"
+  ]
+ },
+ {
+  "id": "forest",
+  "big": "Forest",
+  "accent": "rides",
+  "words": "forest rides",
+  "rides": [
+   "brhills",
+   "gopalaswamy",
+   "kabini",
+   "wayanad",
+   "dandeli"
+  ]
+ },
+ {
+  "id": "short",
+  "big": "One-hour",
+  "accent": "rides",
+  "words": "one-hour rides",
+  "rides": [
+   "avathi",
+   "manchanabele",
+   "pearlvalley",
+   "makalidurga",
+   "ramanagara"
+  ]
+ },
+ {
+  "id": "ruins",
+  "big": "Caves, canyon",
+  "accent": "and ruins",
+  "words": "rides to caves, a canyon and ruins",
+  "rides": [
+   "belur",
+   "gandikota",
+   "belum",
+   "hampi",
+   "badami"
+  ]
+ },
+ {
+  "id": "hillstations",
+  "big": "Hill station",
+  "accent": "rides",
+  "words": "hill station rides",
+  "rides": [
+   "horsley",
+   "munnar",
+   "agumbe",
+   "valparai",
+   "kodaikanal"
+  ]
+ },
+ {
+  "id": "dayout",
+  "big": "Day-out",
+  "accent": "rides",
+  "words": "day-out rides",
+  "rides": [
+   "melkote",
+   "chamundi",
+   "javadhu",
+   "vanivilas",
+   "shettihalli"
+  ]
+ },
+ {
+  "id": "longweekend",
+  "big": "Long weekend",
+  "accent": "rides",
+  "words": "long weekend rides",
+  "rides": [
+   "mahabalipuram",
+   "jog",
+   "pondicherry",
+   "murudeshwar",
+   "gokarna"
+  ]
+ },
+ {
+  "id": "forts",
+  "big": "Fort",
+  "accent": "rides",
+  "words": "fort rides",
+  "rides": [
+   "ambajidurga",
+   "huttaridurga",
+   "gudibande",
+   "madhugiri",
+   "gingee"
+  ]
+ },
+ {
+  "id": "time01",
+  "big": "Rides",
+  "accent": "about an hour away",
+  "words": "rides about an hour away",
+  "rides": [
+   "avathi",
+   "manchanabele",
+   "pearlvalley",
+   "makalidurga",
+   "ramanagara"
+  ]
+ },
+ {
+  "id": "time02",
+  "big": "Rides",
+  "accent": "1 to 1.5 hours away",
+  "words": "rides 1 to 1.5 hours away",
+  "rides": [
+   "shivagange",
+   "antargange",
+   "skandagiri",
+   "nandi",
+   "savandurga"
+  ]
+ },
+ {
+  "id": "time03",
+  "big": "Rides",
+  "accent": "1.5 to 2 hours away",
+  "words": "rides 1.5 to 2 hours away",
+  "rides": [
+   "adiyogi",
+   "ambajidurga",
+   "devarayanadurga",
+   "huttaridurga",
+   "kokkarebellur"
+  ]
+ },
+ {
+  "id": "time04",
+  "big": "Rides",
+  "accent": "2 to 2.5 hours away",
+  "words": "rides 2 to 2.5 hours away",
+  "rides": [
+   "gudibande",
+   "avalabetta",
+   "madhugiri",
+   "mekedatu",
+   "bheemeshwari"
+  ]
+ },
+ {
+  "id": "time05",
+  "big": "Rides",
+  "accent": "2.5 to 3 hours away",
+  "words": "rides 2.5 to 3 hours away",
+  "rides": [
+   "lepakshi",
+   "kuntibetta",
+   "srirangapatna",
+   "shravanabelagola",
+   "somanathapura"
+  ]
+ },
+ {
+  "id": "time06",
+  "big": "Rides",
+  "accent": "about 3 hours away",
+  "words": "rides about 3 hours away",
+  "rides": [
+   "shivanasamudra",
+   "horsley",
+   "melkote",
+   "talakadu",
+   "hogenakkal"
+  ]
+ },
+ {
+  "id": "time07",
+  "big": "Rides",
+  "accent": "3.5 to 4 hours away",
+  "words": "rides 3.5 to 4 hours away",
+  "rides": [
+   "chamundi",
+   "yelagiri",
+   "javadhu",
+   "vanivilas",
+   "shettihalli"
+  ]
+ },
+ {
+  "id": "time08",
+  "big": "Rides",
+  "accent": "4 to 4.5 hours away",
+  "words": "rides 4 to 4.5 hours away",
+  "rides": [
+   "brhills",
+   "gopalaswamy",
+   "kabini",
+   "sakleshpur",
+   "mmhills"
+  ]
+ },
+ {
+  "id": "time09",
+  "big": "Rides",
+  "accent": "4.5 to 5 hours away",
+  "words": "rides 4.5 to 5 hours away",
+  "rides": [
+   "belur",
+   "yercaud",
+   "talakona",
+   "gingee",
+   "coorg"
+  ]
+ },
+ {
+  "id": "time10",
+  "big": "Rides",
+  "accent": "about 5.5 hours away",
+  "words": "rides about 5.5 hours away",
+  "rides": [
+   "kollihills",
+   "chikmagalur",
+   "kemmangundi",
+   "wayanad",
+   "gandikota"
+  ]
+ },
+ {
+  "id": "time11",
+  "big": "Rides",
+  "accent": "6 to 7 hours away",
+  "words": "rides 6 to 7 hours away",
+  "rides": [
+   "belum",
+   "ooty",
+   "kalasa",
+   "hampi",
+   "mahabalipuram"
+  ]
+ },
+ {
+  "id": "time12",
+  "big": "Rides",
+  "accent": "7.5 to 9 hours away",
+  "words": "rides 7.5 to 9 hours away",
+  "rides": [
+   "munnar",
+   "agumbe",
+   "jog",
+   "pondicherry",
+   "valparai"
+  ]
+ },
+ {
+  "id": "time13",
+  "big": "Rides",
+  "accent": "9 to 11 hours away",
+  "words": "rides 9 to 11 hours away",
+  "rides": [
+   "badami",
+   "dandeli",
+   "kodaikanal",
+   "murudeshwar",
+   "gokarna"
+  ]
+ }
+]
