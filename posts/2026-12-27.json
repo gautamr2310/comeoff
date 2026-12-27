@@ -1,0 +1,33 @@
+[
+ {
+  "file": "2026-12-27-1-ride",
+  "kind": "ride_place",
+  "dest_id": "gudibande",
+  "route": 0,
+  "kicker": "RIDE GUIDE · GUDIBANDE",
+  "title": "A boulder fort|above two lakes.",
+  "sub": "17th-century fort with Byrasagara lake below.",
+  "stops": ["MG Road", "Devanahalli", "Peresandra", "Gudibande"],
+  "hud": {
+   "dest": "Gudibande Fort",
+   "big": "Morning ride",
+   "corner": "FROM BANGALORE",
+   "tiles": [["LEAVE", "5:30 AM"], ["ROUTE", "NH44 via Peresandra"], ["FUEL", "Fill up on NH44"]]
+  }
+ },
+ {
+  "file": "2026-12-27-2-checklist",
+  "kind": "checklist",
+  "place": "antargange",
+  "kicker": "RIDE TIPS · ROCK HILLS",
+  "title": "Before you climb|a rock hill.",
+  "sub": "From the warnings in ComeOff ride plans.",
+  "items": [
+   "Skip steep rock climbs in the rain",
+   "Start early, bare rock gets very hot",
+   "Wear shoes with grip for the steep bits",
+   "Stay back from sheer edges for photos",
+   "Skandagiri: book a slot, carry that ID"
+  ]
+ }
+]

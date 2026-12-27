@@ -11,7 +11,8 @@
   "mekedatu": "2026-12-23",
   "shivanasamudra": "2026-12-24",
   "melkote": "2026-12-25",
-  "shivagange": "2026-12-26"
+  "shivagange": "2026-12-26",
+  "gudibande": "2026-12-27"
  },
  "posts": [
   {
@@ -85,6 +86,12 @@
    "kind": "list",
    "topic": "River rides in season with leave times",
    "ride": "shivagange"
+  },
+  {
+   "date": "2026-12-27",
+   "kind": "checklist",
+   "topic": "Rock hill climb checklist: rain, heat, grip, edges, Skandagiri slot",
+   "ride": "gudibande"
   }
  ],
  "last_feature_commit": "b9add6e4a678c0c9a5fb0abe8e0b6d109f0c5326"
