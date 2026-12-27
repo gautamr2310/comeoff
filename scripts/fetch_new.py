@@ -12,20 +12,17 @@ def get(u):
             raise
 def strip(s): return html.unescape(re.sub(r'<[^>]+>', '', s or '')).strip()
 out = []
-RIDES = {'chamundi': ['Chamundi Hills Mysore', 'Chamundeshwari Temple Mysore', 'Chamundi Hill Nandi statue', 'Mysore city view from Chamundi Hill'],
- 'gingee': ['Gingee Fort', 'Gingee Fort Rajagiri', 'Senji fort Krishnagiri'],
- 'javadhu': ['Javadhu Hills', 'Jawadhu Hills', 'Jamunamarathur', 'Beemanmadavu falls', 'Kavalur observatory'],
- 'kalasa': ['Kalasa Karnataka', 'Horanadu Annapoorneshwari temple', 'Kalasa Kudremukh road tea estate', 'Horanadu'],
- 'kemmangundi': ['Kemmangundi', 'Kemmangundi Z point', 'Hebbe Falls', 'Kemmannugundi hills'],
- 'kokkarebellur': ['Kokkarebellur', 'Kokkare Bellur pelican', 'Kokrebellur painted stork'],
- 'mahabalipuram': ['Shore Temple Mahabalipuram', 'Mahabalipuram Pancha Rathas', 'Mamallapuram Arjuna Penance', 'Krishna butter ball'],
- 'murudeshwar': ['Murudeshwar', 'Murudeshwara Shiva statue', 'Murdeshwar temple beach'],
- 'somanathapura': ['Chennakesava Temple Somanathapura', 'Somanathapura Keshava temple', 'Somnathpur Hoysala temple'],
- 'vanivilas': ['Vani Vilasa Sagara', 'Vani Vilas Sagar dam', 'Marikanive dam', 'Vanivilasa Sagara reservoir']}
+RIDES = {'gingee': ['Gingee Fort', 'Gingee Rajagiri', 'Senji fort', 'Gingee Krishnagiri fort', 'Gingee Kalyana Mahal'],
+ 'kemmangundi': ['Kemmangundi', 'Kemmanagundi', 'Kemmannugundi', 'Hebbe Falls', 'Kalhatti falls', 'Bababudangiri'],
+ 'vanivilas': ['Vani Vilasa Sagara', 'Vani Vilas Sagar', 'Marikanive', 'Vanivilasa Sagara', 'Mari Kanive dam Hiriyur']}
 for rid, q in [(r, q) for r, qs in RIDES.items() for q in qs]:
     p = {'action': 'query', 'format': 'json', 'generator': 'search', 'gsrnamespace': 6, 'gsrlimit': 15, 'gsrsearch': q + ' filetype:bitmap',
          'prop': 'imageinfo', 'iiprop': 'url|size|extmetadata|mime', 'iiurlwidth': 1280}
-    d = json.loads(get(API + '?' + urllib.parse.urlencode(p)))
+    for t in range(4):
+        d = json.loads(get(API + '?' + urllib.parse.urlencode(p)) or b'{}')
+        if 'query' in d or 'batchcomplete' in d: break
+        print('retry', rid, q, str(d)[:120]); time.sleep(10*(t+1))
+    print(rid, q, len((d.get('query') or {}).get('pages', {})))
     for pg in sorted((d.get('query') or {}).get('pages', {}).values(), key=lambda x: x.get('index', 99)):
         ii = (pg.get('imageinfo') or [{}])[0]; m = ii.get('extmetadata') or {}
         lic = strip((m.get('LicenseShortName') or {}).get('value', ''))
@@ -35,8 +32,8 @@ for rid, q in [(r, q) for r, qs in RIDES.items() for q in qs]:
     time.sleep(1.5)
 keep = []
 for c in out[:80]:
-    f = f'n{len(keep)+1}.jpg'
+    f = f'm{len(keep)+1}.jpg'
     try: open('photos-new/' + f, 'wb').write(get(c['thumb'])); c['file'] = f; keep.append(c)
     except Exception as e: print('dl', e)
     time.sleep(2)
-json.dump(keep, open('photos-new/candidates.json', 'w'), indent=1, ensure_ascii=False); print(len(keep))
+json.dump(keep, open('photos-new/candidates2.json', 'w'), indent=1, ensure_ascii=False); print(len(keep))
