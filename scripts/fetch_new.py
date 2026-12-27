@@ -1,5 +1,5 @@
 import json, os, re, time, urllib.parse, urllib.request, html
-UA = 'ComeOffPlacePhotos/1.2 (https://comeoff.in/support.html)'
+UA = 'ComeOffPlacePhotos/1.3 (https://comeoff.in/support.html)'
 API = 'https://commons.wikimedia.org/w/api.php'
 OK = re.compile(r'^(cc0|cc-by(-sa)?-[0-9.]+|cc by(-sa)? [0-9.]+|public domain|pd)', re.I)
 os.makedirs('photos-new', exist_ok=True)
@@ -12,12 +12,16 @@ def get(u):
             raise
 def strip(s): return html.unescape(re.sub(r'<[^>]+>', '', s or '')).strip()
 out = []
-RIDES = {'badami': ['Badami cave temples', 'Badami Agastya lake Bhutanatha temple', 'Badami sandstone cliffs'],
- 'belum': ['Belum Caves', 'Belum Caves entrance', 'Belum Caves Buddha statue'],
- 'belur': ['Chennakeshava Temple Belur', 'Hoysaleswara Temple Halebidu', 'Belur temple Hoysala'],
- 'dandeli': ['Dandeli Kali river', 'Dandeli forest', 'Supa dam Kali river', 'Syntheri Rocks'],
- 'shravanabelagola': ['Shravanabelagola Gommateshwara', 'Shravanabelagola Vindhyagiri', 'Shravanabelagola Chandragiri view'],
- 'talakona': ['Talakona waterfall', 'Talakona falls', 'Talakona forest Sri Venkateswara National Park']}
+RIDES = {'chamundi': ['Chamundi Hills Mysore', 'Chamundeshwari Temple Mysore', 'Chamundi Hill Nandi statue', 'Mysore city view from Chamundi Hill'],
+ 'gingee': ['Gingee Fort', 'Gingee Fort Rajagiri', 'Senji fort Krishnagiri'],
+ 'javadhu': ['Javadhu Hills', 'Jawadhu Hills', 'Jamunamarathur', 'Beemanmadavu falls', 'Kavalur observatory'],
+ 'kalasa': ['Kalasa Karnataka', 'Horanadu Annapoorneshwari temple', 'Kalasa Kudremukh road tea estate', 'Horanadu'],
+ 'kemmangundi': ['Kemmangundi', 'Kemmangundi Z point', 'Hebbe Falls', 'Kemmannugundi hills'],
+ 'kokkarebellur': ['Kokkarebellur', 'Kokkare Bellur pelican', 'Kokrebellur painted stork'],
+ 'mahabalipuram': ['Shore Temple Mahabalipuram', 'Mahabalipuram Pancha Rathas', 'Mamallapuram Arjuna Penance', 'Krishna butter ball'],
+ 'murudeshwar': ['Murudeshwar', 'Murudeshwara Shiva statue', 'Murdeshwar temple beach'],
+ 'somanathapura': ['Chennakesava Temple Somanathapura', 'Somanathapura Keshava temple', 'Somnathpur Hoysala temple'],
+ 'vanivilas': ['Vani Vilasa Sagara', 'Vani Vilas Sagar dam', 'Marikanive dam', 'Vanivilasa Sagara reservoir']}
 for rid, q in [(r, q) for r, qs in RIDES.items() for q in qs]:
     p = {'action': 'query', 'format': 'json', 'generator': 'search', 'gsrnamespace': 6, 'gsrlimit': 15, 'gsrsearch': q + ' filetype:bitmap',
          'prop': 'imageinfo', 'iiprop': 'url|size|extmetadata|mime', 'iiurlwidth': 1280}
@@ -30,7 +34,7 @@ for rid, q in [(r, q) for r, qs in RIDES.items() for q in qs]:
         out.append({'ride': rid, 'q': q, 'title': pg['title'], 'thumb': ii['thumburl'], 'page': ii['descriptionurl'], 'license': lic, 'artist': strip((m.get('Artist') or {}).get('value', ''))[:120]})
     time.sleep(1.5)
 keep = []
-for c in out[:48]:
+for c in out[:80]:
     f = f'n{len(keep)+1}.jpg'
     try: open('photos-new/' + f, 'wb').write(get(c['thumb'])); c['file'] = f; keep.append(c)
     except Exception as e: print('dl', e)
