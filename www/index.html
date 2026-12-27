@@ -166,7 +166,7 @@ input,select{min-height:48px;font-size:16px;background:var(--card);border:2px so
 .anyres{position:absolute;left:0;right:0;top:52px;z-index:1250;background:#fff;border:3px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);overflow:hidden}
 .anyres button{display:block;width:100%;text-align:left;padding:10px 14px;border:0;border-bottom:1px solid var(--line);background:none;font:inherit;cursor:pointer}
 .anyres button:last-child{border-bottom:0}.anyres b{display:block}.anyres span{font-size:13px;color:var(--mute)}
-#anyRecent{padding:8px 0 0}#anyRecent .chip{display:inline-flex;align-items:center;gap:6px}#anyRecent .chip i{font-style:normal;color:var(--mute);padding-left:4px}
+#anyRecent{padding:8px 0 0}#anyRecent .chip{display:inline-flex;align-items:center;gap:0;padding-right:0}#anyRecent .chip i{font-style:normal;color:var(--mute);display:inline-flex;align-items:center;justify-content:center;align-self:stretch;width:44px;min-height:40px;margin-left:4px;font-size:20px;line-height:1;border-left:2px solid var(--line);border-radius:0 999px 999px 0}#anyRecent .chip i:active{background:var(--line)}
 </style>
 <style>
 .inapp a{font-weight:700}.inapp .iahelp{display:none}.inapp.flash .iahelp,.inapp.tried .iahelp{display:inline}
@@ -1003,7 +1003,10 @@ $('#anyOpen').addEventListener('click',()=>setSrch(true));
 $('#anyIn').addEventListener('blur',()=>setTimeout(()=>{const i=$('#anyIn');if(document.activeElement!==i&&!i.value.trim()&&$('#anyRes').classList.contains('hide'))setSrch(false);},200));
 $('#anyRes').addEventListener('click',e=>{const b=e.target.closest('[data-ai]');if(!b)return;const pl=S.anyRes[+b.dataset.ai];
   $('#anyRes').classList.add('hide');$('#anyIn').value='';const d=addCustom(pl);renderRecent();openPlan(d.id);});
-$('#anyRecent').addEventListener('click',e=>{const x=e.target.closest('[data-cx]');if(x){e.stopPropagation();CUSTOM=CUSTOM.filter(d=>d.id!==x.dataset.cx);try{localStorage.setItem('co_custom',JSON.stringify(CUSTOM));}catch(err){}renderRecent();return;}
+$('#anyRecent').addEventListener('click',e=>{let x=e.target.closest('[data-cx]');
+  /* a tap that lands on the chip but inside the cross's end of it still removes */
+  if(!x){const c=e.target.closest('[data-cid]'),i=c&&c.querySelector('[data-cx]');if(i&&e.clientX>=i.getBoundingClientRect().left-4)x=i;}
+  if(x){e.stopPropagation();CUSTOM=CUSTOM.filter(d=>d.id!==x.dataset.cx);try{localStorage.setItem('co_custom',JSON.stringify(CUSTOM));}catch(err){}renderRecent();return;}
   const b=e.target.closest('[data-cid]');if(b)openPlan(b.dataset.cid);});
 document.addEventListener('click',e=>{if(!e.target.closest('.anywhere'))$('#anyRes').classList.add('hide');});
 /* discover map */
