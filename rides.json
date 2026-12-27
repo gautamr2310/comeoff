@@ -1,0 +1,5658 @@
+{
+ "adiyogi": {
+  "id": "adiyogi",
+  "name": "Adiyogi, Chikkaballapur",
+  "mins": 94,
+  "km": 74,
+  "usual_start": "3:00 to 4:00 PM for sunset and the 7 PM light show",
+  "tags": "Statue · Sunset",
+  "timing": "any",
+  "stay_hours": 2,
+  "season": "All year; avoid Mahashivratri week unless you have registered",
+  "description": "The 112-foot Adiyogi bust at Isha's Chikkaballapur centre, under the Nandi hills. Entry is free and the 15-minute light show starts at 7 PM.",
+  "destination_note": "Bike parking is ₹20. Easy to pair with a Nandi Hills sunrise in the morning.",
+  "scenery": 4,
+  "riding": 3,
+  "route_label": "NH44 via Devanahalli and Chikkaballapur",
+  "route_notes": "Airport road to Devanahalli, NH44 past Chikkaballapur, then right towards Avalagurki. The last stretch is narrow village road.",
+  "via": [
+   {
+    "name": "Devanahalli",
+    "lat": 13.24835,
+    "lon": 77.71344
+   },
+   {
+    "name": "Chikkaballapur bypass",
+    "lat": 13.39338,
+    "lon": 77.74052
+   }
+  ],
+  "lat": 13.48673,
+  "lon": 77.70661,
+  "food": [
+   {
+    "name": "Indian Paratha Company",
+    "area": "NH44 near the airport turn",
+    "notes": "Long paratha menu with chai and lassi, big parking; the go-to before a Nandi run",
+    "lat": 13.165,
+    "lon": 77.623,
+    "km_in": 23,
+    "off_km": 0.6,
+    "own": false,
+    "src": "https://www.ridivo.com/blogs/best-breakfast-stops-for-riders-near-bangalore-june-2026"
+   }
+  ],
+  "photo": {
+   "by": "Prabhuthiru57",
+   "lic": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Adiyogi_Shiva_steel_burst_2018.jpg"
+  }
+ },
+ "agumbe": {
+  "id": "agumbe",
+  "name": "Agumbe",
+  "mins": 460,
+  "km": 384,
+  "usual_start": "5:00 AM",
+  "tags": "Rainforest · Ghat",
+  "timing": "any",
+  "stay_hours": 12,
+  "season": "Monsoon for rainforest, October to February for clear sunsets",
+  "description": "Rainforest, the Agumbe ghat hairpins and its famous sunset point.",
+  "destination_note": null,
+  "scenery": 5,
+  "riding": 5,
+  "route_label": "Via Tiptur, Kadur and Shivamogga",
+  "route_notes": "Plains to Shivamogga, then forest roads through Thirthahalli to the top of the Agumbe ghat.",
+  "via": [
+   {
+    "name": "Tumakuru",
+    "lat": 13.3379,
+    "lon": 77.1173
+   },
+   {
+    "name": "Tiptur",
+    "lat": 13.256,
+    "lon": 76.477
+   },
+   {
+    "name": "Kadur",
+    "lat": 13.553,
+    "lon": 76.011
+   },
+   {
+    "name": "Shivamogga",
+    "lat": 13.9299,
+    "lon": 75.5681
+   },
+   {
+    "name": "Thirthahalli",
+    "lat": 13.688,
+    "lon": 75.244
+   }
+  ],
+  "lat": 13.5027,
+  "lon": 75.0952,
+  "food": [
+   {
+    "name": "Pavithra Idli Hotel",
+    "area": "Kyathsandra, just before Tumkur",
+    "notes": "Thatte idli and vada with butter, filter coffee; 6 am to noon, queues on weekend mornings",
+    "lat": 13.31469,
+    "lon": 77.14638,
+    "km_in": 64,
+    "off_km": 0.1,
+    "own": false,
+    "src": "https://www.tripoto.com/karnataka/trips/5-breakfast-ride-getaways-from-bangalore-ezroadtrip-blogs-5d3aaffa1c633"
+   },
+   {
+    "name": "Preethi Canteen",
+    "area": "Birur, Shivamogga road",
+    "notes": "Benne khali dosa, vada and coffee; shut mid-afternoon and on Thursdays",
+    "lat": 13.60121,
+    "lon": 75.97004,
+    "km_in": 213,
+    "off_km": 0.4,
+    "own": false,
+    "src": "https://www.tripoto.com/karnataka/trips/5-breakfast-ride-getaways-from-bangalore-ezroadtrip-blogs-5d3aaffa1c633"
+   },
+   {
+    "name": "Meenakshi Bhavan",
+    "area": "BH Road, Shivamogga",
+    "notes": "Dosa, idli and vada; opens around 9:30 am so it suits a late breakfast",
+    "lat": 13.93352,
+    "lon": 75.5825,
+    "km_in": 277,
+    "off_km": 0.2,
+    "own": false,
+    "src": "https://www.holidify.com/places/shimoga/restaurants-places-to-eat-local-cuisine.html"
+   }
+  ],
+  "photo": {
+   "by": "Shashidhara halady",
+   "lic": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Agumbe_View_point.jpg"
+  }
+ },
+ "ambajidurga": {
+  "id": "ambajidurga",
+  "name": "Ambaji Durga, Chintamani",
+  "mins": 99,
+  "km": 83,
+  "usual_start": "6:00 AM, to finish the hike before the heat",
+  "tags": "Fort · Hike",
+  "timing": "morning",
+  "stay_hours": 3.5,
+  "season": "October to February; avoid heavy rain",
+  "description": "Maratha-era fort ruins and a hilltop temple on a boulder hill just west of Chintamani, with views over Chintamani and Kaiwara to Nandi Hills and Skandagiri. Park at the Anna Dana centre or the Durga Temple, then hike 1 to 1.5 hours to the top.",
+  "destination_note": "No permit or entry fee. Camping and overnight stays are not allowed.",
+  "scenery": 4,
+  "riding": 3,
+  "route_label": "Old Madras Road, Hoskote, Chintamani Road",
+  "route_notes": "Old Madras Road past Hoskote, then left onto the Chintamani road. After the turn for the Kailasagiri temple road, the last stretch climbs on a rough, uneven surface: ride slowly.",
+  "via": [
+   {
+    "name": "Hoskote",
+    "lat": 13.0707,
+    "lon": 77.7982
+   }
+  ],
+  "lat": 13.39958,
+  "lon": 78.00714,
+  "food": [
+   {
+    "name": "Anand Dum Biryani",
+    "area": "Hoskote, Old Madras Road",
+    "notes": "Mutton dum biryani and paya soup, sells out early on weekends; police now stop biryani places here opening before sunrise",
+    "lat": 13.0624,
+    "lon": 77.773,
+    "km_in": 21,
+    "off_km": 0.1,
+    "own": false,
+    "src": "https://www.thenewsminute.com/article/hoskote-s-anand-dum-biryani-sees-massive-queues-bengalureans-flock-eatery-133629"
+   }
+  ],
+  "photo": null
+ },
+ "antargange": {
+  "id": "antargange",
+  "name": "Antara Gange, Kolar",
+  "mins": 84,
+  "km": 70,
+  "usual_start": "6:00 AM",
+  "tags": "Caves · Boulders",
+  "timing": "morning",
+  "stay_hours": 2,
+  "season": "Winter; sunrise from the top",
+  "description": "Volcanic caves and boulder trails above Kolar town.",
+  "destination_note": null,
+  "scenery": 3,
+  "riding": 3,
+  "route_label": "Old Madras Road and NH75 via Hoskote",
+  "route_notes": "Fast highway to Kolar via Hoskote. At Kolar the road doubles back and winds up the hill; you can ride to the top or park at the temple and climb about 200 steps.",
+  "via": [
+   {
+    "name": "Hoskote",
+    "lat": 13.0707,
+    "lon": 77.7982
+   }
+  ],
+  "lat": 13.1453,
+  "lon": 78.1486,
+  "food": [
+   {
+    "name": "Anand Dum Biryani",
+    "area": "Hoskote, Old Madras Road",
+    "notes": "Mutton dum biryani and paya soup, sells out early on weekends; police now stop biryani places here opening before sunrise",
+    "lat": 13.0624,
+    "lon": 77.773,
+    "km_in": 21,
+    "off_km": 0.0,
+    "own": false,
+    "src": "https://www.thenewsminute.com/article/hoskote-s-anand-dum-biryani-sees-massive-queues-bengalureans-flock-eatery-133629"
+   },
+   {
+    "name": "Vasudev Adigas, Kolar Road",
+    "area": "Narsapura",
+    "notes": "Biker favourite highway joint with huge parking, CCD and Polar Bear on site",
+    "lat": 13.129,
+    "lon": 77.965,
+    "km_in": 47,
+    "off_km": 0.3,
+    "own": true,
+    "src": null
+   },
+   {
+    "name": "Vasudev Adigas, Kolar Road",
+    "area": "NH75 towards Kolar",
+    "notes": "Biker favourite highway joint with huge parking, CCD and Polar Bear",
+    "lat": 13.129,
+    "lon": 77.965,
+    "km_in": 47,
+    "off_km": 0.3,
+    "own": false,
+    "src": "https://www.tripoto.com/kolar/trips/day-ride-to-antargange-904127"
+   },
+   {
+    "name": "Sri Shanthi Sagar, Kondaranahalli",
+    "area": "Kolar",
+    "notes": "Classic South Indian tiffin",
+    "lat": 13.124,
+    "lon": 78.09,
+    "km_in": 61,
+    "off_km": 0.4,
+    "own": false,
+    "src": "https://www.team-bhp.com/forum/travelogues/162883-bike-ride-adima-folk-village-near-kolar-karnataka.html"
+   },
+   {
+    "name": "Sri Shanthi Sagar, NH 4 Kondaranahalli",
+    "area": "Kolar",
+    "notes": "Classic South Indian tiffin before the climb",
+    "lat": 13.13,
+    "lon": 78.11,
+    "km_in": 64,
+    "off_km": 0.6,
+    "own": true,
+    "src": null
+   }
+  ],
+  "photo": {
+   "by": "Sneha G Gupta",
+   "lic": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:1_Antara_Gange_temple,_Kolar,_Karnataka.jpg"
+  }
+ },
+ "avalabetta": {
+  "id": "avalabetta",
+  "name": "Avalabetta",
+  "mins": 125,
+  "km": 96,
+  "usual_start": "4:30 AM for sunrise",
+  "tags": "Hilltop · Viewpoints",
+  "timing": "sunrise",
+  "stay_hours": 2,
+  "season": "October to March",
+  "description": "A quieter Nandi: a 2 km walk up from the base parking, a temple, and a beak-shaped rock that juts out over the valley. Sunrise point near the temple, sunset point at the beak rock.",
+  "destination_note": "Reported open 6 AM to 5 PM; entry is free.",
+  "scenery": 4,
+  "riding": 4,
+  "route_label": "NH44, left at Peresandra Cross",
+  "route_notes": "NH44 past Chikkaballapur, left at Peresandra Cross towards Gauribidanur, then right to the Avalabetta hill road. Park at the base; visitors' vehicles are not allowed up, so walk the last 2 km (30 to 60 minutes).",
+  "via": [
+   {
+    "name": "Devanahalli",
+    "lat": 13.24835,
+    "lon": 77.71344
+   },
+   {
+    "name": "Peresandra",
+    "lat": 13.58601,
+    "lon": 77.79205
+   }
+  ],
+  "lat": 13.57753,
+  "lon": 77.67269,
+  "food": [
+   {
+    "name": "Indian Paratha Company",
+    "area": "NH44 near the airport turn",
+    "notes": "Long paratha menu with chai and lassi, big parking; the go-to before a Nandi run",
+    "lat": 13.165,
+    "lon": 77.623,
+    "km_in": 23,
+    "off_km": 0.6,
+    "own": false,
+    "src": "https://www.ridivo.com/blogs/best-breakfast-stops-for-riders-near-bangalore-june-2026"
+   }
+  ],
+  "photo": {
+   "by": "Aranyaparva",
+   "lic": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Panoramic_view_from_Avalabetta.jpg"
+  }
+ },
+ "avathi": {
+  "id": "avathi",
+  "name": "Avathi Lake and Avathi Betta",
+  "mins": 53,
+  "km": 43,
+  "usual_start": "5:00 AM",
+  "tags": "Lake · Hillock",
+  "timing": "sunrise",
+  "stay_hours": 1.5,
+  "season": "September to February, after the monsoon",
+  "description": "Short sunrise ride past Devanahalli to a lake ringed by hillocks. About 200 steps up Avathi Betta look out over Nandi Hills and Savandurga.",
+  "destination_note": "Good for the 3 to 4 hour slot.",
+  "scenery": 3,
+  "riding": 3,
+  "route_label": "Ballari Road (NH44) via Devanahalli",
+  "route_notes": "Airport road to Devanahalli, then village roads east to Avathi.",
+  "via": [
+   {
+    "name": "Devanahalli",
+    "lat": 13.24835,
+    "lon": 77.71344
+   }
+  ],
+  "lat": 13.29641,
+  "lon": 77.72586,
+  "food": [
+   {
+    "name": "Indian Paratha Company",
+    "area": "NH44 near the airport turn",
+    "notes": "Long paratha menu with chai and lassi, big parking; the go-to before a Nandi run",
+    "lat": 13.165,
+    "lon": 77.623,
+    "km_in": 23,
+    "off_km": 0.6,
+    "own": false,
+    "src": "https://www.ridivo.com/blogs/best-breakfast-stops-for-riders-near-bangalore-june-2026"
+   }
+  ],
+  "photo": null
+ },
+ "badami": {
+  "id": "badami",
+  "name": "Badami",
+  "mins": 549,
+  "km": 458,
+  "usual_start": "4:30 AM; about 460 km, so plan three days",
+  "tags": "Caves · Heritage",
+  "timing": "any",
+  "stay_hours": 18,
+  "season": "October to February",
+  "description": "Cave temples cut into red sandstone cliffs above a lake, with the old temples of Pattadakal and Aihole a short ride away.",
+  "destination_note": "Stay two nights: one day for the caves and the lake, one for Pattadakal (22 km) and Aihole (35 km). Sources disagree on the cave hours (6 AM to 6 PM, or 9 AM to 5:30 PM) and the ticket (Rs 25 to 40), so plan to enter at 9 AM and check at the counter.",
+  "scenery": 5,
+  "riding": 3,
+  "route_label": "NH48 and NH50 via Chitradurga, Hosapete and Gajendragad",
+  "route_notes": "About 460 km. Highway through Chitradurga and Hosapete to Kushtagi, then about 70 km of two-lane state roads through Gajendragad. Passes close to Hampi, so you can split the ride there.",
+  "via": [
+   {
+    "name": "Tumakuru",
+    "lat": 13.3379,
+    "lon": 77.1173
+   },
+   {
+    "name": "Chitradurga",
+    "lat": 14.2505,
+    "lon": 76.423
+   },
+   {
+    "name": "Kudligi",
+    "lat": 14.8959,
+    "lon": 76.3901
+   },
+   {
+    "name": "Hosapete bypass",
+    "lat": 15.2505,
+    "lon": 76.3615
+   },
+   {
+    "name": "Kushtagi",
+    "lat": 15.7572,
+    "lon": 76.1907
+   },
+   {
+    "name": "Gajendragad",
+    "lat": 15.733,
+    "lon": 75.9641
+   }
+  ],
+  "lat": 15.9182858,
+  "lon": 75.6841104,
+  "food": [
+   {
+    "name": "Pavithra Idli Hotel",
+    "area": "Kyathsandra, just before Tumkur",
+    "notes": "Thatte idli and vada with butter, filter coffee; 6 am to noon, queues on weekend mornings",
+    "lat": 13.31469,
+    "lon": 77.14638,
+    "km_in": 64,
+    "off_km": 0.2,
+    "own": false,
+    "src": "https://www.tripoto.com/karnataka/trips/5-breakfast-ride-getaways-from-bangalore-ezroadtrip-blogs-5d3aaffa1c633"
+   },
+   {
+    "name": "Paakashala",
+    "area": "NH48, Chitradurga",
+    "notes": "Veg highway restaurant by the turn for Hosapete, open from 7 AM; big parking and clean toilets, but recent food reviews are mixed",
+    "lat": 14.2489588,
+    "lon": 76.4258181,
+    "km_in": 196,
+    "off_km": 0.1,
+    "own": true,
+    "src": "https://www.google.com/maps/place?q=place_id:ChIJ3z9ERG11ujsR6dNbRtDB8eo"
+   },
+   {
+    "name": "Banashri Hotel",
+    "area": "Opposite Badami bus stand",
+    "notes": "Idli, vada, puri and the local girmit from 7 AM; simple and busy",
+    "lat": 15.923923,
+    "lon": 75.6793845,
+    "km_in": 439,
+    "off_km": 0.8,
+    "own": true,
+    "src": "https://www.google.com/maps/place?q=place_id:ChIJuxM9ehCHuDsRfDKarpQqPUY"
+   }
+  ],
+  "photo": {
+   "by": "Rajeshodayanchal",
+   "lic": "CC BY-SA 3.0",
+   "src": "https://commons.wikimedia.org/wiki/File:A-cave-temple-at-badami.JPG"
+  }
+ },
+ "belum": {
+  "id": "belum",
+  "name": "Belum Caves",
+  "mins": 363,
+  "km": 303,
+  "usual_start": "5:30 AM; about 300 km, so plan two days or pair it with Gandikota",
+  "tags": "Caves · Highway",
+  "timing": "any",
+  "stay_hours": 14,
+  "season": "October to February",
+  "description": "India's second-longest cave system, under flat farmland in Andhra: about 1.5 km of lit passages down to an underground stream, 46 m below the entrance. Fast NH44 most of the way.",
+  "destination_note": "The caves are open 10 AM to 5:30 PM, last entry 4:30 PM, and the walk inside takes 1.5 to 2 hours. Tickets were Rs 70 to 90 for an adult in 2026; carry cash, as signal is patchy. Gandikota is about 60 km away, so many riders do both on one weekend. Few places to eat or stay at the caves; Tadipatri, 30 km back, has more.",
+  "scenery": 3,
+  "riding": 3,
+  "route_label": "NH44 to Anantapur, then Tadipatri",
+  "route_notes": "About 300 km. Six-lane NH44 to Anantapur, then about 60 km to Tadipatri and 30 km more to the caves. Riders in 2026 found the Anantapur to Tadipatri road newly built, with some work still going on.",
+  "via": [
+   {
+    "name": "Devanahalli",
+    "lat": 13.2468,
+    "lon": 77.7116
+   },
+   {
+    "name": "Anantapur",
+    "lat": 14.6899,
+    "lon": 77.5835
+   },
+   {
+    "name": "Tadipatri",
+    "lat": 14.9064,
+    "lon": 78.0156
+   }
+  ],
+  "lat": 15.1025794,
+  "lon": 78.1115072,
+  "food": [
+   {
+    "name": "Indian Paratha Company",
+    "area": "NH44 near the airport turn",
+    "notes": "Long paratha menu with chai and lassi, big parking; the go-to before a Nandi run",
+    "lat": 13.165,
+    "lon": 77.623,
+    "km_in": 22,
+    "off_km": 0.9,
+    "own": false,
+    "src": "https://www.ridivo.com/blogs/best-breakfast-stops-for-riders-near-bangalore-june-2026"
+   },
+   {
+    "name": "Nandi Upachar",
+    "area": "NH44 near Nandi Cross",
+    "notes": "Highway breakfast stop on the Nandi and Lepakshi side",
+    "lat": 13.33,
+    "lon": 77.693,
+    "km_in": 44,
+    "off_km": 2.9,
+    "own": false,
+    "src": "https://gowheelo.com/blogs/bike-trips-from-bangalore"
+   }
+  ],
+  "photo": {
+   "by": "Naga Praveena Sharma P",
+   "lic": "CC BY-SA 3.0",
+   "src": "https://commons.wikimedia.org/wiki/File:The_Main_Caves,_Belum,_Andhra_Pradesh.jpg"
+  }
+ },
+ "belur": {
+  "id": "belur",
+  "name": "Belur and Halebidu",
+  "mins": 282,
+  "km": 235,
+  "usual_start": "5:30 AM; about 235 km, so a long day or two days",
+  "tags": "Temples · Heritage",
+  "timing": "morning",
+  "stay_hours": 5,
+  "season": "October to March",
+  "description": "Two UNESCO-listed Hoysala temples past Hassan, about 16 km apart, with almost every wall carved in fine soapstone detail.",
+  "destination_note": "See Belur in the morning and Halebidu after it; both are free to enter. Hire one of the approved guides at the gate. Stay a night in Hassan if you do not want to ride back the same day.",
+  "scenery": 3,
+  "riding": 3,
+  "route_label": "NH75 via Kunigal, Channarayapatna and Hassan",
+  "route_notes": "About 235 km from MG Road. Fast four-lane Hassan highway most of the way, busy with trucks, then the good two-lane Belur road from Hassan. Take care around the Hassan bypass and on village stretches. Halebidu is about 16 km beyond Belur.",
+  "via": [
+   {
+    "name": "Nelamangala",
+    "lat": 13.097,
+    "lon": 77.393
+   },
+   {
+    "name": "Kunigal",
+    "lat": 13.023,
+    "lon": 77.0284
+   },
+   {
+    "name": "Hirisave",
+    "lat": 12.9533,
+    "lon": 76.5807
+   },
+   {
+    "name": "Channarayapatna",
+    "lat": 12.905,
+    "lon": 76.388
+   },
+   {
+    "name": "Hassan",
+    "lat": 13.0072,
+    "lon": 76.0962
+   }
+  ],
+  "lat": 13.1629637,
+  "lon": 75.860315,
+  "food": [
+   {
+    "name": "Malgudi Mylari Mane",
+    "area": "Nelamangala, start of the Hassan road",
+    "notes": "Meat breakfast: koli khara, mutton chops, Mylari dose with curry; biker groups stop here",
+    "lat": 13.05819,
+    "lon": 77.34965,
+    "km_in": 34,
+    "off_km": 0.8,
+    "own": false,
+    "src": "https://stayeatsee.com/magazine/where-eat-bangalore-mangalore-highway"
+   },
+   {
+    "name": "Kunigal Thatte Idli",
+    "area": "Kunigal",
+    "notes": "Thatte idli with chutney",
+    "lat": 13.023,
+    "lon": 77.0284,
+    "km_in": 70,
+    "off_km": 0.0,
+    "own": false,
+    "src": "https://www.ridivo.com/blogs/best-breakfast-stops-for-riders-near-bangalore-june-2026"
+   },
+   {
+    "name": "Swathi Delicacy",
+    "area": "Yediyur",
+    "notes": "Big veg restaurant on NH75, open from 6:30 AM; huge parking, clean toilets and quick dosas",
+    "lat": 12.9954113,
+    "lon": 76.9003171,
+    "km_in": 86,
+    "off_km": 0.1,
+    "own": true,
+    "src": "https://www.google.com/maps/place?q=place_id:ChIJ96aG-WvDrzsRc_m5a0QoaiI"
+   },
+   {
+    "name": "Hotel Mayura",
+    "area": "Bellur Cross, NH75",
+    "notes": "Set dosa, vada, ghee pongal and coffee; big enclosed parking and clean toilets",
+    "lat": 12.96329,
+    "lon": 76.76204,
+    "km_in": 101,
+    "off_km": 0.1,
+    "own": false,
+    "src": "https://stayeatsee.com/magazine/where-eat-bangalore-mangalore-highway"
+   }
+  ],
+  "photo": {
+   "by": "Dineshkannambadi",
+   "lic": "CC BY-SA 3.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Chennakeshava_Temple_at_Belur.jpg"
+  }
+ },
+ "bheemeshwari": {
+  "id": "bheemeshwari",
+  "name": "Bheemeshwari",
+  "mins": 144,
+  "km": 112,
+  "usual_start": "5:30 to 6:00 AM",
+  "tags": "River · Forest",
+  "timing": "morning",
+  "stay_hours": 3,
+  "season": "Post-monsoon to February",
+  "description": "Cauvery riverside camp through the forest stretch past Halagur.",
+  "destination_note": null,
+  "scenery": 3,
+  "riding": 4,
+  "route_label": "Kanakapura Road via Sathanur and Muthathi road",
+  "route_notes": "Good road with fuel options to Kanakapura; the stretch from Sathanur through the forest towards Muthathi and Bheemeshwari is the highlight.",
+  "via": [
+   {
+    "name": "Kanakapura",
+    "lat": 12.5463,
+    "lon": 77.4199
+   },
+   {
+    "name": "Sathanur",
+    "lat": 12.438,
+    "lon": 77.43
+   }
+  ],
+  "lat": 12.3075,
+  "lon": 77.3022,
+  "food": [
+   {
+    "name": "Hotel Yoga Prasanna",
+    "area": "Kaggalipura, Kanakapura Road",
+    "notes": "Excellent thatte idli with saagu; small lot",
+    "lat": 12.794,
+    "lon": 77.512,
+    "km_in": 26,
+    "off_km": 0.7,
+    "own": false,
+    "src": "http://traveltwosome.com/weekend-getaways-br-hills-national-park"
+   },
+   {
+    "name": "Vasu Hotel",
+    "area": "Kanakapura",
+    "notes": "Masala dosa and filter coffee, since 1969",
+    "lat": 12.5463,
+    "lon": 77.4199,
+    "km_in": 57,
+    "off_km": 0.0,
+    "own": false,
+    "src": "https://www.theloapers.com/2026/02/hosadurga-betta-trek-lost-priest-chap.html"
+   }
+  ],
+  "photo": {
+   "by": "Ashwin Kumar",
+   "lic": "CC BY-SA 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Cauvery_Kaveri_River_Karnataka_India_(2).jpg"
+  }
+ },
+ "brhills": {
+  "id": "brhills",
+  "name": "BR Hills",
+  "mins": 248,
+  "km": 183,
+  "usual_start": "6:00 AM",
+  "tags": "Forest · Hills",
+  "timing": "morning",
+  "stay_hours": 4,
+  "season": "October to March",
+  "description": "Biligiriranga temple hills inside a tiger reserve forest.",
+  "destination_note": "Forest roads: ride in daylight and watch for wildlife.",
+  "scenery": 4,
+  "riding": 4,
+  "route_label": "Kanakapura, Malavalli, Kollegal",
+  "route_notes": "The pros' favourite: Kanakapura Road and Kollegal, then Yelandur and the forest climb through the BRT Tiger Reserve. About 185 km.",
+  "via": [
+   {
+    "name": "Kanakapura",
+    "lat": 12.5463,
+    "lon": 77.4199
+   },
+   {
+    "name": "Malavalli",
+    "lat": 12.3858,
+    "lon": 77.0607
+   },
+   {
+    "name": "Kollegal",
+    "lat": 12.153,
+    "lon": 77.11
+   },
+   {
+    "name": "Yelandur",
+    "lat": 12.07,
+    "lon": 77.03
+   }
+  ],
+  "lat": 11.9947,
+  "lon": 77.1406,
+  "food": [
+   {
+    "name": "Hotel Yoga Prasanna",
+    "area": "Kaggalipura, Kanakapura Road",
+    "notes": "Excellent thatte idli with saagu; small lot",
+    "lat": 12.794,
+    "lon": 77.512,
+    "km_in": 26,
+    "off_km": 0.7,
+    "own": false,
+    "src": "http://traveltwosome.com/weekend-getaways-br-hills-national-park"
+   },
+   {
+    "name": "Vasu Hotel",
+    "area": "Kanakapura",
+    "notes": "Masala dosa and filter coffee, since 1969",
+    "lat": 12.5463,
+    "lon": 77.4199,
+    "km_in": 56,
+    "off_km": 0.0,
+    "own": false,
+    "src": "https://www.theloapers.com/2026/02/hosadurga-betta-trek-lost-priest-chap.html"
+   }
+  ],
+  "photo": {
+   "by": "Prashanthns",
+   "lic": "CC BY-SA 3.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Brhills_kkatte.jpg"
+  }
+ },
+ "chamundi": {
+  "id": "chamundi",
+  "name": "Chamundi Hills, Mysuru",
+  "mins": 201,
+  "km": 158,
+  "usual_start": "5:00 AM; about 155 km each way on the old Mysore Road",
+  "tags": "Hill temple · City view",
+  "timing": "morning",
+  "stay_hours": 3,
+  "season": "October to February; avoid Ashada Fridays (June and July) and Dasara",
+  "description": "The hill above Mysuru, with the Chamundeshwari temple at the top, a 12 km road up from the city and the big granite Nandi on the old steps.",
+  "destination_note": "Darshan is free: 7:30 AM to 2 PM, about 3:30 to 6 PM, and 7:30 to 9 PM. The hill is a no-plastic zone. Srirangapatna is on the way, so the two make an easy day.",
+  "scenery": 4,
+  "riding": 3,
+  "route_label": "Old Mysore Road through the towns",
+  "route_notes": "About 155 km. Bikes are not allowed on the Bengaluru-Mysuru Expressway, so this runs on the old highway and service road through Bidadi, Ramanagara, Channapatna, Maddur, Mandya and Srirangapatna into Mysuru, then the 12 km hill road up from the city.",
+  "via": [
+   {
+    "name": "Bidadi",
+    "lat": 12.7975,
+    "lon": 77.3855
+   },
+   {
+    "name": "Channapatna",
+    "lat": 12.6518,
+    "lon": 77.2089
+   },
+   {
+    "name": "Maddur",
+    "lat": 12.5843,
+    "lon": 77.0447
+   },
+   {
+    "name": "Mandya",
+    "lat": 12.5223,
+    "lon": 76.8975
+   },
+   {
+    "name": "Srirangapatna",
+    "lat": 12.4216,
+    "lon": 76.681
+   }
+  ],
+  "lat": 12.2724724,
+  "lon": 76.6707019,
+  "food": [
+   {
+    "name": "Rasta Cafe",
+    "area": "Mysore Road near Bidadi",
+    "notes": "The original biker hangout on Mysore Road: open-air, continental and coffee, big parking",
+    "lat": 12.81,
+    "lon": 77.4,
+    "km_in": 31,
+    "off_km": 0.2,
+    "own": false,
+    "src": "https://www.ridivo.com/blogs/best-breakfast-stops-for-riders-near-bangalore-june-2026"
+   },
+   {
+    "name": "Hotel Guru Thatte Idli",
+    "area": "Kenchanakuppe, Bidadi",
+    "notes": "Thatte idli with red chutney and aloo sagu",
+    "lat": 12.805,
+    "lon": 77.395,
+    "km_in": 32,
+    "off_km": 0.3,
+    "own": false,
+    "src": "https://lbb.in/bangalore/thatte-idlis-hotel-guru-mysore-road-bidadi/"
+   },
+   {
+    "name": "Renukamba Tiffanys (thatte idli)",
+    "area": "Bidadi",
+    "notes": "Plate-sized thatte idli",
+    "lat": 12.7975,
+    "lon": 77.3855,
+    "km_in": 34,
+    "off_km": 0.0,
+    "own": false,
+    "src": "http://traveltwosome.com/ramadevara-betta-kanva-reservoir-one-day-trip-guide"
+   },
+   {
+    "name": "Kamat Lokaruchi",
+    "area": "Mysore Road near Ramanagara",
+    "notes": "South Indian and Mangalorean breakfast, spacious and rider-friendly",
+    "lat": 12.733,
+    "lon": 77.317,
+    "km_in": 44,
+    "off_km": 1.4,
+    "own": false,
+    "src": "https://www.ridivo.com/blogs/best-breakfast-stops-for-riders-near-bangalore-june-2026"
+   },
+   {
+    "name": "Hotel Shri Janardhan",
+    "area": "Mandipet, Ramanagara town",
+    "notes": "96-year-old sweet shop: ghee Mysore pak and masala dosa; in the old town off the expressway, closed Thursdays",
+    "lat": 12.72528,
+    "lon": 77.28048,
+    "km_in": 48,
+    "off_km": 0.5,
+    "own": false,
+    "src": "https://stayeatsee.com/magazine/9-places-eat-you-must-not-miss-when-driving-bangalore-mysore-highway"
+   },
+   {
+    "name": "Hotel Vaishali",
+    "area": "Channapatna",
+    "notes": "Kerala-style breakfast, kheema dosa",
+    "lat": 12.6518,
+    "lon": 77.2089,
+    "km_in": 60,
+    "off_km": 0.0,
+    "own": false,
+    "src": "https://www.ridivo.com/blogs/best-breakfast-stops-for-riders-near-bangalore-june-2026"
+   },
+   {
+    "name": "Kadambam",
+    "area": "Channapatna, old Mysore Road",
+    "notes": "Iyengar-style sakkare pongal, khara pongal and puliyogare; 7 am to noon, on the service road",
+    "lat": 12.653,
+    "lon": 77.2042,
+    "km_in": 61,
+    "off_km": 0.0,
+    "own": false,
+    "src": "https://newsmobile.in/2018/08/19/dhaba-halts-bengaluru-to-mysore/"
+   },
+   {
+    "name": "Shivalli Restaurant",
+    "area": "Mysore Road, Channapatna",
+    "notes": "Kotte kadubu with sambar and coconut chutney; 7 am to 10:30 pm",
+    "lat": 12.63917,
+    "lon": 77.14061,
+    "km_in": 69,
+    "off_km": 0.0,
+    "own": false,
+    "src": "https://stayeatsee.com/magazine/9-places-eat-you-must-not-miss-when-driving-bangalore-mysore-highway"
+   },
+   {
+    "name": "Maddur Tiffanys",
+    "area": "Maddur",
+    "notes": "The Maddur vade itself, ghee-roast dosa",
+    "lat": 12.5843,
+    "lon": 77.0447,
+    "km_in": 82,
+    "off_km": 0.0,
+    "own": false,
+    "src": "https://www.ridivo.com/blogs/best-breakfast-stops-for-riders-near-bangalore-june-2026"
+   },
+   {
+    "name": "Hotel Original Vinayaka Mylari",
+    "area": "Nazarbad, Mysore",
+    "notes": "Mylari dosa; small place, expect a wait",
+    "lat": 12.30856,
+    "lon": 76.66554,
+    "km_in": 142,
+    "off_km": 0.2,
+    "own": false,
+    "src": "https://www.tripoto.com/kotagiri/trips/trip-to-nilgiris-5d6f12a625ce8"
+   },
+   {
+    "name": "Gayathri Tiffin Room (GTR)",
+    "area": "Chamundipuram, Mysore",
+    "notes": "Masala dosa, kesari bath and filter coffee; 7 to 11 am and 3:30 to 8 pm, closed Mondays",
+    "lat": 12.28835,
+    "lon": 76.64951,
+    "km_in": 151,
+    "off_km": 2.9,
+    "own": false,
+    "src": "https://yoga4wellness.blogspot.com/2020_11_08_archive.html"
+   }
+  ],
+  "photo": {
+   "by": "Saravana Kumar",
+   "lic": "CC BY-SA 3.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Nandi_-_On_the_way_to_Chamundi_Hills.jpg"
+  }
+ },
+ "chikmagalur": {
+  "id": "chikmagalur",
+  "name": "Chikmagalur and Mullayanagiri",
+  "mins": 339,
+  "km": 282,
+  "usual_start": "4:30 to 5:00 AM",
+  "tags": "Coffee · Peak",
+  "timing": "any",
+  "stay_hours": 8,
+  "season": "September to March",
+  "description": "Karnataka's highest peak, up a narrow twisty road through coffee estates.",
+  "destination_note": "The last climb is narrow; expect traffic on weekends.",
+  "scenery": 5,
+  "riding": 5,
+  "route_label": "NH75 via Hassan and Belur",
+  "route_notes": "Recommended route: excellent four-lane highway to Hassan with plenty of fuel and good breakfast stops. From Hassan through Belur to Chikmagalur it is a narrow two-lane road with sharp curves and worn patches, so slow down. About 245 km.",
+  "via": [
+   {
+    "name": "Nelamangala",
+    "lat": 13.097,
+    "lon": 77.393
+   },
+   {
+    "name": "Kunigal",
+    "lat": 13.023,
+    "lon": 77.0284
+   },
+   {
+    "name": "Channarayapatna",
+    "lat": 12.905,
+    "lon": 76.388
+   },
+   {
+    "name": "Hassan",
+    "lat": 13.0072,
+    "lon": 76.0962
+   },
+   {
+    "name": "Belur",
+    "lat": 13.165,
+    "lon": 75.865
+   }
+  ],
+  "lat": 13.3905,
+  "lon": 75.7213,
+  "food": [
+   {
+    "name": "Malgudi Mylari Mane",
+    "area": "Nelamangala, start of the Hassan road",
+    "notes": "Meat breakfast: koli khara, mutton chops, Mylari dose with curry; biker groups stop here",
+    "lat": 13.05819,
+    "lon": 77.34965,
+    "km_in": 34,
+    "off_km": 0.8,
+    "own": false,
+    "src": "https://stayeatsee.com/magazine/where-eat-bangalore-mangalore-highway"
+   },
+   {
+    "name": "Kunigal Thatte Idli",
+    "area": "Kunigal",
+    "notes": "Thatte idli with chutney",
+    "lat": 13.023,
+    "lon": 77.0284,
+    "km_in": 70,
+    "off_km": 0.0,
+    "own": false,
+    "src": "https://www.ridivo.com/blogs/best-breakfast-stops-for-riders-near-bangalore-june-2026"
+   },
+   {
+    "name": "Swathi Delicacy",
+    "area": "Yediyur",
+    "notes": "South Indian breakfast stop on NH75",
+    "lat": 12.9954113,
+    "lon": 76.9003171,
+    "km_in": 86,
+    "off_km": 0.1,
+    "own": true,
+    "src": null
+   },
+   {
+    "name": "Hotel Mayura",
+    "area": "Bellur Cross, NH75",
+    "notes": "Set dosa, vada, ghee pongal and coffee; big enclosed parking and clean toilets",
+    "lat": 12.96329,
+    "lon": 76.76204,
+    "km_in": 101,
+    "off_km": 0.1,
+    "own": false,
+    "src": "https://stayeatsee.com/magazine/where-eat-bangalore-mangalore-highway"
+   },
+   {
+    "name": "Town Canteen",
+    "area": "Ratnagiri Road, Chikmagalur",
+    "notes": "Butter masala dosa, chow chow bath and gulab jamun; opens early",
+    "lat": 13.33372,
+    "lon": 75.77347,
+    "km_in": 248,
+    "off_km": 0.1,
+    "own": true,
+    "src": "https://wanderlog.com/place/details/1672807/town-canteen"
+   }
+  ],
+  "photo": {
+   "by": "Likhith N.P",
+   "lic": "CC BY-SA 3.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Mullayanagiri_-_panoramio.jpg"
+  }
+ },
+ "coorg": {
+  "id": "coorg",
+  "name": "Madikeri, Coorg",
+  "mins": 313,
+  "km": 261,
+  "usual_start": "5:00 AM",
+  "tags": "Coffee · Hills",
+  "timing": "any",
+  "stay_hours": 10,
+  "season": "September to March",
+  "description": "Coffee country, Abbey Falls and sunsets from Raja's Seat.",
+  "destination_note": null,
+  "scenery": 5,
+  "riding": 4,
+  "route_label": "Old Mysore Road, Hunsur, Kushalnagar",
+  "route_notes": "The default corridor, on the old road and service road since bikes are off the expressway: Srirangapatna, Hunsur, Bylakuppe's monasteries, Kushalnagar, then the climb to Madikeri.",
+  "via": [
+   {
+    "name": "Maddur",
+    "lat": 12.5843,
+    "lon": 77.0447
+   },
+   {
+    "name": "Mandya",
+    "lat": 12.5223,
+    "lon": 76.8975
+   },
+   {
+    "name": "Hunsur",
+    "lat": 12.3093,
+    "lon": 76.2908
+   },
+   {
+    "name": "Periyapatna",
+    "lat": 12.336,
+    "lon": 76.099
+   },
+   {
+    "name": "Kushalnagar",
+    "lat": 12.458,
+    "lon": 75.959
+   }
+  ],
+  "lat": 12.4244,
+  "lon": 75.7382,
+  "food": [
+   {
+    "name": "Rasta Cafe",
+    "area": "Mysore Road near Bidadi",
+    "notes": "The original biker hangout on Mysore Road: open-air, continental and coffee, big parking",
+    "lat": 12.81,
+    "lon": 77.4,
+    "km_in": 31,
+    "off_km": 0.5,
+    "own": false,
+    "src": "https://www.ridivo.com/blogs/best-breakfast-stops-for-riders-near-bangalore-june-2026"
+   },
+   {
+    "name": "Hotel Guru Thatte Idli",
+    "area": "Kenchanakuppe, Bidadi",
+    "notes": "Thatte idli with red chutney and aloo sagu",
+    "lat": 12.805,
+    "lon": 77.395,
+    "km_in": 32,
+    "off_km": 0.8,
+    "own": false,
+    "src": "https://lbb.in/bangalore/thatte-idlis-hotel-guru-mysore-road-bidadi/"
+   },
+   {
+    "name": "Renukamba Tiffanys (thatte idli)",
+    "area": "Bidadi",
+    "notes": "Plate-sized thatte idli",
+    "lat": 12.7975,
+    "lon": 77.3855,
+    "km_in": 33,
+    "off_km": 1.2,
+    "own": false,
+    "src": "http://traveltwosome.com/ramadevara-betta-kanva-reservoir-one-day-trip-guide"
+   },
+   {
+    "name": "Kamat Lokaruchi",
+    "area": "Mysore Road near Ramanagara",
+    "notes": "South Indian and Mangalorean breakfast, spacious and rider-friendly",
+    "lat": 12.733,
+    "lon": 77.317,
+    "km_in": 44,
+    "off_km": 1.5,
+    "own": false,
+    "src": "https://www.ridivo.com/blogs/best-breakfast-stops-for-riders-near-bangalore-june-2026"
+   },
+   {
+    "name": "Hotel Shri Janardhan",
+    "area": "Mandipet, Ramanagara town",
+    "notes": "96-year-old sweet shop: ghee Mysore pak and masala dosa; in the old town off the expressway, closed Thursdays",
+    "lat": 12.72528,
+    "lon": 77.28048,
+    "km_in": 47,
+    "off_km": 2.4,
+    "own": false,
+    "src": "https://stayeatsee.com/magazine/9-places-eat-you-must-not-miss-when-driving-bangalore-mysore-highway"
+   },
+   {
+    "name": "Hotel Vaishali",
+    "area": "Channapatna",
+    "notes": "Kerala-style breakfast, kheema dosa",
+    "lat": 12.6518,
+    "lon": 77.2089,
+    "km_in": 62,
+    "off_km": 2.6,
+    "own": false,
+    "src": "https://www.ridivo.com/blogs/best-breakfast-stops-for-riders-near-bangalore-june-2026"
+   },
+   {
+    "name": "Kadambam",
+    "area": "Channapatna, old Mysore Road",
+    "notes": "Iyengar-style sakkare pongal, khara pongal and puliyogare; 7 am to noon, on the service road",
+    "lat": 12.653,
+    "lon": 77.2042,
+    "km_in": 62,
+    "off_km": 2.2,
+    "own": false,
+    "src": "https://newsmobile.in/2018/08/19/dhaba-halts-bengaluru-to-mysore/"
+   },
+   {
+    "name": "Shivalli Restaurant",
+    "area": "Mysore Road, Channapatna",
+    "notes": "Kotte kadubu with sambar and coconut chutney; 7 am to 10:30 pm",
+    "lat": 12.63917,
+    "lon": 77.14061,
+    "km_in": 68,
+    "off_km": 0.3,
+    "own": false,
+    "src": "https://stayeatsee.com/magazine/9-places-eat-you-must-not-miss-when-driving-bangalore-mysore-highway"
+   },
+   {
+    "name": "Maddur Tiffanys",
+    "area": "Maddur",
+    "notes": "The Maddur vade itself, ghee-roast dosa",
+    "lat": 12.5843,
+    "lon": 77.0447,
+    "km_in": 81,
+    "off_km": 0.0,
+    "own": false,
+    "src": "https://www.ridivo.com/blogs/best-breakfast-stops-for-riders-near-bangalore-june-2026"
+   },
+   {
+    "name": "Taste of Coorg",
+    "area": "Stuart Hill, Madikeri",
+    "notes": "Pandi curry and mutton fry",
+    "lat": 12.424,
+    "lon": 75.737,
+    "km_in": 246,
+    "off_km": 0.1,
+    "own": true,
+    "src": "https://www.outlooktraveller.com/amp/story/experiences/food-and-drink/foodie-alert-5-must-try-dishes-when-on-a-holiday-in-coorg"
+   },
+   {
+    "name": "Coorg Cuisine",
+    "area": "Near Madikeri Fort, Madikeri",
+    "notes": "Pandi curry with kadambuttu or akki otti, bamboo shoot curry",
+    "lat": 12.42216,
+    "lon": 75.74073,
+    "km_in": 246,
+    "off_km": 0.4,
+    "own": true,
+    "src": "https://wanderlog.com/place/details/733661/coorg-cuisine"
+   }
+  ],
+  "photo": {
+   "by": "Ashwinstein",
+   "lic": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Abbey_Falls_in_Madikeri_,_Coorg.jpg"
+  }
+ },
+ "dandeli": {
+  "id": "dandeli",
+  "name": "Dandeli",
+  "mins": 554,
+  "km": 461,
+  "usual_start": "5:00 AM; about 460 km, so plan two or three days",
+  "tags": "Forest · River",
+  "timing": "any",
+  "stay_hours": 20,
+  "season": "October to February; rafting runs from about October to May",
+  "description": "Forest town on the Kali river in the Kali Tiger Reserve, with white-water rafting, hornbills and the Syntheri gorge.",
+  "destination_note": "Make it at least two days. Rafting, Syntheri Rocks and Moulangi all run in daylight only (about 9 AM to 5 PM), so plan to reach Dandeli by mid-afternoon. Stays fill up around Christmas and New Year, so book ahead.",
+  "scenery": 4,
+  "riding": 3,
+  "route_label": "NH48, then Kalghatgi and Haliyal",
+  "route_notes": "About 460 km. Six-lane NH48 past Chitradurga and Haveri, then two-lane roads through Kalghatgi and Haliyal, with forest for the last stretch. A driver who came home this way in January 2026 found it quicker than going through Hubballi.",
+  "via": [
+   {
+    "name": "Tumakuru",
+    "lat": 13.3379,
+    "lon": 77.1173
+   },
+   {
+    "name": "Chitradurga",
+    "lat": 14.2505,
+    "lon": 76.423
+   },
+   {
+    "name": "Haveri",
+    "lat": 14.7936,
+    "lon": 75.4045
+   },
+   {
+    "name": "Kalghatgi",
+    "lat": 15.1803277,
+    "lon": 74.9720945
+   },
+   {
+    "name": "Haliyal",
+    "lat": 15.3324037,
+    "lon": 74.7651423
+   }
+  ],
+  "lat": 15.2459,
+  "lon": 74.6274,
+  "food": [
+   {
+    "name": "Pavithra Idli Hotel",
+    "area": "Kyathsandra, just before Tumkur",
+    "notes": "Thatte idli and vada with butter, filter coffee; 6 am to noon, queues on weekend mornings",
+    "lat": 13.31469,
+    "lon": 77.14638,
+    "km_in": 64,
+    "off_km": 0.2,
+    "own": false,
+    "src": "https://www.tripoto.com/karnataka/trips/5-breakfast-ride-getaways-from-bangalore-ezroadtrip-blogs-5d3aaffa1c633"
+   },
+   {
+    "name": "Spoorthi Delicacy Veg",
+    "area": "NH48 at Palavvanahalli, about 12 km before Chitradurga",
+    "notes": "Veg highway restaurant open from 6 AM with idli, dosa, big parking and very clean washrooms; a Bangalore driver stopped here on the way to Dandeli in January 2026",
+    "lat": 14.1526384,
+    "lon": 76.4853777,
+    "km_in": 184,
+    "off_km": 0.0,
+    "own": true,
+    "src": "https://www.google.com/maps/place?q=place_id:ChIJD_Sd10WdsDsRrhfa4egI-XU"
+   }
+  ],
+  "photo": {
+   "by": "sarangib",
+   "lic": "CC0",
+   "src": "https://commons.wikimedia.org/wiki/File:Dandeli_river_rafting.jpg"
+  }
+ },
+ "devarayanadurga": {
+  "id": "devarayanadurga",
+  "name": "Devarayanadurga",
+  "mins": 105,
+  "km": 82,
+  "usual_start": "5:15 AM meet; famous for sunset too",
+  "tags": "Hill temple · Forest",
+  "timing": "morning",
+  "stay_hours": 2,
+  "season": "October to February; monsoon for green forest",
+  "description": "Hill temple reached by a winding forest climb past Tumakuru.",
+  "destination_note": null,
+  "scenery": 3,
+  "riding": 4,
+  "route_label": "Tumkur Road via Nelamangala and Dobbaspet",
+  "route_notes": "NH48 past Nelamangala and Dobbaspet, then off the highway towards Urdigere and the forest climb to the hill temple. Use NICE Road or leave very early: the Yeshwantpur stretch fills with trucks and buses.",
+  "via": [
+   {
+    "name": "Nelamangala",
+    "lat": 13.097,
+    "lon": 77.393
+   },
+   {
+    "name": "Dobbaspet",
+    "lat": 13.238,
+    "lon": 77.237
+   },
+   {
+    "name": "Urdigere",
+    "lat": 13.293,
+    "lon": 77.226
+   }
+  ],
+  "lat": 13.3753,
+  "lon": 77.2108,
+  "food": [
+   {
+    "name": "Thatte idli near Kyathsandra",
+    "area": "Kyathsandra",
+    "notes": "Famous thatte idli near the Siddaganga mutt turn",
+    "lat": 13.31,
+    "lon": 77.145,
+    "km_in": 66,
+    "off_km": 9.0,
+    "own": true,
+    "src": null
+   }
+  ],
+  "photo": {
+   "by": "Srinivasa83",
+   "lic": "CC BY-SA 3.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Yoga_Narasimha_Temple_Devarayanadurga.JPG"
+  }
+ },
+ "gandikota": {
+  "id": "gandikota",
+  "name": "Gandikota",
+  "mins": 344,
+  "km": 286,
+  "usual_start": "5:30 AM; about 285 km, so plan two days",
+  "tags": "Canyon · Fort",
+  "timing": "any",
+  "stay_hours": 14,
+  "season": "October to February",
+  "description": "A ruined hill fort on the rim of the Penna river gorge in Andhra, best at sunrise and sunset.",
+  "destination_note": "Stay the night for the sunrise. Rooms and tents fill up on weekends, so book ahead. Carry water and cash; there are few shops near the fort.",
+  "scenery": 5,
+  "riding": 3,
+  "route_label": "NH44, Bagepalli, Kadiri and Pulivendula",
+  "route_notes": "About 285 km. Fast up NH44, then across the dry plains with little traffic and little shade. Expect road work and dust between Kadiri and Muddanur.",
+  "via": [
+   {
+    "name": "Devanahalli",
+    "lat": 13.2468,
+    "lon": 77.7116
+   },
+   {
+    "name": "Bagepalli",
+    "lat": 13.7759,
+    "lon": 77.7791
+   },
+   {
+    "name": "Kadiri",
+    "lat": 14.1085,
+    "lon": 78.1359
+   },
+   {
+    "name": "Pulivendula",
+    "lat": 14.4309,
+    "lon": 78.2199
+   },
+   {
+    "name": "Muddanur",
+    "lat": 14.6728,
+    "lon": 78.3896
+   },
+   {
+    "name": "Jammalamadugu",
+    "lat": 14.8473,
+    "lon": 78.3822
+   }
+  ],
+  "lat": 14.8134,
+  "lon": 78.2848,
+  "food": [
+   {
+    "name": "Indian Paratha Company",
+    "area": "NH44 near the airport turn",
+    "notes": "Long paratha menu with chai and lassi, big parking; the go-to before a Nandi run",
+    "lat": 13.165,
+    "lon": 77.623,
+    "km_in": 22,
+    "off_km": 0.9,
+    "own": false,
+    "src": "https://www.ridivo.com/blogs/best-breakfast-stops-for-riders-near-bangalore-june-2026"
+   },
+   {
+    "name": "Nandi Upachar",
+    "area": "NH44 near Nandi Cross",
+    "notes": "Highway breakfast stop on the Nandi and Lepakshi side",
+    "lat": 13.33,
+    "lon": 77.693,
+    "km_in": 44,
+    "off_km": 2.9,
+    "own": false,
+    "src": "https://gowheelo.com/blogs/bike-trips-from-bangalore"
+   },
+   {
+    "name": "Skanda Tiffins",
+    "area": "Kadiri",
+    "notes": "Small, clean veg tiffin place in Kadiri town, for the Kadiri route; opens 6:30 AM",
+    "lat": 14.1120816,
+    "lon": 78.1571767,
+    "km_in": 167,
+    "off_km": 2.0,
+    "own": true,
+    "src": "https://www.google.com/maps/place?q=place_id:ChIJlZIhWDLPszsRnSvp1Lixdvo"
+   },
+   {
+    "name": "Restaurant Navayuga",
+    "area": "Jammalamadugu",
+    "notes": "Veg breakfast after the sunrise: poori, idli and masala dosa from 7 AM (6 AM on Sundays); no parking of its own",
+    "lat": 14.8452923,
+    "lon": 78.382412,
+    "km_in": 257,
+    "off_km": 0.2,
+    "own": true,
+    "src": "https://www.google.com/maps/place?q=place_id:ChIJ-3MHROJztDsR7HEqF2Gm8oQ"
+   }
+  ],
+  "photo": {
+   "by": "Kartik Kumar S",
+   "lic": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Gandikota_Canyon.jpg"
+  }
+ },
+ "gingee": {
+  "id": "gingee",
+  "name": "Gingee Fort",
+  "mins": 294,
+  "km": 245,
+  "usual_start": "4:30 AM; about 245 km, so be at the gate by 9 AM or plan two days",
+  "tags": "Fort · Highway",
+  "timing": "morning",
+  "stay_hours": 4,
+  "season": "November to February",
+  "description": "A fort spread over three granite hills past Tiruvannamalai, part of a UNESCO World Heritage listing since 2025. The steep climb up Rajagiri ends at a citadel with views over all three hills.",
+  "destination_note": "Climb in the cool of the morning and carry water. Tiruvannamalai, 40 km back towards Bangalore, has plenty of food and rooms if you split the ride.",
+  "scenery": 4,
+  "riding": 3,
+  "route_label": "Hosur, Krishnagiri and Tiruvannamalai",
+  "route_notes": "About 245 km. Six-lane NH44 to Krishnagiri, then a good two-lane road (NH77) east through Chengam and Tiruvannamalai, with many villages and a couple of tolls, so keep speeds moderate.",
+  "via": [
+   {
+    "name": "Hosur",
+    "lat": 12.7409,
+    "lon": 77.8253
+   },
+   {
+    "name": "Krishnagiri",
+    "lat": 12.5266,
+    "lon": 78.215
+   },
+   {
+    "name": "Chengam",
+    "lat": 12.3076,
+    "lon": 78.7931
+   },
+   {
+    "name": "Tiruvannamalai",
+    "lat": 12.2343,
+    "lon": 79.0762
+   }
+  ],
+  "lat": 12.2501042,
+  "lon": 79.4020957,
+  "food": [
+   {
+    "name": "Shri Krishna Inn",
+    "area": "Shoolagiri, NH44",
+    "notes": "Idli, vada, dosa, pongal and filter coffee from 7 am; inside a fuel station, parking and clean washrooms",
+    "lat": 12.66608,
+    "lon": 78.0036,
+    "km_in": 59,
+    "off_km": 0.6,
+    "own": false,
+    "src": "https://hillscape.pages.dev/kodaikanal/guides/travel-tips/breakfast-for-bangalore-to-kodaikanal/"
+   },
+   {
+    "name": "A2B and CCD, Shoolagiri",
+    "area": "Hosur Road, Shoolagiri",
+    "notes": "24/7 meetup stop on the Krishnagiri highway",
+    "lat": 12.668,
+    "lon": 78.013,
+    "km_in": 60,
+    "off_km": 1.1,
+    "own": false,
+    "src": "https://www.ridivo.com/blogs/best-breakfast-stops-for-riders-near-bangalore-june-2026"
+   },
+   {
+    "name": "Murugan Idli Shop",
+    "area": "Just before the Krishnagiri toll, NH44",
+    "notes": "Podi idli, ghee roast and vada from 7 am; a regular biker stop on the Salem run",
+    "lat": 12.55565,
+    "lon": 78.18821,
+    "km_in": 83,
+    "off_km": 0.1,
+    "own": false,
+    "src": "https://hillscape.pages.dev/kodaikanal/guides/travel-tips/breakfast-for-bangalore-to-kodaikanal/"
+   }
+  ],
+  "photo": {
+   "by": "Saad Faruque from Bangalore, India",
+   "lic": "CC BY 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Gingee_2010_DSC06027_5_6_tonemapped_(5032521816).jpg"
+  }
+ },
+ "gokarna": {
+  "id": "gokarna",
+  "name": "Gokarna",
+  "mins": 673,
+  "km": 561,
+  "usual_start": "4:00 AM, or split over two days",
+  "tags": "Coast · Beaches",
+  "timing": "any",
+  "stay_hours": 16,
+  "season": "October to March",
+  "description": "Cliffside beaches like Om and Kudle on the Karnataka coast.",
+  "destination_note": null,
+  "scenery": 5,
+  "riding": 4,
+  "route_label": "Fast: NH48 via Chitradurga and Hubli",
+  "route_notes": "Mostly wide, well-maintained highway; the faster choice.",
+  "via": [
+   {
+    "name": "Tumakuru",
+    "lat": 13.3379,
+    "lon": 77.1173
+   },
+   {
+    "name": "Chitradurga",
+    "lat": 14.2306,
+    "lon": 76.398
+   },
+   {
+    "name": "Haveri",
+    "lat": 14.7936,
+    "lon": 75.4045
+   },
+   {
+    "name": "Hubballi",
+    "lat": 15.3647,
+    "lon": 75.124
+   },
+   {
+    "name": "Yellapur",
+    "lat": 14.964,
+    "lon": 74.71
+   }
+  ],
+  "lat": 14.5479,
+  "lon": 74.3188,
+  "food": [
+   {
+    "name": "Pavithra Idli Hotel",
+    "area": "Kyathsandra, just before Tumkur",
+    "notes": "Thatte idli and vada with butter, filter coffee; 6 am to noon, queues on weekend mornings",
+    "lat": 13.31469,
+    "lon": 77.14638,
+    "km_in": 64,
+    "off_km": 0.2,
+    "own": false,
+    "src": "https://www.tripoto.com/karnataka/trips/5-breakfast-ride-getaways-from-bangalore-ezroadtrip-blogs-5d3aaffa1c633"
+   },
+   {
+    "name": "Pai Hotel",
+    "area": "Car Street, Gokarna",
+    "notes": "South Indian meals and tiffin; cheap and quick",
+    "lat": 14.54346,
+    "lon": 74.31997,
+    "km_in": 531,
+    "off_km": 0.5,
+    "own": true,
+    "src": "https://12go.asia/en/india/gokarna/food"
+   }
+  ],
+  "photo": {
+   "by": "Abhinav Gupta",
+   "lic": "CC BY 3.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Beach_Calm_(233941693).jpeg"
+  }
+ },
+ "gopalaswamy": {
+  "id": "gopalaswamy",
+  "name": "Gopalaswamy Betta",
+  "mins": 256,
+  "km": 213,
+  "usual_start": "4:30 AM",
+  "tags": "Forest · Hill temple",
+  "timing": "morning",
+  "stay_hours": 4,
+  "season": "October to February",
+  "description": "Hill temple inside Bandipur, often wrapped in mist. Bikes stop at the forest check post near Hangala and a bus takes visitors up to the temple.",
+  "destination_note": "Visitors are allowed up from about 8:30 AM to 4 PM, and no one can stay overnight on top.",
+  "scenery": 5,
+  "riding": 4,
+  "route_label": "Mysore Road, Mysuru and Gundlupet",
+  "route_notes": "Mysore Road to Mysuru, then Nanjangud and Gundlupet, and the Hangala road to the forest check post.",
+  "via": [
+   {
+    "name": "Ramanagara",
+    "lat": 12.72528,
+    "lon": 77.28048
+   },
+   {
+    "name": "Maddur",
+    "lat": 12.5849,
+    "lon": 77.04487
+   },
+   {
+    "name": "Srirangapatna",
+    "lat": 12.42264,
+    "lon": 76.68493
+   },
+   {
+    "name": "Gundlupet",
+    "lat": 11.8085,
+    "lon": 76.69161
+   }
+  ],
+  "lat": 11.74566,
+  "lon": 76.64835,
+  "food": [
+   {
+    "name": "Rasta Cafe",
+    "area": "Mysore Road near Bidadi",
+    "notes": "The original biker hangout on Mysore Road: open-air, continental and coffee, big parking",
+    "lat": 12.81,
+    "lon": 77.4,
+    "km_in": 31,
+    "off_km": 0.5,
+    "own": false,
+    "src": "https://www.ridivo.com/blogs/best-breakfast-stops-for-riders-near-bangalore-june-2026"
+   },
+   {
+    "name": "Hotel Guru Thatte Idli",
+    "area": "Kenchanakuppe, Bidadi",
+    "notes": "Thatte idli with red chutney and aloo sagu",
+    "lat": 12.805,
+    "lon": 77.395,
+    "km_in": 32,
+    "off_km": 0.8,
+    "own": false,
+    "src": "https://lbb.in/bangalore/thatte-idlis-hotel-guru-mysore-road-bidadi/"
+   },
+   {
+    "name": "Renukamba Tiffanys (thatte idli)",
+    "area": "Bidadi",
+    "notes": "Plate-sized thatte idli",
+    "lat": 12.7975,
+    "lon": 77.3855,
+    "km_in": 33,
+    "off_km": 1.2,
+    "own": false,
+    "src": "http://traveltwosome.com/ramadevara-betta-kanva-reservoir-one-day-trip-guide"
+   },
+   {
+    "name": "Kamat Lokaruchi",
+    "area": "Mysore Road near Ramanagara",
+    "notes": "South Indian and Mangalorean breakfast, spacious and rider-friendly",
+    "lat": 12.733,
+    "lon": 77.317,
+    "km_in": 44,
+    "off_km": 1.8,
+    "own": false,
+    "src": "https://www.ridivo.com/blogs/best-breakfast-stops-for-riders-near-bangalore-june-2026"
+   },
+   {
+    "name": "Hotel Shri Janardhan",
+    "area": "Mandipet, Ramanagara town",
+    "notes": "96-year-old sweet shop: ghee Mysore pak and masala dosa; in the old town off the expressway, closed Thursdays",
+    "lat": 12.72528,
+    "lon": 77.28048,
+    "km_in": 48,
+    "off_km": 0.0,
+    "own": false,
+    "src": "https://stayeatsee.com/magazine/9-places-eat-you-must-not-miss-when-driving-bangalore-mysore-highway"
+   },
+   {
+    "name": "Hotel Vaishali",
+    "area": "Channapatna",
+    "notes": "Kerala-style breakfast, kheema dosa",
+    "lat": 12.6518,
+    "lon": 77.2089,
+    "km_in": 59,
+    "off_km": 0.5,
+    "own": false,
+    "src": "https://www.ridivo.com/blogs/best-breakfast-stops-for-riders-near-bangalore-june-2026"
+   },
+   {
+    "name": "Kadambam",
+    "area": "Channapatna, old Mysore Road",
+    "notes": "Iyengar-style sakkare pongal, khara pongal and puliyogare; 7 am to noon, on the service road",
+    "lat": 12.653,
+    "lon": 77.2042,
+    "km_in": 59,
+    "off_km": 0.0,
+    "own": false,
+    "src": "https://newsmobile.in/2018/08/19/dhaba-halts-bengaluru-to-mysore/"
+   },
+   {
+    "name": "Shivalli Restaurant",
+    "area": "Mysore Road, Channapatna",
+    "notes": "Kotte kadubu with sambar and coconut chutney; 7 am to 10:30 pm",
+    "lat": 12.63917,
+    "lon": 77.14061,
+    "km_in": 67,
+    "off_km": 0.4,
+    "own": false,
+    "src": "https://stayeatsee.com/magazine/9-places-eat-you-must-not-miss-when-driving-bangalore-mysore-highway"
+   },
+   {
+    "name": "Maddur Tiffanys",
+    "area": "Maddur",
+    "notes": "The Maddur vade itself, ghee-roast dosa",
+    "lat": 12.5843,
+    "lon": 77.0447,
+    "km_in": 80,
+    "off_km": 0.0,
+    "own": false,
+    "src": "https://www.ridivo.com/blogs/best-breakfast-stops-for-riders-near-bangalore-june-2026"
+   },
+   {
+    "name": "Hotel Original Vinayaka Mylari",
+    "area": "Nazarbad, Mysore",
+    "notes": "Mylari dosa; small place, expect a wait",
+    "lat": 12.30856,
+    "lon": 76.66554,
+    "km_in": 138,
+    "off_km": 0.7,
+    "own": false,
+    "src": "https://www.tripoto.com/kotagiri/trips/trip-to-nilgiris-5d6f12a625ce8"
+   },
+   {
+    "name": "Gayathri Tiffin Room (GTR)",
+    "area": "Chamundipuram, Mysore",
+    "notes": "Masala dosa, kesari bath and filter coffee; 7 to 11 am and 3:30 to 8 pm, closed Mondays",
+    "lat": 12.28835,
+    "lon": 76.64951,
+    "km_in": 140,
+    "off_km": 1.0,
+    "own": false,
+    "src": "https://yoga4wellness.blogspot.com/2020_11_08_archive.html"
+   }
+  ],
+  "photo": {
+   "by": "Vinayaraj",
+   "lic": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Himada_Gopalswamy_Temple_and_around_(88).jpg"
+  }
+ },
+ "gudibande": {
+  "id": "gudibande",
+  "name": "Gudibande Fort and Vatadahosahalli Lake",
+  "mins": 124,
+  "km": 96,
+  "usual_start": "5:30 AM",
+  "tags": "Fort · Lakes",
+  "timing": "morning",
+  "stay_hours": 3,
+  "season": "October to February; the lakes are fullest after the monsoon",
+  "description": "Byre Gowda's 17th-century boulder fort with Byrasagara lake below it and Vatadahosahalli lake five minutes further on. A 30 to 45 minute climb, easy for first-timers.",
+  "destination_note": "Breakfast joints are small; eat on NH44 or in Gudibande village.",
+  "scenery": 4,
+  "riding": 4,
+  "route_label": "NH44, left at Peresandra",
+  "route_notes": "Hyderabad highway past Chikkaballapur, left at Peresandra onto village roads to Gudibande.",
+  "via": [
+   {
+    "name": "Devanahalli",
+    "lat": 13.24835,
+    "lon": 77.71344
+   },
+   {
+    "name": "Peresandra",
+    "lat": 13.58601,
+    "lon": 77.79205
+   }
+  ],
+  "lat": 13.67632,
+  "lon": 77.701,
+  "food": [
+   {
+    "name": "Indian Paratha Company",
+    "area": "NH44 near the airport turn",
+    "notes": "Long paratha menu with chai and lassi, big parking; the go-to before a Nandi run",
+    "lat": 13.165,
+    "lon": 77.623,
+    "km_in": 23,
+    "off_km": 0.6,
+    "own": false,
+    "src": "https://www.ridivo.com/blogs/best-breakfast-stops-for-riders-near-bangalore-june-2026"
+   }
+  ],
+  "photo": {
+   "by": "Clicker009",
+   "lic": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Gudibande_fort.jpg"
+  }
+ },
+ "hampi": {
+  "id": "hampi",
+  "name": "Hampi",
+  "mins": 415,
+  "km": 346,
+  "usual_start": "4:30 AM; it is about 8 hours with breaks",
+  "tags": "Heritage · Boulders",
+  "timing": "any",
+  "stay_hours": 14,
+  "season": "October to February",
+  "description": "Boulder landscapes and Vijayanagara ruins, sunset from Hemakuta hill.",
+  "destination_note": null,
+  "scenery": 5,
+  "riding": 3,
+  "route_label": "NH48 via Tumakuru, Chitradurga and Hosapete",
+  "route_notes": "Up the wide NH48 to Chitradurga, then on to Hosapete and Hampi. About 344 km.",
+  "via": [
+   {
+    "name": "Tumakuru",
+    "lat": 13.3379,
+    "lon": 77.1173
+   },
+   {
+    "name": "Hiriyur",
+    "lat": 13.946,
+    "lon": 76.617
+   },
+   {
+    "name": "Chitradurga",
+    "lat": 14.2306,
+    "lon": 76.398
+   },
+   {
+    "name": "Hosapete",
+    "lat": 15.2689,
+    "lon": 76.3909
+   }
+  ],
+  "lat": 15.335,
+  "lon": 76.46,
+  "food": [
+   {
+    "name": "Pavithra Idli Hotel",
+    "area": "Kyathsandra, just before Tumkur",
+    "notes": "Thatte idli and vada with butter, filter coffee; 6 am to noon, queues on weekend mornings",
+    "lat": 13.31469,
+    "lon": 77.14638,
+    "km_in": 64,
+    "off_km": 0.2,
+    "own": false,
+    "src": "https://www.tripoto.com/karnataka/trips/5-breakfast-ride-getaways-from-bangalore-ezroadtrip-blogs-5d3aaffa1c633"
+   },
+   {
+    "name": "Mango Tree",
+    "area": "Hampi",
+    "notes": "South Indian thali and fresh juices; about 8 am to 10 pm",
+    "lat": 15.3084,
+    "lon": 76.4744,
+    "km_in": 328,
+    "off_km": 2.6,
+    "own": true,
+    "src": "https://www.frommers.com/destinations/hampi/restaurants"
+   }
+  ],
+  "photo": {
+   "by": "Dey.sandip",
+   "lic": "CC BY-SA 3.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Krishna_Pushkarani_-_Hampi_Ruins.jpg"
+  }
+ },
+ "hogenakkal": {
+  "id": "hogenakkal",
+  "name": "Hogenakkal Falls",
+  "mins": 191,
+  "km": 141,
+  "usual_start": "5:30 AM",
+  "tags": "Waterfall · River",
+  "timing": "morning",
+  "stay_hours": 3,
+  "season": "After the monsoon, August to January",
+  "description": "The smoking rocks of the Kaveri, coracle rides and fresh fish fry.",
+  "destination_note": null,
+  "scenery": 4,
+  "riding": 4,
+  "route_label": "Forest road via Denkanikottai and Anchetty",
+  "route_notes": "Shorter and far more scenic: Attibele, Hosur, Denkanikottai, then the Anchetty forest road to Hogenakkal. Twisty and empty.",
+  "via": [
+   {
+    "name": "Hosur",
+    "lat": 12.7409,
+    "lon": 77.8253
+   },
+   {
+    "name": "Denkanikottai",
+    "lat": 12.53,
+    "lon": 77.788
+   },
+   {
+    "name": "Anchetty",
+    "lat": 12.405,
+    "lon": 77.715
+   }
+  ],
+  "lat": 12.1192,
+  "lon": 77.7752,
+  "food": [
+   {
+    "name": "Fish fry stalls by the falls",
+    "area": "Hogenakkal",
+    "notes": "Fried river fish from the stalls on the way to the falls; other food here is basic",
+    "lat": 12.11842,
+    "lon": 77.77586,
+    "km_in": 132,
+    "off_km": 0.3,
+    "own": true,
+    "src": "https://outlooktraveller.com/explore/nature/waterfall-weekender-a-guide-to-hogenakkal-falls-in-tamil-nadu"
+   }
+  ],
+  "photo": {
+   "by": "Mithun Kundu",
+   "lic": "CC BY-SA 3.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Hogenakkal_Falls_Close.jpg"
+  }
+ },
+ "horsley": {
+  "id": "horsley",
+  "name": "Horsley Hills",
+  "mins": 188,
+  "km": 157,
+  "usual_start": "5:00 AM to reach for the early morning views",
+  "tags": "Hills · Twisties",
+  "timing": "morning",
+  "stay_hours": 3,
+  "season": "October to March; a summer escape too",
+  "description": "Twisty climb to about 1,265 m in Andhra, eucalyptus and cool air.",
+  "destination_note": null,
+  "scenery": 4,
+  "riding": 5,
+  "route_label": "Via Hoskote, Chintamani and Madanapalle",
+  "route_notes": "The route most riders suggest: mostly straights, single road after Hoskote in good shape, then the fun final 10.5 km climb with hairpins.",
+  "via": [
+   {
+    "name": "Hoskote",
+    "lat": 13.0707,
+    "lon": 77.7982
+   },
+   {
+    "name": "Chintamani",
+    "lat": 13.4,
+    "lon": 78.057
+   },
+   {
+    "name": "Madanapalle",
+    "lat": 13.5503,
+    "lon": 78.5029
+   }
+  ],
+  "lat": 13.6604,
+  "lon": 78.3984,
+  "food": [
+   {
+    "name": "Anand Dum Biryani",
+    "area": "Hoskote, Old Madras Road",
+    "notes": "Mutton dum biryani and paya soup, sells out early on weekends; police now stop biryani places here opening before sunrise",
+    "lat": 13.0624,
+    "lon": 77.773,
+    "km_in": 21,
+    "off_km": 0.1,
+    "own": false,
+    "src": "https://www.thenewsminute.com/article/hoskote-s-anand-dum-biryani-sees-massive-queues-bengalureans-flock-eatery-133629"
+   }
+  ],
+  "photo": {
+   "by": "rajaraman sundaram",
+   "lic": "CC BY 3.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Blue_mountains,horsley_hills,AP_-_panoramio.jpg"
+  }
+ },
+ "huttaridurga": {
+  "id": "huttaridurga",
+  "name": "Huttaridurga (Uttari Betta)",
+  "mins": 109,
+  "km": 79,
+  "usual_start": "4:30 AM",
+  "tags": "Fort · Trek",
+  "timing": "sunrise",
+  "stay_hours": 3,
+  "season": "October to February",
+  "description": "One of the nine hill forts around Bangalore, about 1,100 m up near Kunigal, reached on quiet Magadi roads. The trail is well marked and no permit is needed.",
+  "destination_note": "Pair it with Savandurga or the Magadi temples on the way back.",
+  "scenery": 4,
+  "riding": 4,
+  "route_label": "Magadi Road via Magadi and Agalakote",
+  "route_notes": "Magadi Road through Tavarekere and Magadi, then Agalakote handpost and Santhepete to the base.",
+  "via": [
+   {
+    "name": "Tavarekere",
+    "lat": 12.948,
+    "lon": 77.414
+   },
+   {
+    "name": "Magadi",
+    "lat": 12.95674,
+    "lon": 77.22423
+   },
+   {
+    "name": "Agalakote",
+    "lat": 12.90678,
+    "lon": 77.16837
+   }
+  ],
+  "lat": 12.96174,
+  "lon": 77.12319,
+  "food": [],
+  "photo": null
+ },
+ "javadhu": {
+  "id": "javadhu",
+  "name": "Javadhu Hills (Jamunamarathur)",
+  "mins": 224,
+  "km": 187,
+  "usual_start": "5:00 AM; about 185 km, so clear Hosur Road early",
+  "tags": "Hills · Forest",
+  "timing": "morning",
+  "stay_hours": 4,
+  "season": "October to February",
+  "description": "A quiet Eastern Ghats plateau past Vaniyambadi, up a forest ghat through Alangayam and Kavalur. Beeman Falls, Komutteri lake and the Kavalur observatory are all on top, with tribal villages and very little traffic.",
+  "destination_note": "Jamunamarathur is the only real town up here, with a few shops and simple eateries. Shops, fuel and phone signal are thin on the plateau, so come down the ghat before dark.",
+  "scenery": 3,
+  "riding": 4,
+  "route_label": "Hosur, Krishnagiri, Vaniyambadi and Alangayam",
+  "route_notes": "About 185 km. NH44 to Krishnagiri, then NH48 to Vaniyambadi. Turn right for Alangayam on a calm two-lane road, then climb the forest ghat past the Kavalur observatory to Jamunamarathur.",
+  "via": [
+   {
+    "name": "Hosur",
+    "lat": 12.7409,
+    "lon": 77.8253
+   },
+   {
+    "name": "Krishnagiri",
+    "lat": 12.5266,
+    "lon": 78.215
+   },
+   {
+    "name": "Vaniyambadi",
+    "lat": 12.682,
+    "lon": 78.62
+   },
+   {
+    "name": "Alangayam",
+    "lat": 12.6227,
+    "lon": 78.7525
+   },
+   {
+    "name": "Kavalur",
+    "lat": 12.5797,
+    "lon": 78.82
+   }
+  ],
+  "lat": 12.5942325,
+  "lon": 78.8883721,
+  "food": [
+   {
+    "name": "A2B and CCD, Shoolagiri",
+    "area": "Hosur Road, Shoolagiri",
+    "notes": "24/7 meetup stop on the Krishnagiri highway",
+    "lat": 12.668,
+    "lon": 78.013,
+    "km_in": 61,
+    "off_km": 0.7,
+    "own": false,
+    "src": "https://www.ridivo.com/blogs/best-breakfast-stops-for-riders-near-bangalore-june-2026"
+   },
+   {
+    "name": "Shri Krishna Inn",
+    "area": "Shoolagiri, NH44",
+    "notes": "Idli, vada, dosa, pongal and filter coffee from 7 am; inside a fuel station, parking and clean washrooms",
+    "lat": 12.66608,
+    "lon": 78.0036,
+    "km_in": 61,
+    "off_km": 0.1,
+    "own": false,
+    "src": "https://hillscape.pages.dev/kodaikanal/guides/travel-tips/breakfast-for-bangalore-to-kodaikanal/"
+   },
+   {
+    "name": "Murugan Idli Shop",
+    "area": "Just before the Krishnagiri toll, NH44",
+    "notes": "Podi idli, ghee roast and vada from 7 am; a regular biker stop on the Salem run",
+    "lat": 12.55565,
+    "lon": 78.18821,
+    "km_in": 85,
+    "off_km": 0.1,
+    "own": false,
+    "src": "https://hillscape.pages.dev/kodaikanal/guides/travel-tips/breakfast-for-bangalore-to-kodaikanal/"
+   },
+   {
+    "name": "Adyar Ananda Bhavan (A2B), Vaniyambadi",
+    "area": "NH48, Vaniyambadi",
+    "notes": "Big veg highway stop just before the Alangayam turn, 7 AM to 11 PM; ample parking and clean restrooms, though service can be slow when busy",
+    "lat": 12.6552041,
+    "lon": 78.6025416,
+    "km_in": 137,
+    "off_km": 0.2,
+    "own": true,
+    "src": "https://www.google.com/maps/place?q=place_id:ChIJeRw0bJaprTsRcswQrVH27Es"
+   }
+  ],
+  "photo": {
+   "by": "Prateek Karandikar",
+   "lic": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:93-inch_telescope_seen_from_the_40-inch_telescope_at_Vainu_Bappu_Observatory.JPG"
+  }
+ },
+ "jog": {
+  "id": "jog",
+  "name": "Jog Falls",
+  "mins": 484,
+  "km": 403,
+  "usual_start": "4:30 AM",
+  "tags": "Waterfall",
+  "timing": "any",
+  "stay_hours": 12,
+  "season": "July to October for full falls",
+  "description": "One of India's highest plunge falls, spectacular in the monsoon.",
+  "destination_note": null,
+  "scenery": 5,
+  "riding": 4,
+  "route_label": "Via Tiptur, Shivamogga and Sagar",
+  "route_notes": "The Tumakuru to Shivamogga highway (NH69) is now mostly four lanes; the last 56 km before Shivamogga was still under construction in August 2026 and is due by March 2027. Then Sagar and the forest road to the falls.",
+  "via": [
+   {
+    "name": "Tumakuru",
+    "lat": 13.3379,
+    "lon": 77.1173
+   },
+   {
+    "name": "Tiptur",
+    "lat": 13.256,
+    "lon": 76.477
+   },
+   {
+    "name": "Kadur",
+    "lat": 13.553,
+    "lon": 76.011
+   },
+   {
+    "name": "Shivamogga",
+    "lat": 13.9299,
+    "lon": 75.5681
+   },
+   {
+    "name": "Sagar",
+    "lat": 14.1667,
+    "lon": 75.0333
+   }
+  ],
+  "lat": 14.2269,
+  "lon": 74.792,
+  "food": [
+   {
+    "name": "Pavithra Idli Hotel",
+    "area": "Kyathsandra, just before Tumkur",
+    "notes": "Thatte idli and vada with butter, filter coffee; 6 am to noon, queues on weekend mornings",
+    "lat": 13.31469,
+    "lon": 77.14638,
+    "km_in": 64,
+    "off_km": 0.2,
+    "own": false,
+    "src": "https://www.tripoto.com/karnataka/trips/5-breakfast-ride-getaways-from-bangalore-ezroadtrip-blogs-5d3aaffa1c633"
+   },
+   {
+    "name": "Preethi Canteen",
+    "area": "Birur, Shivamogga road",
+    "notes": "Benne khali dosa, vada and coffee; shut mid-afternoon and on Thursdays",
+    "lat": 13.60121,
+    "lon": 75.97004,
+    "km_in": 210,
+    "off_km": 0.3,
+    "own": false,
+    "src": "https://www.tripoto.com/karnataka/trips/5-breakfast-ride-getaways-from-bangalore-ezroadtrip-blogs-5d3aaffa1c633"
+   },
+   {
+    "name": "Meenakshi Bhavan",
+    "area": "BH Road, Shivamogga",
+    "notes": "Dosa, idli and vada; opens around 9:30 am so it suits a late breakfast",
+    "lat": 13.93352,
+    "lon": 75.5825,
+    "km_in": 273,
+    "off_km": 1.2,
+    "own": false,
+    "src": "https://www.holidify.com/places/shimoga/restaurants-places-to-eat-local-cuisine.html"
+   }
+  ],
+  "photo": {
+   "by": "Arkadeep Meta",
+   "lic": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Jog_Falls_at_Shimoga.jpg"
+  }
+ },
+ "kabini": {
+  "id": "kabini",
+  "name": "Kabini",
+  "mins": 265,
+  "km": 221,
+  "usual_start": "5:30 AM",
+  "tags": "Forest · River",
+  "timing": "any",
+  "stay_hours": 10,
+  "season": "October to June",
+  "description": "Riverside forest lodges and elephant herds on the Kabini backwaters.",
+  "destination_note": null,
+  "scenery": 4,
+  "riding": 3,
+  "route_label": "Mysuru and HD Kote",
+  "route_notes": "Mysore Road cruise, then rural HD Kote roads to the backwaters between Nagarhole and Bandipur. About 210 km.",
+  "via": [
+   {
+    "name": "Maddur",
+    "lat": 12.5843,
+    "lon": 77.0447
+   },
+   {
+    "name": "Mysuru",
+    "lat": 12.2958,
+    "lon": 76.6394
+   },
+   {
+    "name": "HD Kote",
+    "lat": 12.088,
+    "lon": 76.329
+   }
+  ],
+  "lat": 11.9306,
+  "lon": 76.3417,
+  "food": [
+   {
+    "name": "Rasta Cafe",
+    "area": "Mysore Road near Bidadi",
+    "notes": "The original biker hangout on Mysore Road: open-air, continental and coffee, big parking",
+    "lat": 12.81,
+    "lon": 77.4,
+    "km_in": 31,
+    "off_km": 0.5,
+    "own": false,
+    "src": "https://www.ridivo.com/blogs/best-breakfast-stops-for-riders-near-bangalore-june-2026"
+   },
+   {
+    "name": "Hotel Guru Thatte Idli",
+    "area": "Kenchanakuppe, Bidadi",
+    "notes": "Thatte idli with red chutney and aloo sagu",
+    "lat": 12.805,
+    "lon": 77.395,
+    "km_in": 32,
+    "off_km": 0.8,
+    "own": false,
+    "src": "https://lbb.in/bangalore/thatte-idlis-hotel-guru-mysore-road-bidadi/"
+   },
+   {
+    "name": "Renukamba Tiffanys (thatte idli)",
+    "area": "Bidadi",
+    "notes": "Plate-sized thatte idli",
+    "lat": 12.7975,
+    "lon": 77.3855,
+    "km_in": 33,
+    "off_km": 1.2,
+    "own": false,
+    "src": "http://traveltwosome.com/ramadevara-betta-kanva-reservoir-one-day-trip-guide"
+   },
+   {
+    "name": "Kamat Lokaruchi",
+    "area": "Mysore Road near Ramanagara",
+    "notes": "South Indian and Mangalorean breakfast, spacious and rider-friendly",
+    "lat": 12.733,
+    "lon": 77.317,
+    "km_in": 44,
+    "off_km": 1.5,
+    "own": false,
+    "src": "https://www.ridivo.com/blogs/best-breakfast-stops-for-riders-near-bangalore-june-2026"
+   },
+   {
+    "name": "Hotel Shri Janardhan",
+    "area": "Mandipet, Ramanagara town",
+    "notes": "96-year-old sweet shop: ghee Mysore pak and masala dosa; in the old town off the expressway, closed Thursdays",
+    "lat": 12.72528,
+    "lon": 77.28048,
+    "km_in": 47,
+    "off_km": 2.4,
+    "own": false,
+    "src": "https://stayeatsee.com/magazine/9-places-eat-you-must-not-miss-when-driving-bangalore-mysore-highway"
+   },
+   {
+    "name": "Hotel Vaishali",
+    "area": "Channapatna",
+    "notes": "Kerala-style breakfast, kheema dosa",
+    "lat": 12.6518,
+    "lon": 77.2089,
+    "km_in": 62,
+    "off_km": 2.6,
+    "own": false,
+    "src": "https://www.ridivo.com/blogs/best-breakfast-stops-for-riders-near-bangalore-june-2026"
+   },
+   {
+    "name": "Kadambam",
+    "area": "Channapatna, old Mysore Road",
+    "notes": "Iyengar-style sakkare pongal, khara pongal and puliyogare; 7 am to noon, on the service road",
+    "lat": 12.653,
+    "lon": 77.2042,
+    "km_in": 62,
+    "off_km": 2.2,
+    "own": false,
+    "src": "https://newsmobile.in/2018/08/19/dhaba-halts-bengaluru-to-mysore/"
+   },
+   {
+    "name": "Shivalli Restaurant",
+    "area": "Mysore Road, Channapatna",
+    "notes": "Kotte kadubu with sambar and coconut chutney; 7 am to 10:30 pm",
+    "lat": 12.63917,
+    "lon": 77.14061,
+    "km_in": 68,
+    "off_km": 0.3,
+    "own": false,
+    "src": "https://stayeatsee.com/magazine/9-places-eat-you-must-not-miss-when-driving-bangalore-mysore-highway"
+   },
+   {
+    "name": "Maddur Tiffanys",
+    "area": "Maddur",
+    "notes": "The Maddur vade itself, ghee-roast dosa",
+    "lat": 12.5843,
+    "lon": 77.0447,
+    "km_in": 81,
+    "off_km": 0.0,
+    "own": false,
+    "src": "https://www.ridivo.com/blogs/best-breakfast-stops-for-riders-near-bangalore-june-2026"
+   },
+   {
+    "name": "Hotel Original Vinayaka Mylari",
+    "area": "Nazarbad, Mysore",
+    "notes": "Mylari dosa; small place, expect a wait",
+    "lat": 12.30856,
+    "lon": 76.66554,
+    "km_in": 139,
+    "off_km": 0.5,
+    "own": false,
+    "src": "https://www.tripoto.com/kotagiri/trips/trip-to-nilgiris-5d6f12a625ce8"
+   },
+   {
+    "name": "Gayathri Tiffin Room (GTR)",
+    "area": "Chamundipuram, Mysore",
+    "notes": "Masala dosa, kesari bath and filter coffee; 7 to 11 am and 3:30 to 8 pm, closed Mondays",
+    "lat": 12.28835,
+    "lon": 76.64951,
+    "km_in": 143,
+    "off_km": 0.4,
+    "own": false,
+    "src": "https://yoga4wellness.blogspot.com/2020_11_08_archive.html"
+   }
+  ],
+  "photo": {
+   "by": "Kandukuru Nagarjun",
+   "lic": "CC BY 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:The_river_Kabini_(52083993018).jpg"
+  }
+ },
+ "kalasa": {
+  "id": "kalasa",
+  "name": "Kalasa and Horanadu",
+  "mins": 406,
+  "km": 338,
+  "usual_start": "4:30 AM; about 335 km, so plan two days",
+  "tags": "Ghats · Temples",
+  "timing": "any",
+  "stay_hours": 14,
+  "season": "October to March",
+  "description": "Coffee country in the Bhadra valley: a winding descent from Kottigehara to the temple town of Kalasa, then about 10 km on to the Annapoorneshwari temple at Horanadu, which feeds every visitor.",
+  "destination_note": "Make it a two-day ride and stay around Kalasa or Horanadu. Horanadu serves a free meal at midday and at night, and the dress code is checked at the door, so pack something traditional.",
+  "scenery": 5,
+  "riding": 4,
+  "route_label": "NH75 via Hassan, Belur, Mudigere and Kottigehara",
+  "route_notes": "About 335 km to Horanadu. Fast four-lane NH75 to Hassan, then two-lane road through Belur to Mudigere. From Kottigehara the road drops through coffee estates and forest to Kalasa, with tight corners and patchy signal; Horanadu is about 10 km further.",
+  "via": [
+   {
+    "name": "Nelamangala",
+    "lat": 13.097,
+    "lon": 77.393
+   },
+   {
+    "name": "Kunigal",
+    "lat": 13.023,
+    "lon": 77.0284
+   },
+   {
+    "name": "Channarayapatna",
+    "lat": 12.905,
+    "lon": 76.388
+   },
+   {
+    "name": "Hassan",
+    "lat": 13.0072,
+    "lon": 76.0962
+   },
+   {
+    "name": "Belur",
+    "lat": 13.165,
+    "lon": 75.865
+   },
+   {
+    "name": "Mudigere",
+    "lat": 13.1333,
+    "lon": 75.6419
+   },
+   {
+    "name": "Kottigehara",
+    "lat": 13.1211,
+    "lon": 75.5251
+   },
+   {
+    "name": "Kalasa",
+    "lat": 13.2322,
+    "lon": 75.3582
+   }
+  ],
+  "lat": 13.2767224,
+  "lon": 75.3438381,
+  "food": [
+   {
+    "name": "Malgudi Mylari Mane",
+    "area": "Nelamangala, start of the Hassan road",
+    "notes": "Meat breakfast: koli khara, mutton chops, Mylari dose with curry; biker groups stop here",
+    "lat": 13.05819,
+    "lon": 77.34965,
+    "km_in": 34,
+    "off_km": 0.8,
+    "own": false,
+    "src": "https://stayeatsee.com/magazine/where-eat-bangalore-mangalore-highway"
+   },
+   {
+    "name": "Kunigal Thatte Idli",
+    "area": "Kunigal",
+    "notes": "Thatte idli with chutney",
+    "lat": 13.023,
+    "lon": 77.0284,
+    "km_in": 70,
+    "off_km": 0.0,
+    "own": false,
+    "src": "https://www.ridivo.com/blogs/best-breakfast-stops-for-riders-near-bangalore-june-2026"
+   },
+   {
+    "name": "Swathi Delicacy",
+    "area": "Yediyur",
+    "notes": "Big veg restaurant on NH75, open from 6:30 AM; huge parking, clean toilets and quick dosas",
+    "lat": 12.9954113,
+    "lon": 76.9003171,
+    "km_in": 86,
+    "off_km": 0.1,
+    "own": true,
+    "src": null
+   },
+   {
+    "name": "Hotel Mayura",
+    "area": "Bellur Cross, NH75",
+    "notes": "Set dosa, vada, ghee pongal and coffee; big enclosed parking and clean toilets",
+    "lat": 12.96329,
+    "lon": 76.76204,
+    "km_in": 101,
+    "off_km": 0.1,
+    "own": false,
+    "src": "https://stayeatsee.com/magazine/where-eat-bangalore-mangalore-highway"
+   },
+   {
+    "name": "Hotel Srinivas",
+    "area": "Kalasa main street",
+    "notes": "Small veg place for a Malnad breakfast after the ghat: idli, buns, palav and Mangalore bajji. Self service and basic, with street parking",
+    "lat": 13.2331792,
+    "lon": 75.3584245,
+    "km_in": 295,
+    "off_km": 0.1,
+    "own": true,
+    "src": "https://www.google.com/maps/place?q=place_id:ChIJK_yGGQA3uzsR1EzGSF39Qjo"
+   }
+  ],
+  "photo": {
+   "by": "Prof. Mohamed Shareef from Mysore",
+   "lic": "CC BY-SA 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Horanadu,_India._(7829087470).jpg"
+  }
+ },
+ "kemmangundi": {
+  "id": "kemmangundi",
+  "name": "Kemmangundi",
+  "mins": 342,
+  "km": 285,
+  "usual_start": "5:00 AM; about 285 km, so plan two days",
+  "tags": "Hills · Ghat",
+  "timing": "any",
+  "stay_hours": 14,
+  "season": "September to February",
+  "description": "An old Wodeyar summer retreat at about 1,400 m in the Baba Budangiri hills, with Horticulture Department gardens, a sunset point over the Bhadra forest and the walk out to Z Point.",
+  "destination_note": "Make it a two-day ride and book your stay ahead for December and January weekends. Carry cash: ATMs are scarce after Tarikere and there is little phone signal on the hill.",
+  "scenery": 5,
+  "riding": 4,
+  "route_label": "Tumakuru, Tiptur, Kadur and Tarikere",
+  "route_notes": "About 285 km. The Tumakuru to Shivamogga highway (NH69) is now mostly four lanes; the last 56 km before Shivamogga was still under construction in August 2026, so expect unfinished stretches around Tarikere. Turn off at Tarikere for Lingadahalli, then the narrow, steep climb of about 19 km to Kemmangundi.",
+  "via": [
+   {
+    "name": "Nelamangala",
+    "lat": 13.097,
+    "lon": 77.393
+   },
+   {
+    "name": "Tumakuru",
+    "lat": 13.3379,
+    "lon": 77.1173
+   },
+   {
+    "name": "Tiptur",
+    "lat": 13.256,
+    "lon": 76.477
+   },
+   {
+    "name": "Kadur",
+    "lat": 13.553,
+    "lon": 76.011
+   },
+   {
+    "name": "Birur",
+    "lat": 13.5932294,
+    "lon": 75.973015
+   },
+   {
+    "name": "Tarikere",
+    "lat": 13.7062309,
+    "lon": 75.8183561
+   },
+   {
+    "name": "Lingadahalli",
+    "lat": 13.5969321,
+    "lon": 75.843819
+   }
+  ],
+  "lat": 13.5472866,
+  "lon": 75.7575229,
+  "food": [
+   {
+    "name": "Pavithra Idli Hotel",
+    "area": "Kyathsandra, just before Tumkur",
+    "notes": "Thatte idli and vada with butter, filter coffee; 6 am to noon, queues on weekend mornings",
+    "lat": 13.31469,
+    "lon": 77.14638,
+    "km_in": 64,
+    "off_km": 0.2,
+    "own": false,
+    "src": "https://www.tripoto.com/karnataka/trips/5-breakfast-ride-getaways-from-bangalore-ezroadtrip-blogs-5d3aaffa1c633"
+   },
+   {
+    "name": "Preethi Canteen",
+    "area": "Birur, Shivamogga road",
+    "notes": "Benne khali dosa, vada and coffee; shut mid-afternoon and on Thursdays",
+    "lat": 13.60121,
+    "lon": 75.97004,
+    "km_in": 212,
+    "off_km": 0.9,
+    "own": false,
+    "src": "https://www.tripoto.com/karnataka/trips/5-breakfast-ride-getaways-from-bangalore-ezroadtrip-blogs-5d3aaffa1c633"
+   }
+  ],
+  "photo": {
+   "by": "Srinivasa83",
+   "lic": "CC BY-SA 3.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Kemmangundi_Landscape.jpg"
+  }
+ },
+ "kodaikanal": {
+  "id": "kodaikanal",
+  "name": "Kodaikanal",
+  "mins": 578,
+  "km": 482,
+  "usual_start": "4:00 AM; about 460 km",
+  "tags": "Hills · Ghat",
+  "timing": "any",
+  "stay_hours": 14,
+  "season": "September to May",
+  "description": "The princess of hill stations, up the long Palani ghat climb.",
+  "destination_note": null,
+  "scenery": 5,
+  "riding": 5,
+  "route_label": "Krishnagiri, Salem, Karur, Dindigul",
+  "route_notes": "National highways down to Dindigul and Batlagundu, then the gradual pine-forest climb up the Palani Hills.",
+  "via": [
+   {
+    "name": "Krishnagiri",
+    "lat": 12.5266,
+    "lon": 78.215
+   },
+   {
+    "name": "Dharmapuri",
+    "lat": 12.1277,
+    "lon": 78.158
+   },
+   {
+    "name": "Salem",
+    "lat": 11.6643,
+    "lon": 78.146
+   },
+   {
+    "name": "Karur",
+    "lat": 10.9601,
+    "lon": 78.0766
+   },
+   {
+    "name": "Dindigul",
+    "lat": 10.3624,
+    "lon": 77.9695
+   },
+   {
+    "name": "Batlagundu",
+    "lat": 10.164,
+    "lon": 77.759
+   }
+  ],
+  "lat": 10.2381,
+  "lon": 77.4892,
+  "food": [
+   {
+    "name": "Shri Krishna Inn",
+    "area": "Shoolagiri, NH44",
+    "notes": "Idli, vada, dosa, pongal and filter coffee from 7 am; inside a fuel station, parking and clean washrooms",
+    "lat": 12.66608,
+    "lon": 78.0036,
+    "km_in": 58,
+    "off_km": 0.6,
+    "own": false,
+    "src": "https://hillscape.pages.dev/kodaikanal/guides/travel-tips/breakfast-for-bangalore-to-kodaikanal/"
+   },
+   {
+    "name": "A2B and CCD, Shoolagiri",
+    "area": "Hosur Road, Shoolagiri",
+    "notes": "24/7 meetup stop on the Krishnagiri highway",
+    "lat": 12.668,
+    "lon": 78.013,
+    "km_in": 59,
+    "off_km": 1.1,
+    "own": false,
+    "src": "https://www.ridivo.com/blogs/best-breakfast-stops-for-riders-near-bangalore-june-2026"
+   },
+   {
+    "name": "Murugan Idli Shop",
+    "area": "Just before the Krishnagiri toll, NH44",
+    "notes": "Podi idli, ghee roast and vada from 7 am; a regular biker stop on the Salem run",
+    "lat": 12.55565,
+    "lon": 78.18821,
+    "km_in": 82,
+    "off_km": 0.8,
+    "own": false,
+    "src": "https://hillscape.pages.dev/kodaikanal/guides/travel-tips/breakfast-for-bangalore-to-kodaikanal/"
+   },
+   {
+    "name": "A2B Thoppur",
+    "area": "Thoppur, between Dharmapuri and Salem",
+    "notes": "Ghee dosa, vada and filter coffee from 6:30 am; fuel pump on site, good second stop on a long ride",
+    "lat": 11.94195,
+    "lon": 78.04966,
+    "km_in": 155,
+    "off_km": 0.3,
+    "own": false,
+    "src": "https://hillscape.pages.dev/kodaikanal/guides/travel-tips/breakfast-for-bangalore-to-kodaikanal/"
+   }
+  ],
+  "photo": {
+   "by": "Challiyan at Malayalam Wikipedia",
+   "lic": "CC BY-SA 2.5",
+   "src": "https://commons.wikimedia.org/wiki/File:Upper_Lake_vire_kodaikanal.jpg"
+  }
+ },
+ "kokkarebellur": {
+  "id": "kokkarebellur",
+  "name": "Kokkarebellur pelican village",
+  "mins": 114,
+  "km": 92,
+  "usual_start": "6:00 AM; about 90 km",
+  "tags": "Birds · Village",
+  "timing": "morning",
+  "stay_hours": 2,
+  "season": "November to March",
+  "description": "A farming village off the old Mysore road where spot-billed pelicans and painted storks nest in the trees right above the houses.",
+  "destination_note": "There is no gate, ticket or fixed hours: you walk the village lanes and look up. Go early, when the birds are busiest, and keep it quiet. The small information centre and bird rescue enclosure are at the edge of the village.",
+  "scenery": 3,
+  "riding": 2,
+  "route_label": "Old Mysore road via Ramanagara and Channapatna",
+  "route_notes": "About 90 km. Service road and old highway through Ramanagara and Channapatna, then turn left off the old Mysore road at Rudrakshipura, before Maddur, onto the Halaguru road for the last 10 km or so. The turn is easy to miss, so keep the map open.",
+  "via": [
+   {
+    "name": "Ramanagara",
+    "lat": 12.72528,
+    "lon": 77.28048
+   },
+   {
+    "name": "Channapatna",
+    "lat": 12.6518,
+    "lon": 77.2089
+   },
+   {
+    "name": "Rudrakshipura turn (old Mysore road)",
+    "lat": 12.61327,
+    "lon": 77.079182
+   }
+  ],
+  "lat": 12.5104599,
+  "lon": 77.0878038,
+  "food": [
+   {
+    "name": "Rasta Cafe",
+    "area": "Mysore Road near Bidadi",
+    "notes": "The original biker hangout on Mysore Road: open-air, continental and coffee, big parking",
+    "lat": 12.81,
+    "lon": 77.4,
+    "km_in": 31,
+    "off_km": 0.8,
+    "own": false,
+    "src": "https://www.ridivo.com/blogs/best-breakfast-stops-for-riders-near-bangalore-june-2026"
+   },
+   {
+    "name": "Hotel Guru Thatte Idli",
+    "area": "Kenchanakuppe, Bidadi",
+    "notes": "Thatte idli with red chutney and aloo sagu",
+    "lat": 12.805,
+    "lon": 77.395,
+    "km_in": 32,
+    "off_km": 1.3,
+    "own": false,
+    "src": "https://lbb.in/bangalore/thatte-idlis-hotel-guru-mysore-road-bidadi/"
+   },
+   {
+    "name": "Renukamba Tiffanys (thatte idli)",
+    "area": "Bidadi",
+    "notes": "Plate-sized thatte idli",
+    "lat": 12.7975,
+    "lon": 77.3855,
+    "km_in": 35,
+    "off_km": 1.2,
+    "own": false,
+    "src": "http://traveltwosome.com/ramadevara-betta-kanva-reservoir-one-day-trip-guide"
+   },
+   {
+    "name": "Kamat Lokaruchi",
+    "area": "Mysore Road near Ramanagara",
+    "notes": "South Indian and Mangalorean breakfast, spacious and rider-friendly",
+    "lat": 12.733,
+    "lon": 77.317,
+    "km_in": 45,
+    "off_km": 1.3,
+    "own": false,
+    "src": "https://www.ridivo.com/blogs/best-breakfast-stops-for-riders-near-bangalore-june-2026"
+   },
+   {
+    "name": "Hotel Shri Janardhan",
+    "area": "Mandipet, Ramanagara town",
+    "notes": "96-year-old sweet shop: ghee Mysore pak and masala dosa; in the old town off the expressway, closed Thursdays",
+    "lat": 12.72528,
+    "lon": 77.28048,
+    "km_in": 48,
+    "off_km": 0.0,
+    "own": false,
+    "src": "https://stayeatsee.com/magazine/9-places-eat-you-must-not-miss-when-driving-bangalore-mysore-highway"
+   },
+   {
+    "name": "Hotel Vaishali",
+    "area": "Channapatna",
+    "notes": "Kerala-style breakfast, kheema dosa",
+    "lat": 12.6518,
+    "lon": 77.2089,
+    "km_in": 60,
+    "off_km": 0.0,
+    "own": false,
+    "src": "https://www.ridivo.com/blogs/best-breakfast-stops-for-riders-near-bangalore-june-2026"
+   },
+   {
+    "name": "Kadambam",
+    "area": "Channapatna, old Mysore Road",
+    "notes": "Iyengar-style sakkare pongal, khara pongal and puliyogare; 7 am to noon, on the service road",
+    "lat": 12.653,
+    "lon": 77.2042,
+    "km_in": 62,
+    "off_km": 0.0,
+    "own": false,
+    "src": "https://newsmobile.in/2018/08/19/dhaba-halts-bengaluru-to-mysore/"
+   },
+   {
+    "name": "Shivalli Restaurant",
+    "area": "Mysore Road, Channapatna",
+    "notes": "Kotte kadubu with sambar and coconut chutney; 7 am to 10:30 pm",
+    "lat": 12.63917,
+    "lon": 77.14061,
+    "km_in": 69,
+    "off_km": 0.0,
+    "own": false,
+    "src": "https://stayeatsee.com/magazine/9-places-eat-you-must-not-miss-when-driving-bangalore-mysore-highway"
+   }
+  ],
+  "photo": {
+   "by": "Ss2787",
+   "lic": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Painted_Stork_@_Kokkrebellur.jpg"
+  }
+ },
+ "kollihills": {
+  "id": "kollihills",
+  "name": "Kolli Hills",
+  "mins": 322,
+  "km": 268,
+  "usual_start": "5:00 AM; about 270 km, so plan two days",
+  "tags": "Hills · Hairpins",
+  "timing": "any",
+  "stay_hours": 14,
+  "season": "October to February",
+  "description": "Seventy numbered hairpins in one climb, up to a quiet farming plateau past Salem. Far less busy than Yercaud.",
+  "destination_note": "Make it a two-day ride. Stays are few and mostly around Semmedu, so book ahead for weekends, and carry cash.",
+  "scenery": 4,
+  "riding": 5,
+  "route_label": "Hosur, NH844 and Salem",
+  "route_notes": "About 270 km. From Hosur take the Rayakottai road to the new NH844, which skips Krishnagiri and joins NH44 near Dharmapuri. The Hosur end is still being finished. After Salem, turn off near Rasipuram for Karavalli and the 70 hairpins.",
+  "via": [
+   {
+    "name": "Hosur",
+    "lat": 12.7409,
+    "lon": 77.8253
+   },
+   {
+    "name": "NH844 near Palacode",
+    "lat": 12.3745,
+    "lon": 78.0548
+   },
+   {
+    "name": "Salem bypass",
+    "lat": 11.6719,
+    "lon": 78.1274
+   },
+   {
+    "name": "Rasipuram bypass",
+    "lat": 11.4339,
+    "lon": 78.1973
+   },
+   {
+    "name": "Karavalli",
+    "lat": 11.3273,
+    "lon": 78.3178
+   }
+  ],
+  "lat": 11.2794,
+  "lon": 78.332,
+  "food": [
+   {
+    "name": "Sree Saravana Bhavan Veg Treat",
+    "area": "NH44 near Krishnagiri",
+    "notes": "For the NH44 route: South Indian breakfast, big parking and clean washrooms",
+    "lat": 12.5818373,
+    "lon": 78.1570006,
+    "km_in": 72,
+    "off_km": 15.5,
+    "own": true,
+    "src": "https://www.google.com/maps/place?q=place_id:ChIJE34nG_7MrTsRdY2wCQO8QG8"
+   },
+   {
+    "name": "Sri Sai Annapoorna (pure veg)",
+    "area": "NH844 near Palacode",
+    "notes": "Dosas, idlis and clean toilets right on the new highway; opens 7 AM",
+    "lat": 12.3745136,
+    "lon": 78.0548136,
+    "km_in": 88,
+    "off_km": 0.0,
+    "own": true,
+    "src": "https://www.google.com/maps/place?q=place_id:ChIJhaheyWgvrDsRfZdVCmZ0AJs"
+   },
+   {
+    "name": "A2B Thoppur",
+    "area": "Thoppur, between Dharmapuri and Salem",
+    "notes": "Ghee dosa, vada and filter coffee from 6:30 am; fuel pump on site, good second stop on a long ride",
+    "lat": 11.94195,
+    "lon": 78.04966,
+    "km_in": 140,
+    "off_km": 0.1,
+    "own": false,
+    "src": "https://hillscape.pages.dev/kodaikanal/guides/travel-tips/breakfast-for-bangalore-to-kodaikanal/"
+   }
+  ],
+  "photo": {
+   "by": "Chinchu.c",
+   "lic": "CC BY 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:34th_Hairpin_Kolli_Hill_road.jpg"
+  }
+ },
+ "kuntibetta": {
+  "id": "kuntibetta",
+  "name": "Kunti Betta",
+  "mins": 160,
+  "km": 128,
+  "usual_start": "11:30 PM to start climbing by about 3:30 AM",
+  "tags": "Twin hills · Night trek",
+  "timing": "sunrise",
+  "stay_hours": 3,
+  "season": "November to February",
+  "description": "Twin rocky hills at Pandavapura over Hirode lake and the Visvesvaraya canal. A 4 km round trip, done as a night or sunrise climb.",
+  "destination_note": "Melkote, Srirangapatna and the KRS backwaters are close for the ride back.",
+  "scenery": 4,
+  "riding": 3,
+  "route_label": "Mysore Road via Ramanagara, Maddur and Mandya",
+  "route_notes": "Mysore Road to Mandya, then the Pandavapura road to the base near Hiremarali.",
+  "via": [
+   {
+    "name": "Ramanagara",
+    "lat": 12.72528,
+    "lon": 77.28048
+   },
+   {
+    "name": "Maddur",
+    "lat": 12.5849,
+    "lon": 77.04487
+   },
+   {
+    "name": "Mandya",
+    "lat": 12.52389,
+    "lon": 76.8962
+   }
+  ],
+  "lat": 12.50824,
+  "lon": 76.69826,
+  "food": [
+   {
+    "name": "Rasta Cafe",
+    "area": "Mysore Road near Bidadi",
+    "notes": "The original biker hangout on Mysore Road: open-air, continental and coffee, big parking",
+    "lat": 12.81,
+    "lon": 77.4,
+    "km_in": 31,
+    "off_km": 0.8,
+    "own": false,
+    "src": "https://www.ridivo.com/blogs/best-breakfast-stops-for-riders-near-bangalore-june-2026"
+   },
+   {
+    "name": "Hotel Guru Thatte Idli",
+    "area": "Kenchanakuppe, Bidadi",
+    "notes": "Thatte idli with red chutney and aloo sagu",
+    "lat": 12.805,
+    "lon": 77.395,
+    "km_in": 32,
+    "off_km": 1.3,
+    "own": false,
+    "src": "https://lbb.in/bangalore/thatte-idlis-hotel-guru-mysore-road-bidadi/"
+   },
+   {
+    "name": "Renukamba Tiffanys (thatte idli)",
+    "area": "Bidadi",
+    "notes": "Plate-sized thatte idli",
+    "lat": 12.7975,
+    "lon": 77.3855,
+    "km_in": 35,
+    "off_km": 1.2,
+    "own": false,
+    "src": "http://traveltwosome.com/ramadevara-betta-kanva-reservoir-one-day-trip-guide"
+   },
+   {
+    "name": "Kamat Lokaruchi",
+    "area": "Mysore Road near Ramanagara",
+    "notes": "South Indian and Mangalorean breakfast, spacious and rider-friendly",
+    "lat": 12.733,
+    "lon": 77.317,
+    "km_in": 45,
+    "off_km": 1.3,
+    "own": false,
+    "src": "https://www.ridivo.com/blogs/best-breakfast-stops-for-riders-near-bangalore-june-2026"
+   },
+   {
+    "name": "Hotel Shri Janardhan",
+    "area": "Mandipet, Ramanagara town",
+    "notes": "96-year-old sweet shop: ghee Mysore pak and masala dosa; in the old town off the expressway, closed Thursdays",
+    "lat": 12.72528,
+    "lon": 77.28048,
+    "km_in": 48,
+    "off_km": 0.0,
+    "own": false,
+    "src": "https://stayeatsee.com/magazine/9-places-eat-you-must-not-miss-when-driving-bangalore-mysore-highway"
+   },
+   {
+    "name": "Hotel Vaishali",
+    "area": "Channapatna",
+    "notes": "Kerala-style breakfast, kheema dosa",
+    "lat": 12.6518,
+    "lon": 77.2089,
+    "km_in": 60,
+    "off_km": 0.5,
+    "own": false,
+    "src": "https://www.ridivo.com/blogs/best-breakfast-stops-for-riders-near-bangalore-june-2026"
+   },
+   {
+    "name": "Kadambam",
+    "area": "Channapatna, old Mysore Road",
+    "notes": "Iyengar-style sakkare pongal, khara pongal and puliyogare; 7 am to noon, on the service road",
+    "lat": 12.653,
+    "lon": 77.2042,
+    "km_in": 60,
+    "off_km": 0.0,
+    "own": false,
+    "src": "https://newsmobile.in/2018/08/19/dhaba-halts-bengaluru-to-mysore/"
+   },
+   {
+    "name": "Shivalli Restaurant",
+    "area": "Mysore Road, Channapatna",
+    "notes": "Kotte kadubu with sambar and coconut chutney; 7 am to 10:30 pm",
+    "lat": 12.63917,
+    "lon": 77.14061,
+    "km_in": 67,
+    "off_km": 0.0,
+    "own": false,
+    "src": "https://stayeatsee.com/magazine/9-places-eat-you-must-not-miss-when-driving-bangalore-mysore-highway"
+   },
+   {
+    "name": "Maddur Tiffanys",
+    "area": "Maddur",
+    "notes": "The Maddur vade itself, ghee-roast dosa",
+    "lat": 12.5843,
+    "lon": 77.0447,
+    "km_in": 80,
+    "off_km": 0.0,
+    "own": false,
+    "src": "https://www.ridivo.com/blogs/best-breakfast-stops-for-riders-near-bangalore-june-2026"
+   }
+  ],
+  "photo": {
+   "by": "Prashanthns",
+   "lic": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Pandavapura_lake_with_Kunti_betta_(hill)_view.jpeg"
+  }
+ },
+ "lepakshi": {
+  "id": "lepakshi",
+  "name": "Lepakshi",
+  "mins": 151,
+  "km": 126,
+  "usual_start": "6:00 AM",
+  "tags": "Heritage",
+  "timing": "morning",
+  "stay_hours": 2,
+  "season": "October to February",
+  "description": "Vijayanagara temple with the hanging pillar and a giant monolith Nandi.",
+  "destination_note": "The temple is officially open 6 AM to 6 PM and entry is free. Some listings show a midday break for the inner shrine, so go in the morning. Carry cash for parking.",
+  "scenery": 4,
+  "riding": 3,
+  "route_label": "NH44 via Chikkaballapur and Bagepalli",
+  "route_notes": "Almost all on the NH44 Hyderabad highway, smooth enough to hold a steady cruise. Cross into Andhra, turn off at Kodikonda checkpost; the last 15 km is a small road to the temple.",
+  "via": [
+   {
+    "name": "Chikkaballapur",
+    "lat": 13.4355,
+    "lon": 77.7315
+   },
+   {
+    "name": "Bagepalli",
+    "lat": 13.784,
+    "lon": 77.793
+   }
+  ],
+  "lat": 13.8036,
+  "lon": 77.6085,
+  "food": [
+   {
+    "name": "Indian Paratha Company",
+    "area": "NH44 near the airport turn",
+    "notes": "Long paratha menu with chai and lassi, big parking; the go-to before a Nandi run",
+    "lat": 13.165,
+    "lon": 77.623,
+    "km_in": 23,
+    "off_km": 0.7,
+    "own": false,
+    "src": "https://www.ridivo.com/blogs/best-breakfast-stops-for-riders-near-bangalore-june-2026"
+   },
+   {
+    "name": "Nandi Upachar",
+    "area": "Rani Circle, Devanahalli (NH44)",
+    "notes": "Large veg highway restaurant with ample parking, open from 6 AM; the usual breakfast halt before Lepakshi since food is sparse past the border.",
+    "lat": 13.2682739,
+    "lon": 77.7195007,
+    "km_in": 38,
+    "off_km": 0.0,
+    "own": true,
+    "src": "https://gowheelo.com/blogs/bangalore/bike-trips-from-bangalore"
+   },
+   {
+    "name": "Samara's Veg",
+    "area": "Bagepalli (NH44, near the toll plaza)",
+    "notes": "Large veg restaurant near the Bagepalli toll with ample parking and clean restrooms. A handy breakfast halt before the Lepakshi turn.",
+    "lat": 13.792014,
+    "lon": 77.76621,
+    "km_in": 101,
+    "off_km": 0.1,
+    "own": true,
+    "src": "https://www.google.com/maps/place?q=place_id:ChIJr03f5qaPsTsR5rmnxOdBBvg"
+   }
+  ],
+  "photo": {
+   "by": "Vasukrishnan57",
+   "lic": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Ornate_Nandi_Pillar,_Lepakshi,_AP.jpg"
+  }
+ },
+ "madhugiri": {
+  "id": "madhugiri",
+  "name": "Madhugiri Fort",
+  "mins": 127,
+  "km": 106,
+  "usual_start": "5:00 AM",
+  "tags": "Monolith · Fort",
+  "timing": "morning",
+  "stay_hours": 4,
+  "season": "September to February",
+  "description": "Fort walls on Asia's second-largest monolith, about 1,250 m up. Steep, exposed rock with carved steps; about 6 km up and back.",
+  "destination_note": "The fort opens at 6 AM and closes at 5 PM. Carry water: there is no shade on the rock.",
+  "scenery": 4,
+  "riding": 3,
+  "route_label": "Tumkur Road to Dobbaspet, then via Koratagere",
+  "route_notes": "NH48 to Dobbaspet, then the state highway north through Koratagere to Madhugiri town.",
+  "via": [
+   {
+    "name": "Nelamangala",
+    "lat": 13.0953,
+    "lon": 77.39636
+   },
+   {
+    "name": "Dobbaspet",
+    "lat": 13.22743,
+    "lon": 77.24254
+   },
+   {
+    "name": "Koratagere",
+    "lat": 13.52154,
+    "lon": 77.23589
+   }
+  ],
+  "lat": 13.66018,
+  "lon": 77.21409,
+  "food": [],
+  "photo": {
+   "by": "Saurabh Sharan",
+   "lic": "CC BY-SA 3.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Madhugiri_Fort_1.JPG"
+  }
+ },
+ "mahabalipuram": {
+  "id": "mahabalipuram",
+  "name": "Mahabalipuram (Mamallapuram)",
+  "mins": 421,
+  "km": 351,
+  "usual_start": "5:00 AM; about 350 km, so plan two days",
+  "tags": "Coast · Heritage",
+  "timing": "any",
+  "stay_hours": 14,
+  "season": "Mid-December to February",
+  "description": "Seventh and eighth century Pallava temples carved from rock, and the Shore Temple right on the Bay of Bengal. A long highway day east through Vellore and Kanchipuram.",
+  "destination_note": "Make it a two-day ride and see the monuments at the 6 AM opening or after 4 PM, when it is cooler and quieter. Rooms fill from 20 December to the first week of January, in Pongal week and on long weekends, so book ahead. The free Indian Dance Festival runs on evenings from late December into January.",
+  "scenery": 4,
+  "riding": 3,
+  "route_label": "NH48 via Krishnagiri, Vellore and Kanchipuram",
+  "route_notes": "About 350 km. NH44 to Krishnagiri, then four-lane NH48 past Vaniyambadi, Ambur and Vellore, with some patchy surface near Vellore. From Kanchipuram a smaller highway runs to Chengalpattu and Thirukalukundram, then down to the coast. Kanchipuram town is slow on temple weekends; the Kanchipuram flyover on NH48 opened in 2026. Do not follow a car route: the faster map route uses the Bengaluru to Chennai Expressway, where bikes are banned.",
+  "via": [
+   {
+    "name": "Hosur",
+    "lat": 12.7409,
+    "lon": 77.8253
+   },
+   {
+    "name": "Krishnagiri",
+    "lat": 12.5266,
+    "lon": 78.215
+   },
+   {
+    "name": "Vaniyambadi",
+    "lat": 12.6787174,
+    "lon": 78.6199879
+   },
+   {
+    "name": "Ambur",
+    "lat": 12.7874171,
+    "lon": 78.7188211
+   },
+   {
+    "name": "Vellore",
+    "lat": 12.9165,
+    "lon": 79.1325
+   },
+   {
+    "name": "Walajapet",
+    "lat": 12.9254734,
+    "lon": 79.3637892
+   },
+   {
+    "name": "Kanchipuram",
+    "lat": 12.836393,
+    "lon": 79.7053304
+   },
+   {
+    "name": "Chengalpattu",
+    "lat": 12.6840886,
+    "lon": 79.9836371
+   }
+  ],
+  "lat": 12.6164841,
+  "lon": 80.1992345,
+  "food": [
+   {
+    "name": "Shri Krishna Inn",
+    "area": "Shoolagiri, NH44",
+    "notes": "Idli, vada, dosa, pongal and filter coffee from 7 am; inside a fuel station, parking and clean washrooms",
+    "lat": 12.66608,
+    "lon": 78.0036,
+    "km_in": 59,
+    "off_km": 0.6,
+    "own": false,
+    "src": "https://hillscape.pages.dev/kodaikanal/guides/travel-tips/breakfast-for-bangalore-to-kodaikanal/"
+   },
+   {
+    "name": "A2B and CCD, Shoolagiri",
+    "area": "Hosur Road, Shoolagiri",
+    "notes": "24/7 meetup stop on the Krishnagiri highway",
+    "lat": 12.668,
+    "lon": 78.013,
+    "km_in": 60,
+    "off_km": 1.1,
+    "own": false,
+    "src": "https://www.ridivo.com/blogs/best-breakfast-stops-for-riders-near-bangalore-june-2026"
+   },
+   {
+    "name": "Murugan Idli Shop",
+    "area": "Just before the Krishnagiri toll, NH44",
+    "notes": "Podi idli, ghee roast and vada from 7 am; a regular biker stop on the Salem run",
+    "lat": 12.55565,
+    "lon": 78.18821,
+    "km_in": 83,
+    "off_km": 0.1,
+    "own": false,
+    "src": "https://hillscape.pages.dev/kodaikanal/guides/travel-tips/breakfast-for-bangalore-to-kodaikanal/"
+   }
+  ],
+  "photo": {
+   "by": "Vyacheslav Argenberg",
+   "lic": "CC BY 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Mahabalipuram,_Pancha_Rathas,_Tamil_Nadu,_India.jpg"
+  }
+ },
+ "makalidurga": {
+  "id": "makalidurga",
+  "name": "Makalidurga Fort",
+  "mins": 67,
+  "km": 56,
+  "usual_start": "5:00 AM",
+  "tags": "Fort · Railway trek",
+  "timing": "morning",
+  "stay_hours": 3.5,
+  "season": "October to February",
+  "description": "Granite fort hill above Gundamagere lake near Ghati Subramanya. The trail starts beside the railway line at Makalidurga station; about 4 km up and back.",
+  "destination_note": "Book a forest department slot on Aranya Vihaara; night treks are not allowed.",
+  "scenery": 4,
+  "riding": 3,
+  "route_label": "Doddaballapur Road via Doddaballapur",
+  "route_notes": "Doddaballapur Road from Yelahanka, through Doddaballapur town, then towards Ghati Subramanya and Makalidurga station.",
+  "via": [
+   {
+    "name": "Doddaballapur",
+    "lat": 13.29296,
+    "lon": 77.54315
+   }
+  ],
+  "lat": 13.40993,
+  "lon": 77.50982,
+  "food": [],
+  "photo": {
+   "by": "Shreekanth Ramasamy",
+   "lic": "CC0",
+   "src": "https://commons.wikimedia.org/wiki/File:Trail_to_Makalidurg_Fort.jpg"
+  }
+ },
+ "manchanabele": {
+  "id": "manchanabele",
+  "name": "Manchanabele Dam",
+  "mins": 60,
+  "km": 41,
+  "usual_start": "Leave by 4:45 AM for sunrise",
+  "tags": "Backwaters",
+  "timing": "sunrise",
+  "stay_hours": 1.5,
+  "season": "Monsoon and winter for green hills and full backwaters",
+  "description": "Backwaters ringed by hills, a short sunrise loop off Magadi Road.",
+  "destination_note": null,
+  "scenery": 3,
+  "riding": 3,
+  "route_label": "Via Kengeri and the Big Banyan Tree",
+  "route_notes": "Cross Mysore Road at Kengeri and ride through farms and nurseries past the 400-year-old Big Banyan Tree. Very good rolling roads; rough patches near the dam slow you down.",
+  "via": [
+   {
+    "name": "Dodda Alada Mara (Big Banyan Tree)",
+    "lat": 12.9089,
+    "lon": 77.3956
+   }
+  ],
+  "lat": 12.867,
+  "lon": 77.339,
+  "food": [
+   {
+    "name": "Village breakfast shacks past the Big Banyan Tree",
+    "area": "Dodda Alada Mara",
+    "notes": "Rustic village breakfast a few km after the banyan tree",
+    "lat": 12.9089,
+    "lon": 77.3956,
+    "km_in": 30,
+    "off_km": 0.1,
+    "own": true,
+    "src": null
+   }
+  ],
+  "photo": {
+   "by": "Manoj M Shenoy",
+   "lic": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Manchanabele_Dam_and_Savanadurga.jpg"
+  }
+ },
+ "mekedatu": {
+  "id": "mekedatu",
+  "name": "Sangama and Mekedatu",
+  "mins": 130,
+  "km": 96,
+  "usual_start": "6:00 AM",
+  "tags": "River · Ghats",
+  "timing": "morning",
+  "stay_hours": 3,
+  "season": "July to February",
+  "description": "Where the Arkavathi meets the Cauvery, through the Kanakapura ghats.",
+  "destination_note": "Private vehicles stop at Sangama; a local bus runs the last stretch to Mekedatu.",
+  "scenery": 4,
+  "riding": 4,
+  "route_label": "Kanakapura Road, then Sangama road",
+  "route_notes": "Good road to Kanakapura, then left to Sangama: a small ghat section with hairpin bends and a patchy last stretch through the Cauvery Wildlife Sanctuary.",
+  "via": [
+   {
+    "name": "Kanakapura",
+    "lat": 12.5463,
+    "lon": 77.4199
+   }
+  ],
+  "lat": 12.2683,
+  "lon": 77.4334,
+  "food": [
+   {
+    "name": "Hotel Yoga Prasanna",
+    "area": "Kaggalipura, Kanakapura Road",
+    "notes": "Excellent thatte idli with saagu; small lot",
+    "lat": 12.794,
+    "lon": 77.512,
+    "km_in": 26,
+    "off_km": 0.7,
+    "own": false,
+    "src": "http://traveltwosome.com/weekend-getaways-br-hills-national-park"
+   },
+   {
+    "name": "Vasu Hotel",
+    "area": "Kanakapura",
+    "notes": "Masala dosa and filter coffee, since 1969",
+    "lat": 12.5463,
+    "lon": 77.4199,
+    "km_in": 57,
+    "off_km": 0.0,
+    "own": false,
+    "src": "https://www.theloapers.com/2026/02/hosadurga-betta-trek-lost-priest-chap.html"
+   },
+   {
+    "name": "Fish fry at Sangama",
+    "area": "Sangama",
+    "notes": "Fresh river fish at the confluence",
+    "lat": 12.2683,
+    "lon": 77.4334,
+    "km_in": 90,
+    "off_km": 1.1,
+    "own": true,
+    "src": null
+   }
+  ],
+  "photo": {
+   "by": "Karthik Prabhu",
+   "lic": "CC BY-SA 3.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Mekedatu_2.jpg"
+  }
+ },
+ "melkote": {
+  "id": "melkote",
+  "name": "Melkote",
+  "mins": 189,
+  "km": 158,
+  "usual_start": "6:00 AM",
+  "tags": "Hill temple",
+  "timing": "morning",
+  "stay_hours": 2.5,
+  "season": "October to February",
+  "description": "Hilltop temple town with stepped tanks and quiet back roads.",
+  "destination_note": null,
+  "scenery": 4,
+  "riding": 4,
+  "route_label": "Old Mysore Road, right after Mandya",
+  "route_notes": "Smooth SH17 to Mandya, then right through Pandavapura and quiet lake country up to the hill town.",
+  "via": [
+   {
+    "name": "Channapatna",
+    "lat": 12.6518,
+    "lon": 77.2089
+   },
+   {
+    "name": "Maddur",
+    "lat": 12.5843,
+    "lon": 77.0447
+   },
+   {
+    "name": "Mandya",
+    "lat": 12.5223,
+    "lon": 76.8975
+   },
+   {
+    "name": "Pandavapura",
+    "lat": 12.495,
+    "lon": 76.675
+   }
+  ],
+  "lat": 12.6611,
+  "lon": 76.6481,
+  "food": [
+   {
+    "name": "Rasta Cafe",
+    "area": "Mysore Road near Bidadi",
+    "notes": "The original biker hangout on Mysore Road: open-air, continental and coffee, big parking",
+    "lat": 12.81,
+    "lon": 77.4,
+    "km_in": 31,
+    "off_km": 0.8,
+    "own": false,
+    "src": "https://www.ridivo.com/blogs/best-breakfast-stops-for-riders-near-bangalore-june-2026"
+   },
+   {
+    "name": "Hotel Guru Thatte Idli",
+    "area": "Kenchanakuppe, Bidadi",
+    "notes": "Thatte idli with red chutney and aloo sagu",
+    "lat": 12.805,
+    "lon": 77.395,
+    "km_in": 32,
+    "off_km": 1.2,
+    "own": false,
+    "src": "https://lbb.in/bangalore/thatte-idlis-hotel-guru-mysore-road-bidadi/"
+   },
+   {
+    "name": "Renukamba Tiffanys (thatte idli)",
+    "area": "Bidadi",
+    "notes": "Plate-sized thatte idli",
+    "lat": 12.7975,
+    "lon": 77.3855,
+    "km_in": 34,
+    "off_km": 1.2,
+    "own": false,
+    "src": "http://traveltwosome.com/ramadevara-betta-kanva-reservoir-one-day-trip-guide"
+   },
+   {
+    "name": "Kamat Lokaruchi",
+    "area": "Mysore Road near Ramanagara",
+    "notes": "South Indian and Mangalorean breakfast, spacious and rider-friendly",
+    "lat": 12.733,
+    "lon": 77.317,
+    "km_in": 45,
+    "off_km": 1.4,
+    "own": false,
+    "src": "https://www.ridivo.com/blogs/best-breakfast-stops-for-riders-near-bangalore-june-2026"
+   },
+   {
+    "name": "Hotel Shri Janardhan",
+    "area": "Mandipet, Ramanagara town",
+    "notes": "96-year-old sweet shop: ghee Mysore pak and masala dosa; in the old town off the expressway, closed Thursdays",
+    "lat": 12.72528,
+    "lon": 77.28048,
+    "km_in": 49,
+    "off_km": 0.5,
+    "own": false,
+    "src": "https://stayeatsee.com/magazine/9-places-eat-you-must-not-miss-when-driving-bangalore-mysore-highway"
+   },
+   {
+    "name": "Hotel Vaishali",
+    "area": "Channapatna",
+    "notes": "Kerala-style breakfast, kheema dosa",
+    "lat": 12.6518,
+    "lon": 77.2089,
+    "km_in": 60,
+    "off_km": 0.0,
+    "own": false,
+    "src": "https://www.ridivo.com/blogs/best-breakfast-stops-for-riders-near-bangalore-june-2026"
+   },
+   {
+    "name": "Kadambam",
+    "area": "Channapatna, old Mysore Road",
+    "notes": "Iyengar-style sakkare pongal, khara pongal and puliyogare; 7 am to noon, on the service road",
+    "lat": 12.653,
+    "lon": 77.2042,
+    "km_in": 62,
+    "off_km": 0.0,
+    "own": false,
+    "src": "https://newsmobile.in/2018/08/19/dhaba-halts-bengaluru-to-mysore/"
+   },
+   {
+    "name": "Shivalli Restaurant",
+    "area": "Mysore Road, Channapatna",
+    "notes": "Kotte kadubu with sambar and coconut chutney; 7 am to 10:30 pm",
+    "lat": 12.63917,
+    "lon": 77.14061,
+    "km_in": 69,
+    "off_km": 0.0,
+    "own": false,
+    "src": "https://stayeatsee.com/magazine/9-places-eat-you-must-not-miss-when-driving-bangalore-mysore-highway"
+   },
+   {
+    "name": "Maddur Tiffanys",
+    "area": "Maddur",
+    "notes": "The Maddur vade itself, ghee-roast dosa",
+    "lat": 12.5843,
+    "lon": 77.0447,
+    "km_in": 83,
+    "off_km": 0.0,
+    "own": false,
+    "src": "https://www.ridivo.com/blogs/best-breakfast-stops-for-riders-near-bangalore-june-2026"
+   },
+   {
+    "name": "Subbanna Mess",
+    "area": "Melkote",
+    "notes": "Old vegetarian mess, open from 6:30 AM. Known for puliyogare and sweet pongal, with good dosas too. Basic, and parking outside is tight, so leave bikes on the main road a few metres away.",
+    "lat": 12.6628272,
+    "lon": 76.647815,
+    "km_in": 151,
+    "off_km": 0.1,
+    "own": true,
+    "src": "https://www.google.com/maps/place?q=place_id:ChIJqV93aBuQrzsRharW4aXIAhQ"
+   }
+  ],
+  "photo": {
+   "by": "Drsudagani",
+   "lic": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:DSCN0171_MELKOTE,_KARNATAKA.jpg"
+  }
+ },
+ "mmhills": {
+  "id": "mmhills",
+  "name": "Male Mahadeshwara Hills",
+  "mins": 277,
+  "km": 212,
+  "usual_start": "5:00 AM",
+  "tags": "Forest · Hairpins",
+  "timing": "morning",
+  "stay_hours": 4,
+  "season": "October to February",
+  "description": "Long day out through Kanakapura and Kollegal, then forest roads with tight bends through the MM Hills sanctuary to the hill temple.",
+  "destination_note": "About 210 km each way: start early and be off the forest roads before dark.",
+  "scenery": 5,
+  "riding": 5,
+  "route_label": "Kanakapura, Kollegal and Hanur",
+  "route_notes": "Kanakapura Road to Malavalli and Kollegal, east to Hanur and Kaudalli, then the forest ghat up to MM Hills.",
+  "via": [
+   {
+    "name": "Kanakapura",
+    "lat": 12.54503,
+    "lon": 77.41991
+   },
+   {
+    "name": "Malavalli",
+    "lat": 12.38641,
+    "lon": 77.05895
+   },
+   {
+    "name": "Kollegal",
+    "lat": 12.1561,
+    "lon": 77.10717
+   },
+   {
+    "name": "Hanur",
+    "lat": 12.08703,
+    "lon": 77.3018
+   },
+   {
+    "name": "Kaudalli",
+    "lat": 12.06606,
+    "lon": 77.44335
+   }
+  ],
+  "lat": 12.03331,
+  "lon": 77.5893,
+  "food": [
+   {
+    "name": "Hotel Yoga Prasanna",
+    "area": "Kaggalipura, Kanakapura Road",
+    "notes": "Excellent thatte idli with saagu; small lot",
+    "lat": 12.794,
+    "lon": 77.512,
+    "km_in": 26,
+    "off_km": 0.7,
+    "own": false,
+    "src": "http://traveltwosome.com/weekend-getaways-br-hills-national-park"
+   },
+   {
+    "name": "Vasu Hotel",
+    "area": "Kanakapura",
+    "notes": "Masala dosa and filter coffee, since 1969",
+    "lat": 12.5463,
+    "lon": 77.4199,
+    "km_in": 56,
+    "off_km": 0.0,
+    "own": false,
+    "src": "https://www.theloapers.com/2026/02/hosadurga-betta-trek-lost-priest-chap.html"
+   }
+  ],
+  "photo": {
+   "by": "Shardulphatak",
+   "lic": "CC BY-SA 3.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Male_mahadeshwara_temple.jpg"
+  }
+ },
+ "munnar": {
+  "id": "munnar",
+  "name": "Munnar",
+  "mins": 438,
+  "km": 350,
+  "usual_start": "4:00 AM, or split with a night at Kodaikanal or Udumalpet",
+  "tags": "Tea · Hills",
+  "timing": "any",
+  "stay_hours": 16,
+  "season": "September to May",
+  "description": "Tea-carpeted hills, riding in through Udumalpet and the Chinnar forest.",
+  "destination_note": null,
+  "scenery": 5,
+  "riding": 5,
+  "route_label": "Via Udumalpet and Chinnar",
+  "route_notes": "Through the Chinnar wildlife sanctuary and Marayoor's sandalwood forests into the tea hills.",
+  "via": [
+   {
+    "name": "Salem",
+    "lat": 11.6643,
+    "lon": 78.146
+   },
+   {
+    "name": "Erode",
+    "lat": 11.341,
+    "lon": 77.7172
+   },
+   {
+    "name": "Udumalpet",
+    "lat": 10.588,
+    "lon": 77.248
+   },
+   {
+    "name": "Marayoor",
+    "lat": 10.277,
+    "lon": 77.162
+   }
+  ],
+  "lat": 10.0889,
+  "lon": 77.0595,
+  "food": [
+   {
+    "name": "Saravana Bhavan",
+    "area": "Munnar bazaar",
+    "notes": "Ghee masala dosa, banana-leaf meals and filter coffee",
+    "lat": 10.08721,
+    "lon": 77.05968,
+    "km_in": 319,
+    "off_km": 0.2,
+    "own": true,
+    "src": "https://wanderlog.com/list/geoCategory/74148/"
+   },
+   {
+    "name": "Rapsy Restaurant",
+    "area": "Munnar bazaar",
+    "notes": "Paratha, puttu and kadala; locals queue here at lunch",
+    "lat": 10.08804,
+    "lon": 77.06033,
+    "km_in": 319,
+    "off_km": 0.1,
+    "own": true,
+    "src": "https://www-lonelyplanet-com-6c06.imagizer.com/india/kerala/munnar/restaurants"
+   }
+  ],
+  "photo": {
+   "by": "BgbwikiV4",
+   "lic": "CC0",
+   "src": "https://commons.wikimedia.org/wiki/File:Munnar_Scenery.jpg"
+  }
+ },
+ "murudeshwar": {
+  "id": "murudeshwar",
+  "name": "Murudeshwar",
+  "mins": 586,
+  "km": 488,
+  "usual_start": "5:00 AM; about 490 km, so plan two or three days",
+  "tags": "Temple · Beach",
+  "timing": "any",
+  "stay_hours": 16,
+  "season": "October to February",
+  "description": "Seaside Shiva temple on Kanduka Hill, with a 123 ft statue and a 20-storey gopura, reached down the Sharavathi valley past Jog Falls.",
+  "destination_note": "Make it at least two days, and come down the ghat to Honnavar in daylight. The temple is open 6 AM to 1 PM and 3 to 8:30 PM and entry is free; the gopura lift costs about Rs 10 to 20. Weekends and holidays are crowded with visitors from Bengaluru.",
+  "scenery": 5,
+  "riding": 4,
+  "route_label": "Via Shivamogga, Sagar, Jog Falls and Honnavar",
+  "route_notes": "About 490 km. The Tumakuru to Shivamogga highway (NH69) is now mostly four lanes; the last 56 km before Shivamogga was still under construction in August 2026 and is due by March 2027. After Sagar the road passes Jog Falls and drops down the Sharavathi valley through Gerusoppa to Honnavar, then it is about 26 km south on NH66.",
+  "via": [
+   {
+    "name": "Tumakuru",
+    "lat": 13.3379,
+    "lon": 77.1173
+   },
+   {
+    "name": "Tiptur",
+    "lat": 13.256,
+    "lon": 76.477
+   },
+   {
+    "name": "Kadur",
+    "lat": 13.553,
+    "lon": 76.011
+   },
+   {
+    "name": "Shivamogga",
+    "lat": 13.9299,
+    "lon": 75.5681
+   },
+   {
+    "name": "Sagar",
+    "lat": 14.1667,
+    "lon": 75.0333
+   },
+   {
+    "name": "Gerusoppa",
+    "lat": 14.2433775,
+    "lon": 74.6532531
+   },
+   {
+    "name": "Honnavar",
+    "lat": 14.2810827,
+    "lon": 74.4446716
+   }
+  ],
+  "lat": 14.0937123,
+  "lon": 74.4847687,
+  "food": [
+   {
+    "name": "Pavithra Idli Hotel",
+    "area": "Kyathsandra, just before Tumkur",
+    "notes": "Thatte idli and vada with butter, filter coffee; 6 am to noon, queues on weekend mornings",
+    "lat": 13.31469,
+    "lon": 77.14638,
+    "km_in": 64,
+    "off_km": 0.2,
+    "own": false,
+    "src": "https://www.tripoto.com/karnataka/trips/5-breakfast-ride-getaways-from-bangalore-ezroadtrip-blogs-5d3aaffa1c633"
+   },
+   {
+    "name": "Preethi Canteen",
+    "area": "Birur, Shivamogga road",
+    "notes": "Benne khali dosa, vada and coffee; shut mid-afternoon and on Thursdays",
+    "lat": 13.60121,
+    "lon": 75.97004,
+    "km_in": 210,
+    "off_km": 0.3,
+    "own": false,
+    "src": "https://www.tripoto.com/karnataka/trips/5-breakfast-ride-getaways-from-bangalore-ezroadtrip-blogs-5d3aaffa1c633"
+   },
+   {
+    "name": "Meenakshi Bhavan",
+    "area": "BH Road, Shivamogga",
+    "notes": "Dosa, idli and vada; opens around 9:30 am so it suits a late breakfast",
+    "lat": 13.93352,
+    "lon": 75.5825,
+    "km_in": 273,
+    "off_km": 1.2,
+    "own": false,
+    "src": "https://www.holidify.com/places/shimoga/restaurants-places-to-eat-local-cuisine.html"
+   },
+   {
+    "name": "Hotel Shri Annapoorneshwari Pure Veg",
+    "area": "Murudeshwar, near the temple",
+    "notes": "Small veg place for breakfast the next morning: idli, dosa and coffee from 7 AM; 2026 reviews rate the food well",
+    "lat": 14.0948687,
+    "lon": 74.4899705,
+    "km_in": 444,
+    "off_km": 0.0,
+    "own": true,
+    "src": "https://www.google.com/maps/place?q=place_id:ChIJOWGrLwBHvDsRv4F5BbevGJY"
+   }
+  ],
+  "photo": {
+   "by": "vivek raj from mangalore, india",
+   "lic": "CC BY 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Murudeshwara_Shiva_Statue.jpg"
+  }
+ },
+ "nandi": {
+  "id": "nandi",
+  "name": "Nandi Hills",
+  "mins": 85,
+  "km": 62,
+  "usual_start": "4:00 to 4:30 AM for sunrise",
+  "tags": "Hills · Sunrise",
+  "timing": "sunrise",
+  "stay_hours": 2,
+  "season": "All year; winter for the sea of clouds",
+  "description": "Sunrise above the clouds at about 1,480 m, the classic Bangalore dawn run.",
+  "destination_note": "Gates open around 6 AM and the weekend queue forms well before that.",
+  "scenery": 4,
+  "riding": 3,
+  "route_label": "NH44 via Devanahalli",
+  "route_notes": "Most direct and what most riders take: Hebbal, Yelahanka, Devanahalli, then left at Nandi Cross (Karahalli Cross) onto the hill road. Good surface; roadwork near Devanahalli can cost 15 to 20 min.",
+  "via": [
+   {
+    "name": "Devanahalli",
+    "lat": 13.2468,
+    "lon": 77.7116
+   }
+  ],
+  "lat": 13.3702,
+  "lon": 77.6835,
+  "food": [
+   {
+    "name": "Indian Paratha Company",
+    "area": "NH44 near the airport turn",
+    "notes": "Long paratha menu with chai and lassi, big parking; the go-to before a Nandi run",
+    "lat": 13.165,
+    "lon": 77.623,
+    "km_in": 23,
+    "off_km": 0.6,
+    "own": false,
+    "src": "https://www.ridivo.com/blogs/best-breakfast-stops-for-riders-near-bangalore-june-2026"
+   },
+   {
+    "name": "Nandi Upachar",
+    "area": "NH44 near Nandi Cross",
+    "notes": "Highway breakfast stop on the Nandi and Lepakshi side",
+    "lat": 13.33,
+    "lon": 77.693,
+    "km_in": 47,
+    "off_km": 0.1,
+    "own": false,
+    "src": "https://gowheelo.com/blogs/bike-trips-from-bangalore"
+   },
+   {
+    "name": "Stalls at the Nandi Hills entrance",
+    "area": "Nandi Hills",
+    "notes": "Quick breakfast on the way down after sunrise",
+    "lat": 13.38,
+    "lon": 77.685,
+    "km_in": 59,
+    "off_km": 1.1,
+    "own": true,
+    "src": null
+   }
+  ],
+  "photo": {
+   "by": "Sri Chakra Pranav",
+   "lic": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Sun_rising_over_a_blanket_of_clouds,_Nandi_Hills,_Karnataka_(edit).jpg"
+  }
+ },
+ "ooty": {
+  "id": "ooty",
+  "name": "Ooty via Bandipur",
+  "mins": 367,
+  "km": 306,
+  "usual_start": "5:00 AM so the forest is crossed well before 9 PM",
+  "tags": "Forest · Hairpins",
+  "timing": "any",
+  "stay_hours": 12,
+  "season": "October to June",
+  "description": "Through Bandipur and Mudumalai forests, then the hairpins up the Nilgiris.",
+  "destination_note": "Forest checkposts close to traffic from 9 PM to 6 AM.",
+  "scenery": 5,
+  "riding": 5,
+  "route_label": "Mysuru, Bandipur, Mudumalai, Gudalur",
+  "route_notes": "Classic route through two tiger reserves on well-kept forest roads with humps, then the Gudalur ghat up to Ooty. About 280 km.",
+  "via": [
+   {
+    "name": "Maddur",
+    "lat": 12.5843,
+    "lon": 77.0447
+   },
+   {
+    "name": "Mysuru",
+    "lat": 12.2958,
+    "lon": 76.6394
+   },
+   {
+    "name": "Gundlupet",
+    "lat": 11.81,
+    "lon": 76.69
+   },
+   {
+    "name": "Theppakadu",
+    "lat": 11.58,
+    "lon": 76.585
+   },
+   {
+    "name": "Gudalur",
+    "lat": 11.503,
+    "lon": 76.493
+   }
+  ],
+  "lat": 11.4102,
+  "lon": 76.695,
+  "food": [
+   {
+    "name": "Rasta Cafe",
+    "area": "Mysore Road near Bidadi",
+    "notes": "The original biker hangout on Mysore Road: open-air, continental and coffee, big parking",
+    "lat": 12.81,
+    "lon": 77.4,
+    "km_in": 31,
+    "off_km": 0.5,
+    "own": false,
+    "src": "https://www.ridivo.com/blogs/best-breakfast-stops-for-riders-near-bangalore-june-2026"
+   },
+   {
+    "name": "Hotel Guru Thatte Idli",
+    "area": "Kenchanakuppe, Bidadi",
+    "notes": "Thatte idli with red chutney and aloo sagu",
+    "lat": 12.805,
+    "lon": 77.395,
+    "km_in": 32,
+    "off_km": 0.8,
+    "own": false,
+    "src": "https://lbb.in/bangalore/thatte-idlis-hotel-guru-mysore-road-bidadi/"
+   },
+   {
+    "name": "Renukamba Tiffanys (thatte idli)",
+    "area": "Bidadi",
+    "notes": "Plate-sized thatte idli",
+    "lat": 12.7975,
+    "lon": 77.3855,
+    "km_in": 33,
+    "off_km": 1.2,
+    "own": false,
+    "src": "http://traveltwosome.com/ramadevara-betta-kanva-reservoir-one-day-trip-guide"
+   },
+   {
+    "name": "Kamat Lokaruchi",
+    "area": "Mysore Road near Ramanagara",
+    "notes": "South Indian and Mangalorean breakfast, spacious and rider-friendly",
+    "lat": 12.733,
+    "lon": 77.317,
+    "km_in": 44,
+    "off_km": 1.5,
+    "own": false,
+    "src": "https://www.ridivo.com/blogs/best-breakfast-stops-for-riders-near-bangalore-june-2026"
+   },
+   {
+    "name": "Hotel Shri Janardhan",
+    "area": "Mandipet, Ramanagara town",
+    "notes": "96-year-old sweet shop: ghee Mysore pak and masala dosa; in the old town off the expressway, closed Thursdays",
+    "lat": 12.72528,
+    "lon": 77.28048,
+    "km_in": 47,
+    "off_km": 2.4,
+    "own": false,
+    "src": "https://stayeatsee.com/magazine/9-places-eat-you-must-not-miss-when-driving-bangalore-mysore-highway"
+   },
+   {
+    "name": "Hotel Vaishali",
+    "area": "Channapatna",
+    "notes": "Kerala-style breakfast, kheema dosa",
+    "lat": 12.6518,
+    "lon": 77.2089,
+    "km_in": 62,
+    "off_km": 2.6,
+    "own": false,
+    "src": "https://www.ridivo.com/blogs/best-breakfast-stops-for-riders-near-bangalore-june-2026"
+   },
+   {
+    "name": "Kadambam",
+    "area": "Channapatna, old Mysore Road",
+    "notes": "Iyengar-style sakkare pongal, khara pongal and puliyogare; 7 am to noon, on the service road",
+    "lat": 12.653,
+    "lon": 77.2042,
+    "km_in": 62,
+    "off_km": 2.2,
+    "own": false,
+    "src": "https://newsmobile.in/2018/08/19/dhaba-halts-bengaluru-to-mysore/"
+   },
+   {
+    "name": "Shivalli Restaurant",
+    "area": "Mysore Road, Channapatna",
+    "notes": "Kotte kadubu with sambar and coconut chutney; 7 am to 10:30 pm",
+    "lat": 12.63917,
+    "lon": 77.14061,
+    "km_in": 68,
+    "off_km": 0.3,
+    "own": false,
+    "src": "https://stayeatsee.com/magazine/9-places-eat-you-must-not-miss-when-driving-bangalore-mysore-highway"
+   },
+   {
+    "name": "Maddur Tiffanys",
+    "area": "Maddur",
+    "notes": "The Maddur vade itself, ghee-roast dosa",
+    "lat": 12.5843,
+    "lon": 77.0447,
+    "km_in": 81,
+    "off_km": 0.0,
+    "own": false,
+    "src": "https://www.ridivo.com/blogs/best-breakfast-stops-for-riders-near-bangalore-june-2026"
+   },
+   {
+    "name": "Hotel Original Vinayaka Mylari",
+    "area": "Nazarbad, Mysore",
+    "notes": "Mylari dosa; small place, expect a wait",
+    "lat": 12.30856,
+    "lon": 76.66554,
+    "km_in": 139,
+    "off_km": 0.5,
+    "own": false,
+    "src": "https://www.tripoto.com/kotagiri/trips/trip-to-nilgiris-5d6f12a625ce8"
+   },
+   {
+    "name": "Gayathri Tiffin Room (GTR)",
+    "area": "Chamundipuram, Mysore",
+    "notes": "Masala dosa, kesari bath and filter coffee; 7 to 11 am and 3:30 to 8 pm, closed Mondays",
+    "lat": 12.28835,
+    "lon": 76.64951,
+    "km_in": 143,
+    "off_km": 0.2,
+    "own": false,
+    "src": "https://yoga4wellness.blogspot.com/2020_11_08_archive.html"
+   },
+   {
+    "name": "Hyderabad Biryani House",
+    "area": "Walsham Road, Ooty",
+    "notes": "Chicken and mutton biryani, kebabs; on most lists of Ooty restaurants",
+    "lat": 11.4105,
+    "lon": 76.701,
+    "km_in": 279,
+    "off_km": 0.7,
+    "own": true,
+    "src": "https://wanderlog.com/list/geoCategory/20606/best-cheap-eats-in-ooty-udhagamandalam"
+   }
+  ],
+  "photo": {
+   "by": "Hellowikidoc",
+   "lic": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Ooty_lake(1).jpg"
+  }
+ },
+ "pearlvalley": {
+  "id": "pearlvalley",
+  "name": "Muthyala Maduvu (Pearl Valley)",
+  "mins": 62,
+  "km": 44,
+  "usual_start": "6:00 AM",
+  "tags": "Waterfall · Short ride",
+  "timing": "morning",
+  "stay_hours": 1.5,
+  "season": "June to November, while the falls are running",
+  "description": "A 92 m seasonal waterfall and a Shiva temple 5 km past Anekal, on the edge of Bannerghatta. Half-day ride on the Hosur Road side.",
+  "destination_note": "Open 6 AM to 6 PM; two-wheeler entry ₹10. Little water in summer.",
+  "scenery": 3,
+  "riding": 2,
+  "route_label": "Hosur Road, right at Chandapura via Anekal",
+  "route_notes": "Hosur Road past Electronic City, right at Chandapura to Anekal, then right off the Anekal to Thally road.",
+  "via": [
+   {
+    "name": "Electronic City",
+    "lat": 12.8452,
+    "lon": 77.6602
+   },
+   {
+    "name": "Anekal",
+    "lat": 12.7105,
+    "lon": 77.6956
+   }
+  ],
+  "lat": 12.688097,
+  "lon": 77.664485,
+  "food": [],
+  "photo": {
+   "by": "Mishrasasmita",
+   "lic": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/w/index.php?curid=49822576"
+  }
+ },
+ "pondicherry": {
+  "id": "pondicherry",
+  "name": "Pondicherry",
+  "mins": 497,
+  "km": 414,
+  "usual_start": "4:30 to 5:00 AM",
+  "tags": "Coast · Town",
+  "timing": "any",
+  "stay_hours": 12,
+  "season": "October to March",
+  "description": "French Quarter cafes and the sea promenade, a long weekend classic.",
+  "destination_note": null,
+  "scenery": 4,
+  "riding": 3,
+  "route_label": "Four-lane via Vellore, Arcot and Tindivanam",
+  "route_notes": "Longer but four-lane highway almost all the way to Arcot; riders pick it because the default map route is in poor shape.",
+  "via": [
+   {
+    "name": "Hosur",
+    "lat": 12.7409,
+    "lon": 77.8253
+   },
+   {
+    "name": "Krishnagiri",
+    "lat": 12.5266,
+    "lon": 78.215
+   },
+   {
+    "name": "Vellore",
+    "lat": 12.9165,
+    "lon": 79.1325
+   },
+   {
+    "name": "Arcot",
+    "lat": 12.905,
+    "lon": 79.319
+   },
+   {
+    "name": "Vandavasi",
+    "lat": 12.504,
+    "lon": 79.62
+   },
+   {
+    "name": "Tindivanam",
+    "lat": 12.234,
+    "lon": 79.655
+   }
+  ],
+  "lat": 11.9416,
+  "lon": 79.8083,
+  "food": [
+   {
+    "name": "Shri Krishna Inn",
+    "area": "Shoolagiri, NH44",
+    "notes": "Idli, vada, dosa, pongal and filter coffee from 7 am; inside a fuel station, parking and clean washrooms",
+    "lat": 12.66608,
+    "lon": 78.0036,
+    "km_in": 59,
+    "off_km": 0.6,
+    "own": false,
+    "src": "https://hillscape.pages.dev/kodaikanal/guides/travel-tips/breakfast-for-bangalore-to-kodaikanal/"
+   },
+   {
+    "name": "A2B and CCD, Shoolagiri",
+    "area": "Hosur Road, Shoolagiri",
+    "notes": "24/7 meetup stop on the Krishnagiri highway",
+    "lat": 12.668,
+    "lon": 78.013,
+    "km_in": 60,
+    "off_km": 1.1,
+    "own": false,
+    "src": "https://www.ridivo.com/blogs/best-breakfast-stops-for-riders-near-bangalore-june-2026"
+   },
+   {
+    "name": "Murugan Idli Shop",
+    "area": "Just before the Krishnagiri toll, NH44",
+    "notes": "Podi idli, ghee roast and vada from 7 am; a regular biker stop on the Salem run",
+    "lat": 12.55565,
+    "lon": 78.18821,
+    "km_in": 83,
+    "off_km": 0.1,
+    "own": false,
+    "src": "https://hillscape.pages.dev/kodaikanal/guides/travel-tips/breakfast-for-bangalore-to-kodaikanal/"
+   }
+  ],
+  "photo": {
+   "by": "Satdeep Gill",
+   "lic": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:A_view_from_University_Beach,_Pondicherry_03.jpg"
+  }
+ },
+ "ramanagara": {
+  "id": "ramanagara",
+  "name": "Ramanagara hills",
+  "mins": 71,
+  "km": 54,
+  "usual_start": "6:00 AM; hill gate opens at 9 AM",
+  "tags": "Boulders · Heritage",
+  "timing": "morning",
+  "stay_hours": 2,
+  "season": "October to February",
+  "description": "Granite boulder country around Ramadevara Betta, the hills from Sholay.",
+  "destination_note": null,
+  "scenery": 3,
+  "riding": 3,
+  "route_label": "Old Mysore Road via Bidadi",
+  "route_notes": "Through Bidadi and Ramanagara town on the old highway. The turn to Ramadevara Betta is at the big Hanuman statue on the right; the last 3 km run past boulders through the vulture sanctuary.",
+  "via": [
+   {
+    "name": "Bidadi",
+    "lat": 12.7975,
+    "lon": 77.3855
+   },
+   {
+    "name": "Ramanagara town",
+    "lat": 12.7209,
+    "lon": 77.2799
+   }
+  ],
+  "lat": 12.74,
+  "lon": 77.296,
+  "food": [
+   {
+    "name": "Rasta Cafe",
+    "area": "Mysore Road near Bidadi",
+    "notes": "The original biker hangout on Mysore Road: open-air, continental and coffee, big parking",
+    "lat": 12.81,
+    "lon": 77.4,
+    "km_in": 32,
+    "off_km": 0.3,
+    "own": false,
+    "src": "https://www.ridivo.com/blogs/best-breakfast-stops-for-riders-near-bangalore-june-2026"
+   },
+   {
+    "name": "Hotel Guru Thatte Idli",
+    "area": "Kenchanakuppe, Bidadi",
+    "notes": "Thatte idli with red chutney and aloo sagu",
+    "lat": 12.805,
+    "lon": 77.395,
+    "km_in": 33,
+    "off_km": 0.4,
+    "own": false,
+    "src": "https://lbb.in/bangalore/thatte-idlis-hotel-guru-mysore-road-bidadi/"
+   },
+   {
+    "name": "Renukamba Tiffanys (thatte idli)",
+    "area": "Bidadi",
+    "notes": "Plate-sized thatte idli, a Mysore Road ritual",
+    "lat": 12.7975,
+    "lon": 77.3855,
+    "km_in": 35,
+    "off_km": 0.0,
+    "own": true,
+    "src": null
+   },
+   {
+    "name": "Shashi Thatte Idli",
+    "area": "Bidadi",
+    "notes": "Thatte idli in Bidadi",
+    "lat": 12.7975,
+    "lon": 77.3855,
+    "km_in": 35,
+    "off_km": 0.0,
+    "own": true,
+    "src": null
+   },
+   {
+    "name": "Renukamba Tiffanys (thatte idli)",
+    "area": "Bidadi",
+    "notes": "Plate-sized thatte idli",
+    "lat": 12.7975,
+    "lon": 77.3855,
+    "km_in": 35,
+    "off_km": 0.0,
+    "own": false,
+    "src": "http://traveltwosome.com/ramadevara-betta-kanva-reservoir-one-day-trip-guide"
+   },
+   {
+    "name": "Kamat Lokaruchi",
+    "area": "Ramanagara",
+    "notes": "Big parking for groups, North Karnataka meals and tiffin",
+    "lat": 12.733,
+    "lon": 77.317,
+    "km_in": 45,
+    "off_km": 1.3,
+    "own": true,
+    "src": null
+   },
+   {
+    "name": "Kamat Lokaruchi",
+    "area": "Mysore Road near Ramanagara",
+    "notes": "South Indian and Mangalorean breakfast, spacious and rider-friendly",
+    "lat": 12.733,
+    "lon": 77.317,
+    "km_in": 45,
+    "off_km": 1.3,
+    "own": false,
+    "src": "https://www.ridivo.com/blogs/best-breakfast-stops-for-riders-near-bangalore-june-2026"
+   },
+   {
+    "name": "Hotel Shri Janardhan",
+    "area": "Mandipet, Ramanagara town",
+    "notes": "96-year-old sweet shop: ghee Mysore pak and masala dosa; in the old town off the expressway, closed Thursdays",
+    "lat": 12.72528,
+    "lon": 77.28048,
+    "km_in": 50,
+    "off_km": 0.3,
+    "own": false,
+    "src": "https://stayeatsee.com/magazine/9-places-eat-you-must-not-miss-when-driving-bangalore-mysore-highway"
+   }
+  ],
+  "photo": {
+   "by": "Navaneeth KN",
+   "lic": "CC BY 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Ramanagara_Hills_(10306067976).jpg"
+  }
+ },
+ "sakleshpur": {
+  "id": "sakleshpur",
+  "name": "Sakleshpur",
+  "mins": 276,
+  "km": 230,
+  "usual_start": "4:30 AM",
+  "tags": "Coffee · Hills",
+  "timing": "any",
+  "stay_hours": 8,
+  "season": "June to September for monsoon green, October to February for clear skies",
+  "description": "Misty coffee and cardamom estates and the star-shaped Manjarabad Fort.",
+  "destination_note": null,
+  "scenery": 5,
+  "riding": 4,
+  "route_label": "NH75 via Kunigal and Hassan",
+  "route_notes": "Mostly four-lane highway, smooth till Hassan and scenic from Hassan to Sakleshpur; the Sakleshpur to Maranahalli section has been widened. About 220 km, 5 hours.",
+  "via": [
+   {
+    "name": "Nelamangala",
+    "lat": 13.097,
+    "lon": 77.393
+   },
+   {
+    "name": "Kunigal",
+    "lat": 13.023,
+    "lon": 77.0284
+   },
+   {
+    "name": "Channarayapatna",
+    "lat": 12.905,
+    "lon": 76.388
+   },
+   {
+    "name": "Hassan",
+    "lat": 13.0072,
+    "lon": 76.0962
+   }
+  ],
+  "lat": 12.9442,
+  "lon": 75.7847,
+  "food": [
+   {
+    "name": "Malgudi Mylari Mane",
+    "area": "Nelamangala, start of the Hassan road",
+    "notes": "Meat breakfast: koli khara, mutton chops, Mylari dose with curry; biker groups stop here",
+    "lat": 13.05819,
+    "lon": 77.34965,
+    "km_in": 34,
+    "off_km": 0.8,
+    "own": false,
+    "src": "https://stayeatsee.com/magazine/where-eat-bangalore-mangalore-highway"
+   },
+   {
+    "name": "Kunigal Thatte Idli",
+    "area": "Kunigal",
+    "notes": "Thatte idli with chutney",
+    "lat": 13.023,
+    "lon": 77.0284,
+    "km_in": 70,
+    "off_km": 0.0,
+    "own": false,
+    "src": "https://www.ridivo.com/blogs/best-breakfast-stops-for-riders-near-bangalore-june-2026"
+   },
+   {
+    "name": "Swathi Delicacy",
+    "area": "Yediyur",
+    "notes": "Famous South Indian breakfast stop on NH75",
+    "lat": 12.9954113,
+    "lon": 76.9003171,
+    "km_in": 86,
+    "off_km": 0.1,
+    "own": true,
+    "src": null
+   },
+   {
+    "name": "Hotel Mayura",
+    "area": "Bellur Cross, NH75",
+    "notes": "Set dosa, vada, ghee pongal and coffee; big enclosed parking and clean toilets",
+    "lat": 12.96329,
+    "lon": 76.76204,
+    "km_in": 101,
+    "off_km": 0.1,
+    "own": false,
+    "src": "https://stayeatsee.com/magazine/where-eat-bangalore-mangalore-highway"
+   }
+  ],
+  "photo": {
+   "by": "Harshithh42",
+   "lic": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Sakleshpur_scenario.jpg"
+  }
+ },
+ "savandurga": {
+  "id": "savandurga",
+  "name": "Savandurga",
+  "mins": 92,
+  "km": 57,
+  "usual_start": "5:30 to 6:30 AM",
+  "tags": "Monolith · Lake",
+  "timing": "morning",
+  "stay_hours": 2,
+  "season": "October to February; heat builds after 10 AM",
+  "description": "One of the largest monolith hills in Asia, with quiet roads out past Magadi.",
+  "destination_note": null,
+  "scenery": 3,
+  "riding": 3,
+  "route_label": "Via Big Banyan Tree and Manchanabele",
+  "route_notes": "The route riders call the best: NICE Road to the Mysore Road exit, Kengeri, Big Banyan Tree, Manchanabele reservoir, then through Savandurga State Forest. Smooth rural roads, light traffic, about 50 km.",
+  "via": [
+   {
+    "name": "Dodda Alada Mara (Big Banyan Tree)",
+    "lat": 12.9089,
+    "lon": 77.3956
+   },
+   {
+    "name": "Manchanabele Dam",
+    "lat": 12.867,
+    "lon": 77.339
+   }
+  ],
+  "lat": 12.9195,
+  "lon": 77.2925,
+  "food": [
+   {
+    "name": "Small restaurant at Nayakanapalya junction",
+    "area": "Nayakanapalya",
+    "notes": "Right at the turn-off to Savandurga",
+    "lat": 12.905,
+    "lon": 77.28,
+    "km_in": 52,
+    "off_km": 0.1,
+    "own": true,
+    "src": null
+   },
+   {
+    "name": "Snack shops near the temple",
+    "area": "Savandurga",
+    "notes": "Snacks only, no proper menu",
+    "lat": 12.9195,
+    "lon": 77.2925,
+    "km_in": 55,
+    "off_km": 0.6,
+    "own": true,
+    "src": null
+   }
+  ],
+  "photo": {
+   "by": "Pravega",
+   "lic": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Savandurga_Hill_01.jpg"
+  }
+ },
+ "shettihalli": {
+  "id": "shettihalli",
+  "name": "Shettihalli Rosary Church",
+  "mins": 237,
+  "km": 198,
+  "usual_start": "5:30 AM",
+  "tags": "Heritage · Backwaters",
+  "timing": "morning",
+  "stay_hours": 2,
+  "season": "Monsoon to winter, when the reservoir floods the church (August to November)",
+  "description": "A gothic church ruin that half floods in the monsoon, near Hassan.",
+  "destination_note": null,
+  "scenery": 4,
+  "riding": 3,
+  "route_label": "NH75 via Kunigal and Channarayapatna",
+  "route_notes": "Smooth four-lane NH75 to Hassan, then about 20 km of village road to the church on the Hemavathi backwaters.",
+  "via": [
+   {
+    "name": "Nelamangala",
+    "lat": 13.097,
+    "lon": 77.393
+   },
+   {
+    "name": "Kunigal",
+    "lat": 13.023,
+    "lon": 77.0284
+   },
+   {
+    "name": "Channarayapatna",
+    "lat": 12.905,
+    "lon": 76.388
+   },
+   {
+    "name": "Hassan",
+    "lat": 13.0072,
+    "lon": 76.0962
+   }
+  ],
+  "lat": 12.9617,
+  "lon": 76.0593,
+  "food": [
+   {
+    "name": "Malgudi Mylari Mane",
+    "area": "Nelamangala, start of the Hassan road",
+    "notes": "Meat breakfast: koli khara, mutton chops, Mylari dose with curry; biker groups stop here",
+    "lat": 13.05819,
+    "lon": 77.34965,
+    "km_in": 34,
+    "off_km": 0.8,
+    "own": false,
+    "src": "https://stayeatsee.com/magazine/where-eat-bangalore-mangalore-highway"
+   },
+   {
+    "name": "Kunigal Thatte Idli",
+    "area": "Kunigal",
+    "notes": "Thatte idli with chutney",
+    "lat": 13.023,
+    "lon": 77.0284,
+    "km_in": 70,
+    "off_km": 0.0,
+    "own": false,
+    "src": "https://www.ridivo.com/blogs/best-breakfast-stops-for-riders-near-bangalore-june-2026"
+   },
+   {
+    "name": "Swathi Delicacy",
+    "area": "Yediyur",
+    "notes": "South Indian breakfast stop on NH75",
+    "lat": 12.9954113,
+    "lon": 76.9003171,
+    "km_in": 86,
+    "off_km": 0.1,
+    "own": true,
+    "src": null
+   },
+   {
+    "name": "Hotel Mayura",
+    "area": "Bellur Cross, NH75",
+    "notes": "Set dosa, vada, ghee pongal and coffee; big enclosed parking and clean toilets",
+    "lat": 12.96329,
+    "lon": 76.76204,
+    "km_in": 101,
+    "off_km": 0.1,
+    "own": false,
+    "src": "https://stayeatsee.com/magazine/where-eat-bangalore-mangalore-highway"
+   }
+  ],
+  "photo": {
+   "by": "Deepak TL",
+   "lic": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Shettihalli_Rosary_church_on_an_evening.jpg"
+  }
+ },
+ "shivagange": {
+  "id": "shivagange",
+  "name": "Shivagange",
+  "mins": 72,
+  "km": 60,
+  "usual_start": "5:00 to 5:30 AM",
+  "tags": "Hill temple · Steps",
+  "timing": "morning",
+  "stay_hours": 3.5,
+  "season": "October to February; the rock heats up by late morning",
+  "description": "Hill temple and summit climb off Tumkur Road: about 1,200 steps past the Gangadhareshwara cave temple to a 1,368 m top with views over the plains.",
+  "destination_note": "Open 6 AM to 6:30 PM.",
+  "scenery": 4,
+  "riding": 3,
+  "route_label": "Tumkur Road (NH48) via Dobbaspet",
+  "route_notes": "NH48 to Dobbaspet, then left onto the country road for about 7 km to the foothills.",
+  "via": [
+   {
+    "name": "Nelamangala",
+    "lat": 13.0953,
+    "lon": 77.39636
+   },
+   {
+    "name": "Dobbaspet",
+    "lat": 13.22743,
+    "lon": 77.24254
+   }
+  ],
+  "lat": 13.1718,
+  "lon": 77.2231,
+  "food": [],
+  "photo": {
+   "by": "Manjeshpv",
+   "lic": "CC BY-SA 3.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Shivagange_From_Foot_Hills.JPG"
+  }
+ },
+ "shivanasamudra": {
+  "id": "shivanasamudra",
+  "name": "Shivanasamudra Falls",
+  "mins": 186,
+  "km": 135,
+  "usual_start": "5:00 AM",
+  "tags": "Waterfall",
+  "timing": "morning",
+  "stay_hours": 2.5,
+  "season": "July to October when the falls roar",
+  "description": "Bharachukki and Gaganachukki falls, at their roaring best from July to October.",
+  "destination_note": null,
+  "scenery": 5,
+  "riding": 3,
+  "route_label": "Kanakapura Road via Halagur and Malavalli",
+  "route_notes": "Very good roads and less traffic than Mysore Road.",
+  "via": [
+   {
+    "name": "Kanakapura",
+    "lat": 12.5463,
+    "lon": 77.4199
+   },
+   {
+    "name": "Halagur",
+    "lat": 12.424,
+    "lon": 77.231
+   },
+   {
+    "name": "Malavalli",
+    "lat": 12.3858,
+    "lon": 77.0607
+   }
+  ],
+  "lat": 12.2921,
+  "lon": 77.1676,
+  "food": [
+   {
+    "name": "Hotel Yoga Prasanna",
+    "area": "Kaggalipura, Kanakapura Road",
+    "notes": "Excellent thatte idli with saagu; small lot",
+    "lat": 12.794,
+    "lon": 77.512,
+    "km_in": 26,
+    "off_km": 0.7,
+    "own": false,
+    "src": "http://traveltwosome.com/weekend-getaways-br-hills-national-park"
+   },
+   {
+    "name": "Vasu Hotel",
+    "area": "Kanakapura",
+    "notes": "Masala dosa and filter coffee, since 1969",
+    "lat": 12.5463,
+    "lon": 77.4199,
+    "km_in": 57,
+    "off_km": 0.0,
+    "own": false,
+    "src": "https://www.theloapers.com/2026/02/hosadurga-betta-trek-lost-priest-chap.html"
+   }
+  ],
+  "photo": {
+   "by": "Deepak TL",
+   "lic": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Shivanasamudra_Falls_(August_2018)_2.jpg"
+  }
+ },
+ "shravanabelagola": {
+  "id": "shravanabelagola",
+  "name": "Shravanabelagola",
+  "mins": 175,
+  "km": 146,
+  "usual_start": "5:30 AM, to climb before the rock gets hot",
+  "tags": "Heritage · Hilltop",
+  "timing": "morning",
+  "stay_hours": 3,
+  "season": "October to February",
+  "description": "A 58 ft statue of Bahubali, cut from one rock over a thousand years ago, on top of a bare granite hill. Easy highway most of the way, then a quieter two-lane road.",
+  "destination_note": "The temple trust lists both hills as open 6:30 AM to 6 PM; Google Maps says from 6 AM. No entry ticket is listed. Carry small change for parking and the shoe counter. There are lockers for helmets and riding gear at the foot of the hill.",
+  "scenery": 4,
+  "riding": 3,
+  "route_label": "NH75 via Kunigal and Hirisave",
+  "route_notes": "About 146 km. Four-lane Hassan highway to Hirisave, then 19 km on a narrower two-lane road through villages to the foot of the hill.",
+  "via": [
+   {
+    "name": "Nelamangala",
+    "lat": 13.097,
+    "lon": 77.393
+   },
+   {
+    "name": "Kunigal",
+    "lat": 13.023,
+    "lon": 77.0284
+   },
+   {
+    "name": "Hirisave",
+    "lat": 12.9533,
+    "lon": 76.5807
+   }
+  ],
+  "lat": 12.8574136,
+  "lon": 76.4868255,
+  "food": [
+   {
+    "name": "Malgudi Mylari Mane",
+    "area": "Nelamangala, start of the Hassan road",
+    "notes": "Meat breakfast: koli khara, mutton chops, Mylari dose with curry; biker groups stop here",
+    "lat": 13.05819,
+    "lon": 77.34965,
+    "km_in": 35,
+    "off_km": 0.6,
+    "own": false,
+    "src": "https://stayeatsee.com/magazine/where-eat-bangalore-mangalore-highway"
+   },
+   {
+    "name": "Kunigal Thatte Idli",
+    "area": "Kunigal",
+    "notes": "Thatte idli with chutney",
+    "lat": 13.023,
+    "lon": 77.0284,
+    "km_in": 71,
+    "off_km": 0.0,
+    "own": false,
+    "src": "https://www.ridivo.com/blogs/best-breakfast-stops-for-riders-near-bangalore-june-2026"
+   },
+   {
+    "name": "Swathi Delicacy",
+    "area": "Yediyur",
+    "notes": "Big veg restaurant on NH75, open from 6:30 AM; huge parking, clean toilets and quick dosas",
+    "lat": 12.9954113,
+    "lon": 76.9003171,
+    "km_in": 87,
+    "off_km": 0.1,
+    "own": true,
+    "src": "https://www.google.com/maps/place?q=place_id:ChIJ96aG-WvDrzsRc_m5a0QoaiI"
+   },
+   {
+    "name": "Hotel Mayura",
+    "area": "Bellur Cross, NH75",
+    "notes": "Set dosa, vada, ghee pongal and coffee; big enclosed parking and clean toilets",
+    "lat": 12.96329,
+    "lon": 76.76204,
+    "km_in": 103,
+    "off_km": 0.1,
+    "own": false,
+    "src": "https://stayeatsee.com/magazine/where-eat-bangalore-mangalore-highway"
+   }
+  ],
+  "photo": {
+   "by": "Anks.manuja",
+   "lic": "CC BY-SA 3.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Gommateshwara_62.jpg"
+  }
+ },
+ "skandagiri": {
+  "id": "skandagiri",
+  "name": "Skandagiri (Kalavara Durga)",
+  "mins": 84,
+  "km": 68,
+  "usual_start": "2:30 AM to reach the check post by 4 AM",
+  "tags": "Fort · Sunrise trek",
+  "timing": "sunrise",
+  "stay_hours": 4,
+  "season": "November to February for the sea of clouds",
+  "description": "Night climb to fort ruins on the peak next to Nandi Hills, with clouds below you at sunrise in winter. About 8 km up and back from the Papagni temple.",
+  "destination_note": "Every trekker needs a forest department slot booked online on Aranya Vihaara before arriving; walk-ins are turned away.",
+  "scenery": 5,
+  "riding": 3,
+  "route_label": "NH44 via Chikkaballapur and Kalavara",
+  "route_notes": "NH44 to Chikkaballapur, then the Kalavara road to the Papagni Mutt parking at the foot of the hill.",
+  "via": [
+   {
+    "name": "Devanahalli",
+    "lat": 13.24835,
+    "lon": 77.71344
+   },
+   {
+    "name": "Chikkaballapur bypass",
+    "lat": 13.39338,
+    "lon": 77.74052
+   },
+   {
+    "name": "Kalavara",
+    "lat": 13.42455,
+    "lon": 77.69917
+   }
+  ],
+  "lat": 13.42407,
+  "lon": 77.69107,
+  "food": [
+   {
+    "name": "Indian Paratha Company",
+    "area": "NH44 near the airport turn",
+    "notes": "Long paratha menu with chai and lassi, big parking; the go-to before a Nandi run",
+    "lat": 13.165,
+    "lon": 77.623,
+    "km_in": 23,
+    "off_km": 0.6,
+    "own": false,
+    "src": "https://www.ridivo.com/blogs/best-breakfast-stops-for-riders-near-bangalore-june-2026"
+   }
+  ],
+  "photo": {
+   "by": "Photos Worldwide",
+   "lic": "CC0",
+   "src": "https://commons.wikimedia.org/wiki/File:Skandagiri_hills_top_in_Chikkaballapur_district_-1.jpg"
+  }
+ },
+ "somanathapura": {
+  "id": "somanathapura",
+  "name": "Somanathapura",
+  "mins": 182,
+  "km": 135,
+  "usual_start": "6:00 AM; about 135 km, so you arrive soon after the gates open",
+  "tags": "Heritage · Hoysala",
+  "timing": "morning",
+  "stay_hours": 2,
+  "season": "October to March",
+  "description": "A star-shaped Hoysala temple from the 13th century, carved floor to roof in soapstone, at the end of quiet farm roads past Malavalli.",
+  "destination_note": "It is a UNESCO-listed ASI monument with no worship inside, so it stays open through the day. Allow one to two hours, and hire one of the guides at the gate if you want the carvings explained. Easy to pair with Talakadu or Shivanasamudra (about 27 km away) on the same day.",
+  "scenery": 3,
+  "riding": 3,
+  "route_label": "Kanakapura Road via Malavalli",
+  "route_notes": "About 135 km. Quieter than Mysore Road, through Kanakapura and Malavalli, then country roads across the farmland to the temple.",
+  "via": [
+   {
+    "name": "Kanakapura",
+    "lat": 12.5463,
+    "lon": 77.4199
+   },
+   {
+    "name": "Malavalli",
+    "lat": 12.3858,
+    "lon": 77.0607
+   }
+  ],
+  "lat": 12.2757964,
+  "lon": 76.8815048,
+  "food": [
+   {
+    "name": "Hotel Yoga Prasanna",
+    "area": "Kaggalipura, Kanakapura Road",
+    "notes": "Excellent thatte idli with saagu; small lot",
+    "lat": 12.794,
+    "lon": 77.512,
+    "km_in": 26,
+    "off_km": 0.7,
+    "own": false,
+    "src": "http://traveltwosome.com/weekend-getaways-br-hills-national-park"
+   },
+   {
+    "name": "Vasu Hotel",
+    "area": "Kanakapura",
+    "notes": "Masala dosa and filter coffee, since 1969",
+    "lat": 12.5463,
+    "lon": 77.4199,
+    "km_in": 57,
+    "off_km": 0.0,
+    "own": false,
+    "src": "https://www.theloapers.com/2026/02/hosadurga-betta-trek-lost-priest-chap.html"
+   }
+  ],
+  "photo": {
+   "by": "Kandukuru Nagarjun",
+   "lic": "CC BY 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Chennakesava_Temple,_in_Somanathapura,_Karnataka,_India.jpg"
+  }
+ },
+ "srirangapatna": {
+  "id": "srirangapatna",
+  "name": "Srirangapatna",
+  "mins": 169,
+  "km": 133,
+  "usual_start": "5:30 to 6:00 AM",
+  "tags": "Heritage · River",
+  "timing": "morning",
+  "stay_hours": 3,
+  "season": "October to February",
+  "description": "The island fortress and Ranganathaswamy temple, a Mysore Road classic.",
+  "destination_note": null,
+  "scenery": 4,
+  "riding": 3,
+  "route_label": "Old Mysore Road through the towns",
+  "route_notes": "Bikes are not allowed on the Bengaluru-Mysuru Expressway, so this runs on the old highway and service road straight through Bidadi, Ramanagara, Channapatna, Maddur and Mandya, which puts every classic breakfast stop on your route.",
+  "via": [
+   {
+    "name": "Bidadi",
+    "lat": 12.7975,
+    "lon": 77.3855
+   },
+   {
+    "name": "Channapatna",
+    "lat": 12.6518,
+    "lon": 77.2089
+   },
+   {
+    "name": "Maddur",
+    "lat": 12.5843,
+    "lon": 77.0447
+   },
+   {
+    "name": "Mandya",
+    "lat": 12.5223,
+    "lon": 76.8975
+   }
+  ],
+  "lat": 12.4216,
+  "lon": 76.681,
+  "food": [
+   {
+    "name": "Rasta Cafe",
+    "area": "Mysore Road near Bidadi",
+    "notes": "The original biker hangout on Mysore Road: open-air, continental and coffee, big parking",
+    "lat": 12.81,
+    "lon": 77.4,
+    "km_in": 31,
+    "off_km": 0.2,
+    "own": false,
+    "src": "https://www.ridivo.com/blogs/best-breakfast-stops-for-riders-near-bangalore-june-2026"
+   },
+   {
+    "name": "Hotel Guru Thatte Idli",
+    "area": "Kenchanakuppe, Bidadi",
+    "notes": "Thatte idli with red chutney and aloo sagu",
+    "lat": 12.805,
+    "lon": 77.395,
+    "km_in": 32,
+    "off_km": 0.3,
+    "own": false,
+    "src": "https://lbb.in/bangalore/thatte-idlis-hotel-guru-mysore-road-bidadi/"
+   },
+   {
+    "name": "Renukamba Tiffanys (thatte idli)",
+    "area": "Bidadi",
+    "notes": "Plate-sized thatte idli",
+    "lat": 12.7975,
+    "lon": 77.3855,
+    "km_in": 34,
+    "off_km": 0.0,
+    "own": false,
+    "src": "http://traveltwosome.com/ramadevara-betta-kanva-reservoir-one-day-trip-guide"
+   },
+   {
+    "name": "Kamat Lokaruchi",
+    "area": "Mysore Road near Ramanagara",
+    "notes": "South Indian and Mangalorean breakfast, spacious and rider-friendly",
+    "lat": 12.733,
+    "lon": 77.317,
+    "km_in": 44,
+    "off_km": 1.4,
+    "own": false,
+    "src": "https://www.ridivo.com/blogs/best-breakfast-stops-for-riders-near-bangalore-june-2026"
+   },
+   {
+    "name": "Hotel Shri Janardhan",
+    "area": "Mandipet, Ramanagara town",
+    "notes": "96-year-old sweet shop: ghee Mysore pak and masala dosa; in the old town off the expressway, closed Thursdays",
+    "lat": 12.72528,
+    "lon": 77.28048,
+    "km_in": 48,
+    "off_km": 0.5,
+    "own": false,
+    "src": "https://stayeatsee.com/magazine/9-places-eat-you-must-not-miss-when-driving-bangalore-mysore-highway"
+   },
+   {
+    "name": "Hotel Vaishali",
+    "area": "Channapatna",
+    "notes": "Kerala-style breakfast, kheema dosa",
+    "lat": 12.6518,
+    "lon": 77.2089,
+    "km_in": 60,
+    "off_km": 0.0,
+    "own": false,
+    "src": "https://www.ridivo.com/blogs/best-breakfast-stops-for-riders-near-bangalore-june-2026"
+   },
+   {
+    "name": "Kadambam",
+    "area": "Channapatna, old Mysore Road",
+    "notes": "Iyengar-style sakkare pongal, khara pongal and puliyogare; 7 am to noon, on the service road",
+    "lat": 12.653,
+    "lon": 77.2042,
+    "km_in": 61,
+    "off_km": 0.0,
+    "own": false,
+    "src": "https://newsmobile.in/2018/08/19/dhaba-halts-bengaluru-to-mysore/"
+   },
+   {
+    "name": "Shivalli Restaurant",
+    "area": "Mysore Road, Channapatna",
+    "notes": "Kotte kadubu with sambar and coconut chutney; 7 am to 10:30 pm",
+    "lat": 12.63917,
+    "lon": 77.14061,
+    "km_in": 69,
+    "off_km": 0.0,
+    "own": false,
+    "src": "https://stayeatsee.com/magazine/9-places-eat-you-must-not-miss-when-driving-bangalore-mysore-highway"
+   },
+   {
+    "name": "Maddur Tiffanys",
+    "area": "Maddur",
+    "notes": "The Maddur vade itself, ghee-roast dosa",
+    "lat": 12.5843,
+    "lon": 77.0447,
+    "km_in": 82,
+    "off_km": 0.0,
+    "own": false,
+    "src": "https://www.ridivo.com/blogs/best-breakfast-stops-for-riders-near-bangalore-june-2026"
+   }
+  ],
+  "photo": {
+   "by": "Ms Sarah Welch",
+   "lic": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Gopuram_of_the_Ranganathaswamy_Temple,_Srirangapatna_Karnataka_India.jpg"
+  }
+ },
+ "talakadu": {
+  "id": "talakadu",
+  "name": "Talakadu",
+  "mins": 189,
+  "km": 132,
+  "usual_start": "6:00 AM",
+  "tags": "Heritage · River",
+  "timing": "morning",
+  "stay_hours": 2.5,
+  "season": "October to February",
+  "description": "Temples half buried in sand dunes on a bend of the Cauvery.",
+  "destination_note": null,
+  "scenery": 3,
+  "riding": 3,
+  "route_label": "Kanakapura Road via Malavalli",
+  "route_notes": "Very good roads; combine with Shivanasamudra on the way.",
+  "via": [
+   {
+    "name": "Kanakapura",
+    "lat": 12.5463,
+    "lon": 77.4199
+   },
+   {
+    "name": "Malavalli",
+    "lat": 12.3858,
+    "lon": 77.0607
+   }
+  ],
+  "lat": 12.1867,
+  "lon": 77.0272,
+  "food": [
+   {
+    "name": "Hotel Yoga Prasanna",
+    "area": "Kaggalipura, Kanakapura Road",
+    "notes": "Excellent thatte idli with saagu; small lot",
+    "lat": 12.794,
+    "lon": 77.512,
+    "km_in": 26,
+    "off_km": 0.7,
+    "own": false,
+    "src": "http://traveltwosome.com/weekend-getaways-br-hills-national-park"
+   },
+   {
+    "name": "Vasu Hotel",
+    "area": "Kanakapura",
+    "notes": "Masala dosa and filter coffee, since 1969",
+    "lat": 12.5463,
+    "lon": 77.4199,
+    "km_in": 57,
+    "off_km": 0.0,
+    "own": false,
+    "src": "https://www.theloapers.com/2026/02/hosadurga-betta-trek-lost-priest-chap.html"
+   }
+  ],
+  "photo": {
+   "by": "Dineshkannambadi",
+   "lic": "CC BY-SA 3.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Vaidyeshvara_Temple_(1000_AD)_at_Talakad.JPG"
+  }
+ },
+ "talakona": {
+  "id": "talakona",
+  "name": "Talakona Falls",
+  "mins": 291,
+  "km": 242,
+  "usual_start": "5:00 AM; about 240 km each way, so it is a long day, or stay the night",
+  "tags": "Waterfall · Forest",
+  "timing": "morning",
+  "stay_hours": 3,
+  "season": "October to February",
+  "description": "The tallest waterfall in Andhra, a 270 ft drop inside Sri Venkateswara National Park. The new four-lane road from Madanapalle to Pileru makes the last third quick, then a narrow forest road leads to the falls.",
+  "destination_note": "The forest gate is open in daylight, roughly 6 AM to 6 PM. Pay the entry at the checkpost in cash: 2026 guides give anything from free to Rs 50 a person, plus about Rs 20 to park a bike. Forest Department log huts at the gate can be booked online through Vanadarshani if you want to stay.",
+  "scenery": 4,
+  "riding": 3,
+  "route_label": "Via Hoskote, Chintamani, Madanapalle and Pileru",
+  "route_notes": "About 240 km. A single road through Chintamani to Madanapalle, then the Madanapalle to Pileru highway, opened as four lanes in April 2026, and a narrow forest road for the last stretch into the park.",
+  "via": [
+   {
+    "name": "Hoskote",
+    "lat": 13.0707,
+    "lon": 77.7982
+   },
+   {
+    "name": "Chintamani",
+    "lat": 13.4,
+    "lon": 78.057
+   },
+   {
+    "name": "Madanapalle",
+    "lat": 13.5503,
+    "lon": 78.5029
+   },
+   {
+    "name": "Pileru",
+    "lat": 13.655388,
+    "lon": 78.9483795
+   }
+  ],
+  "lat": 13.8115525,
+  "lon": 79.2158779,
+  "food": [
+   {
+    "name": "Anand Dum Biryani",
+    "area": "Hoskote, Old Madras Road",
+    "notes": "Mutton dum biryani and paya soup, sells out early on weekends; police now stop biryani places here opening before sunrise",
+    "lat": 13.0624,
+    "lon": 77.773,
+    "km_in": 21,
+    "off_km": 0.1,
+    "own": false,
+    "src": "https://www.thenewsminute.com/article/hoskote-s-anand-dum-biryani-sees-massive-queues-bengalureans-flock-eatery-133629"
+   },
+   {
+    "name": "Madanapalle Famous Breakfast Stop",
+    "area": "Main road into Madanapalle, near Chippili",
+    "notes": "Small breakfast place right on the road in; 2026 reviews praise the taste, low prices and quick, friendly service for travellers",
+    "lat": 13.552042,
+    "lon": 78.4801902,
+    "km_in": 124,
+    "off_km": 0.5,
+    "own": true,
+    "src": "https://www.google.com/maps/place?q=place_id:ChIJ7ZE8qPllsjsRlJZOWBL7Y6c"
+   },
+   {
+    "name": "Sai Ganesh Mess",
+    "area": "Near NTR Circle, Madanapalle",
+    "notes": "Busy pure-veg mess, open from 6:30 AM and good for breakfast; at peak times expect to wait and share tables",
+    "lat": 13.5595227,
+    "lon": 78.4982365,
+    "km_in": 126,
+    "off_km": 1.1,
+    "own": true,
+    "src": "https://www.google.com/maps/place?q=place_id:ChIJf_J3eHRmsjsRCcBweQCuEdw"
+   }
+  ],
+  "photo": {
+   "by": "రవిచంద్ర",
+   "lic": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Manasa_Teertham_Talakona.jpg"
+  }
+ },
+ "valparai": {
+  "id": "valparai",
+  "name": "Valparai",
+  "mins": 543,
+  "km": 453,
+  "usual_start": "4:00 AM; about 460 km",
+  "tags": "Tea · Hairpins",
+  "timing": "any",
+  "stay_hours": 14,
+  "season": "September to May",
+  "description": "Forty hairpin bends up from Aliyar into tea estates.",
+  "destination_note": null,
+  "scenery": 5,
+  "riding": 5,
+  "route_label": "Salem, Erode, Pollachi, Aliyar",
+  "route_notes": "Highways to Pollachi, then Aliyar dam and 40 hairpins up into the tea estates.",
+  "via": [
+   {
+    "name": "Krishnagiri",
+    "lat": 12.5266,
+    "lon": 78.215
+   },
+   {
+    "name": "Salem",
+    "lat": 11.6643,
+    "lon": 78.146
+   },
+   {
+    "name": "Erode",
+    "lat": 11.341,
+    "lon": 77.7172
+   },
+   {
+    "name": "Pollachi",
+    "lat": 10.6589,
+    "lon": 77.0089
+   }
+  ],
+  "lat": 10.327,
+  "lon": 76.955,
+  "food": [
+   {
+    "name": "Shri Krishna Inn",
+    "area": "Shoolagiri, NH44",
+    "notes": "Idli, vada, dosa, pongal and filter coffee from 7 am; inside a fuel station, parking and clean washrooms",
+    "lat": 12.66608,
+    "lon": 78.0036,
+    "km_in": 58,
+    "off_km": 0.6,
+    "own": false,
+    "src": "https://hillscape.pages.dev/kodaikanal/guides/travel-tips/breakfast-for-bangalore-to-kodaikanal/"
+   },
+   {
+    "name": "A2B and CCD, Shoolagiri",
+    "area": "Hosur Road, Shoolagiri",
+    "notes": "24/7 meetup stop on the Krishnagiri highway",
+    "lat": 12.668,
+    "lon": 78.013,
+    "km_in": 59,
+    "off_km": 1.1,
+    "own": false,
+    "src": "https://www.ridivo.com/blogs/best-breakfast-stops-for-riders-near-bangalore-june-2026"
+   },
+   {
+    "name": "Murugan Idli Shop",
+    "area": "Just before the Krishnagiri toll, NH44",
+    "notes": "Podi idli, ghee roast and vada from 7 am; a regular biker stop on the Salem run",
+    "lat": 12.55565,
+    "lon": 78.18821,
+    "km_in": 82,
+    "off_km": 0.8,
+    "own": false,
+    "src": "https://hillscape.pages.dev/kodaikanal/guides/travel-tips/breakfast-for-bangalore-to-kodaikanal/"
+   },
+   {
+    "name": "A2B Thoppur",
+    "area": "Thoppur, between Dharmapuri and Salem",
+    "notes": "Ghee dosa, vada and filter coffee from 6:30 am; fuel pump on site, good second stop on a long ride",
+    "lat": 11.94195,
+    "lon": 78.04966,
+    "km_in": 155,
+    "off_km": 0.3,
+    "own": false,
+    "src": "https://hillscape.pages.dev/kodaikanal/guides/travel-tips/breakfast-for-bangalore-to-kodaikanal/"
+   }
+  ],
+  "photo": {
+   "by": "Marishi1234",
+   "lic": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Valparai_At_its_peak.jpg"
+  }
+ },
+ "vanivilas": {
+  "id": "vanivilas",
+  "name": "Vani Vilasa Sagara (Marikanive)",
+  "mins": 231,
+  "km": 192,
+  "usual_start": "5:00 AM; about 190 km, so leave before the Tumkur Road traffic",
+  "tags": "Dam · Highway",
+  "timing": "morning",
+  "stay_hours": 2,
+  "season": "October to February",
+  "description": "Karnataka's oldest working dam, finished in 1907 between two hills off NH48 past Hiriyur. From the viewpoint the reservoir is said to look like the map of India.",
+  "destination_note": "Entry is free, about 8:30 AM to 5 PM. Chitradurga fort is about 60 km further if you want a full day.",
+  "scenery": 3,
+  "riding": 3,
+  "route_label": "NH48 via Tumakuru, Sira and Hiriyur",
+  "route_notes": "About 190 km. Wide NH48 all the way to Hiriyur, then the road west from Hiriyur to the dam at Marikanive.",
+  "via": [
+   {
+    "name": "Tumakuru",
+    "lat": 13.3379,
+    "lon": 77.1173
+   },
+   {
+    "name": "Sira",
+    "lat": 13.7409,
+    "lon": 76.9057
+   },
+   {
+    "name": "Hiriyur",
+    "lat": 13.9443,
+    "lon": 76.6167
+   }
+  ],
+  "lat": 13.8907126,
+  "lon": 76.4839632,
+  "food": [
+   {
+    "name": "Pavithra Idli Hotel",
+    "area": "Kyathsandra, just before Tumkur",
+    "notes": "Thatte idli and vada with butter, filter coffee; 6 am to noon, queues on weekend mornings",
+    "lat": 13.31469,
+    "lon": 77.14638,
+    "km_in": 64,
+    "off_km": 0.1,
+    "own": false,
+    "src": "https://www.tripoto.com/karnataka/trips/5-breakfast-ride-getaways-from-bangalore-ezroadtrip-blogs-5d3aaffa1c633"
+   },
+   {
+    "name": "Adyar Ananda Bhavan (A2B), Sira",
+    "area": "NH48 near Sira",
+    "notes": "Big veg highway stop that opens at 6 AM, with parking and clean toilets; busy, so service can be slow at peak times",
+    "lat": 13.778994,
+    "lon": 76.8308208,
+    "km_in": 132,
+    "off_km": 0.5,
+    "own": true,
+    "src": "https://www.google.com/maps/place?q=place_id:ChIJw-hqUKxdsDsRTkTgGn8FFFQ"
+   },
+   {
+    "name": "Sundar Anna Idli Hotel (Gudlu Hotel)",
+    "area": "Hiriyur",
+    "notes": "Small family-run place, 7 to 10 AM only: idli, vada and rice bath with unlimited chutney. No frills seating",
+    "lat": 13.9572377,
+    "lon": 76.6120954,
+    "km_in": 163,
+    "off_km": 0.2,
+    "own": true,
+    "src": "https://www.google.com/maps/place?q=place_id:ChIJk1e-QsCHsDsRFMMlI5Cvd28"
+   }
+  ],
+  "photo": {
+   "by": "Singhv796",
+   "lic": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Vani_vilas_sagar_dam,_hiriyur_Karnataka.jpg"
+  }
+ },
+ "wayanad": {
+  "id": "wayanad",
+  "name": "Wayanad (Kalpetta)",
+  "mins": 342,
+  "km": 285,
+  "usual_start": "5:00 AM",
+  "tags": "Forest · Hills",
+  "timing": "any",
+  "stay_hours": 12,
+  "season": "September to May",
+  "description": "Edakkal caves, Banasura dam and misty plantations.",
+  "destination_note": null,
+  "scenery": 5,
+  "riding": 4,
+  "route_label": "Via Mysuru, Gundlupet and Sulthan Bathery",
+  "route_notes": "Through Bandipur and Muthanga forests; closed to traffic at night.",
+  "via": [
+   {
+    "name": "Mysuru",
+    "lat": 12.2958,
+    "lon": 76.6394
+   },
+   {
+    "name": "Gundlupet",
+    "lat": 11.81,
+    "lon": 76.69
+   },
+   {
+    "name": "Sulthan Bathery",
+    "lat": 11.665,
+    "lon": 76.26
+   }
+  ],
+  "lat": 11.6085,
+  "lon": 76.083,
+  "food": [
+   {
+    "name": "Rasta Cafe",
+    "area": "Mysore Road near Bidadi",
+    "notes": "The original biker hangout on Mysore Road: open-air, continental and coffee, big parking",
+    "lat": 12.81,
+    "lon": 77.4,
+    "km_in": 31,
+    "off_km": 0.5,
+    "own": false,
+    "src": "https://www.ridivo.com/blogs/best-breakfast-stops-for-riders-near-bangalore-june-2026"
+   },
+   {
+    "name": "Hotel Guru Thatte Idli",
+    "area": "Kenchanakuppe, Bidadi",
+    "notes": "Thatte idli with red chutney and aloo sagu",
+    "lat": 12.805,
+    "lon": 77.395,
+    "km_in": 32,
+    "off_km": 0.8,
+    "own": false,
+    "src": "https://lbb.in/bangalore/thatte-idlis-hotel-guru-mysore-road-bidadi/"
+   },
+   {
+    "name": "Renukamba Tiffanys (thatte idli)",
+    "area": "Bidadi",
+    "notes": "Plate-sized thatte idli",
+    "lat": 12.7975,
+    "lon": 77.3855,
+    "km_in": 33,
+    "off_km": 1.2,
+    "own": false,
+    "src": "http://traveltwosome.com/ramadevara-betta-kanva-reservoir-one-day-trip-guide"
+   },
+   {
+    "name": "Kamat Lokaruchi",
+    "area": "Mysore Road near Ramanagara",
+    "notes": "South Indian and Mangalorean breakfast, spacious and rider-friendly",
+    "lat": 12.733,
+    "lon": 77.317,
+    "km_in": 44,
+    "off_km": 1.5,
+    "own": false,
+    "src": "https://www.ridivo.com/blogs/best-breakfast-stops-for-riders-near-bangalore-june-2026"
+   },
+   {
+    "name": "Hotel Shri Janardhan",
+    "area": "Mandipet, Ramanagara town",
+    "notes": "96-year-old sweet shop: ghee Mysore pak and masala dosa; in the old town off the expressway, closed Thursdays",
+    "lat": 12.72528,
+    "lon": 77.28048,
+    "km_in": 47,
+    "off_km": 2.4,
+    "own": false,
+    "src": "https://stayeatsee.com/magazine/9-places-eat-you-must-not-miss-when-driving-bangalore-mysore-highway"
+   },
+   {
+    "name": "Hotel Vaishali",
+    "area": "Channapatna",
+    "notes": "Kerala-style breakfast, kheema dosa",
+    "lat": 12.6518,
+    "lon": 77.2089,
+    "km_in": 62,
+    "off_km": 2.7,
+    "own": false,
+    "src": "https://www.ridivo.com/blogs/best-breakfast-stops-for-riders-near-bangalore-june-2026"
+   },
+   {
+    "name": "Kadambam",
+    "area": "Channapatna, old Mysore Road",
+    "notes": "Iyengar-style sakkare pongal, khara pongal and puliyogare; 7 am to noon, on the service road",
+    "lat": 12.653,
+    "lon": 77.2042,
+    "km_in": 62,
+    "off_km": 2.2,
+    "own": false,
+    "src": "https://newsmobile.in/2018/08/19/dhaba-halts-bengaluru-to-mysore/"
+   },
+   {
+    "name": "Shivalli Restaurant",
+    "area": "Mysore Road, Channapatna",
+    "notes": "Kotte kadubu with sambar and coconut chutney; 7 am to 10:30 pm",
+    "lat": 12.63917,
+    "lon": 77.14061,
+    "km_in": 68,
+    "off_km": 0.2,
+    "own": false,
+    "src": "https://stayeatsee.com/magazine/9-places-eat-you-must-not-miss-when-driving-bangalore-mysore-highway"
+   },
+   {
+    "name": "Maddur Tiffanys",
+    "area": "Maddur",
+    "notes": "The Maddur vade itself, ghee-roast dosa",
+    "lat": 12.5843,
+    "lon": 77.0447,
+    "km_in": 80,
+    "off_km": 0.3,
+    "own": false,
+    "src": "https://www.ridivo.com/blogs/best-breakfast-stops-for-riders-near-bangalore-june-2026"
+   },
+   {
+    "name": "Hotel Original Vinayaka Mylari",
+    "area": "Nazarbad, Mysore",
+    "notes": "Mylari dosa; small place, expect a wait",
+    "lat": 12.30856,
+    "lon": 76.66554,
+    "km_in": 138,
+    "off_km": 0.5,
+    "own": false,
+    "src": "https://www.tripoto.com/kotagiri/trips/trip-to-nilgiris-5d6f12a625ce8"
+   },
+   {
+    "name": "Gayathri Tiffin Room (GTR)",
+    "area": "Chamundipuram, Mysore",
+    "notes": "Masala dosa, kesari bath and filter coffee; 7 to 11 am and 3:30 to 8 pm, closed Mondays",
+    "lat": 12.28835,
+    "lon": 76.64951,
+    "km_in": 142,
+    "off_km": 0.2,
+    "own": false,
+    "src": "https://yoga4wellness.blogspot.com/2020_11_08_archive.html"
+   },
+   {
+    "name": "Jubilee Restaurant",
+    "area": "Sulthan Bathery",
+    "notes": "South Indian meals in the first Wayanad town on this route; about 7 am to 10 pm",
+    "lat": 11.66252,
+    "lon": 76.25437,
+    "km_in": 249,
+    "off_km": 0.1,
+    "own": true,
+    "src": "https://wanderlog.com/list/geoCategory/198639/where-to-eat-best-restaurants-in-sulthan-bathery"
+   },
+   {
+    "name": "1980's A Nostalgic Restaurant",
+    "area": "Kalpetta",
+    "notes": "Kerala food, named in three separate guides",
+    "lat": 11.61028,
+    "lon": 76.08281,
+    "km_in": 271,
+    "off_km": 0.0,
+    "own": true,
+    "src": "https://www.onmanorama.com/travel/eatouts/2018/05/31/five-places-to-eat-in-wayanad.html"
+   }
+  ],
+  "photo": {
+   "by": "Nitin Pai from India",
+   "lic": "CC BY 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Waynad_Bamboo_Road.jpg"
+  }
+ },
+ "yelagiri": {
+  "id": "yelagiri",
+  "name": "Yelagiri",
+  "mins": 205,
+  "km": 171,
+  "usual_start": "5:00 to 5:30 AM",
+  "tags": "Hills · Hairpins",
+  "timing": "morning",
+  "stay_hours": 4,
+  "season": "October to March",
+  "description": "Fourteen hairpin bends up to a small hill station in Tamil Nadu.",
+  "destination_note": null,
+  "scenery": 4,
+  "riding": 5,
+  "route_label": "Hosur, Krishnagiri, Vaniyambadi",
+  "route_notes": "Faster route on excellent highway: after the Vaniyambadi toll take the underpass towards Tirupattur, turn at Ponneri and climb 14 hairpins.",
+  "via": [
+   {
+    "name": "Hosur",
+    "lat": 12.7409,
+    "lon": 77.8253
+   },
+   {
+    "name": "Krishnagiri",
+    "lat": 12.5266,
+    "lon": 78.215
+   },
+   {
+    "name": "Vaniyambadi",
+    "lat": 12.682,
+    "lon": 78.62
+   }
+  ],
+  "lat": 12.5784,
+  "lon": 78.6406,
+  "food": [
+   {
+    "name": "A2B and CCD, Shoolagiri",
+    "area": "Hosur Road, Shoolagiri",
+    "notes": "24/7 meetup stop on the Krishnagiri highway",
+    "lat": 12.668,
+    "lon": 78.013,
+    "km_in": 61,
+    "off_km": 0.7,
+    "own": false,
+    "src": "https://www.ridivo.com/blogs/best-breakfast-stops-for-riders-near-bangalore-june-2026"
+   },
+   {
+    "name": "Shri Krishna Inn",
+    "area": "Shoolagiri, NH44",
+    "notes": "Idli, vada, dosa, pongal and filter coffee from 7 am; inside a fuel station, parking and clean washrooms",
+    "lat": 12.66608,
+    "lon": 78.0036,
+    "km_in": 61,
+    "off_km": 0.1,
+    "own": false,
+    "src": "https://hillscape.pages.dev/kodaikanal/guides/travel-tips/breakfast-for-bangalore-to-kodaikanal/"
+   },
+   {
+    "name": "Murugan Idli Shop",
+    "area": "Just before the Krishnagiri toll, NH44",
+    "notes": "Podi idli, ghee roast and vada from 7 am; a regular biker stop on the Salem run",
+    "lat": 12.55565,
+    "lon": 78.18821,
+    "km_in": 85,
+    "off_km": 0.1,
+    "own": false,
+    "src": "https://hillscape.pages.dev/kodaikanal/guides/travel-tips/breakfast-for-bangalore-to-kodaikanal/"
+   }
+  ],
+  "photo": {
+   "by": "L.vivian.richard",
+   "lic": "Public domain",
+   "src": "https://commons.wikimedia.org/wiki/File:Yelagiri_Hill.jpg"
+  }
+ },
+ "yercaud": {
+  "id": "yercaud",
+  "name": "Yercaud",
+  "mins": 285,
+  "km": 238,
+  "usual_start": "5:30 AM",
+  "tags": "Hills · Hairpins",
+  "timing": "any",
+  "stay_hours": 8,
+  "season": "October to June",
+  "description": "Twenty hairpin bends up from Salem to coffee country and the lake.",
+  "destination_note": null,
+  "scenery": 4,
+  "riding": 5,
+  "route_label": "Hosur, Krishnagiri, Dharmapuri, Salem",
+  "route_notes": "Easy, open NH44 all the way to Salem, then 20 numbered hairpins up to Yercaud. About 215 to 230 km.",
+  "via": [
+   {
+    "name": "Hosur",
+    "lat": 12.7409,
+    "lon": 77.8253
+   },
+   {
+    "name": "Krishnagiri",
+    "lat": 12.5266,
+    "lon": 78.215
+   },
+   {
+    "name": "Dharmapuri",
+    "lat": 12.1277,
+    "lon": 78.158
+   },
+   {
+    "name": "Salem",
+    "lat": 11.6643,
+    "lon": 78.146
+   }
+  ],
+  "lat": 11.7753,
+  "lon": 78.2093,
+  "food": [
+   {
+    "name": "Shri Krishna Inn",
+    "area": "Shoolagiri, NH44",
+    "notes": "Idli, vada, dosa, pongal and filter coffee from 7 am; inside a fuel station, parking and clean washrooms",
+    "lat": 12.66608,
+    "lon": 78.0036,
+    "km_in": 59,
+    "off_km": 0.6,
+    "own": false,
+    "src": "https://hillscape.pages.dev/kodaikanal/guides/travel-tips/breakfast-for-bangalore-to-kodaikanal/"
+   },
+   {
+    "name": "A2B and CCD, Shoolagiri",
+    "area": "Hosur Road, Shoolagiri",
+    "notes": "24/7 meetup stop on the Krishnagiri highway",
+    "lat": 12.668,
+    "lon": 78.013,
+    "km_in": 60,
+    "off_km": 1.1,
+    "own": false,
+    "src": "https://www.ridivo.com/blogs/best-breakfast-stops-for-riders-near-bangalore-june-2026"
+   },
+   {
+    "name": "Murugan Idli Shop",
+    "area": "Just before the Krishnagiri toll, NH44",
+    "notes": "Podi idli, ghee roast and vada from 7 am; a regular biker stop on the Salem run",
+    "lat": 12.55565,
+    "lon": 78.18821,
+    "km_in": 83,
+    "off_km": 0.1,
+    "own": false,
+    "src": "https://hillscape.pages.dev/kodaikanal/guides/travel-tips/breakfast-for-bangalore-to-kodaikanal/"
+   },
+   {
+    "name": "A2B Thoppur",
+    "area": "Thoppur, between Dharmapuri and Salem",
+    "notes": "Ghee dosa, vada and filter coffee from 6:30 am; fuel pump on site, good second stop on a long ride",
+    "lat": 11.94195,
+    "lon": 78.04966,
+    "km_in": 157,
+    "off_km": 0.6,
+    "own": false,
+    "src": "https://hillscape.pages.dev/kodaikanal/guides/travel-tips/breakfast-for-bangalore-to-kodaikanal/"
+   }
+  ],
+  "photo": {
+   "by": "Tamal Das",
+   "lic": "CC BY-SA 2.5",
+   "src": "https://commons.wikimedia.org/wiki/File:Yercaud_view_from_ladys_seat.JPG"
+  }
+ }
+}
