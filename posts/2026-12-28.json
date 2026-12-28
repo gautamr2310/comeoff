@@ -1,0 +1,26 @@
+[
+ {
+  "file": "2026-12-28-1-ride",
+  "kind": "ride_place",
+  "dest_id": "nandi",
+  "route": 0,
+  "kicker": "RIDE GUIDE · NANDI HILLS",
+  "title": "Be at the gate|by 6 AM.",
+  "sub": "Winter is the season for the sea of clouds.",
+  "hud": {
+   "dest": "Nandi Hills",
+   "big": "Sunrise run",
+   "corner": "FROM BANGALORE",
+   "tiles": [["LEAVE", "4:00 to 4:30 AM"], ["ROUTE", "NH44 via Devanahalli"], ["GATES", "Around 6 AM"]]
+  }
+ },
+ {
+  "file": "2026-12-28-2-fact",
+  "kind": "fact",
+  "place": "manchanabele",
+  "kicker": "PHOTO SPOT · MANCHANABELE",
+  "title": "The view from|above the dam.",
+  "text": "Park before the descent to Manchanabele Dam, cross the road and climb about 10 minutes to the viewpoint. Entry into the dam area and the water is restricted after past accidents, so take it in from up there.",
+  "source": "COMEOFF RIDE PLAN · MANCHANABELE DAM"
+ }
+]

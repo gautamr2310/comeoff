@@ -1,6 +1,6 @@
 {
  "rides": {
-  "nandi": "2026-12-16",
+  "nandi": "2026-12-28",
   "savandurga": "2026-12-16",
   "ramanagara": "2026-12-17",
   "manchanabele": "2026-12-18",
@@ -92,6 +92,12 @@
    "kind": "checklist",
    "topic": "Rock hill climb checklist: rain, heat, grip, edges, Skandagiri slot",
    "ride": "gudibande"
+  },
+  {
+   "date": "2026-12-28",
+   "kind": "fact",
+   "topic": "Manchanabele viewpoint above the dam; dam and water off limits",
+   "ride": "nandi"
   }
  ],
  "last_feature_commit": "b9add6e4a678c0c9a5fb0abe8e0b6d109f0c5326"
