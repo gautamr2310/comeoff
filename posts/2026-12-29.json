@@ -1,0 +1,39 @@
+[
+ {
+  "file": "2026-12-29-1-ride",
+  "kind": "ride_place",
+  "dest_id": "savandurga",
+  "route": 0,
+  "kicker": "RIDE GUIDE · SAVANDURGA",
+  "title": "Ride out to|the big rock.",
+  "sub": "One of the largest monolith hills in Asia.",
+  "hud": {
+   "dest": "Savandurga",
+   "big": "Morning ride",
+   "corner": "FROM BANGALORE",
+   "tiles": [
+    [
+     "LEAVE",
+     "5:30 to 6:30 AM"
+    ],
+    [
+     "ROUTE",
+     "Via Big Banyan Tree"
+    ],
+    [
+     "SEASON",
+     "October to February"
+    ]
+   ]
+  }
+ },
+ {
+  "file": "2026-12-29-2-fact",
+  "kind": "fact",
+  "place": "horsley",
+  "kicker": "NEW IN THE APP · EXPLORE",
+  "title": "Every ride|gets a score.",
+  "text": "Explore now shows every ride as a photo tile with its worth-it score out of 10. Tap the score to see why: scenery and riding road, each rated out of 5, and how well it fits the time you picked.",
+  "source": "COMEOFF APP · EXPLORE"
+ }
+]

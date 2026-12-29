@@ -1,7 +1,7 @@
 {
  "rides": {
   "nandi": "2026-12-28",
-  "savandurga": "2026-12-16",
+  "savandurga": "2026-12-29",
   "ramanagara": "2026-12-17",
   "manchanabele": "2026-12-18",
   "devarayanadurga": "2026-12-19",
@@ -98,7 +98,13 @@
    "kind": "fact",
    "topic": "Manchanabele viewpoint above the dam; dam and water off limits",
    "ride": "nandi"
+  },
+  {
+   "date": "2026-12-29",
+   "kind": "fact",
+   "topic": "New feature: Explore photo tiles with worth-it score badge",
+   "ride": "savandurga"
   }
  ],
- "last_feature_commit": "b9add6e4a678c0c9a5fb0abe8e0b6d109f0c5326"
+ "last_feature_commit": "f4ba5b457cba143b366f60c13f42d58e45cc4cac"
 }
