@@ -28,12 +28,56 @@
   }
  },
  {
-  "file": "2026-12-29-2-fact",
-  "kind": "fact",
-  "place": "horsley",
-  "kicker": "NEW IN THE APP · EXPLORE",
-  "title": "Every ride|gets a score.",
-  "text": "Explore now shows every ride as a photo tile with its worth-it score out of 10. Tap the score to see why: scenery and riding road, each rated out of 5, and how well it fits the time you picked.",
-  "source": "COMEOFF APP · EXPLORE"
+  "file": "2026-12-29-2-showcase",
+  "kind": "showcase",
+  "pill": "NEW IN COMEOFF · EXPLORE",
+  "title": "Which ride|is worth it?",
+  "sub": "Every ride in Explore now has a score out of 10. Tap it to see why.",
+  "screens": [
+   "explore_tiles",
+   "explore_score"
+  ],
+  "tags": [
+   {
+    "k": "ON EVERY TILE",
+    "t": "Score, km and|riding time",
+    "pos": "tr"
+   },
+   {
+    "k": "TAP THE SCORE",
+    "t": "Scenery and road,|each out of 5",
+    "pos": "br"
+   },
+   {
+    "k": "YOUR TIME",
+    "t": "Score shifts with|the time you pick",
+    "pos": "bl"
+   }
+  ],
+  "strip": {
+   "title": "NO SIGN-IN NEEDED TO LOOK AROUND · COMEOFF.IN",
+   "steps": [
+    {
+     "icon": "clock",
+     "name": "Time",
+     "val": "3H TO 3 DAYS"
+    },
+    {
+     "icon": "pin",
+     "name": "Rides",
+     "val": "SCORED /10"
+    },
+    {
+     "icon": "route",
+     "name": "Plan",
+     "val": "ROUTE, STOPS"
+    },
+    {
+     "icon": "users",
+     "name": "Crew",
+     "val": "LIVE MAP"
+    }
+   ]
+  }
  }
 ]

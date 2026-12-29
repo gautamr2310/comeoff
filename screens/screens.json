@@ -7,5 +7,7 @@
  "live_eta": "Live ride: next stop set by the lead, each rider's ETA, Quick messages and SOS buttons",
  "live_map": "Live ride map: next stop card (breakfast at Kamat, distance and time), fuel left and nearest pump, riders on the map, SOS",
  "ride_complete": "Rewards: ride complete screen, 'Lepakshi Double Century', Verified ride, +316 XP, why it counts checklist, titles earned (sample rider)",
- "garage": "Rewards: garage on the You tab, rank Throttle with XP bar, verified rides/km/places, gear you can earn (gloves unlocked, pants 55%), titles, ride passport (sample rider)"
+ "garage": "Rewards: garage on the You tab, rank Throttle with XP bar, verified rides/km/places, gear you can earn (gloves unlocked, pants 55%), titles, ride passport (sample rider)",
+ "explore_tiles": "Explore rows as photo tiles with worth-it score badges: Sunrise runs (Skandagiri 8.5, Huttaridurga 8.3), Hairpins and ghats (Horsley Hills 8.9, Yelagiri 8.9), Waterfalls, rivers and lakes (Gudibande 8.3, Shivanasamudra 8.2); km and time on each tile",
+ "explore_score": "Score sheet after tapping a badge: 'Why Skandagiri scores 8.5', Scenery 5 of 5, Riding road 3 of 5, Easy fit for your time +0.3, Plan this ride"
 }
