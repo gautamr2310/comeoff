@@ -325,7 +325,7 @@ def build(p, app):
             _, bg = photo_bg(p['photo'], blur=True)
         cred = ''
         if p.get('place'):   # a place photo behind the post, same treatment as ride_place
-            bg, cred = place_bg(p, p['place'], 0 if k == 'fact' else .35, 890 if k == 'fact' else 1282)
+            bg, cred = place_bg(p, p['place'], 0 if k == 'fact' else .35, 890 if k == 'fact' else 1240)
         head = f'<div class="kick">{e(p.get("kicker"))}</div>' + title(p['title']) + cred
         if k == 'fact' and p.get('place'):
             need(p, 'text')
