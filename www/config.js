@@ -10,3 +10,7 @@ window.COMEOFF_SIGNIN_REQUIRED = true;
 // Push-to-talk voice in group rides. Off until it has been tested on real rides.
 // Testers can turn it on for their own phone with https://comeoff.in/?voice=1 (and off again with ?voice=0).
 window.COMEOFF_VOICE = false;
+
+// The reel behind the ad that is running now. Instagram and Facebook visitors whose link names no reel land on these rides.
+// Ids are in REELS in index.html (sunrise, halfday, water, hairpins, ...). A link can name its own: https://comeoff.in/?utm_source=ig&reel=halfday
+window.COMEOFF_AD_REEL = 'sunrise';

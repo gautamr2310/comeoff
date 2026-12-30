@@ -298,6 +298,7 @@ input.sw.t:checked::before{animation:sqOn .38s cubic-bezier(.4,1.4,.5,1)}input.s
     <h1>ComeOff, <i>where to?</i></h1>
     <p>How much time have you got?</p>
   </div>
+  <div id="reelRow"></div>
   <div class="anywhere" role="search">
     <div class="srch" id="srch"><button id="anyOpen" aria-expanded="false" aria-controls="anyIn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Ride anywhere: search a place</span></button>
     <input id="anyIn" type="search" placeholder="Search a place" autocomplete="off" enterkeyhint="search" aria-label="Search any destination" tabindex="-1"></div>
@@ -544,6 +545,13 @@ html.gated body{overflow:hidden}
 .siwt{margin:0 auto;padding:0;list-style:none;display:grid;gap:8px;width:fit-content;max-width:100%}.siwt li{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600}
 .siwt svg{flex:none;width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.siwl{margin:0 0 -6px;text-align:center;font-size:13px;color:var(--mute);font-weight:700}
 .siwno{background:none;border:0;box-shadow:none;color:var(--acc-d);text-decoration:underline;min-height:44px}
+.siwp{margin:0;font-size:14.5px;line-height:1.45;color:var(--mute);font-weight:600}
+.siwq+.signin{border:0;box-shadow:none;background:none;padding:0;margin-top:14px}.siwq+.signin>h2,.siwq+.signin>h2+p{display:none}.siwq~.siwno{width:100%;margin-top:6px}
+.svn{margin:4px 16px 14px;padding:12px 14px;border:2px solid var(--ink);border-radius:16px;background:#e9fbfb;box-shadow:0 3px 0 var(--ink);display:grid;gap:10px}
+.svn b{display:block;font:800 19px/1.1 'Baloo 2',system-ui,sans-serif}.svn span{display:block;margin-top:2px;font-size:13.5px;line-height:1.4;color:var(--mute);font-weight:600}
+.svn .btn{gap:8px;min-height:46px;font-weight:800}.svn .pic{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round}
+.gadg{gap:12px}.gadg .btn{flex:1;min-height:42px;font-size:14.5px;font-weight:800}
+.reelr{margin:2px 0 14px}
 .gfeat{list-style:none;margin:0 auto;padding:0;display:none;gap:8px;max-width:460px;width:100%}
 .gfeat li{position:relative;padding-left:24px;font-size:15px;color:var(--mute);line-height:1.35}.gfeat li b{color:var(--ink)}
 .gfeat li:before{content:"";position:absolute;left:2px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--acc);border:2px solid var(--ink)}
@@ -957,7 +965,15 @@ function renderTop(items,b){
   h+=`<h3 class="allh">All ${items.length} ride${items.length===1?'':'s'}</h3>`;
   box.innerHTML=h;
 }
+var REEL_SET=null;
+function reelRow(){const el=$('#reelRow');if(!el)return;if(!REEL_SET){el.innerHTML='';return;}
+  const b=BUDGETS.find(x=>x.id===S.budget)||BUDGETS[3];
+  const xs=REEL_SET.r.map(id=>DEST.find(x=>x.id===id)).filter(Boolean).map(d=>{const km=Math.round(hav(S.start,d)*1.3);const o={...d,km,hrs:km/45};o.score=worth(o,b);return o;});
+  S.reelItems=xs;if(xs.length<2){el.innerHTML='';return;}
+  el.innerHTML=`<section class="rail reelr" aria-label="${esc(REEL_SET.t)}"><div class="rhd"><h3>${esc(REEL_SET.t)}</h3><span>From the reel</span></div>
+    <div class="rrow scroll">${xs.map(d=>rtile(d)).join('')}</div></section>`;}
 function renderList(){
+  try{reelRow();}catch(e){}
   const b=BUDGETS.find(x=>x.id===S.budget)||BUDGETS[3];
   const items=DEST.map(d=>{const km=Math.round(hav(S.start,d)*1.3);return {...d,km,hrs:km/45};})
     .filter(d=>d.km>=b.min&&d.km<=b.max)
@@ -1601,6 +1617,7 @@ function buildAndRender(status,retry){
     </div>
     <div class="wx">${S.wx?`<span><svg class="pic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="4"/><path d="M12 5v2M4.500 8.500l1.400 1.400M19.500 8.500l-1.400 1.400M2 20h20"/></svg>Sunrise ${fmt(atMin(i,P.sr))}</span><span><svg class="pic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500z"/></svg>Sunset ${fmt(atMin(i,P.ss))}</span>${P.tmin!=null?`<span><svg class="pic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z"/></svg>${Math.round(P.tmin)} to ${Math.round(P.tmax)}°C</span>`:''}${P.rain!=null?`<span><svg class="pic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17a4 4 0 0 1 .600-8 5.500 5.500 0 0 1 10.600 1.600A3.300 3.300 0 0 1 17.500 17z"/></svg>Rain chance ${P.rain}%</span>`:''}${P.tDep!=null?`<span>${Math.round(P.tDep)}°C when you leave, ${Math.round(P.tArr)}°C on arrival</span>`:''}`:'<span>Weather unavailable right now</span>'}</div></div>
     ${P.timeWarn.map(n=>`<div class="warn">${esc(n)}</div>`).join('')}${P.timeWarn.length&&TIMES[d.id]?`<p class="small mute" style="padding:0 16px">Timings from: ${TIMES[d.id].src.map(x=>`<a href="${x[1]}" target="_blank" rel="noopener">${esc(x[0])}</a>`).join(' · ')}</p>`:''}
+    ${saveNudgeHTML(d)}
     ${ropts}
     <div class="slots" role="group" aria-label="When are you riding?"><span class="small mute">When</span>${SLOTS.map(x=>`<button class="chip" data-slot="${x.id}" aria-pressed="${x.id===P.slot&&S.leave==null}">${x.t}</button>`).join('')}<label class="lv">Leave at <input type="time" id="leaveIn" value="${hhmm(P.crew?P.crew[0].leave:P.dep)}"></label></div>
     ${status?`<div class="status">${esc(status)} ${retry?'<button class="btn" id="retryPois" style="min-height:36px">Retry stops</button>':''}</div>`:''}
@@ -2484,11 +2501,14 @@ async function setUser1(u,ev){
   userPushSub();
   if(!$('#v-me').classList.contains('hide'))renderMe();
   gateRender();
+  trackSignedIn();try{gearAd();}catch(e){}
+  if(!ACC.needName)setTimeout(()=>runPend(),400);
 }
 async function googleOn(){try{const r=await fetch(SB_URL+'/auth/v1/settings',{headers:{apikey:DB_KEY}});if(!r.ok)return true;const j=await r.json();return !(j.external&&j.external.google===false);}catch(e){return true;}}
 async function signInGoogle(){
   if(INAPP){const b=$('#inApp');if(b){b.scrollIntoView({block:'center'});b.classList.add('flash');setTimeout(()=>b.classList.remove('flash'),900);}toast(`To use Google, open ComeOff in ${INAPP_IOS?'Safari':'Chrome'}.`,false,5000);return;}
   if(!(await googleOn())){toast('Google sign-in isn\u2019t switched on yet. Use your mobile number for now.',true,6000);return;}
+  trackTry('google');
   try{const c=await sbc();
     if(CAP){const {data,error}=await c.auth.signInWithOAuth({provider:'google',options:{redirectTo:'in.comeoff.app://auth',skipBrowserRedirect:true}});if(error)throw error;if(BROWSER){ACC.browserOpen=true;await BROWSER.open({url:data.url,presentationStyle:'popover'});}else location.href=data.url;return;}
     const back=location.origin+location.pathname+(ACC.view&&ACC.view.slug?'?r='+ACC.view.slug:'');
@@ -2545,7 +2565,7 @@ async function sendPhoneCode(again){
   if(!phone){toast('Enter your 10-digit mobile number.',true);return;}
   const b=$(again?'#otpRe':'#phGo');if(b){b.disabled=true;b.textContent='Sending…';}
   try{const c=await sbc();const {error}=await c.auth.signInWithOtp({phone});if(error)throw error;
-    ACC.otp={phone,at:Date.now()};redrawSignIn();toast(again?'New code sent.':'Code sent. It can take up to a minute.',false,3500);
+    ACC.otp={phone,at:Date.now()};if(!again)trackTry('phone');redrawSignIn();toast(again?'New code sent.':'Code sent. It can take up to a minute.',false,3500);
   }catch(e){toast(otpErr(e),true,6000);if(b){b.disabled=false;b.textContent=again?'Resend code':'Send code';}}}
 async function verifyPhoneCode(){
   const o=ACC.otp,inp=$('#otpIn');if(!o||!inp)return;const token=inp.value.replace(/\D/g,'');
@@ -2577,10 +2597,10 @@ async function saveWelcome(){const name=$('#wName').value.trim().slice(0,40),bik
   const r=await c.from('profiles').update(tips==null?{name,bike,updated_at:new Date().toISOString()}:{name,bike,ride_tips:tips,updated_at:new Date().toISOString()}).eq('id',me);
   if(r.error){if(btn){btn.disabled=false;btn.textContent="Let's ride";}toast(/fetch|network/i.test(r.error.message||'')?'No connection. Check your data and tap Let\u2019s ride again.':'Could not save: '+r.error.message,true,6000);return;}
   ACC.profile={...(ACC.profile||{id:me}),name,bike,...(tips==null?{}:{ride_tips:tips})};ACC.needName=false;ACC.nameSaved=true;if(pm)pm.then(p=>{if(p==='granted')userPushSub();}).catch(()=>{});$('#meTab').textContent=firstName(name);$('#myName').value=firstName(name);if(bike)$('#myBike').value=bike;
-  toast(`Welcome, ${firstName(name)}!`,false,3000);signupPing();gateRender();if(ACC.view)renderGRide();else renderMe();}
+  toast(`Welcome, ${firstName(name)}!`,false,3000);signupPing();gateRender();if(ACC.view)renderGRide();else renderMe();setTimeout(()=>runPend(),500);}
 async function signInEmail(email){
   if(!/^\S+@\S+\.\S+$/.test(email)){toast('Enter your email address.');return;}
-  try{const c=await sbc();const {error}=await c.auth.signInWithOtp({email,options:{emailRedirectTo:CAP?'in.comeoff.app://auth':location.origin+location.pathname+(ACC.view&&ACC.view.slug?'?r='+ACC.view.slug:'')}});if(error)throw error;
+  try{const c=await sbc();const {error}=await c.auth.signInWithOtp({email,options:{emailRedirectTo:CAP?'in.comeoff.app://auth':location.origin+location.pathname+(ACC.view&&ACC.view.slug?'?r='+ACC.view.slug:'')}});if(error)throw error;trackTry('email');
     toast('Check your email and tap the sign-in link on this phone.',true,8000);}catch(e){toast('Could not send the link: '+(e.message||e),true,6000);}
 }
 window.onDeepLink=async url=>{
@@ -2590,12 +2610,32 @@ window.onDeepLink=async url=>{
   if(err){toast('Sign-in cancelled: '+err,true);return;}
   if(code){try{const c=await sbc();const {error}=await c.auth.exchangeCodeForSession(code);if(error)throw error;go('me');}catch(e){toast('Sign-in failed: '+(e.message||e),true);}}
 };
-function needSignIn(why,title){if(ACC.user)return false;
-  const tile=(ic,l)=>`<li><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg>${l}</li>`;
-  openSheet(`<div class="siw"><div class="siwh"><span class="siwi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5 4.2 12.8a4.8 4.8 0 0 1 6.8-6.8l1 1 1-1a4.8 4.8 0 0 1 6.8 6.8z"/></svg></span><h3>${esc(title||('Sign in to '+why))}</h3></div>
-    <p class="siwl">With an account you can</p><ul class="siwt">${tile('<path d="M6 3h12v18l-6-4-6 4z"/>','Save rides and plans')}${tile('<circle cx="9" cy="8" r="3.2"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M19 8v6M16 11h6"/>','Invite friends to a group ride')}${tile('<circle cx="12" cy="12" r="3"/><path d="M5.6 5.6a9 9 0 0 0 0 12.800M18.400 5.600a9 9 0 0 1 0 12.800"/>','Go live on group rides')}</ul>
-    <button class="btn pri" id="siwGo">Sign in or sign up</button><button class="btn siwno" data-close>Not now, keep browsing</button></div>`);
+/* Asking for sign-in: the reason on top, the mobile-number step right there (no trip to the You tab), and once the rider is in,
+   the thing they tapped (save, reminders, navigate, gear) carries on by itself. */
+const WALL_WHY={navigate:['navigate','Your mobile number and a code, about a minute. Then Navigate opens Google Maps with every stop on the way.'],
+  'save rides':['save','Your mobile number and a code, about a minute. The ride stays in your rides with its route, stops and timings.'],
+  remind:['remind','Your mobile number and a code, about a minute. Then you get a night-before reminder, a wake-up alarm and a nudge to leave on time.'],
+  'plan group rides':['group','Your mobile number and a code, about a minute. Then pick a time, invite friends and see who is coming.'],
+  gear:['gear','Your mobile number and a code, about a minute. Verified group rides add up to gloves, pants, a jacket and a helmet.']};
+function needSignIn(why,title,pend){if(ACC.user)return false;
+  const w=WALL_WHY[why]||['other','Your mobile number and a code, about a minute.'];
+  try{track('wall',w[0]);}catch(e){}
+  if(pend){let link='';try{if(S.dest&&S.plan)link=planLink();}catch(e){}store.set('pend',{a:pend,link,at:Date.now()});}
+  openSheet(`<div class="siw siwq"><div class="siwh"><span class="siwi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5 4.2 12.8a4.8 4.8 0 0 1 6.8-6.8l1 1 1-1a4.8 4.8 0 0 1 6.8 6.8z"/></svg></span><h3>${esc(title||('Sign in to '+why))}</h3></div>
+    <p class="siwp">${esc(w[1])}</p></div>`+signInHTML()+`<button class="btn siwno" data-close>Not now, keep browsing</button>`);otpTick();
   return true;}
+async function runPend(){const p=store.get('pend',null);if(!p||!ACC.user||ACC.needName)return;store.set('pend',null);
+  if(Date.now()-p.at>30*6e4)return;
+  try{
+    if(p.a==='gear'){try{gearAd();}catch(e){}toast('You\u2019re in. Plan a group ride to start earning.',false,5000);return;}
+    let same=false;try{same=!!(S.dest&&S.plan&&planLink()===p.link);}catch(e){}
+    if(p.link&&!same){openSavedLink(p.link);for(let k=0;k<50&&!S.plan;k++)await new Promise(r=>setTimeout(r,300));}
+    if(!S.plan)return;
+    if(p.a==='save')await savePlanToAcc();
+    else if(p.a==='remind'){const c=$('#remCard');if(c)c.scrollIntoView({behavior:'smooth',block:'center'});await remApply({on:true});}
+    else if(p.a==='navigate')toast('You\u2019re in. Tap Navigate to open Google Maps.',false,6000);
+    const n=$('#saveNudge');if(n)n.remove();
+  }catch(e){}}
 async function loadMine(){
   if(!ACC.user)return;const c=await sbc(),me=ACC.user.id,since=new Date(Date.now()-36e5*12).toISOString();
   if(!rwFlush.ran||Date.now()-rwFlush.ran>60000)await rwFlush(c);
@@ -2667,15 +2707,19 @@ async function saveProfile(){
 }
 function saveKey(){return S.dest&&S.plan?`${S.dest.id}|${S.ri}|${S.plan.slot}`:'';}
 async function savePlanToAcc(){
-  if(!S.plan||needSignIn('save rides','Sign in to save '+(S.dest&&S.dest.name||'this ride')))return;
+  if(!S.plan)return;try{track('save',S.dest&&S.dest.id);}catch(e){}
+  if(needSignIn('save rides','Sign in to save '+(S.dest&&S.dest.name||'this ride'),'save'))return;
   if(S.savedFor===saveKey()){toast('Already in your rides (You tab).',false,2500);return;}
   const d=S.dest,P=S.plan,r=S.routes[S.ri]||{},c=await sbc();
   const title=`${d.name} · ${{early:'early morning',day:'day ride',night:'night ride'}[P.slot]||'ride'}`;
   const {error}=await c.from('saved_plans').insert({title:title.slice(0,80),dest:{id:d.id,name:d.name,lat:d.lat,lon:d.lon,custom:!!d.custom},plan:{link:planLink(),label:r.label||'',km:r.km||null,slot:P.slot}});
   if(error){toast('Could not save: '+error.message,true);return;}ACC.data=null;S.savedFor=saveKey();
   const sb=$('#savePlan');if(sb){sb.classList.add('saved','go');sb.querySelector('span').textContent='Saved';setTimeout(()=>sb.classList.remove('go'),1100);}
-  toast('Saved to your rides (You tab).',false,3000);
+  toast('Saved to your rides (You tab).',false,3000);{const n=$('#saveNudge');if(n)n.remove();}
 }
+/* shown to guests on a ride plan: most visitors are not riding today, so the plan offers to keep the ride for the day they do */
+function saveNudgeHTML(d){if(ACC.user||!d||S.savedFor===saveKey())return '';
+  return `<div class="svn" id="saveNudge"><div><b>Not riding today?</b><span>Keep ${esc(d.name)} for the weekend, with this route, the stops and the timings.</span></div><button class="btn pri" id="saveNudgeGo"><svg class="pic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11.2A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8C20 15.8 12 21 12 21z"/></svg>Save this ride</button></div>`;}
 function openSavedLink(link){try{const u=new URL(link);history.replaceState(null,'',location.pathname+u.search);openFromQuery(new URLSearchParams(u.search));}catch(e){}}
 function scheduleSheet(){
   if(!S.plan||needSignIn('plan group rides'))return;
@@ -2883,7 +2927,10 @@ function remIcs(){const R0=remCurrent();if(!R0)return;const st=remState(R0.ref)|
     <p class="small mute" style="margin:-4px 0 0">Saves a small calendar file with the alert already set. On iPhone it opens straight in Calendar; on a Mac or Android, open the downloaded file and it goes into your calendar.</p>
     <button class="btn" data-close>Close</button>`);}
 document.addEventListener('change',e=>{const t=e.target;
-  if(t.id==='remOn'){remApply({on:t.checked});return;}
+  if(t.id==='remOn'){if(t.checked){const R0=remCurrent();track('remind',S.dest&&S.dest.id);
+      /* a guest on the website: sign in first, then the reminders turn on by themselves */
+      if(!CAP&&!ACC.user&&R0&&!R0.group){t.checked=false;needSignIn('remind','Sign in to get reminders for '+(S.dest&&S.dest.name||'this ride'),'remind');return;}}
+    remApply({on:t.checked});return;}
   if(t.dataset&&t.dataset.rk){const R0=remCurrent();if(!R0)return;const st=remState(R0.ref)||{};remApply({k:{...(st.k||REM_DEF),[t.dataset.rk]:t.checked}});}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-rgr]');
   if(b){const R0=remCurrent();if(!R0)return;const st=remState(R0.ref)||{};const v=Math.min(120,Math.max(15,(st.ready||45)+ +b.dataset.rgr));if(v!==(st.ready||45))remApply({ready:v});return;}
@@ -3005,7 +3052,8 @@ function gearPic(k){const g=GEAR_INFO[k];return g&&g.img?`<img class="gph" src="
 function gearAd(){const el=$('#gearAd');if(!el)return;const rw=ACC.user&&ACC.rw,nx=rw?rwNext(rw):null;
   el.innerHTML=`<div class="gad"><div class="gadh"><h3>Ride. Earn free gear.</h3><span>FREE</span></div>
     <div class="gadi">${[['gloves','Gloves'],['pants','Pants'],['jacket','Jacket'],['helmet','Helmet']].map(([k,l],i)=>`<div class="${nx?(nx.id===k?'on':''):(i===0?'on':'')}">${gearPic(k)}${l}</div>`).join('')}</div>
-    <div class="gadf"><span>${nx?esc(nx.name)+': '+nx.pct+'% there':'Group rides count. One claim a month.'}</span><button class="glink" id="gearHow">See how</button></div></div>`;}
+    ${ACC.user?`<div class="gadf"><span>${nx?esc(nx.name)+': '+nx.pct+'% there':'Group rides count. One claim a month.'}</span><button class="glink" id="gearHow">See how</button></div>`
+      :`<div class="gadf gadg"><button class="btn pri" id="gearSign">Sign in to start earning</button><button class="glink" id="gearHow">See how</button></div>`}</div>`;}
 function gearHowSheet(){openSheet(`<div class="siw"><h3 style="margin:0;font:800 25px/1.05 'Baloo 2',system-ui,sans-serif;padding-right:40px">How to earn free gear</h3>
   <ul class="glist">${[['gloves','Gloves'],['pants','Pants'],['jacket','Jacket'],['helmet','Helmet']].map(([k,l])=>`<li><span class="glp">${gearPic(k)}</span><div><b>${l}</b><small>${esc(GEAR_INFO[k].d)}</small></div></li>`).join('')}</ul>
   <ol class="ghow"><li><b>Plan a group ride</b> and invite at least one friend.</li><li><b>Start the live ride</b> from its card and keep ComeOff open. You are checked in at the meet point and at the destination.</li><li><b>Verified rides add up</b> towards each item. Real riding gear, shipped to you. One claim a month.</li></ol>
@@ -3247,22 +3295,24 @@ document.addEventListener('click',async e=>{const t=e.target;
   if(t.closest('#gIn')){signInGoogle();return;}
   if(t.closest('#inAppOut')){const b=$('#inApp');setTimeout(()=>{if(b&&!document.hidden)b.classList.add('tried');},1500);}
   if(t.closest('#inAppCopy')){(async()=>{try{await navigator.clipboard.writeText(location.href);toast(`Link copied. Paste it in ${INAPP_IOS?'Safari':'Chrome'}.`);}catch(e){prompt('Copy this link',location.href);}})();return;}
-  if(t.closest('#gBrowse')||t.closest('#gBrowse2')){guestOn();return;}
+  if(t.closest('#gBrowse')||t.closest('#gBrowse2')){track('browse');guestOn();return;}
   {const sb=t.closest('.tl .sub');if(sb&&!t.closest('a')){sb.classList.toggle('open');return;}}
   /* Navigate needs an account; browsing and planning stay open to guests */
-  if(t.closest('.actions .nav')&&!ACC.user){e.preventDefault();needSignIn('navigate','Sign in to navigate to '+(S.dest&&S.dest.name||'this ride'));return;}
-  if(t.closest('#gearHow')){gearHowSheet();return;}
-  if(t.closest('#gearGo')){closeSheet();go('me');setTimeout(()=>{const f=ACC.user?$('#meBody .garage'):$('#meBody #phIn');if(f){f.scrollIntoView({behavior:'smooth',block:'start'});if(!ACC.user)f.focus();}},350);return;}
+  if(t.closest('.actions .nav')){track('nav',S.dest&&S.dest.id);if(!ACC.user){e.preventDefault();needSignIn('navigate','Sign in to navigate to '+(S.dest&&S.dest.name||'this ride'),'navigate');return;}}
+  if(t.closest('#gearHow')){track('gear');gearHowSheet();return;}
+  if(t.closest('#gearSign')){track('gear');needSignIn('gear','Sign in to start earning free gear','gear');return;}
+  if(t.closest('#saveNudgeGo')){savePlanToAcc();return;}
+  if(t.closest('#gearGo')){if(!ACC.user){needSignIn('gear','Sign in to start earning free gear','gear');return;}closeSheet();go('me');setTimeout(()=>{const f=$('#meBody .garage');if(f)f.scrollIntoView({behavior:'smooth',block:'start'});},350);return;}
   {const sp=t.closest('[data-score-plan]');if(sp){closeSheet();openPlan(sp.dataset.scorePlan);return;}}
   if(t.closest('#scoreWhy')&&S.dest){scoreSheet(S.dest);return;}
   if(t.closest('#siwGo')){closeSheet();go('me');setTimeout(()=>{const f=$('#meBody #phIn');if(f)f.focus();},350);return;}
-  if(t.closest('#gStart')){$('#gate').classList.add('open');setTimeout(()=>{const f=$('#gate #phIn');if(f)f.focus();},330);return;}
+  if(t.closest('#gStart')){track('wall','account');$('#gate').classList.add('open');setTimeout(()=>{const f=$('#gate #phIn');if(f)f.focus();},330);return;}
   if(t.closest('#gClose')){if(!(ACC.user&&ACC.needName))$('#gate').classList.remove('open');return;}
   if(t.closest('#phGo')){sendPhoneCode(false);return;}
   if(t.closest('#otpGo')){verifyPhoneCode();return;}
   if(t.closest('#otpRe')){sendPhoneCode(true);return;}
   if(t.closest('#otpBack')){ACC.otp=null;if(ACC.otpAbort){try{ACC.otpAbort.abort();}catch(x){}ACC.otpAbort=null;}redrawSignIn();setTimeout(()=>$('#phIn')&&$('#phIn').focus(),60);return;}
-  if(t.closest('#signSheet')){signInSheet();return;}
+  if(t.closest('#signSheet')){track('wall','account');signInSheet();return;}
   if(t.closest('#wSave')){saveWelcome();return;}
   if(t.closest('#tipsYes')){closeSheet();setTips(true).then(()=>{if(!$('#v-me').classList.contains('hide'))renderMe();});return;}
   if(t.closest('#tipsNo')){closeSheet();setTips(false,true);return;}
@@ -3469,7 +3519,27 @@ function openFromQuery(qs){ // a shared ride plan: same ride, route, day and tim
 function track(kind,ride){try{let a=store.get('aid');if(!a||!/^[A-Za-z0-9-]{12,64}$/.test(a)){a=(crypto.randomUUID?crypto.randomUUID():(Date.now().toString(36)+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2)).slice(0,32));store.set('aid',a);}
   const pf=CAP?(ANDROID_APP?'android':'ios'):((window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone?'installed':'web');
   sbc().then(c=>c.rpc('log_event',{p_kind:kind,p_ride:ride?(/^c_/.test(ride)?'custom':ride):null,p_device:a,p_platform:pf,p_src:TRACK_SRC})).then(()=>{},()=>{});}catch(e){}}
-const TRACK_SRC=(()=>{try{const u=qs.get('utm_source');if(u)return u.slice(0,40);const r=document.referrer?new URL(document.referrer).hostname.replace(/^www\./,''):'';return r&&r!==location.hostname?r:'';}catch(e){return '';}})();
+/* where this visitor first came from (an ad's utm_source, or the site that linked here), kept for 30 days so every later step,
+   a return visit and the trip out to Google sign-in and back are all counted against the same source */
+const TRACK_SRC=(()=>{try{const u=qs.get('utm_source'),k=store.get('src0',null),now=Date.now();
+  if(u){const v=u.slice(0,40);store.set('src0',{v,at:now});return v;}
+  if(k&&k.v&&now-k.at<30*864e5)return k.v;
+  const r=document.referrer?new URL(document.referrer).hostname.replace(/^www\./,''):'';
+  const v=r&&r!==location.hostname&&!/^accounts\.google\.|supabase\.co$/.test(r)?r:'';if(v)store.set('src0',{v,at:now});return v;}catch(e){return '';}})();
+/* a sign-in was started on this phone: the next time an account shows up, count it as a finished sign-in */
+function trackTry(m){try{track('try',m);store.set('trying',Date.now());}catch(e){}}
+function trackSignedIn(){try{const t=store.get('trying',0);if(!t)return;store.set('trying',0);if(Date.now()-t<30*6e4)track('signin');}catch(e){}}
+/* ---------- arriving from a reel or an ad: no welcome screen, and the rides from that reel sit first on Explore ----------
+   Link an ad or a bio to https://comeoff.in/?utm_source=ig&reel=<id> with an id from REELS. An Instagram or Facebook
+   visitor with no reel in the link gets the one named in config.js (COMEOFF_AD_REEL). */
+const REELS={'sunrise':{'t':'Five sunrise rides','r':['nandi','devarayanadurga','antargange','skandagiri','shivagange']},'halfday':{'t':'Five half-day rides','r':['savandurga','adiyogi','kokkarebellur','avalabetta','kuntibetta']},'water':{'t':'Five river and waterfall rides','r':['mekedatu','bheemeshwari','shivanasamudra','hogenakkal','talakona']},'hairpins':{'t':'Five hairpin rides','r':['yelagiri','mmhills','yercaud','kollihills','ooty']},'heritage':{'t':'Five heritage rides','r':['lepakshi','srirangapatna','shravanabelagola','somanathapura','talakadu']},'coffee':{'t':'Five coffee country rides','r':['sakleshpur','coorg','chikmagalur','kemmangundi','kalasa']},'forest':{'t':'Five forest rides','r':['brhills','gopalaswamy','kabini','wayanad','dandeli']},'short':{'t':'Five one-hour rides','r':['avathi','manchanabele','pearlvalley','makalidurga','ramanagara']},'ruins':{'t':'Five rides to caves, a canyon and ruins','r':['belur','gandikota','belum','hampi','badami']},'hillstations':{'t':'Five hill station rides','r':['horsley','munnar','agumbe','valparai','kodaikanal']},'dayout':{'t':'Five day-out rides','r':['melkote','chamundi','javadhu','vanivilas','shettihalli']},'longweekend':{'t':'Five long weekend rides','r':['mahabalipuram','jog','pondicherry','murudeshwar','gokarna']},'forts':{'t':'Five fort rides','r':['ambajidurga','huttaridurga','gudibande','madhugiri','gingee']},'time01':{'t':'Five rides about an hour away','r':['avathi','manchanabele','pearlvalley','makalidurga','ramanagara']},'time02':{'t':'Five rides 1 to 1.5 hours away','r':['shivagange','antargange','skandagiri','nandi','savandurga']},'time03':{'t':'Five rides 1.5 to 2 hours away','r':['adiyogi','ambajidurga','devarayanadurga','huttaridurga','kokkarebellur']},'time04':{'t':'Five rides 2 to 2.5 hours away','r':['gudibande','avalabetta','madhugiri','mekedatu','bheemeshwari']},'time05':{'t':'Five rides 2.5 to 3 hours away','r':['lepakshi','kuntibetta','srirangapatna','shravanabelagola','somanathapura']},'time06':{'t':'Five rides about 3 hours away','r':['shivanasamudra','horsley','melkote','talakadu','hogenakkal']},'time07':{'t':'Five rides 3.5 to 4 hours away','r':['chamundi','yelagiri','javadhu','vanivilas','shettihalli']},'time08':{'t':'Five rides 4 to 4.5 hours away','r':['brhills','gopalaswamy','kabini','sakleshpur','mmhills']},'time09':{'t':'Five rides 4.5 to 5 hours away','r':['belur','yercaud','talakona','gingee','coorg']},'time10':{'t':'Five rides about 5.5 hours away','r':['kollihills','chikmagalur','kemmangundi','wayanad','gandikota']},'time11':{'t':'Five rides 6 to 7 hours away','r':['belum','ooty','kalasa','hampi','mahabalipuram']},'time12':{'t':'Five rides 7.5 to 9 hours away','r':['munnar','agumbe','jog','pondicherry','valparai']},'time13':{'t':'Five rides 9 to 11 hours away','r':['badami','dandeli','kodaikanal','murudeshwar','gokarna']}};
+REEL_SET=(()=>{try{let k=qs.get('reel');if(!REELS[k])k=null;
+  if(!k&&/^(ig|instagram|fb|facebook|meta)$/i.test(qs.get('utm_source')||'')&&REELS[window.COMEOFF_AD_REEL])k=window.COMEOFF_AD_REEL;
+  if(k)sessionStorage.setItem('co_reel',k);else k=sessionStorage.getItem('co_reel');
+  return REELS[k]?{id:k,...REELS[k]}:null;}catch(e){return null;}})();
+if(REEL_SET&&!qs.get('go')&&!qs.get('ride')&&!qs.get('r')){try{if(!localStorage.getItem('co_guest')&&!localStorage.getItem('co_auth'))localStorage.setItem('co_guest','1');}catch(e){}}
+try{reelRow();}catch(e){}
+$('#reelRow').addEventListener('click',e=>{const c=e.target.closest('.rt');if(!c)return;if(e.target.closest('.gsc')){const d=(S.reelItems||[]).find(x=>x.id===c.dataset.id);if(d){scoreSheet(d);return;}}openPlan(c.dataset.id);});
 setTimeout(()=>track('open'),2500);
 gatePick();
 if(qs.get('go'))openFromQuery(qs);

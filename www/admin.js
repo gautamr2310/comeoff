@@ -91,6 +91,21 @@ visits(){
     ${kpi(u.today,'visitors today',u.today>0)}${kpi(u.week,'visitors in 7 days')}${kpi(u.month,'visitors in 30 days')}${kpi(u.returning,'came back on another day (7 days)')}
     ${kpi(u.planners_week,'visitors who opened a ride plan (7 days)')}${kpi(u.plans_week,'ride plans opened (7 days)')}${kpi(u.signed_week,'visitors signed in (7 days)')}</div>
   <p class="small mute" style="margin-top:8px">A visitor is one phone or browser. Your own signed-in use is left out. ${u.since?'Counting since '+esc(day(u.since))+'.':'Nothing counted yet.'}</p>
+  ${(()=>{const f=u.funnel||{},fs=u.funnel_src||[],w=u.walls||{},o=f.open||0,pc=n=>o?Math.round(100*n/o)+'%':'';
+    const ST=[['open','Opened ComeOff'],['plan','Opened a ride plan'],['wall','Were asked to sign in'],['try','Started signing in (code or Google)'],['signin','Finished signing in']];
+    const TAPS=[['browse','Tapped Browse rides on the first screen'],['nav','Tapped Navigate'],['save','Tapped Save ride'],['remind','Turned reminders on'],['gear','Opened the free gear card']];
+    const WL={navigate:'Navigate',save:'Save ride',remind:'Reminders',group:'Group ride',gear:'Free gear',account:'I have an account',other:'Other'};
+    return `<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr));margin-top:12px">
+    <div class="card"><h3 style="font-size:20px;margin-bottom:8px">From visit to sign-up, last 7 days</h3>
+      <table class="tbl"><thead><tr><th>Step</th><th class="num">Visitors</th><th class="num">Of opens</th></tr></thead><tbody>${ST.map(([k,l])=>`<tr><td><b>${l}</b></td><td class="num">${f[k]||0}</td><td class="num">${pc(f[k]||0)}</td></tr>`).join('')}</tbody></table>
+      <p class="small mute" style="margin-top:8px">Steps after "Opened a ride plan" are counted from 30 Dec 2026.</p></div>
+    <div class="card"><h3 style="font-size:20px;margin-bottom:8px">What they tapped, last 7 days</h3>
+      <table class="tbl"><tbody>${TAPS.map(([k,l])=>`<tr><td>${l}</td><td class="num">${f[k]||0}</td></tr>`).join('')}</tbody></table>
+      <h3 style="font-size:16px;margin:12px 0 6px">Why the sign-in sheet came up</h3>
+      ${Object.keys(w).length?`<table class="tbl"><tbody>${Object.entries(w).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`<tr><td>${esc(WL[k]||k)}</td><td class="num">${n}</td></tr>`).join('')}</tbody></table>`:'<p class="empty">Not shown to anyone yet</p>'}</div>
+    <div class="card"><h3 style="font-size:20px;margin-bottom:8px">By where they came from, last 7 days</h3>
+      ${fs.length?`<table class="tbl"><thead><tr><th>Source</th><th class="num">Opened</th><th class="num">Plan</th><th class="num">Asked</th><th class="num">Started</th><th class="num">Signed in</th></tr></thead><tbody>${fs.map(r=>`<tr><td>${esc(r.src)}</td><td class="num">${r.opened}</td><td class="num">${r.planned}</td><td class="num">${r.asked}</td><td class="num">${r.tried}</td><td class="num">${r.signed}</td></tr>`).join('')}</tbody></table>`:'<p class="empty">No visits yet</p>'}</div>
+  </div>`;})()}
   <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr));margin-top:12px">
     <div class="card"><h3 style="font-size:20px">Visitors, last 14 days</h3>
       <div class="chart" role="img" aria-label="Daily visitors for the last 14 days">${u.by_day.map(d=>`<div class="${d.n?'':'z'}" style="height:${Math.max(2,100*d.n/max)}%" title="${esc(day(d.d))}: ${d.n} visitors, ${d.plans} plans opened"></div>`).join('')}</div>
