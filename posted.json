@@ -13,5 +13,11 @@
   "id": "hairpins",
   "post": "6b34dc9bee76f8b08e6c69a3",
   "at": "2026-12-30T10:27:46Z"
+ },
+ {
+  "id": "longweekend",
+  "post": "6b352a792d966fc1e3b062df",
+  "at": "2026-12-31T01:30:00Z",
+  "note": "map reel (mapreel.py), scheduled by hand on 30 Dec for 7:00 AM IST on 31 Dec; replaces that day's daily reel"
  }
 ]
