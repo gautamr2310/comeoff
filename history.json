@@ -2,7 +2,7 @@
  "rides": {
   "nandi": "2026-12-28",
   "savandurga": "2026-12-29",
-  "ramanagara": "2026-12-17",
+  "ramanagara": "2026-12-30",
   "manchanabele": "2026-12-18",
   "devarayanadurga": "2026-12-19",
   "antargange": "2026-12-20",
@@ -104,6 +104,12 @@
    "kind": "showcase",
    "topic": "New feature: Explore worth-it score on every ride tile (real app screens)",
    "ride": "savandurga"
+  },
+  {
+   "date": "2026-12-30",
+   "kind": "list",
+   "topic": "Sunrise rides with leave times",
+   "ride": "ramanagara"
   }
  ],
  "last_feature_commit": "f4ba5b457cba143b366f60c13f42d58e45cc4cac"

@@ -1,0 +1,32 @@
+[
+ {
+  "file": "2026-12-30-1-ride",
+  "kind": "ride_place",
+  "dest_id": "ramanagara",
+  "route": 0,
+  "kicker": "RIDE GUIDE · RAMANAGARA",
+  "title": "Thatte idli,|then boulders.",
+  "sub": "Ramadevara Betta, the hills from Sholay.",
+  "hud": {
+   "dest": "Ramanagara hills",
+   "big": "Morning ride",
+   "corner": "FROM BANGALORE",
+   "tiles": [["LEAVE", "6:00 AM"], ["BREAKFAST", "Thatte idli, Bidadi"], ["GATES", "9 AM to 5 PM"]]
+  }
+ },
+ {
+  "file": "2026-12-30-2-list",
+  "kind": "list",
+  "place": "nandi",
+  "kicker": "RIDE LIST · SUNRISE RIDES",
+  "title": "Up before|the sun.",
+  "sub": "In season now. Leave times from ride plans.",
+  "rows": [
+   {"name": "Nandi Hills", "right": "4:00 AM"},
+   {"name": "Avalabetta", "right": "4:30 AM"},
+   {"name": "Huttaridurga", "right": "4:30 AM"},
+   {"name": "Manchanabele Dam", "right": "4:45 AM"},
+   {"name": "Avathi Lake", "right": "5:00 AM"}
+  ]
+ }
+]
