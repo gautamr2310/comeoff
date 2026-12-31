@@ -3,7 +3,7 @@
   "nandi": "2026-12-28",
   "savandurga": "2026-12-29",
   "ramanagara": "2026-12-30",
-  "manchanabele": "2026-12-18",
+  "manchanabele": "2026-12-31",
   "devarayanadurga": "2026-12-19",
   "antargange": "2026-12-20",
   "horsley": "2026-12-21",
@@ -110,6 +110,12 @@
    "kind": "list",
    "topic": "Sunrise rides with leave times",
    "ride": "ramanagara"
+  },
+  {
+   "date": "2026-12-31",
+   "kind": "checklist",
+   "topic": "Village road checklist: cattle, lorries, food on the highway, rough last stretch",
+   "ride": "manchanabele"
   }
  ],
  "last_feature_commit": "f4ba5b457cba143b366f60c13f42d58e45cc4cac"

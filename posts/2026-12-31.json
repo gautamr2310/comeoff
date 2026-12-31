@@ -1,0 +1,50 @@
+[
+ {
+  "file": "2026-12-31-1-ride",
+  "kind": "ride_place",
+  "dest_id": "manchanabele",
+  "route": 0,
+  "kicker": "RIDE GUIDE · MANCHANABELE",
+  "title": "Farm roads to|the backwaters.",
+  "sub": "Backwaters ringed by hills, off Magadi Road.",
+  "stops": [
+   "MG Road",
+   "Kengeri",
+   "Big Banyan Tree",
+   "Manchanabele"
+  ],
+  "hud": {
+   "dest": "Manchanabele Dam",
+   "big": "Sunrise run",
+   "corner": "FROM BANGALORE",
+   "tiles": [
+    [
+     "LEAVE",
+     "By 4:45 AM"
+    ],
+    [
+     "BREAKFAST",
+     "Shacks past banyan"
+    ],
+    [
+     "BEST",
+     "Monsoon and winter"
+    ]
+   ]
+  }
+ },
+ {
+  "file": "2026-12-31-2-checklist",
+  "kind": "checklist",
+  "place": "horsley",
+  "kicker": "RIDE TIPS · VILLAGE ROADS",
+  "title": "Out on|village roads.",
+  "sub": "From the warnings in ComeOff ride plans.",
+  "items": [
+   "Watch for cattle and tractors",
+   "Expect lorries even on inside roads",
+   "Eat on the highway before the villages",
+   "Ride slow on the rough last stretch"
+  ]
+ }
+]
