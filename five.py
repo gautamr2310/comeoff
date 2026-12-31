@@ -5,7 +5,8 @@
   python3 five.py still <theme> <scene> <t> out.png      (scenes: intro, r1 .. r5, outro)
   python3 reel.py audio <workdir> scene=generation_id ... results.json ...   -> downloads each scene's voice-over as <workdir>/<scene>.mp3
   python3 five.py render <theme> <workdir>   -> needs <workdir>/<scene>.mp3 for all seven scenes;
-                                                writes <workdir>/comeoff-<theme>.mp4, caption.txt and frames.jpg
+                                                writes <workdir>/comeoff-<theme>.mp4 (voice plus the backing track from music/), caption.txt and frames.jpg
+  python3 five.py music <in.mp4> <out.mp4> [voice|silent]   -> adds the backing track to any other video (silent = the video has no sound of its own)
   python3 five.py posted <theme> <buffer_post_id>
 
 Every fact on screen comes from rides.json (the app's data) and routes.jsonl (the app's routing).
@@ -148,6 +149,32 @@ def caption(T):
     tags = ' '.join('#' + re.sub(r'[^a-z0-9]', '', R['name'].split(',')[0].split('(')[0].lower()) for R in rs[:3])
     L += ['', '#bangalorebikers #bikeridesfrombangalore %s #bengaluru #weekendride #comeoff' % tags]
     return '\n'.join(L)
+MUSIC_DIR = HERE + '/music'
+UNDER_VOICE_LU = 15.0     # how far below the voice the backing track sits (bigger = quieter music)
+MUSIC_ONLY_LUFS = -15.0   # loudness of the track when the video has no voice (e.g. a map reel)
+def tracks(): return sorted(f for f in (os.listdir(MUSIC_DIR) if os.path.isdir(MUSIC_DIR) else []) if f.lower().endswith(('.mp3', '.m4a', '.wav')))
+def lufs(p):
+    e = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', p, '-vn', '-af', 'ebur128=framelog=quiet', '-f', 'null', '-'], stderr=subprocess.PIPE, text=True).stderr
+    m = re.findall(r'I:\s*(-?[\d.]+) LUFS', e)
+    if not m: raise SystemExit('could not measure the loudness of ' + p)
+    return float(m[-1])
+def add_music(video, out, key='', voice=True):
+    """Gautam, 31 Dec 2026: music on every reel. Lays a track from music/ under the video's own sound (voice=True)
+    or as its only sound (voice=False). Tracks rotate by the theme's place in themes.json. Stops if there is no track."""
+    ts = tracks()
+    if not ts: raise SystemExit('no backing track in music/: every reel needs music, so nothing was written')
+    tr = ts[(ORDER.index(key) if key in ORDER else 0) % len(ts)]; src = os.path.join(MUSIC_DIR, tr); d = adur(video); ml = lufs(src)
+    vl = lufs(video) if voice else None
+    # the voice is mono and is copied at full level to both speakers (as a mono file plays), which reads 3 LU louder in stereo
+    gain = ((vl + 3.0 - UNDER_VOICE_LU) if voice else MUSIC_ONLY_LUFS) - ml
+    m = '[1:a]aresample=48000,aformat=channel_layouts=stereo,volume=%.2fdB,atrim=0:%.3f,afade=t=in:st=0:d=0.6,afade=t=out:st=%.3f:d=1.8[m]' % (gain, d, max(0, d - 1.8))
+    if voice: fc = m + ';[0:a]aresample=48000,aformat=channel_layouts=mono,pan=stereo|c0=c0|c1=c0[v];[v][m]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.95[a]'
+    else: fc = m[:-3] + '[a]'
+    tmp = out + '.part.mp4'
+    subprocess.check_call(['ffmpeg', '-loglevel', 'error', '-y', '-i', video, '-stream_loop', '-1', '-i', src, '-filter_complex', fc, '-map', '0:v', '-map', '[a]',
+                           '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-t', '%.3f' % d, tmp])
+    os.replace(tmp, out)
+    return {'music': tr, 'music_gain_db': round(gain, 1), 'voice_lufs': None if vl is None else round(vl, 1), 'music_under_voice_lu': UNDER_VOICE_LU if voice else None, 'final_lufs': round(lufs(out), 1)}
 def render(T, wd):
     LEAD, TAIL = 0.25, 0.35; durs, starts, t0 = [], [], 0.0
     for s in SCENES:
@@ -166,6 +193,7 @@ def render(T, wd):
     fc.append(''.join('[a%d]' % k for k in range(len(SCENES))) + 'amix=inputs=%d:normalize=0,apad[a]' % len(SCENES))
     out = os.path.join(wd, 'comeoff-%s.mp4' % T['id'])
     subprocess.check_call(cmd + ['-filter_complex', ';'.join(fc), '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', out])
+    mu = add_music(out, out, T['id'])  # backing track under the voice; stops here if music/ is empty
     open(os.path.join(wd, 'caption.txt'), 'w').write(caption(T))
     ims = []; t = 0.0
     for s, d in zip(SCENES, durs):  # check sheet: early (photo up) and late (details in) frame of every scene
@@ -176,7 +204,7 @@ def render(T, wd):
     for k, im in enumerate(ims): sheet.paste(im, ((k // 2) * 276, (k % 2) * 480))
     sheet.save(os.path.join(wd, 'frames.jpg'), quality=85)
     print(json.dumps({'video': out, 'seconds': round(adur(out), 2), 'size_bytes': os.path.getsize(out), 'scenes': dict(zip(SCENES, [round(d, 2) for d in durs])),
-                      'caption': os.path.join(wd, 'caption.txt'), 'check_frames': os.path.join(wd, 'frames.jpg'), 'thumbnail_offset_ms': int((durs[0] + 1.3) * 1000)}))
+                      'caption': os.path.join(wd, 'caption.txt'), 'check_frames': os.path.join(wd, 'frames.jpg'), 'thumbnail_offset_ms': int((durs[0] + 1.3) * 1000), **mu}))
 def next_id():
     done = {p['id'] for p in json.load(open(HERE + '/posted.json'))}; left = [i for i in ORDER if i not in done]
     return left[0] if left else None
@@ -186,6 +214,7 @@ if __name__ == '__main__':
     elif cmd == 'plan': print(json.dumps(plan(THEMES[sys.argv[2]]), indent=1, ensure_ascii=False))
     elif cmd == 'still': still(THEMES[sys.argv[2]], sys.argv[3], float(sys.argv[4]), sys.argv[5])
     elif cmd == 'render': render(THEMES[sys.argv[2]], sys.argv[3])
+    elif cmd == 'music': print(json.dumps(add_music(sys.argv[2], sys.argv[3], '', voice=(sys.argv[4] if len(sys.argv) > 4 else 'voice') != 'silent')))
     elif cmd == 'posted':
         p = json.load(open(HERE + '/posted.json')); p.append({'id': sys.argv[2], 'post': sys.argv[3], 'at': datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ')})
         json.dump(p, open(HERE + '/posted.json', 'w'), indent=1)
