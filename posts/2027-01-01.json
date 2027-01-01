@@ -1,0 +1,26 @@
+[
+ {
+  "file": "2027-01-01-1-ride",
+  "kind": "ride_place",
+  "dest_id": "devarayanadurga",
+  "route": 0,
+  "kicker": "RIDE GUIDE · DEVARAYANADURGA",
+  "title": "First ride|of the year.",
+  "sub": "Forest climb to a hill temple past Tumakuru.",
+  "hud": {
+   "dest": "Devarayanadurga",
+   "big": "Morning ride",
+   "corner": "FROM BANGALORE",
+   "tiles": [["MEET", "5:15 AM"], ["BREAKFAST", "Thatte idli"], ["FUEL", "Fill by Dobbaspet"]]
+  }
+ },
+ {
+  "file": "2027-01-01-2-fact",
+  "kind": "fact",
+  "place": "antargange",
+  "kicker": "GOOD TO KNOW · ANTARA GANGE",
+  "title": "Two ways|to the top.",
+  "text": "At Antara Gange above Kolar, the road winds up the hill. Ride your bike to the top, or park at the temple and climb about 200 steps. The volcanic rock caves are on the trek up.",
+  "source": "COMEOFF RIDE PLAN · ANTARA GANGE, KOLAR"
+ }
+]
