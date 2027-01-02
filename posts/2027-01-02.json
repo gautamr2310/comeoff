@@ -1,0 +1,33 @@
+[
+ {
+  "file": "2027-01-02-1-ride",
+  "kind": "ride_place",
+  "dest_id": "antargange",
+  "route": 0,
+  "kicker": "RIDE GUIDE · ANTARA GANGE",
+  "title": "Breakfast, then|the caves.",
+  "sub": "Volcanic caves and boulders above Kolar town.",
+  "stops": ["MG Road", "Hoskote", "Narsapura", "Antara Gange"],
+  "hud": {
+   "dest": "Antara Gange",
+   "big": "Morning ride",
+   "corner": "FROM BANGALORE",
+   "tiles": [["LEAVE", "6:00 AM"], ["BREAKFAST", "Adigas, Narsapura"], ["FUEL", "All along NH75"]]
+  }
+ },
+ {
+  "file": "2027-01-02-2-list",
+  "kind": "list",
+  "place": "gudibande",
+  "kicker": "RIDE LIST · FORT RIDES",
+  "title": "Ride out|to a fort.",
+  "sub": "All in season now. Leave times from ride plans.",
+  "rows": [
+   {"name": "Huttaridurga", "right": "4:30 AM"},
+   {"name": "Makalidurga Fort", "right": "5:00 AM"},
+   {"name": "Madhugiri Fort", "right": "5:00 AM"},
+   {"name": "Gudibande Fort", "right": "5:30 AM"},
+   {"name": "Ambaji Durga", "right": "6:00 AM"}
+  ]
+ }
+]

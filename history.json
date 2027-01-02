@@ -5,7 +5,7 @@
   "ramanagara": "2026-12-30",
   "manchanabele": "2026-12-31",
   "devarayanadurga": "2027-01-01",
-  "antargange": "2026-12-20",
+  "antargange": "2027-01-02",
   "horsley": "2026-12-21",
   "bheemeshwari": "2026-12-22",
   "mekedatu": "2026-12-23",
@@ -122,6 +122,12 @@
    "kind": "fact",
    "topic": "Antara Gange: two ways up, road or 200 temple steps, caves on the trek",
    "ride": "devarayanadurga"
+  },
+  {
+   "date": "2027-01-02",
+   "kind": "list",
+   "topic": "Fort rides with leave times",
+   "ride": "antargange"
   }
  ],
  "last_feature_commit": "f4ba5b457cba143b366f60c13f42d58e45cc4cac"
